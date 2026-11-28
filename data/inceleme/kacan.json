@@ -1,176 +1,185 @@
 {
-  "aciklama": "Günlük editörlerin kaçırıp kullanıcının, harici incelemenin ya da haftalık görevin bulduğu sorunlar. Editörlerin iyileşmesinin ölçüsü.",
-  "kayitlar": [
-    {
-      "tarih": "2026-11-22",
-      "sayi": "site",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "Benchmark bandındaki 'Bütün modeller ve ölçütler' bağlantısı kaynak satırının altında kalıyor, gözden kaçıyor.",
-      "neden": "kural-yok",
-      "cozum": "TASARIM.md: önemli bağlantı kapanış işaretinin altında kalmaz; bant 'Sıralamanın devamı · dört ölçüt' bağlantısıyla yeniden düzenlendi."
-    },
-    {
-      "tarih": "2026-11-22",
-      "sayi": "site",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "İDDİA ve ŞİRKET BEYANI etiketleri çerçeveli, konu etiketi çerçevesiz; aynı satırda iki farklı bileşen.",
-      "neden": "kural-yok",
-      "cozum": "TASARIM.md: seyreklik ve tutarlılık; etiketler italik nota çevrildi."
-    },
-    {
-      "tarih": "2026-11-22",
-      "sayi": "site",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "Kaynak etiketlerinin ayrımı yalnızca renge ve ince işarete dayanıyordu.",
-      "neden": "kural-yok",
-      "cozum": "TASARIM.md: ayrım renge dayanmaz, gri tonlamada okunur."
-    },
-    {
-      "tarih": "2026-11-22",
-      "sayi": "site",
-      "bulan": "harici",
-      "kategori": "tasarim",
-      "sorun": "Her sayfanın altbilgisi tek editörlü eski süreci anlatıyordu.",
-      "neden": "kapsam-disi",
-      "cozum": "Altbilgi sadeleşti; site geneli haftalık incelemenin kapsamında."
-    },
-    {
-      "tarih": "2026-11-23",
-      "sayi": "site",
-      "bulan": "harici",
-      "kategori": "tasarim",
-      "sorun": "Bulunamayan adreslerde sunucunun varsayılan 404 sayfası çıkıyordu.",
-      "neden": "kapsam-disi",
-      "cozum": "404.html eklendi; site geneli haftalık incelemenin kapsamında."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-25",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "Editörün önerileri kutusunda dolgu başlık: 'Bugün yapılacaklar'.",
-      "neden": "kural-yok",
-      "cozum": "Kutu başlıksız; TASARIM.md: dolgu başlık ve etiket yazılmaz."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-25",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "Acil önlemler listesi telefon yatayda metin sütunundan geniş, alttaki habere yapışık.",
-      "neden": "ekran-yok",
-      "cozum": "ekran.py yatay telefon görünümü ve UZUN SATIR ölçümü eklendi; liste ve metin 62ch ile sınırlandı."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-25",
-      "bulan": "kullanici",
-      "kategori": "terim",
-      "sorun": "El sıkışma, başlık (header), durumsuz, betik, tam hassasiyet, hakem gibi çeviriler yayımlandı.",
-      "neden": "kural-yok",
-      "cozum": "TERIMLER.md genişledi; okur editörüne terim taraması adımı eklendi."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-26",
-      "bulan": "kullanici",
-      "kategori": "terim",
-      "sorun": "Bayrak yakalama, parçalama, Kasa, ortanca, damıtma, kod golfü gibi çeviriler yayımlandı.",
-      "neden": "dikkat",
-      "cozum": "TERIMLER.md genişledi; okur editörüne terim taraması adımı eklendi."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-26",
-      "bulan": "kullanici",
-      "kategori": "tasarim",
-      "sorun": "Büyük harfli etiketlerde İngilizce şirket adları Türkçe İ ile basıldı (MİTEL).",
-      "neden": "olcum-yok",
-      "cozum": "build.py: arşivde küçük harfle geçmeyen sözcük özel ad sayılıyor."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-20…26",
-      "bulan": "haftalik",
-      "kategori": "terim",
-      "sorun": "Son yedi sayıda 21 çeviri kaldı: sıfırıncı gün, bilgisayar kullanımı (computer use), öncü/temel/taban model, bayrak (flag), yoklama (polling), geri izleme, yavaş yol, yabancı anahtar, koltuk (seat), damıttığı gibi.",
-      "neden": "kural-yok",
-      "cozum": "TERIMLER.md: 19 yeni kalıp ve İngilizce kalan terimler listesi genişledi; damıtma kalıbı fiil çekimlerini de yakalıyor."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-24…26",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Boşlukla ayrılan sürümlü adlar satır sonunda bölünüyordu (“Opus | 5.5”, “Kimi | K3”, “Gemini 4 | Neon”); ekran.py yalnızca tireli adları ölçüyor.",
-      "neden": "olcum-yok",
-      "cozum": "build.py keep_ids(): büyük harfli ad ile ardından gelen sürüm numarası arasına bölünmez boşluk."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "site",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Arşiv, Hakkında, Benchmark ve 404'te “Bugünkü sayı” geri bağlantısının ve 404 bağlantılarının telefonda dokunma alanı 12-19 px'ti.",
-      "neden": "kapsam-disi",
-      "cozum": "style.css: .dial-back ve .nf-go a 44 px dokunma alanı listesine eklendi."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-20…26",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Kırmızı (alert) etiket Güvenlik'in neredeyse bütün haberlerinde, eylem beklemeyen olay haberlerinde de kullanılıyor; KURALLAR'da alert'in ölçütü yok.",
-      "neden": "kural-yok",
-      "cozum": "Onay bekleyen öneri: alert yalnızca Acil önlemler ölçütünü karşılayan habere (haftalık rapor)."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-26",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Acil önlemler'deki Juniper maddesi aynı sayıda Kısa Kısa'da yazılan açığa değil CISA'ya gidiyordu; kısa haberlerin çapası yoktu.",
-      "neden": "kural-yok",
-      "cozum": "Kısa haberlere kisa-<sıra> çapası; patch ve Takip kısaları ref ile bağlanabiliyor (build.py, kontrol.py, KURALLAR.md)."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-18…26",
-      "bulan": "haftalik",
-      "kategori": "kaynak",
-      "sorun": "Takip kısalarında önceki habere iç atıf yoktu (5 sayıda bulgu); briefs tek url alıyordu.",
-      "neden": "kural-yok",
-      "cozum": "briefs[].ref alanı; kontrol.py ref'siz Takip kısasını UYARI ile yakalıyor."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "site",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Altbilgi “Her sabah yayımlanır” diyerek başlıktaki yayın ritmini tekrarlıyordu; Benchmark tarihinde gün ile ay satır sonunda ayrılıyordu.",
-      "neden": "kapsam-disi",
-      "cozum": "Altbilgiden tekrar çıktı; build.py ve modeller.js tarihte bölünmez boşluk."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "site",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Tablet ve yatay telefonda kaynak satırı ve repo kartı metin sütunundan genişti (yıldız sayısı karttan kopuk).",
-      "neden": "olcum-yok",
-      "cozum": "style.css: tek sütunda .src ve .repo 62ch ile sınırlandı."
-    },
-    {
-      "tarih": "2026-11-26",
-      "sayi": "2026-11-26",
-      "bulan": "haftalik",
-      "kategori": "tasarim",
-      "sorun": "Kırmızı etiket okurdan eylem beklemeyen olay, takip ve kimlik doğrulamalı açık haberlerinde de kullanılıyordu (dört sayıda Güvenlik'in tamamı kırmızı).",
-      "neden": "kural-yok",
-      "cozum": "KURALLAR: kırmızının ölçütü; kontrol.py uyarısı; EDITOR doğruluk listesi; 20-26 Kasım'da 10 haber petrole döndü."
-    }
-  ]
+ "aciklama": "Günlük editörlerin kaçırıp kullanıcının, harici incelemenin ya da haftalık görevin bulduğu sorunlar. Editörlerin iyileşmesinin ölçüsü.",
+ "kayitlar": [
+  {
+   "tarih": "2026-11-22",
+   "sayi": "site",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Benchmark bandındaki 'Bütün modeller ve ölçütler' bağlantısı kaynak satırının altında kalıyor, gözden kaçıyor.",
+   "neden": "kural-yok",
+   "cozum": "TASARIM.md: önemli bağlantı kapanış işaretinin altında kalmaz; bant 'Sıralamanın devamı · dört ölçüt' bağlantısıyla yeniden düzenlendi."
+  },
+  {
+   "tarih": "2026-11-22",
+   "sayi": "site",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "İDDİA ve ŞİRKET BEYANI etiketleri çerçeveli, konu etiketi çerçevesiz; aynı satırda iki farklı bileşen.",
+   "neden": "kural-yok",
+   "cozum": "TASARIM.md: seyreklik ve tutarlılık; etiketler italik nota çevrildi."
+  },
+  {
+   "tarih": "2026-11-22",
+   "sayi": "site",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Kaynak etiketlerinin ayrımı yalnızca renge ve ince işarete dayanıyordu.",
+   "neden": "kural-yok",
+   "cozum": "TASARIM.md: ayrım renge dayanmaz, gri tonlamada okunur."
+  },
+  {
+   "tarih": "2026-11-22",
+   "sayi": "site",
+   "bulan": "harici",
+   "kategori": "tasarim",
+   "sorun": "Her sayfanın altbilgisi tek editörlü eski süreci anlatıyordu.",
+   "neden": "kapsam-disi",
+   "cozum": "Altbilgi sadeleşti; site geneli haftalık incelemenin kapsamında."
+  },
+  {
+   "tarih": "2026-11-23",
+   "sayi": "site",
+   "bulan": "harici",
+   "kategori": "tasarim",
+   "sorun": "Bulunamayan adreslerde sunucunun varsayılan 404 sayfası çıkıyordu.",
+   "neden": "kapsam-disi",
+   "cozum": "404.html eklendi; site geneli haftalık incelemenin kapsamında."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-25",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Editörün önerileri kutusunda dolgu başlık: 'Bugün yapılacaklar'.",
+   "neden": "kural-yok",
+   "cozum": "Kutu başlıksız; TASARIM.md: dolgu başlık ve etiket yazılmaz."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-25",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Acil önlemler listesi telefon yatayda metin sütunundan geniş, alttaki habere yapışık.",
+   "neden": "ekran-yok",
+   "cozum": "ekran.py yatay telefon görünümü ve UZUN SATIR ölçümü eklendi; liste ve metin 62ch ile sınırlandı."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-25",
+   "bulan": "kullanici",
+   "kategori": "terim",
+   "sorun": "El sıkışma, başlık (header), durumsuz, betik, tam hassasiyet, hakem gibi çeviriler yayımlandı.",
+   "neden": "kural-yok",
+   "cozum": "TERIMLER.md genişledi; okur editörüne terim taraması adımı eklendi."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-26",
+   "bulan": "kullanici",
+   "kategori": "terim",
+   "sorun": "Bayrak yakalama, parçalama, Kasa, ortanca, damıtma, kod golfü gibi çeviriler yayımlandı.",
+   "neden": "dikkat",
+   "cozum": "TERIMLER.md genişledi; okur editörüne terim taraması adımı eklendi."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-26",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Büyük harfli etiketlerde İngilizce şirket adları Türkçe İ ile basıldı (MİTEL).",
+   "neden": "olcum-yok",
+   "cozum": "build.py: arşivde küçük harfle geçmeyen sözcük özel ad sayılıyor."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-20…26",
+   "bulan": "haftalik",
+   "kategori": "terim",
+   "sorun": "Son yedi sayıda 21 çeviri kaldı: sıfırıncı gün, bilgisayar kullanımı (computer use), öncü/temel/taban model, bayrak (flag), yoklama (polling), geri izleme, yavaş yol, yabancı anahtar, koltuk (seat), damıttığı gibi.",
+   "neden": "kural-yok",
+   "cozum": "TERIMLER.md: 19 yeni kalıp ve İngilizce kalan terimler listesi genişledi; damıtma kalıbı fiil çekimlerini de yakalıyor."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-24…26",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Boşlukla ayrılan sürümlü adlar satır sonunda bölünüyordu (“Opus | 5.5”, “Kimi | K3”, “Gemini 4 | Neon”); ekran.py yalnızca tireli adları ölçüyor.",
+   "neden": "olcum-yok",
+   "cozum": "build.py keep_ids(): büyük harfli ad ile ardından gelen sürüm numarası arasına bölünmez boşluk."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "site",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Arşiv, Hakkında, Benchmark ve 404'te “Bugünkü sayı” geri bağlantısının ve 404 bağlantılarının telefonda dokunma alanı 12-19 px'ti.",
+   "neden": "kapsam-disi",
+   "cozum": "style.css: .dial-back ve .nf-go a 44 px dokunma alanı listesine eklendi."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-20…26",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Kırmızı (alert) etiket Güvenlik'in neredeyse bütün haberlerinde, eylem beklemeyen olay haberlerinde de kullanılıyor; KURALLAR'da alert'in ölçütü yok.",
+   "neden": "kural-yok",
+   "cozum": "Onay bekleyen öneri: alert yalnızca Acil önlemler ölçütünü karşılayan habere (haftalık rapor)."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-26",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Acil önlemler'deki Juniper maddesi aynı sayıda Kısa Kısa'da yazılan açığa değil CISA'ya gidiyordu; kısa haberlerin çapası yoktu.",
+   "neden": "kural-yok",
+   "cozum": "Kısa haberlere kisa-<sıra> çapası; patch ve Takip kısaları ref ile bağlanabiliyor (build.py, kontrol.py, KURALLAR.md)."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-18…26",
+   "bulan": "haftalik",
+   "kategori": "kaynak",
+   "sorun": "Takip kısalarında önceki habere iç atıf yoktu (5 sayıda bulgu); briefs tek url alıyordu.",
+   "neden": "kural-yok",
+   "cozum": "briefs[].ref alanı; kontrol.py ref'siz Takip kısasını UYARI ile yakalıyor."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "site",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Altbilgi “Her sabah yayımlanır” diyerek başlıktaki yayın ritmini tekrarlıyordu; Benchmark tarihinde gün ile ay satır sonunda ayrılıyordu.",
+   "neden": "kapsam-disi",
+   "cozum": "Altbilgiden tekrar çıktı; build.py ve modeller.js tarihte bölünmez boşluk."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "site",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Tablet ve yatay telefonda kaynak satırı ve repo kartı metin sütunundan genişti (yıldız sayısı karttan kopuk).",
+   "neden": "olcum-yok",
+   "cozum": "style.css: tek sütunda .src ve .repo 62ch ile sınırlandı."
+  },
+  {
+   "tarih": "2026-11-26",
+   "sayi": "2026-11-26",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Kırmızı etiket okurdan eylem beklemeyen olay, takip ve kimlik doğrulamalı açık haberlerinde de kullanılıyordu (dört sayıda Güvenlik'in tamamı kırmızı).",
+   "neden": "kural-yok",
+   "cozum": "KURALLAR: kırmızının ölçütü; kontrol.py uyarısı; EDITOR doğruluk listesi; 20-26 Kasım'da 10 haber petrole döndü."
+  },
+  {
+   "tarih": "2026-11-29",
+   "sayi": "site",
+   "bulan": "kullanici",
+   "kategori": "tasarim",
+   "sorun": "Manşetteki büyük ilk harf yaklaşık 6 px yukarıda duruyordu: tabanı ikinci satırın tabanına değil üstüne oturuyordu.",
+   "neden": "olcum-yok",
+   "cozum": "style.css: ilk harf line-height .72 ve üst boşluk 12 px; harfin tabanı ikinci satırın tabanıyla, üstü birinci satırın büyük harf yüksekliğiyle hizalı (piksel ölçümüyle doğrulandı)."
+  }
+ ]
 }

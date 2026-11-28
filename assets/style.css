@@ -164,7 +164,7 @@ a.fig.ext .l::after{content:"";margin-left:.3em}
 .cols{columns:2 300px;column-gap:32px;column-rule:1px solid var(--rule)}
 .cols p{margin-bottom:12px}
 /* Baş harf tam iki satır kaplar */
-.cols p:first-child::first-letter{font-size:3.05em;float:left;line-height:.8;padding:4px 8px 0 0;font-weight:600;color:var(--accent)}
+.cols p:first-child::first-letter{font-size:3.05em;float:left;line-height:.72;padding:12px 8px 0 0;font-weight:600;color:var(--accent)}
 .src{font-family:var(--f-label);font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.5}
 .src a{color:var(--ink-soft)}
 /* Önceki sayılara iç atıf: dış linklerden ayrışan ok ve accent alt çizgi */
