@@ -443,8 +443,11 @@ footer .ft-nav{margin:0}
 
 /* Bugün yamala (Güvenlik başı) ve düzeltmeler */
 .patch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:10px 0 12px;margin:0 0 4px;border-bottom:1px solid var(--rule)}
-.patch ul{list-style:none;margin:0;padding:0}
-.patch li{font-size:15.5px;line-height:1.45;padding:2px 0}
+.patch ol{list-style:none;margin:0;padding:0;counter-reset:onlem}
+.patch li{font-size:15.5px;line-height:1.45;counter-increment:onlem;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start}
+.patch li+li{margin-top:8px}
+/* numaralar Atölye ve Editörün önerileri ile aynı bileşen; renk acil önlem kırmızısı */
+.patch li::before{content:counter(onlem,decimal-leading-zero);justify-self:start;font-family:var(--f-mono);font-size:12px;font-weight:500;line-height:1;color:var(--alert);border:1px solid var(--alert);border-radius:3px;padding:4px 4px 3px;margin-top:3px}
 .patch li a{color:var(--accent);text-decoration:none}
 /* Düzeltme: hangi haber (etiket satırı) ve ne düzeltildi (gövde) ayrı satırda; maddeler Kısa Kısa'daki ince ayraçla ayrılır */
 .corr-i{max-width:72ch;padding:10px 0}
@@ -452,7 +455,7 @@ footer .ft-nav{margin:0}
 .corr-h{display:block;width:fit-content;font-family:var(--f-label);font-size:12.5px;line-height:1.4;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;margin-bottom:4px}
 .corr-i p{font-size:15.5px;line-height:1.5}
 @media (max-width:900px){.patch{grid-template-columns:1fr}}
-.patch ul{max-width:68ch}
+.patch ol{max-width:68ch}
 .patch{margin-bottom:18px}
 
 /* Benchmark: benchmark.html ve sayı içindeki bant. Liste assets/modeller.js ile canlanır; sabit hali build.py üretir. */

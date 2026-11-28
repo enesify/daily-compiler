@@ -954,8 +954,8 @@ def patch_list(s):
     items = [m for m in s.get("patch") or [] if m.get("text")][:3]
     if not items:
         return ""
-    lis = "".join(f'<li>{with_int(m["text"], m["ref"]) if m.get("ref") else with_ext(m["text"], m.get("url"))}</li>' for m in items)
-    return f'<aside class="patch" aria-label="Acil önlemler"><span class="kicker alert">{esc(caps("Acil önlemler"))}</span><ul>{lis}</ul></aside>'
+    lis = "".join(f'<li><span>{with_int(m["text"], m["ref"]) if m.get("ref") else with_ext(m["text"], m.get("url"))}</span></li>' for m in items)
+    return f'<aside class="patch" aria-label="Acil önlemler"><span class="kicker alert">{esc(caps("Acil önlemler"))}</span><ol>{lis}</ol></aside>'
 
 
 def correction_items(ctx, c):
