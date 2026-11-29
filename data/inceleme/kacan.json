@@ -180,6 +180,42 @@
    "sorun": "Manşetteki büyük ilk harf yaklaşık 6 px yukarıda duruyordu: tabanı ikinci satırın tabanına değil üstüne oturuyordu.",
    "neden": "olcum-yok",
    "cozum": "style.css: ilk harf line-height .72 ve üst boşluk 12 px; harfin tabanı ikinci satırın tabanıyla, üstü birinci satırın büyük harf yüksekliğiyle hizalı (piksel ölçümüyle doğrulandı)."
+  },
+  {
+   "tarih": "2026-11-29",
+   "sayi": "site",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Arşiv, Hakkında, Benchmark ve 404'te “Bugünkü sayı” bağlantısının telefondaki dokunma alanı yine 12 px'ti: 26 Kasım'daki 44 px düzeltmesini .dial .dial-meta a::after{content:none} kuralı geri alıyordu.",
+   "neden": "olcum-yok",
+   "cozum": "style.css: iptal kuralı .dial-back'i dışarıda bırakıyor (95×44 px ölçüldü)."
+  },
+  {
+   "tarih": "2026-11-29",
+   "sayi": "2026-11-29",
+   "bulan": "haftalik",
+   "kategori": "tasarim",
+   "sorun": "Kısa Kısa'da etiket “doğrulanmamış iddia” basarken metin de “İddia ·” ile başlıyordu; KURALLAR'daki “İddia ile başlayarak” ifadesi bunu istiyordu.",
+   "neden": "kural-yok",
+   "cozum": "KURALLAR §4 Kısa Kısa: etiket “İddia · Konu”, metin kaynağa atfederek başlar; kontrol.py UYARI."
+  },
+  {
+   "tarih": "2026-11-29",
+   "sayi": "2026-11-23..29",
+   "bulan": "haftalik",
+   "kategori": "terim",
+   "sorun": "Dil taraması 20 terim bulgusu: compute dört ayrı çeviriyle, recipe “tarif”, prefill “prompt işleme”, parser “ayrıştırıcı”, rotate “döndürmek”, seed “tohum”, mirror “ayna”, allowlist “izin listesi”, Bot Management ve CMEK çevrilmiş; kontrol.py hiçbirini yakalamadı.",
+   "neden": "kural-yok",
+   "cozum": "TERIMLER: 20 yeni yasak çeviri kalıbı, İngilizce kalır listesine 22 terim; araç çağrısı Türkçe listesine."
+  },
+  {
+   "tarih": "2026-11-29",
+   "sayi": "2026-11-28",
+   "bulan": "haftalik",
+   "kategori": "terim",
+   "sorun": "recipe'nin “tarif” çevirisi 27 Kasım incelemesinde düzeltildi, ertesi gün manşette beş kez yeniden çıktı.",
+   "neden": "dikkat",
+   "cozum": "TERIMLER: “tarif” kalıbı; artık kontrol.py uyarıyor."
   }
  ]
 }

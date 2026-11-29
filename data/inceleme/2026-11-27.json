@@ -445,7 +445,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py / assets/style.css: span.nw içindeki CVE kimlikleri telefonda tireden bölünüyor; tools/ekran.py katlı (gizli) metni denetlemiyor.",
-      "not": "Telefonda Devamı ile açılan bölümde; kod oturumu kontrol etmeli."
+      "not": "Telefonda Devamı ile açılan bölümde; kod oturumu kontrol etmeli.",
+      "kapandi": "2026-11-29 · site.js: unmark() yalnızca markRest'in eklediği span[data-rest]'i açıyor, .rest verilen span.nw korunuyor; ekran.py betikle silinen sarmalayıcıyı BÖLÜNEN olarak ölçüyor"
     },
     {
       "id": "b37",

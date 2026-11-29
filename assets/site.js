@@ -149,7 +149,7 @@
   function markRest(body, cut) {
     var rest = cut.n.splitText(cut.i), node = rest;
     var wrap = function (x) {
-      if (x.nodeType === 3) { if (!x.data.trim() && x !== rest) return; var sp = document.createElement('span'); sp.className = 'rest'; x.parentNode.insertBefore(sp, x); sp.appendChild(x); }
+      if (x.nodeType === 3) { if (!x.data.trim() && x !== rest) return; var sp = document.createElement('span'); sp.className = 'rest'; sp.dataset.rest = ''; x.parentNode.insertBefore(sp, x); sp.appendChild(x); }
       else if (x.nodeType === 1) x.classList.add('rest');
     };
     while (node && node !== body) {
@@ -165,8 +165,9 @@
     art.classList.toggle('clamp', !open);
     if (b) { b.textContent = open ? 'Kapat' : (b.dataset.label || 'Devamı'); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   }
+  // Yalnızca markRest'in eklediği sarmalayıcılar açılır; .rest verilen var olan öğeler (ör. span.nw) korunur
   function unmark(body) {
-    Array.prototype.forEach.call(body.querySelectorAll('span.rest'), function (sp) {
+    Array.prototype.forEach.call(body.querySelectorAll('span[data-rest]'), function (sp) {
       while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp);
       sp.remove();
     });

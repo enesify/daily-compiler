@@ -583,7 +583,7 @@ details.src-more[open]>summary{display:none}
 @media (hover:hover){.dial-meta a:hover{color:var(--accent);border-color:currentColor}}
 @media (max-width:1000px){.dial-meta .opt{display:none}}
 @media (pointer:coarse){
-  .dial .theme::after,.dial .dial-step::after,.dial .dial-meta a::after{content:none}
+  .dial .theme::after,.dial .dial-step::after,.dial .dial-meta a:not(.dial-back)::after{content:none}
   .dial-step{min-height:44px;padding:0 14px}
   .dial-r{gap:0}
   .dial-r .sep{padding:0 2px}

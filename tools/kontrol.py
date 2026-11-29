@@ -60,7 +60,7 @@ def words(text):
 
 
 def sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ“`])", str(text or "")) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ“`0-9])", str(text or "")) if s.strip()]
 
 
 def strings(x, path=""):
@@ -484,7 +484,7 @@ def main():
                 continue
             t = (a.get("kicker") or "") + " " + (a.get("headline") or "") + " " + " ".join(a.get("paragraphs") or [])
             ciddi = re.search(r"aktif (olarak )?istismar|istismar ediliyor|KEV|zehirlen", t, re.I) or (
-                re.search(r"uzaktan kod çalıştırma|\bRCE\b", t) and re.search(r"kimlik doğrula\w* (gerektirmeyen|olmadan|istemeyen)|kimlik doğrulamasız", t, re.I))
+                re.search(r"uzaktan kod çalıştırma|\bRCE\b|(kod|komut) çalıştır|root shell|root yetkisi", t) and re.search(r"kimlik doğrula\w* (gerektirmeyen|olmadan|istemeyen)|kimlik doğrulamasız", t, re.I))
             aid = str(a.get("id") or f"{s.get('id')}-{i + 1}")
             cves = re.findall(r"CVE-\d{4}-\d+", t)
             if not ciddi:
@@ -553,6 +553,8 @@ def main():
             check_ref_link(f"briefs[{i}].ref", b["ref"], dates)
         elif re.match(r"\s*Takip\b", b.get("tag") or "") and not u.startswith("#"):
             W(f"briefs[{i}]: Takip kısasında önceki habere iç atıf yok (ref: \"#YYYY-MM-DD-<çapa>\")")
+        if re.match(r"\s*(İddia|Şirket beyanı)\b", b.get("text") or "") and re.match(r"\s*(İddia|Şirket beyanı)\b", b.get("tag") or ""):
+            W(f"briefs[{i}]: kaynak notu etikette basılıyor; metin “İddia” ile başlamaz, kaynağa atfederek başlar (“X'e göre”)")
         if len(sentences(b.get("text"))) > 3:
             W(f"briefs[{i}]: {len(sentences(b.get('text')))} cümle (tek-iki cümle beklenir)")
 

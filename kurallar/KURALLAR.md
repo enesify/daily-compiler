@@ -24,11 +24,11 @@ Gazete herkese açıktır. Metinde belirli bir kişiye, şirkete ya da ekibe hit
 
 ## 3. Araştırma
 
-- **Pencere:** son 24 saat, en fazla 48 saat; Pazartesi sayılarında 72 saat (Cuma sabahından itibaren). Pencere birincil kaynağın tarihiyle ölçülür (sürüm notu, etiket, duyuru), toplayıcıda ya da Hacker News'te görüldüğü günle değil. Java okuma yazıları ve Takip haberleri bu sınırın dışındadır.
+- **Pencere:** son 24 saat, en fazla 48 saat; Pazartesi sayılarında 72 saat (Cuma sabahından itibaren). Pencere birincil kaynağın tarihiyle ölçülür (sürüm notu, etiket, duyuru), toplayıcıda ya da Hacker News'te görüldüğü günle değil; kaynakta tarih yoksa etiket, commit ya da arşiv kaydından bulunur, bulunamazsa haber alınmaz. Java okuma yazıları ve Takip haberleri bu sınırın dışındadır.
 - **Arama:** her bölüm için ayrı arama; toplam 15-25 WebSearch (25 üst sınır), en az üçte biri yapay zekâ için ve farklı açılardan (model, araştırma, benchmark, agent, düzenleme); Güvenlik için 2-3 arama yeter.
 - **Okuma:** asıl kaynakları WebFetch ile oku. İki denemede açılmayan kaynağı bırak, aynı bilgiyi veren başka bir birincil kaynak ara; bot korumasını aşmaya çalışma.
-- **Tekrar:** son 3 sayıda geçen haberi tekrar etme. Gerçek bir yeni gelişme varsa onu yaz ve önceki habere iç atıf ver.
-- **Arşiv:** özet yalnızca son 3 sayıyı gösterir. Bir konunun daha önce işlenip işlenmediğini `python3 tools/ara.py "<şirket ya da konu>"` ile bütün arşivde ara; çıktıdaki adres iç atıfta aynen kullanılır. Daha eski sayıda işlenmiş bir konu da yeni bir gelişme olmadan tekrar yazılmaz.
+- **Tekrar:** arşivde işlenmiş bir haberi yeni gelişme olmadan tekrar etme; yeni gelişmeyi yaz ve önceki habere iç atıf ver.
+- **Arşiv:** özet yalnızca son 3 sayıyı gösterir. Bir konunun daha önce işlenip işlenmediğini `python3 tools/ara.py "<şirket ya da konu>"` ile bütün arşivde ara; çıktıdaki adres iç atıfta aynen kullanılır.
 - **Açık uçlar:** özet çıktısı son sayılarda sonucu henüz belli olmayan konuları ve ileri tarihleri listeler. Tarihi pencereye düşenler için toplam en fazla 3 arama ayır. Birincil kaynakta yeni bir olgu (sonuç, yama durumu, istismar, yeni sürüm) varsa “Takip” etiketiyle Kısa Kısa'ya ya da ilgili bölüme yaz ve iç atıf ver; yoksa yazma. Takip haberi tekrar sayılmaz.
 - **Takvim için** ayrı arama yapma: okuduğun kaynaklarda geçen ileri tarihleri ve özet çıktısındaki tarihleri değerlendir (6. bölüm).
 
@@ -41,7 +41,7 @@ Gazete herkese açıktır. Metinde belirli bir kişiye, şirkete ya da ekibe hit
 - Başlık doğrulanabilir bir olguyla açılır (fiyat, sürüm, erişim, bağımsız ölçüm); şirketin kendi ölçümü başlığa girmez. En önemli pratik bilgi (fiyat, uyumluluk, son tarih, kimin etkilendiği) deck'te ya da ilk paragrafta olur.
 - Manşetin yanında Editörün önerileri kutusu olur (6. bölüm).
 
-**Yapay Zekâ & LLM** (`ai`). Gazetenin ana bölümü: model sürümleri, benchmark'lar, araştırmalar, agent'lar ve agent altyapısı, açık modeller, AI düzenlemeleri ve politika değişiklikleri. Pencere içinde yeterli gerçek haber yoksa daha az yaz; dolgu koyma.
+**Yapay Zekâ & LLM** (`ai`). Gazetenin ana bölümü: model sürümleri, benchmark'lar, araştırmalar, agent'lar ve agent altyapısı, açık modeller, AI düzenlemeleri ve politika değişiklikleri. Haber azsa daha az yaz; dolgu koyma.
 
 **Şirketler & Altyapı** (`is`). Yatırımlar, birleşmeler, çipler, veri merkezleri. Bir yatırım ya da birleşme okura bir araç, altyapı ya da pazar kararı açısından bir şey söylemiyorsa Kısa Kısa'ya gider; 6-8 kolon almaz.
 
@@ -54,7 +54,7 @@ Gazete herkese açıktır. Metinde belirli bir kişiye, şirkete ya da ekibe hit
 - https://openjdk.org/projects/jdk/, https://openjdk.org/jeps/0 (JEP durumları), https://jdk.java.net/ (erken erişim ve GA yapıları)
 - https://www.openwall.com/lists/oss-security/ (Java/Apache güvenlik duyuruları)
 
-Pencere içinde haber yoksa bunu gizleme ve dolgu koyma: son 7 günde yayımlanmış, önceki sayılarda geçmemiş en fazla 1 pratik yazıyı “Okuma · Konu” kicker'ıyla koy. Haber varken okuma yazısı koyma.
+Pencere içinde haber yoksa dolgu koyma: son 7 günde yayımlanmış, önceki sayılarda geçmemiş en fazla 1 pratik yazıyı “Okuma · Konu” kicker'ıyla koy. Haber varken okuma yazısı koyma.
 
 **Güvenlik** (`guvenlik`). Küçük bir bölüm: aktif istismarlar, kritik CVE'ler, tedarik zinciri saldırıları (yaygın kullanılan diller, framework'ler, paket ekosistemleri, CI ve AI tooling) arasından okurun en çok harekete geçmesi gerekenler. Haftalar önce düzeltilmiş, aciliyeti olmayan açıkları koyma. Güvenlik gazetenin ana konusu değildir: bölüm dışında bir sayıda en fazla 1 haber ve 2 kısa haber güvenlik temalı olabilir (Java & Spring'e giren bir açık bu 1 habere sayılır).
 
@@ -62,17 +62,17 @@ Pencere içinde haber yoksa bunu gizleme ve dolgu koyma: son 7 günde yayımlanm
 - Geliştirici araçlarını hedef alan bulgularda (AI kodlama araçlarının ayar, hook, MCP ya da talimat dosyaları; IDE eklentileri; CI; paket yöneticisi betikleri) okurun bugün yapabileceği en az bir kontrol adımı yazılır (“repolardaki `.claude/settings.json` ve hook değişikliklerini kod incelemesine dahil edin”); adım kaynaktan ya da aracın resmi belgesinden gelir.
 - Düşük önemdeki açığı yalnızca yaygın kullanılan runtime, build ve CI araçlarını ya da AI tooling'i etkiliyorsa ve okuyucunun yapacağı bir şey varsa yaz.
 - **Kırmızı** (`alert: true`): yalnızca aktif istismar edildiği bildirilen açık, zehirlenmiş paket ya da kimlik doğrulamasız RCE haberinde; bu ölçüt bölüm ne olursa olsun geçerli. Okurdan eylem beklemeyen olay, takip ve kimlik doğrulama gerektiren açık petrol kalır.
-- **Acil önlemler** (`patch`, isteğe bağlı): bölümün başında 1-3 madde; sayının (her bölümün) uyarı taşıyan bütün açıklarından seçilir: pencere içinde aktif istismar edildiği bildirilen açıklar (CISA KEV ya da üretici), zehirlenmiş paketler ve yaygın kullanılan yazılımda kimlik doğrulama gerektirmeyen uzaktan kod çalıştırma (yaması ya da geçici çözümü çıkmış). Maddeler numaralı basılır ve sıra, ciddiyet ve etkilenen kitlenin genişliğine göredir (en acili 01); CISA son tarihi sıralama ölçütü değil, ek bilgidir. Her madde tek satır: ürün ve etkilenen sürüm, ne yapılacağı. Açık bu sayıda haber olarak da yazıldıysa madde `ref` ile o habere bağlanır; değilse `url` birincil duyuruya (CISA KEV, üretici, paket kayıt defteri). Ölçüt tutmuyorsa alanı yazma.
+- **Acil önlemler** (`patch`, isteğe bağlı): bölümün başında 1-3 madde; sayının (her bölümün) uyarı taşıyan bütün açıklarından seçilir: pencere içinde aktif istismar edildiği bildirilen açıklar (CISA KEV ya da üretici), zehirlenmiş paketler ve yaygın kullanılan yazılımda kimlik doğrulama gerektirmeyen uzaktan kod çalıştırma (yaması ya da geçici çözümü çıkmış). Sıra ciddiyet ve etkilenen kitlenin genişliğine göredir (en acili 01); CISA son tarihi sıralama ölçütü değil, ek bilgidir. Her madde tek satır: ürün ve etkilenen sürüm, ne yapılacağı. Açık bu sayıda haber olarak da yazıldıysa madde `ref` ile o habere bağlanır; değilse `url` birincil duyuruya (CISA KEV, üretici, paket kayıt defteri). Ölçüt tutmuyorsa alanı yazma.
 
 **Öne Çıkan GitHub Repoları.** GitHub trending, trendshift.io gibi trending listelerinin sıralamasından; “Featured” ya da sponsorlu alanlardan değil.
 
-- Her repo için iki cümle: ne olduğu ve neden şimdi gündemde olduğu. “Neden şimdi” bir olaydır (yeni sürüm, duyuru, bir haberde anılma); trending sırası ve yıldız sayısı değildir. Olayı bulunamayan repoyu seçme; 6 iyi repo 8 vasat repodan iyidir.
+- Her repo için iki cümle: ne olduğu ve neden şimdi gündemde olduğu. “Neden şimdi” son 7 gündeki bir olaydır (yeni sürüm, duyuru, bir haberde anılma); trending sırası, yıldız sayısı ve rutin haftalık build etiketi değildir. Olayı bulunamayan repoyu seçme; 6 iyi repo 8 vasat repodan iyidir.
 - Aynı kuruluştan en fazla 1 repo. Son 7 günde yer almış repo (aynı kuruluşun benzer adlı reposu dahil) tekrar girmez; liste özet çıktısında. Trending listelerinde bir JVM reposu (Java, Kotlin, Scala, Groovy) varsa en az biri girer. Telif açısından şüpheli projeleri (ticari oyun emülatörleri, recomp) seçme.
 - `stars` mümkünse repo sayfasındaki güncel değer, kaynaktaki hassasiyette: tam sayı “1.932”, yuvarlanmış “13,4 bin”; `starsValue` aynı değerin sayısı (13400). `lang` yalnızca kaynakta açıkça görüldüyse; `meta` = “Dil · Kategori” (dil yoksa yalnızca kategori).
 
 **Atölye.** Her sayıda bir uygulama yazısı: yapay zekâyı ve agent'ları yazılım geliştirmede, araştırma ve analizde verimli kullanmanın somut bir yolu. Konu seçimi, kaynak, yapı ve konu bankası `kurallar/ATOLYE.md` dosyasındadır; bu dosyadaki kaynak ve dil kuralları Atölye için de geçerlidir.
 
-**Kısa Kısa.** Tek-iki cümlelik haberler. Tek ve ikincil kaynağa dayanan bir gelişme ancak burada, “İddia” ile başlayarak yer alabilir. Yaygın bir hizmetin (bulut, GitHub, büyük model API'leri) saatler süren kesintisi en azından burada yer alır; link status sayfasındaki olay kaydına verilir. Tüketici ürünü, magazin ve dolgu haberi koyma.
+**Kısa Kısa.** Tek-iki cümlelik haberler. Tek ve ikincil kaynağa dayanan bir gelişme ancak burada, “İddia · Konu” etiketiyle yer alabilir; metin “İddia” diye değil, kaynağa atfederek başlar. Yaygın bir hizmetin (bulut, GitHub, büyük model API'leri) saatler süren kesintisi en azından burada yer alır; link status sayfasındaki olay kaydına verilir. Tüketici ürünü, magazin ve dolgu haberi koyma.
 
 **Yer dağılımı.** 8 kolonluk büyük haberler okuyucunun işine en çok dokunan haberlere gider; genel piyasa ve finans haberleri ve küçük sürüm notları 4 kolonla yetinir. Bir şirketin aynı gündeki duyurularını tek haberde birleştir; şirket başına haber sınırı yoktur, önemli gelişme hangi şirketten gelirse gelsin yerini alır.
 
@@ -134,7 +134,7 @@ Alan adları ve biçim `kurallar/ornek.json` dosyasındadır; oradaki metinler v
 
 - `date` (YYYY-MM-DD), `number` (önceki en büyük + 1), `dateLabel` (“Çarşamba, 4 Kasım 2026”), `readingMinutes` (sayfa okuma süresini kendisi hesaplar; alan biçim için yazılır).
 - `lead`: `{kicker, alert, headline, deck, paragraphs[], chart?, table?, sources[{label, url}], box{items[]}}`. Kaynak `label`'ında “·” kullanma (“Hugging Face blog: llama.cpp v1.0.0”); sayfa kaynakları “·” ile ayırır.
-- `sections[]`: `{id, title, subtitle?, patch?, articles[]}`; haber: `{size: 4|6|8, big?, kicker, alert?, pill?, headline, stat?, paragraphs[], why?, chart?, table?, sources[]}`; `patch[{text, ref?, url?}]`. Bölüm `subtitle`'ı sayfada basılmaz, yazmak zorunlu değildir. `patch` yalnızca Güvenlik'te: `[{text, url}]`.
+- `sections[]`: `{id, title, subtitle?, patch?, articles[]}`; haber: `{size: 4|6|8, big?, kicker, alert?, pill?, headline, stat?, paragraphs[], why?, chart?, table?, sources[]}`; `patch[{text, ref?, url?}]`. Bölüm `subtitle`'ı sayfada basılmaz, yazmak zorunlu değildir. `patch` yalnızca Güvenlik'te.
 - `repos`: `{subtitle, items[{name, url, stars, starsValue, lang?, cat, why, meta}], sources[]}`.
 - `atolye`: `{konu, kicker, title, intro, when, steps[], example{label, lang, code}, pitfall, sources[]}`; `konu` konu bankasındaki kimlik ya da `"haber"`.
 - `briefs[]`: `{tag, text, url, ref?}`.

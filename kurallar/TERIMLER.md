@@ -4,15 +4,15 @@ Okuyucu Türk yazılımcı. Ölçüt, terimin sözlük karşılığı değil, bi
 
 Türkçe ek İngilizce terime kesme işaretiyle gelir: secret'lar, branch'te, endpoint'i, event adları.
 
-Şirket, ürün, özellik, plan, rol ve ayar adları kaynaktaki gibi yazılır, çevrilmez: 1Password'de Vault, GitHub'da Organization ve Member, Cloudflare'de Search for Agents; GitHub'da custom repository roles, private vulnerability reporting, larger runners, Dependabot alerts. Gerekirse ilk geçtiği yerde parantez içinde kısaca açıklanır.
+Şirket, ürün, özellik, plan, rol ve ayar adları kaynaktaki gibi yazılır, çevrilmez: 1Password'de Vault, GitHub'da Organization ve Member, Cloudflare'de Search for Agents ve Bot Management; GitHub'da custom repository roles, private vulnerability reporting, larger runners, Dependabot alerts. Gerekirse ilk geçtiği yerde parantez içinde kısaca açıklanır.
 
 ## İngilizce kalır
 
-secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat.
+secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat, recipe (eğitim), compute, prefill, baseline, bounding box, parser, parse, instance (bulut), string, tag manager, cookie banner, issue (GitHub), allowlist, blocklist, mirror, seed (yatırım turu), CMEK, rotate (secret), non-deterministic.
 
 ## Türkçesi yerleşik, Türkçe yazılır
 
-açık (vulnerability), yama, istismar, aktif istismar, uzaktan kod çalıştırma, kimlik doğrulama, yetki, arka kapı, tedarik zinciri, bellek sızıntısı, bellek (agent belleği dahil), önbellek, bağımlılık, sürüm, güncelleme, yükseltme, ortam değişkeni, alt sorgu, sorgu, sunucu, istemci, dosya, dizin, depolama, veri merkezi, yapılandırma, kök neden analizi, sınıflandırıcı, değerlendirme, parametre, ağırlıklar (model), eğitim (model), bağlam, araç, oturum, izin, kural.
+açık (vulnerability), yama, istismar, aktif istismar, uzaktan kod çalıştırma, kimlik doğrulama, yetki, arka kapı, tedarik zinciri, bellek sızıntısı, bellek (agent belleği dahil), önbellek, bağımlılık, sürüm, güncelleme, yükseltme, ortam değişkeni, alt sorgu, sorgu, sunucu, istemci, dosya, dizin, depolama, veri merkezi, yapılandırma, kök neden analizi, sınıflandırıcı, değerlendirme, parametre, ağırlıklar (model), eğitim (model), bağlam, araç, oturum, izin, kural, araç çağrısı (tool call).
 
 ## Yasak çeviriler
 
@@ -80,3 +80,23 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\bwarmup\b` | warm-up |
 | `\bcache zehirle\w*` | önbellek zehirlemesi |
 | `\bdosya(sı|sının)? başlığ\w*` | header |
+| `\b(açık|eğitim) [Tt]arif\w*|\b[Tt]arif(i|in|ini)\b` | recipe |
+| `\b(eğitim|deney) hesa[pb]\w*|\bfazladan hesaplama\w*|\bbilgi işlem müşteri\w*` | compute |
+| `\bprompt işleme\w*` | prefill |
+| `\b(secret|anahtar)\w*'?\w*\s+döndür\w*` | rotate etmek, yenilemek |
+| `\btohum (yatırım|tur)\w*` | seed turu |
+| `\b[Bb]ot yönetim\w*` | Bot Management |
+| `\bmüşteri yönetimli şifreleme\w*` | CMEK |
+| `\bkonu durumu\w*|\bkonunun abonel\w*` | issue |
+| `\bayrıştır(ıcı|ma)\w*|\bçözümlerken\b` | parser, parse etmek |
+| `\btool[- ]call\w*` | araç çağrısı |
+| `\bizin listesi\w*|\bengelleme listesi\w*` | allowlist, blocklist |
+| `\bayna(sı|ları|sını)\b` | mirror |
+| `\bbelirsiz (adım|çıktı|davranış)\w*` | deterministik olmayan |
+| `\bkonum kutu\w*` | bounding box |
+| `\b\w+\.\w+ örneğ\w*` | instance |
+| `\bdizge\w*` | string |
+| `\betiket yönetici\w*` | tag manager |
+| `\bçerez banner\w*` | cookie banner |
+| `\bönceden eğitil\w*` | pretraining, pretrained |
+| `\bayrılan alanın dışı\w*` | out-of-bounds write (sınır dışı yazma) |

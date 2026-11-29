@@ -481,7 +481,8 @@
       "durum": "birakildi",
       "kok": "denetlenebilir",
       "kural": "tools/kontrol.py cümle bölücüsü rakamla başlayan cümleyi öncekiyle birleştiriyor; repo why denetiminde de aynı sorun görüldü.",
-      "not": "Metin iki cümle; uyarı yanlış pozitif."
+      "not": "Metin iki cümle; uyarı yanlış pozitif.",
+      "kapandi": "2026-11-29 · kontrol.py: cümle bölücü rakamla başlayan cümleyi ayırıyor"
     },
     {
       "id": "b40",

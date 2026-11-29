@@ -553,7 +553,8 @@
       "durum": "birakildi",
       "kok": "denetlenebilir",
       "kural": "kontrol.py kimlik doğrulamasız RCE'yi kicker'daki kelimeden anlıyor; “kimlik doğrulamasız” heap taşması + root shell zincirini tanımıyor",
-      "not": "Duyuru kimlik doğrulamasız tek bağlantıyla root shell'e götüren zincir anlatıyor; kırmızı ölçütü tutuyor."
+      "not": "Duyuru kimlik doğrulamasız tek bağlantıyla root shell'e götüren zincir anlatıyor; kırmızı ölçütü tutuyor.",
+      "kapandi": "2026-11-29 · kontrol.py: kimlik doğrulamasız açıkta kod/komut çalıştırma ve root shell de RCE sayılıyor"
     },
     {
       "id": "b48",

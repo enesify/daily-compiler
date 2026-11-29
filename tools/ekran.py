@@ -11,7 +11,7 @@ Kullanım:
     telefon  hata yok            ya da
     telefon  TAŞMA 24px: pre.code (sec-atolye) · JS: ... · KESİK: .nm "..."
 Görüntülere bakmak incelemenin işidir; bu betik yalnızca ölçülebilir olanı bulur: yatay taşma, taşan öğe, JavaScript hatası,
-kırık iç bağlantı, yüklenemeyen dosya, satır başına 95 karakteri aşan metin (UZUN SATIR), satır sonunda bölünen kısa kod ya da kimlik (BÖLÜNEN), sayfa sonunda yanlış etkin
+kırık iç bağlantı, yüklenemeyen dosya, satır başına 95 karakteri aşan metin (UZUN SATIR), satır sonunda bölünen ya da sarmalayıcısı betikle silinen kısa kod ya da kimlik (BÖLÜNEN), sayfa sonunda yanlış etkin
 sekme (SEKME), son sayıda kadranın “Sonraki” adımı (KADRAN) ve telefonda katlama (KATLAMA: gizlenen kısım 4 satırdan kısa,
 “Devamı” düğmesi “Neden önemli”/tablo/grafikten önce, düğme metni açmıyor). Telefonda katlamanın özeti ayrıca bir bilgi satırıdır.
 """
@@ -50,7 +50,7 @@ OLC = r"""() => {
 }"""
 
 # Satır sonunda bölünmemesi gereken kısa kod ve kimlikler (code.nb, .nw): birden çok satır kutusu varsa bölünmüştür
-BOLUNEN = r"""() => {
+BOLUNEN = r"""async () => {
   const satir = r => new Set([...r.getClientRects()].map(x => Math.round(x.top / 4))).size;
   const out = [...document.querySelectorAll('main code.nb, main .nw')]
     .filter(e => e.offsetParent && satir(e) > 1)
@@ -65,6 +65,11 @@ BOLUNEN = r"""() => {
       if (satir(r) > 1) out.push('“' + m[0].replace(/\u00a0/g, ' ') + '” (' + ((n.parentElement.closest('section[id]') || {}).id || '') + ')');
     }
   }
+  // Betik sayfayı değiştirirken bölünmez sarmalayıcıyı silmiş olabilir: sunulan HTML'dekiyle say
+  const q = 'main code.nb, main .nw';
+  const ham = new DOMParser().parseFromString(await (await fetch(location.href)).text(), 'text/html').querySelectorAll(q).length;
+  const dom = document.querySelectorAll(q).length;
+  if (dom < ham) out.unshift(`${ham - dom} bölünmez sarmalayıcı betikle silindi (HTML'de ${ham}, sayfada ${dom})`);
   return out.slice(0, 6);
 }"""
 
