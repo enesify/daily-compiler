@@ -314,7 +314,7 @@ def models_sources(D, keys=None):
 
 def models_updated(D):
     d = d_of(D["updated"])
-    return f"{d.day}\u00a0{MONTHS_LONG[d.month - 1]} {d.year}"
+    return f"{d.day}\u00a0{MONTHS_LONG[d.month - 1]}\u00a0{d.year}"
 
 
 def models_caption(D, k):
@@ -850,8 +850,11 @@ def render_issue(ctx, cur):
                    '<ol>' + "".join(f"<li><span>{rich(t)}</span></li>" for t in B.get("items") or []) + "</ol>"
                    + "</aside>")
         # Manşet grafiği dar ekranda metnin altında, geniş ekranda sağ sütunda durur: iki kopya basılır, biri CSS ile gizlenir
-        lead_chart = chart(L.get("chart")) or table(L.get("table"))
-        lc = lambda cls: f'<div class="{cls}">{lead_chart}</div>' if lead_chart else ""
+        # Tablo ise metinden gönderme yapıldığı için her ekranda metnin altında tek kopya durur
+        lead_chart = chart(L.get("chart"))
+        lead_tbl = "" if lead_chart else table(L.get("table"))
+        lc = lambda cls: (f'<div class="{cls}">{lead_chart}</div>' if lead_chart
+                          else f'<div class="lc-tbl">{lead_tbl}</div>' if lead_tbl and cls == "lc-main" else "")
         out.append(
             f'<section class="lead" id="sec-manset"><div id="a-manset">'
             f'{kicker(L.get("kicker"), L.get("alert"), "Manşet")}'
@@ -1066,8 +1069,6 @@ def render_about(ctx):
 <p>Her sayı otomatik olarak, bir yapay zekâ modeli tarafından hazırlanır. Model son 24–48 saatin haberlerini tarar (Pazartesi sayılarında hafta sonunu da kapsar), asıl kaynakları okur ve haberleri kendi cümleleriyle özetler. Yayından önce üç ayrı yapay zekâ editörü taslağı inceler. Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler. Sayı, bu düzeltmelerden sonra yayımlanır.</p>
 <p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir: bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>
 <p>Gazeteyi yazan modeli geliştiren şirket de gazetede haberleri çıkan yapay zekâ şirketlerinden biri olduğu için o şirketin haberlerinde bir çıkar çatışması vardır. Bu haberlere de diğer şirketlerle aynı etiketler, çekinceler ve ölçütler uygulanır; övgü sıfatı kullanılmaz. Manşete ya da büyük habere çıkan ürün duyurularında, hangi şirketten olursa olsun, şartlar ve sınırlar şirket dışındaki bir kaynakta da aranır.</p>
-<h3>Takip</h3>
-<p>Gazeteyi bir RSS okuyucusuyla izlerseniz her sabahki sayı oraya kendiliğinden düşer; akışın adresi altbilgideki RSS bağlantısıdır.</p>
 </main>"""
 
 

@@ -278,14 +278,23 @@ def main():
                 elif not re.match(r"^https://", m.get("url") or ""):
                     E(f"{sid}.patch[{i}]: url https ile başlamalı (ya da bu sayıdaki habere ref)")
         lo, hi = {"ai": (6, 8), "guvenlik": (3, 4)}.get(sid, (2, 3))
-        if not lo <= len(arts) <= hi:
+        tek_okuma = (sid in ("java", "gelistirme") and len(arts) == 1
+                     and (arts[0].get("kicker") or "").startswith("Okuma") and arts[0].get("size") == 12)
+        if not lo <= len(arts) <= hi and not tek_okuma:
             (E if sid == "guvenlik" and len(arts) > hi else W)(f"{sid}: {len(arts)} haber var ({lo}-{hi} beklenir)")
         row = []
         for i, a in enumerate(arts):
             where = f"{sid}-{i + 1}"
             size, big = a.get("size"), bool(a.get("big"))
-            if size not in (4, 6, 8):
-                E(f"{where}: size 4, 6 ya da 8 olmalı: {size!r}")
+            okuma_tek = (sid in ("java", "gelistirme") and len(arts) == 1
+                         and (a.get("kicker") or "").startswith("Okuma"))
+            if size == 12 and okuma_tek:
+                # Haber olmayan günde bölüm tek okuma yazısıyla, tam genişlikte kurulur
+                n = words(" ".join(a.get("paragraphs") or []))
+                if not 140 <= n <= 240:
+                    W(f"{where}: tek okuma yazısı {n} kelime (140-240 beklenir)")
+            elif size not in (4, 6, 8):
+                E(f"{where}: size 4, 6 ya da 8 olmalı (tek okuma yazısında 12): {size!r}")
                 size = 4
             for k in ("kicker", "headline", "paragraphs"):
                 if not a.get(k):
@@ -335,7 +344,9 @@ def main():
             if total == 12:
                 sizes = [r[1] for r in row]
                 ws = [r[2] for r in row]
-                if sizes == [8, 4]:
+                if sizes == [12]:
+                    pass
+                elif sizes == [8, 4]:
                     ratio = ws[1] / ws[0] if ws[0] else 0
                     msg = f"{row[0][0]} + {row[1][0]}: 4 kolonluk haber büyük haberin %{ratio * 100:.0f}'i ({ws[1]}/{ws[0]} kelime; hedef %40-60)"
                     if not 0.30 <= ratio <= 0.75:
@@ -487,6 +498,9 @@ def main():
                 re.search(r"uzaktan kod çalıştırma|\bRCE\b|(kod|komut) çalıştır|root shell|root yetkisi", t) and re.search(r"kimlik doğrula\w* (gerektirmeyen|olmadan|istemeyen)|kimlik doğrulamasız", t, re.I))
             aid = str(a.get("id") or f"{s.get('id')}-{i + 1}")
             cves = re.findall(r"CVE-\d{4}-\d+", t)
+            # Kırmızı renk gri tonlamada petrolden ayrılmıyor: tehlikeyi kicker'daki sözcük de söylemeli
+            if not re.search(r"aktif istismar|zehirlenmiş|kimlik doğrulamasız", (a.get("kicker") or "").replace("İ", "i"), re.I):
+                W(f"{aid}: kırmızı haberin kicker'ı tehlikeyi sözcükle söylemiyor (Aktif istismar, Zehirlenmiş …, Kimlik doğrulamasız …): {a.get('kicker')}")
             if not ciddi:
                 W(f"{aid}: alert (kırmızı) yalnızca aktif istismar, zehirlenmiş paket ya da kimlik doğrulamasız RCE haberinde")
             if ciddi and aid not in ptxt and not any(c in ptxt for c in cves):

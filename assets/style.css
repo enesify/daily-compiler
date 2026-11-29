@@ -308,7 +308,7 @@ footer .ft-nav{margin:0}
   .lead{grid-template-columns:minmax(0,1fr)}
   /* Tek sütun: 12 kolonun aralıkları (11 × 30px) dar telefonda sayfayı taşırmasın */
   .grid{grid-template-columns:minmax(0,1fr)}
-  .s8,.s6,.s4{grid-column:auto}
+  .s12,.s8,.s6,.s4{grid-column:auto}
   /* “Bu sayıda” telefonda ve tablette sayfanın başında: bir dakikalık özet */
   .lead-side{display:contents}
     .repos{grid-template-columns:1fr}
@@ -530,7 +530,8 @@ footer .ft-nav{margin:0}
    (satır içi dolgu düzeni değiştirmez, yalnızca dokunulan alanı genişletir) */
 @media (max-width:560px){
   .src{line-height:1.95}
-  .src a,footer a{padding:7px 0;margin:-7px 0}
+  .src a{padding:7px 0;margin:-7px 0}
+  footer .ft-nav a{display:inline-block;padding:12px 0;margin:-12px 0}  /* altbilgide 44 px dokunma alanı */
   footer{line-height:2}
 }
 /* Yatay telefon: iki sütunlu metin ekran yüksekliğine sığmaz, tek sütuna iner */
@@ -632,7 +633,7 @@ details.src-more[open]>summary{display:none}
 /* Okunur satır uzunluğu: metin hiçbir ekranda ~80 karakteri geçmez (yatay telefon ve tablet dahil) */
 main p:not(.src),main li,.lead p.deck{max-width:62ch}
 /* Tek sütunda kaynak satırı ve repo kartı da metin sütunundan geniş olmaz */
-@media (max-width:900px){main .src,.repo{max-width:62ch}}
+@media (max-width:900px){.repo{max-width:62ch}main .src{max-width:47em}}  /* .src küçük etiket yazısında: 47em ≈ metnin 62ch genişliği */
 
 /* Atölye: adım numaraları kod yazısıyla, küçük çerçeveli istasyonlar; adımları ince bir hat bağlar */
 .at-steps{gap:0}

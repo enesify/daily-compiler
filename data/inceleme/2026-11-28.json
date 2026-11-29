@@ -409,7 +409,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py/CSS: masaüstünde manşet tablosu yan sütuna, Takvim'in altına basılıyor; metnin altında olmalı.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-11-29: tablo her ekranda metnin altında (build.py lc-tbl); grafik yan sütunda kalıyor"
     },
     {
       "id": "b34",
@@ -433,7 +434,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py/CSS: İddia ve Şirket beyanı kutulu etiketi kutusuz kicker'la aynı satırda basılıyor; TASARIM.md'deki kurala aykırı.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-11-29: yayıncı kararıyla korunuyor; TASARIM.md'ye istisna yazıldı"
     },
     {
       "id": "b36",
