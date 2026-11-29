@@ -237,7 +237,7 @@ article h3{font-size:21px;line-height:1.2;font-weight:600}
 article.big h3{font-size:26px;line-height:1.13}
 article p{font-size:17px}
 /* İri rakam: büyük haberlerde tek çarpıcı sayı */
-.stat{display:flex;align-items:center;gap:14px;margin:4px 0 6px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stat{display:flex;max-width:none;align-items:center;gap:14px;margin:4px 0 6px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .stat .n{font-family:var(--f-display);font-size:34px;font-weight:600;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 .stat .l{font-family:var(--f-label);font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
 /* Rakamla açıklamayı harf yüksekliğine göre ortala: kutular büyük harf üstünden taban çizgisine kırpılır */
@@ -520,8 +520,8 @@ footer .ft-nav{margin:0}
 @media (prefers-reduced-motion:reduce){article:target,#a-manset:target,.briefs p:target{outline:2px solid var(--accent);outline-offset:8px}}
 /* Telefonda küçük denetimlerin dokunma alanı 44 px: görünüm değişmez, görünmez alan büyür */
 @media (pointer:coarse){
-  .theme,.dial-step,.more,.en-top,.dial-meta a,.at-copy,.dial-back,.nw>a,.mdl-go,.nf-go a{position:relative}
-  .theme::after,.dial-step::after,.more::after,.en-top::after,.dial-meta a::after,.at-copy::after,.dial-back::after,.nw>a::after,.mdl-go::after,.nf-go a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+  .theme,.dial-step,.more,.en-top,.dial-meta a,.at-copy,.dial-back,.nw>a,.mdl-go,.nf-go a,.repo a.name,footer a{position:relative}
+  .theme::after,.dial-step::after,.more::after,.en-top::after,.dial-meta a::after,.at-copy::after,.dial-back::after,.nw>a::after,.mdl-go::after,.nf-go a::after,.repo a.name::after,footer a::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
   /* ARŞİV ile tema düğmesi yan yana: ARŞİV yalnızca dikeyde büyür, alanlar çakışmaz */
   .dial-meta a::after{width:100%}
 }
@@ -630,7 +630,7 @@ details.src-more[open]>summary{display:none}
 @media (max-width:620px){footer{flex-direction:column;align-items:flex-start;gap:10px}footer .ft-logo .logo{width:140px}}
 
 /* Okunur satır uzunluğu: metin hiçbir ekranda ~80 karakteri geçmez (yatay telefon ve tablet dahil) */
-main p:not(.src),main li,.lead p.deck{max-width:62ch}
+main p:not(.src):not(.stat),main li,.lead p.deck{max-width:62ch}
 /* Tek sütunda kaynak satırı ve repo kartı da metin sütunundan geniş olmaz */
 @media (max-width:900px){.repo{max-width:62ch}main .src{max-width:47em}}  /* .src küçük etiket yazısında: 47em ≈ metnin 62ch genişliği */
 
@@ -654,3 +654,7 @@ aside.box ol>li::before{content:counter(not,decimal-leading-zero);justify-self:s
   .clamp>.src,.clamp .src{display:none}   /* kaynaklar haberle birlikte açılır */
   .clamp .body::after,.clamp .cols::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.6em;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--paper) 0%,transparent),var(--paper))}
 }
+/* Atölye adımı tablette iki sütun arasında bölünmez */
+.at-steps li{break-inside:avoid}
+/* Telefonda katlı haberde tablo, Devamı ile birlikte açılır (kesik metinle düğme arasına girmesin) */
+@media (max-width:560px){.clamp .lc-tbl,.clamp>figure.tbl,.clamp .body>figure.tbl{display:none}}

@@ -216,6 +216,15 @@
       "sorun": "recipe'nin “tarif” çevirisi 27 Kasım incelemesinde düzeltildi, ertesi gün manşette beş kez yeniden çıktı.",
       "neden": "dikkat",
       "cozum": "TERIMLER: “tarif” kalıbı; artık kontrol.py uyarıyor."
+    },
+    {
+      "tarih": "2026-11-29",
+      "sayi": "2026-11-29",
+      "bulan": "harici",
+      "kategori": "dil",
+      "sorun": "Kısa Kısa'nın ilk maddesinde kaynak notu iki kez basıldı: etikette 'İddia · Anthropic', metin de 'İddia · ' ile başlıyordu.",
+      "neden": "olcum-yok",
+      "cozum": "Metindeki önek silindi; kontrol.py'de bu durum UYARI'dan HATA'ya çevrildi (metin 'İddia'/'Şirket beyanı' ile başlayamaz). Tasarım incelemesindeki diğer düzeltmeler: telefonda katlı haberde tablo Devamı ile açılıyor, Atölye adımı tablette bölünmüyor, büyük rakam şeridi metin genişliğinde, repo ve altbilgi bağlantıları dokunmatikte 44 px."
     }
   ]
 }

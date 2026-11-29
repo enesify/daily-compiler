@@ -567,8 +567,8 @@ def main():
             check_ref_link(f"briefs[{i}].ref", b["ref"], dates)
         elif re.match(r"\s*Takip\b", b.get("tag") or "") and not u.startswith("#"):
             W(f"briefs[{i}]: Takip kısasında önceki habere iç atıf yok (ref: \"#YYYY-MM-DD-<çapa>\")")
-        if re.match(r"\s*(İddia|Şirket beyanı)\b", b.get("text") or "") and re.match(r"\s*(İddia|Şirket beyanı)\b", b.get("tag") or ""):
-            W(f"briefs[{i}]: kaynak notu etikette basılıyor; metin “İddia” ile başlamaz, kaynağa atfederek başlar (“X'e göre”)")
+        if re.match(r"\s*(İddia|Şirket beyanı)\b", b.get("text") or ""):
+            E(f"briefs[{i}]: kaynak notu etikette basılıyor; metin “İddia” ile başlamaz, kaynağa atfederek başlar (“X'e göre”)")
         if len(sentences(b.get("text"))) > 3:
             W(f"briefs[{i}]: {len(sentences(b.get('text')))} cümle (tek-iki cümle beklenir)")
 
