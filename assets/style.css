@@ -173,7 +173,7 @@ a.fig.ext .l::after{content:"";margin-left:.3em}
 @media (hover:hover){.src a.ref:hover{color:var(--ink)}}
 .src .ref-gone{font-style:italic}
 .lead-side{align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;min-width:0}
-aside.box{background:var(--paper-2);padding:20px 20px 18px;border-top:3px solid var(--accent)}
+aside.box{background:var(--paper-2);padding:20px 20px 18px;border-left:3px solid var(--accent)}
 /* Bu sayıda: kutunun altında, her bölümün ilk haberi tek satır */
 .toc ol{list-style:none;margin:6px 0 0;padding:0}
 .toc li{border-top:1px solid var(--rule)}
