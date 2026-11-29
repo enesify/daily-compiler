@@ -13,6 +13,7 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 - Vurgu (çerçeve, zemin, renk, kalın) yalnızca seyrek öğede kullanılır; her haberde tekrarlanan bileşen sade kalır. Her habere uygulanan bir vurgu uyarının etkisini yok eder.
 - Aynı türde bilgi her yerde aynı bileşenle gösterilir. Aynı satırda iki farklı bileşen (ör. kutulu ve kutusuz etiket) yan yana durmaz. İstisna (yayıncı onaylı): kaynak notu (“doğrulanmamış iddia”, “şirketin kendi beyanı”) kicker'ın yanında hafif petrol zeminli italik serif olarak durur; büyük harfli kicker'dan türü de ayrıldığı için aynı bileşenin kutulu hali sayılmaz. Sıklığı içerikten gelir, bulgu yazılmaz.
 - Numaralı listeler (Editörün önerileri, Atölye adımları, Acil önlemler) aynı numara bileşenini kullanır: kod yazısıyla, ince çerçeveli “01”; çerçeve ve numara petrol, Acil önlemler'de kırmızıdır. Yeni bir numaralı liste de bunu kullanır. Numara sıra ima eder; sırası anlam taşımayan listeye numara verilmez.
+- Kutu (gri zemin, kalın çizgi) okura doğrudan bir şey söyleyen alanlar içindir: Editörün önerileri (petrol, üst çizgi) ve Acil önlemler (kırmızı, sol çizgi; bölüm başlığının hemen altında durduğu için üst çizgi başlığı iki kalın çizgi arasına sıkıştırır). Başka içerik kutuya alınmaz. Kutudaki bağlantı okları her yerdeki gibi petroldür.
 - Yeni bir öğe gerekmeden önce sitede aynı işi yapan bir kalıp aranır (“Devamı”, sayfa sonu gezinmesi, kaynak satırı).
 
 ## Ayrım ve erişilebilirlik

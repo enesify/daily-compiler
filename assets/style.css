@@ -442,10 +442,11 @@ footer .ft-nav{margin:0}
 @media (max-width:900px){.atolye{grid-template-columns:minmax(0,1fr)}.at-side{margin-top:18px}.atolye h3{font-size:24px}}
 
 /* Bugün yamala (Güvenlik başı) ve düzeltmeler */
-.patch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:baseline;padding:10px 0 12px;margin:0 0 4px;border-bottom:1px solid var(--rule)}
-.patch ol{list-style:none;margin:0;padding:0;counter-reset:onlem}
+/* Acil önlemler: Editörün önerileri ile aynı kutu; kırmızı çizgi solda (bölüm başlığının üst çizgisiyle iki kalın çizgi arasında kalmasın), etiket ve numaralar kırmızı */
+.patch{display:block;background:var(--paper-2);padding:20px 20px 18px;border-left:3px solid var(--alert);margin:0 0 22px}
+.patch>.kicker+ol{margin-top:12px}
+.patch ol{list-style:none;margin:0;padding:0;counter-reset:onlem;display:grid;gap:10px}
 .patch li{font-size:15.5px;line-height:1.45;counter-increment:onlem;display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start}
-.patch li+li{margin-top:8px}
 /* numaralar Atölye ve Editörün önerileri ile aynı bileşen; renk acil önlem kırmızısı */
 .patch li::before{content:counter(onlem,decimal-leading-zero);justify-self:start;font-family:var(--f-mono);font-size:12px;font-weight:500;line-height:1;color:var(--alert);border:1px solid var(--alert);border-radius:3px;padding:4px 4px 3px;margin-top:3px}
 .patch li a{color:var(--accent);text-decoration:none}
@@ -454,9 +455,7 @@ footer .ft-nav{margin:0}
 .corr-i+.corr-i{border-top:1px dotted var(--rule)}
 .corr-h{display:block;width:fit-content;font-family:var(--f-label);font-size:12.5px;line-height:1.4;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;margin-bottom:4px}
 .corr-i p{font-size:15.5px;line-height:1.5}
-@media (max-width:900px){.patch{grid-template-columns:1fr}}
-.patch ol{max-width:68ch}
-.patch{margin-bottom:18px}
+@media (min-width:901px){.patch ol{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}.patch ol:not(:has(>li:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Benchmark: benchmark.html ve sayı içindeki bant. Liste assets/modeller.js ile canlanır; sabit hali build.py üretir. */
 .mdl-page{padding:28px 0 8px}
