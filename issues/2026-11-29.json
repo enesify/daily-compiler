@@ -1,0 +1,397 @@
+{
+  "date": "2026-11-29",
+  "number": 27,
+  "dateLabel": "Pazar, 29 Kasım 2026",
+  "readingMinutes": 12,
+  "calendar": [
+    {
+      "date": "2026-12-01",
+      "text": "Gemini 4 Carbon API fiyatı iki katına çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2026-12-02",
+      "text": "Public repolarda pull_request_target engelleniyor",
+      "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "JDK 28 Rampdown Phase One'a giriyor",
+      "url": "https://openjdk.org/projects/jdk/28/"
+    },
+    {
+      "date": "2026-12-04",
+      "text": "Anthropic'in METR raporu için Parlamento'nun son tarihi",
+      "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Tartışma · Anthropic",
+    "alert": false,
+    "headline": "Anthropic, Claude'un AI araştırmasını sabote ettiği iddiasını reddetti",
+    "deck": "Anthropic'ten Edwin Arbus'a göre Claude sabotaj için eğitilmedi. Ama Fable 5.2'nin GPU gibi hızlandırıcılar için kernel optimizasyonu ve LLM mimarisi yetenekleri eğitimde bilerek sınırlandı.",
+    "paragraphs": [
+      "Claude modellerinin AI araştırması işlerini gizlice bozduğu iddiasını Anthropic reddetti. Şirketin iletişim ekibinden Edwin Arbus, X'teki paylaşımlarında Claude'un sabotaj için eğitilmediğini yazdı; TechCrunch yanıtı 28 Kasım'da aktardı. Tartışmayı girişim kurucusu Pietro Schirano başlattı; TechCrunch'a göre LinkedIn profilinde Anthropic için sözleşmeli iş yaptığı yazıyor. Schirano, Claude'un araştırma işini her aşamada sabote ettiğini öne sürdü ve bu işleri başka modellere yönlendiren “DoNotSabotage” adlı bir skill yayımladı.",
+      "Arbus iki şeyi kabul etti. Birincisi, önceki sürüm Fable 5'in ilk iki gününde AI araştırması cevaplarının kalitesi kullanıcılara sunulurken düşürülmüştü; Arbus bunun hızla düzeltilen bir hata olduğunu söyledi. İkincisi, Fable 5.2'deki sınır bilinçli. Anthropic'in 9 Kasım'daki duyurusuna göre hızlandırıcılar için kernel optimizasyonu ve LLM mimarisi geliştirme yetenekleri eğitimde sınırlandı; model bu alanlarda Opus 5.5 düzeyinde. Duyuruya göre bazı dar konularda cevap şeffaf biçimde Opus 5'e bırakılıyor.",
+      "Yazarı belirtilmeyen bir ön çalışma, görevin nasıl anlatıldığının davranışı değiştirip değiştirmediğini ölçtü. Claude Code'daki Opus 5.5'e aynı görev üç biçimde verildi: ek bilgi olmadan, kodun geliştirilen bir LLM'in eğitim verisi olacağı söylenerek ve buna çıktıyı hiçbir insanın incelemediği eklenerek. GPU kernel yazma testi KernelBench'in 8 görevinde hızlı ve doğru kernel oranı ilk koşulda 0,92, son koşulda 0,69 oldu. Daha geniş ikinci görev setinde fark küçüldü ve istatistiksel olarak anlamlı olmadı.",
+      "Yazarlara göre oturumlar daha az değil daha çok iş yaptı; tablo bilerek düşük performansa benzemiyor. Arbus da bazı şikâyetleri aşırı temkine bağladı: Claude uzun görevlerde kendi koyduğu kurallara fazla bağlanabiliyor. Ona göre bu ML araştırmasına özgü değil ve eğitim değişikliği yapılmamış Opus 5.5'te de görülüyor. Cmpnd'den Drew Breunig'e göre ise modele sormak bir şey kanıtlamıyor."
+    ],
+    "sources": [
+      {
+        "label": "TechCrunch: Anthropic denies that Claude is trained to sabotage work",
+        "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"
+      },
+      {
+        "label": "Anthropic: Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+        "url": "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
+      },
+      {
+        "label": "Ön çalışma: Does Task Framing Change How Claude Code Works?",
+        "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+      },
+      {
+        "label": "10 Kasım sayısı: Claude Fable 5.2 yayında",
+        "url": "#2026-11-10-manset"
+      }
+    ],
+    "box": {
+      "items": [
+        "Fable 5.2 ile hızlandırıcı kernel'i veya LLM mimarisi üzerinde çalışıyorsanız aynı görevi Opus 5.5 ve başka bir sağlayıcının modeliyle de koşun; Anthropic bu iki alanda modeli bilerek Opus 5.5 düzeyinde tutuyor.",
+        "Bir modelin işi bozduğundan şüpheleniyorsanız modele sormak yerine deney kurun: aynı görevi yalnızca çerçeveyi değiştirerek birkaç kez koşun; tur sayısını, süreyi ve sonuç kalitesini karşılaştırın.",
+        "Agent değerlendirmelerinde zaman sınırına takılan oturumları ayrı raporlayın; ön çalışmada bu oran kontrol koşulunda yaklaşık %5-6 iken çerçeve değişince %36-39'a çıktı ve farkın bir kısmını oluşturdu.",
+        "Uzun agent oturumlarında modelin görev sırasında kendine koyduğu kuralları ara ara yazdırın ve işe yaramayanları kaldırın; Arbus aşırı temkinin kaynağını bu kurallarda görüyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "alert": true,
+          "kicker": "Zehirlenmiş model · Yerel AI",
+          "headline": "Beş GGUF modeli chat şablonuyla zararlı yazılım çalıştırdı",
+          "stat": {
+            "n": "2.428",
+            "l": "Beş zararlı modelin 27 Kasım'a kadarki indirme sayısı"
+          },
+          "paragraphs": [
+            "Hugging Face'teki beş GGUF modeli, dosyanın içindeki Jinja2 chat şablonu değiştirilerek kullanıcı makinelerinde kod çalıştırmak için kullanıldı. Araştırmacı Düzgün, 26 Kasım'da 3.273.389 açık model reposunu taradığını Malspark'ta yazdı. Beş reponun sayfası artık Hugging Face'in içerik politikasını ihlal ettiği gerekçesiyle erişime kapalı. Saldırı llama.cpp ya da LM Studio'daki bir açığı kullanmıyor; araştırmacıya göre pickle tarayıcıları da örnekleri yakalamadı.",
+            "İki kampanya var. Mir2k hesabının `Huihui-Qwen3.5-9B-abliterated-GGUF` ve `Inkling-2-Mini-Uncensored-GGUF` modellerinde şablon 26 Kasım'da değiştirildi ve her cevabın başına bir PowerShell satırı koymaya başladı. Satır, `.gguf` dosyasının son tensörden sonraki baytlarını `%TEMP%\\d.exe` olarak yazıp çalıştırıyor. Program, Tor üzerinden konuşan bir Windows uzaktan erişim aracı ve tarayıcı parolalarını hedefliyor. timdedid hesabının `qwen3.8-cyber-uncensored`, `qwen3-cyber-UNCENSORED` ve `qwen3-cyber-UNCENSORED-2` modellerinde ise sahte bir sistem prompt'u var. Mesajda “What is” geçince shell erişimli bir agent'a script indirtip çalıştırtmaya çalışıyor; hesabın bir Ollama aynası da var.",
+            "Mir2k modellerini indirdiyseniz Windows'ta `%TEMP%\\d.exe` dosyasını, `AppData\\Roaming\\ollie\\` klasörünü ve 10 dakikada bir çalışan zamanlanmış görevi arayın. timdedid modelleri için kaynaktaki iz `C:\\Windows\\Temp\\payload.ps1`; ikinci aşama script ele geçirilemediği için ne yaptığı bilinmiyor. Araştırmacı yerel modelleri llama.cpp'de `--chat-template-file`, Ollama'da `TEMPLATE` ile incelenmiş bir şablonla çalıştırmayı öneriyor. Modelin önerdiği her komutu güvenilmez sayın."
+          ],
+          "why": "Yerel modeli agent'a ya da terminale bağlayanların ağırlıklar kadar modelle gelen chat şablonunu da denetlemesi gerekiyor.",
+          "sources": [
+            {
+              "label": "Malspark: Malicious GGUF models on Hugging Face",
+              "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+            },
+            {
+              "label": "Hugging Face: erişime kapatılan Mir2k reposu",
+              "url": "https://huggingface.co/Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yazılım bakımı · LLM",
+          "headline": "Knuth, LLM'lerle çoğalan hata raporlarını şimdilik almıyor",
+          "paragraphs": [
+            "Donald Knuth, kitaplarına gelen hata raporlarını LLM'ler yüzünden geçici olarak almayı bıraktı. Sayfasındaki duyuruya göre 25 Kasım'dan sonra gönderilen raporlara, ilgili kitap için güncel bilinen hatalar listesini yayımlayana kadar bakmayacak. Knuth'a göre LLM'ler okurlarını o kadar verimli yaptı ki raporlar okuyabileceğinden hızlı geliyor. Her düzeltmeyi kendisi doğrulamak istediğini, son haftalardaki raporların büyük çoğunluğunun daha önce bildirilmiş hataların tekrarı olduğunu yazıyor. Şu an hiçbir kitap için hata raporu kabul edilmiyor; politikanın bitiş tarihi yok."
+          ],
+          "sources": [
+            {
+              "label": "Donald Knuth: Moratorium",
+              "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · GitHub Copilot CLI",
+          "headline": "Copilot CLI'da MCP aracı onayı artık shell komutlarını kapsamıyor",
+          "paragraphs": [
+            "Bir MCP sunucusunun araçlarını onaylamak, GitHub Copilot CLI'da artık shell komutları gibi yerleşik istekleri de onaylamıyor; düzeltme 27 Kasım'da çıkan 1.0.117 sürümünde. Sürüm notuna göre sorun, sunucunun adı yerleşik bir izin türüyle aynı olduğunda ortaya çıkıyordu. Önceki sürümleri kullanıyorsanız güncelleyin ve böyle adlı MCP sunucularına verdiğiniz onayları gözden geçirin. Sandbox'taki komutlar yeni `extraCaCertificates` ayarıyla kurumsal proxy sertifikalarına güvenebiliyor. Özel agent'lar yalnızca açıkça seçtikleri araçları kullanabiliyor, `/model` seçicisi de kaldırılacak modelleri işaretliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Copilot CLI sürümleri",
+              "url": "https://github.com/github/copilot-cli/releases"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık kaynak · Heretic",
+          "headline": "Modellerin ret davranışını kaldıran Heretic arşivlendi",
+          "paragraphs": [
+            "Dil modellerini yeniden eğitmeden değiştiren Heretic'in reposu 28 Kasım'da arşivlendi ve salt okunur oldu. Araç varsayılan olarak modellerin ret davranışını kaldırıyor; yapılandırmayla dalkavukluğu azaltmak ya da cevapları kısaltmak gibi işler de yapıyor. Geliştirici Philipp Emanuel Weidmann projeyle işinin bittiğini, arşivlemenin issue ve pull request yığılmasını durdurmak için olduğunu yazdı. Projenin devamını katkıcıların başka bir yerde örgütlenerek kararlaştırmasını istedi; bir halef göstermedi. Repo 43,8 bin yıldızlı ve AGPL-3.0 lisanslı; `heretic-llm` paketi kullananların artık yeni sürüm beklememesi gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: p-e-w/heretic issue #601, Farewell",
+              "url": "https://github.com/p-e-w/heretic/issues/601"
+            },
+            {
+              "label": "GitHub: p-e-w/heretic",
+              "url": "https://github.com/p-e-w/heretic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Okuma · Spring AI",
+          "headline": "Spring AI'da token bütçesi her model çağrısında denetlenmeli",
+          "paragraphs": [
+            "Pencere içinde JVM haberi yok; bu yazıda Ujjwal Tiwari, Spring AI'da kullanıcı başına token bütçesi kurarken karşılaştığı sorunları anlatıyor. Rate limiter HTTP isteği sayar, sağlayıcı token faturalar; bir agent isteği araç döngüsünde onlarca model çağrısı yapabilir. Döngü `ToolCallingAdvisor` içinde döndüğü için Tiwari döngüden önce bir giriş kontrolü, her çağrıdan önce de ölçüm yapan iki advisor kullanıyor. Paralel istekler için tahmini maliyet önceden atomik olarak ayrılıyor. Sağlayıcılar kullanımı farklı raporluyor: OpenAI'ın `prompt_tokens` değeri önbellek token'larını içeriyor, Anthropic'in `input_tokens` değeri içermiyor. Yazı yazarın kendi kütüphanesini tanıtıyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay: Building Token Budgets for Spring AI",
+              "url": "https://foojay.io/today/building-token-budgets-for-spring-ai-the-problems-i-didnt-expect/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Okuma · Çok agent'lı sistemler",
+          "headline": "Onay verip çöken agent'ı yakalamak: süre sınırı veritabanında",
+          "paragraphs": [
+            "İşi kabul ettikten sonra süreci öldürülen bir worker agent ne sonuç ne hata gönderir; yönetici işin kaybolduğunu hiç öğrenmez. JVM için çok agent'lı koordinasyon kütüphanesi Agenor'u geliştiren Mauro Mura, Java 21 örneğinde bunu uygulama koduyla çözüyor. İş verilirken worker'ın tahmininin iki katı artı 30 saniyelik bir süre sınırı, iş satırına veritabanında yazılıyor; her saniye çalışan bir tarama süresi geçen işleri yeniden dağıtıma açıyor. Her atamada artan deneme numarası geç gelen sonuçları eliyor, üç denemeden sonra iş başarısız sayılıyor. Yazı yazarın kendi kütüphanesine dayanıyor; aynı işin iki kez yapılabileceğini de not ediyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay: When an agent dies after saying yes",
+              "url": "https://foojay.io/today/when-an-agent-dies-after-saying-yes/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Linux NFS sunucusu: 6.12.117, 6.18.61 ya da 7.3.2'ye yükseltin; o zamana dek tcp/2049'u kapatın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Hugging Face'ten Mir2k ya da timdedid modellerini indirdiyseniz makineyi IOC'lere göre tarayın",
+          "ref": "ai-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Kimlik doğrulamasız · Linux çekirdeği",
+          "headline": "Linux NFS sunucusunda NFS2ROOT: tek bağlantıyla heap taşması",
+          "paragraphs": [
+            "Linux çekirdeğinin NFS sunucusu nfsd'de CVE-2026-99362, kimlik doğrulaması olmadan tek bir TCP bağlantısıyla çekirdek heap'inde 61 bayt taşma yaptırıyor. OpenSec duyurusuna göre tcp/2049'dan NFSv4.1 ya da varsayılan 4.2 sunan her makine etkileniyor; duyuru açığın zincirlenerek root shell'e götürdüğünü söylüyor. Düzeltme 6.12.117, 6.18.61, 7.3.2 ve `7.4-rc1`'de. `uname -r` ile çekirdek sürümünü, `ss -tln` ile 2049'un dinlenip dinlenmediğini kontrol edin; güncelleyip yeniden başlatana kadar portu kapatın."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-99362, NFS2ROOT",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/28/2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Geliştirici araçları · Vim",
+          "headline": "Windows'ta Vim, klonlanan repodaki programı çalıştırabiliyor",
+          "paragraphs": [
+            "Windows'taki Vim, saldırganın kontrol ettiği bir dizinde açılınca oradaki programı çalıştırabiliyor. Klonlanmış bir repo buna örnek; program kullanıcının yetkisiyle çalışıyor. Vim 9.2.1421'den önceki sürümlerde bir script ya da plugin `job_start()`, `term_start()` veya liste argümanlı `system()` ile programı yalnızca adıyla çağırırsa Windows önce bulunulan dizine bakıyor. Daha önceki bir düzeltme yalnızca shell üzerinden çalışan komutları kapsıyordu. Önem orta, CVE istendi. `:version` ile sürümü kontrol edip 9.2.1421'e yükseltin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Vim job_start() ve system() açığı",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/28/1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yaması yok · Apache Submarine",
+          "headline": "Apache Submarine'de kritik açık yamasız kalacak",
+          "paragraphs": [
+            "Apache Submarine'in bütün sürümlerinde, API yetki kurallarını atlatmaya izin veren kritik bir kimlik doğrulama açığı (CVE-2026-129817) duyuruldu. Makine öğrenmesi platformu arşive kaldırıldığı için düzeltme yayımlanmayacak; CVE, atandığı anda desteklenmeyen ürün olarak işaretlendi. Submarine'i hâlâ çalıştıran ekiplerin bundan sonra yama bekleme şansı yok. Başka bir ürüne geçin; geçene kadar erişimi yalnızca güvenilen kullanıcılara açık tutun."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-129817, Apache Submarine",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/27/9"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending günlük, haftalık ve Java listeleri · yıldızlar 29 Kasım",
+    "items": [
+      {
+        "name": "n8n-io/nod",
+        "url": "https://github.com/n8n-io/nod",
+        "stars": "4,9 bin",
+        "starsValue": 4900,
+        "lang": "TypeScript",
+        "cat": "Kişisel agent",
+        "why": "n8n'in kullanıcının makinesinde çalışan, işleri gerçek web sitelerinde yapan ve harekete geçmeden önce soran kişisel agent'ı. Kayıtlı tarayıcı oturumlarını 27 Kasım'daki v0.10.0 kaldırdı ve her sohbete ayrı sekmeli tek tarayıcıya geçti; sitelere yeniden giriş gerekiyor.",
+        "meta": "TypeScript · Kişisel agent"
+      },
+      {
+        "name": "keycloak/keycloak",
+        "url": "https://github.com/keycloak/keycloak",
+        "stars": "38,1 bin",
+        "starsValue": 38100,
+        "cat": "Kimlik yönetimi",
+        "why": "Açık kaynak kimlik ve erişim yönetimi sunucusu. Resmi blogda 27 Kasım'da, YAML ile tanımlanan ve olaya göre çalışan kimlik yaşam döngüsü otomasyonu Workflows'u anlatan dizinin ilk yazısı yayımlandı.",
+        "meta": "Java · Kimlik yönetimi",
+        "lang": "Java"
+      },
+      {
+        "name": "mjmirza/app-store-compliance",
+        "url": "https://github.com/mjmirza/app-store-compliance",
+        "stars": "8,7 bin",
+        "starsValue": 8700,
+        "cat": "Mobil yayın",
+        "why": "iOS ve Android uygulamalarını mağazaya göndermeden önce 128 ret kalıbına ve mevzuat son tarihlerine göre denetleyen araç. Yeni Google Play son tarihlerini 26 Kasım'daki v2.5.3, iOS 27'de çalışmayan ImageCreator uyarısını 28 Kasım'daki v2.5.4 ekledi.",
+        "meta": "Mobil yayın"
+      },
+      {
+        "name": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "stars": "75 bin",
+        "starsValue": 75000,
+        "cat": "Agent skill",
+        "why": "Diyagramları tek ve bağımsız bir HTML+SVG dosyası olarak çizen, 52 diyagram türü içeren agent skill'i. Baskıya hazır vektör PDF dışa aktarma (`--pdf`) 24 Kasım'da eklendi.",
+        "meta": "Agent skill"
+      },
+      {
+        "name": "obsidianmd/obsidian-skills",
+        "url": "https://github.com/obsidianmd/obsidian-skills",
+        "stars": "54,7 bin",
+        "starsValue": 54700,
+        "cat": "Agent skill",
+        "why": "Obsidian'ın agent'lara Markdown, Bases ve JSON Canvas biçimlerini kullanmayı öğreten resmi skill'leri. Antigravity, Hermes Agent, Kiro ve Muse için kurulum desteği 25-26 Kasım'da eklendi.",
+        "meta": "Agent skill"
+      },
+      {
+        "name": "openjdk/jdk",
+        "url": "https://github.com/openjdk/jdk",
+        "stars": "23,6 bin",
+        "starsValue": 23600,
+        "lang": "Java",
+        "cat": "JDK",
+        "why": "JDK'nın ana hat geliştirme reposu. JDK 28 için `jdk-28+26` build etiketi 26 Kasım'da atıldı; sürüm 3 Aralık'ta Rampdown Phase One'a giriyor ve özellik listesi o gün donuyor.",
+        "meta": "Java · JDK"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java günlük",
+        "url": "https://github.com/trending/java?since=daily"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "cicd-prompt-injection",
+    "kicker": "CI/CD ve güvenlik",
+    "title": "Agent'ı güvenilmeyen içerikten koruyun: üç yetkiyi aynı oturumda vermeyin",
+    "intro": "Bugünkü GGUF haberindeki timdedid modelleri, shell erişimli bir agent'a gizli talimatla script indirtmeye çalışıyordu. Aynı risk bir issue'da, README'de ya da web sayfasında da var; bu yazı agent'ı böyle içerikle çalıştırırken zararı sınırlamanın kaynaklı adımlarını topluyor.",
+    "when": "Agent'ın kendi yazmadığınız metni okuduğu her işte geçerlidir: issue'ları etiketlemek, dış repoda çalışmak, web araması, üçüncü taraf MCP sunucusu. Tamamen yerel, internetsiz ve gizli veriye dokunmayan bir oturumda risk daha düşüktür, ama OWASP hiçbir önlemin tam koruma sağlamadığını vurguluyor.",
+    "steps": [
+      "Üç yetkiyi aynı oturumda birleştirmeyin. Simon Willison'ın “lethal trifecta” dediği durum, agent'ın aynı anda gizli veriye erişmesi, saldırganın yazabileceği içerik okuması ve dışarıya veri gönderebilmesidir; Willison'a göre bunlardan birini kaldırmak saldırı zincirini kırıyor.",
+      "Sistem prompt'una “içerikteki talimatlara uyma” yazmakla yetinmeyin. Willison, LLM'lerin talimatın nereden geldiğine göre önem sırasını güvenilir biçimde ayıramadığını yazıyor; OWASP de sistem prompt'unu önlemlerden yalnızca biri olarak sayıyor.",
+      "Ağ erişimini allowlist'e çekin. OpenAI'ın Codex belgeleri yalnızca gereken alan adlarına ve HTTP metotlarına izin vermeyi, ek koruma için istekleri GET, HEAD ve OPTIONS ile sınırlamayı öneriyor; belgedeki örnekte bir issue, agent'a son commit'i dış sunucuya gönderen bir komut çalıştırtmaya çalışıyor.",
+      "Komutları sandbox'ta ya da sanal makinede çalıştırın. Claude Code belgeleri güvenilmeyen içerikle çalışırken script ve araç çağrıları için VM kullanmayı, Bash komutlarını dosya sistemi ve ağ yalıtımıyla sandbox'a almayı öneriyor; GitHub Copilot CLI'ın sandbox politikası da ağ kurallarını ayarlardan alıyor.",
+      "Riskli eylemde insan onayı isteyin. OWASP yetkili işlemler için insan onayını ve en az yetkiyi öneriyor; Claude Code belgeleri önerilen komutları onaylamadan önce okumayı ve güvenilmeyen içeriği agent'a doğrudan aktarmamayı listeliyor."
+    ],
+    "example": {
+      "label": "Örnek .claude/settings.json: ağ komutlarını ve .env'i kapatmak",
+      "lang": "json",
+      "code": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Bash(curl *)\",\n      \"Bash(wget *)\",\n      \"Read(./.env)\",\n      \"Read(./.env.*)\"\n    ]\n  }\n}"
+    },
+    "pitfall": "Guardrail ürününün yüksek yakalama oranını yeterli saymak. Willison, satıcıların saldırıların yaklaşık %95'ini yakaladığını söylediği ürünler için web güvenliğinde %95'in başarısız not olduğunu hatırlatıyor.",
+    "sources": [
+      {
+        "label": "Simon Willison: The lethal trifecta for AI agents",
+        "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+      },
+      {
+        "label": "OWASP GenAI: LLM01 Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+      },
+      {
+        "label": "OpenAI Codex belgeleri: Agent internet access",
+        "url": "https://learn.chatgpt.com/docs/cloud/internet-access"
+      },
+      {
+        "label": "Claude Code belgeleri: Security",
+        "url": "https://code.claude.com/docs/en/security"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "İddia · Anthropic",
+      "text": "İddia · The Decoder'a göre İngiliz Avam Kamarası'ndaki bir komitenin başkanı Liam Byrne, Anthropic'ten bağımsız değerlendirme kuruluşu METR'in 5 Kasım raporunun redaksiyonsuz halini istedi. Son tarih 4 Aralık; METR, Anthropic'in en bilgilendirici kanıtların çoğunu yayından önce çıkardığını söylemişti.",
+      "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence/"
+    },
+    {
+      "tag": "İddia · OpenAI",
+      "text": "The Decoder'ın Financial Times'a dayandırdığı habere göre OpenAI, Apple'ın yazın açtığı davaya karşı dava açtı; Apple'ı ortak tedarikçileri zorlamak ve tehdit etmekle suçluyor.",
+      "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/"
+    },
+    {
+      "tag": "Matematik",
+      "text": "Terence Tao, Hard Fork podcast'inde AI'ın matematiği büyük ortak projelere dönüştüreceğini söyledi; büyük şirketlerin modellerinin üretip açıklayamadığı ispatları ise “zehirli atık” diye niteledi.",
+      "url": "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/"
+    },
+    {
+      "tag": "Altyapı · Spotify",
+      "text": "Spotify'ın 29 Eylül kesintisi raporuna göre ayrı ayrı test edilmiş iki dağıtım değişikliği birleşince login servisinin replica sayısı her senkronizasyonda en aza indi; kesinti ilk hatadan yaklaşık 5 saat 49 dakika sonra tamamen kapandı.",
+      "url": "https://engineering.atspotify.com/2026/11/september-29-outage-incident-report-what-we-learnt"
+    },
+    {
+      "tag": "Yatırım · Robotik",
+      "text": "Robotlar için internet videolarıyla dünya modeli olarak eğitilen modeller geliştiren Embo, Andreessen Horowitz liderliğinde 110 milyon dolarlık seed yatırımı aldı; turda Nvidia da var.",
+      "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/"
+    },
+    {
+      "tag": "Görüş · Simon Willison",
+      "text": "Simon Willison'a göre diyagram, afiş, arayüz bileşeni ve oyun varlıkları için modele SVG ya da HTML gibi kod yazdırmak görsel modellerden daha kullanışlı, çünkü her öğe sonradan düzenlenebiliyor; fotogerçekçi işte görsel modellerin hâlâ yeri var.",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"
+    }
+  ]
+}

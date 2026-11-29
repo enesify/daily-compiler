@@ -5,8 +5,16 @@
 <link href="https://dailycompiler.com/"/>
 <link rel="self" type="application/atom+xml" href="https://dailycompiler.com/feed.xml"/>
 <id>https://dailycompiler.com/</id>
-<updated>2026-11-28T07:11:00+03:00</updated>
+<updated>2026-11-29T07:11:00+03:00</updated>
 <author><name>The Daily Compiler</name></author>
+<entry>
+<title>Anthropic, Claude’un AI araştırmasını sabote ettiği iddiasını reddetti</title>
+<link href="https://dailycompiler.com/sayi/2026-11-29.html"/>
+<id>https://dailycompiler.com/sayi/2026-11-29.html</id>
+<updated>2026-11-29T07:11:00+03:00</updated>
+<summary>Sayı 027 · Pazar, 29 Kasım 2026 · Anthropic’ten Edwin Arbus’a göre Claude sabotaj için eğitilmedi. Ama Fable 5.2’nin GPU gibi hızlandırıcılar için kernel optimizasyonu ve LLM mimarisi yetenekleri eğitimde bilerek sınırlandı.</summary>
+<content type="html">&lt;p&gt;Anthropic’ten Edwin Arbus’a göre Claude sabotaj için eğitilmedi. Ama Fable 5.2’nin GPU gibi hızlandırıcılar için kernel optimizasyonu ve LLM mimarisi yetenekleri eğitimde bilerek sınırlandı.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-manset"&gt;Anthropic, Claude’un AI araştırmasını sabote ettiği iddiasını reddetti&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-ai-1"&gt;Beş GGUF modeli chat şablonuyla zararlı yazılım çalıştırdı&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-ai-2"&gt;Knuth, LLM’lerle çoğalan hata raporlarını şimdilik almıyor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-gelistirme-1"&gt;Copilot CLI’da MCP aracı onayı artık shell komutlarını kapsamıyor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-gelistirme-2"&gt;Modellerin ret davranışını kaldıran Heretic arşivlendi&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-java-1"&gt;Spring AI’da token bütçesi her model çağrısında denetlenmeli&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-java-2"&gt;Onay verip çöken agent’ı yakalamak: süre sınırı veritabanında&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-guvenlik-1"&gt;Linux NFS sunucusunda NFS2ROOT: tek bağlantıyla heap taşması&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-guvenlik-2"&gt;Windows’ta Vim, klonlanan repodaki programı çalıştırabiliyor&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://dailycompiler.com/sayi/2026-11-29.html#a-guvenlik-3"&gt;Apache Submarine’de kritik açık yamasız kalacak&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
 <entry>
 <title>Hugging Face, agent ekibini birlikte eğitmek için TRL’ye açık tarif ekledi</title>
 <link href="https://dailycompiler.com/sayi/2026-11-28.html"/>
