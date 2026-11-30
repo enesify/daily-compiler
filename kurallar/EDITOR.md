@@ -133,7 +133,7 @@ Bulgularını sana verilen dosyaya (`/tmp/dc/bulgular-<rol>.json`) yaz:
  ]}
 ```
 
-- `puan`: taslağın senin alanındaki kalitesi, 0-10. 9, okurun hiçbir düzeltme istemeyeceği bir sayıdır. Ölçek her gün aynıdır.
+- `puan`: taslağın senin alanındaki kalitesi, 0-10. Ölçek altın sayılardır (`kurallar/ALTIN.md`, `kurallar/altin/`): altın sayı düzeyi 9; kurallara uyan ama altın sayının yanında sıradan kalan sayı 7. Puanlamadan önce bir altın sayıyı kendi alanın açısından oku. `not` alanına taslağın altın sayıdan en büyük farkını bir cümleyle yaz. Ölçek her gün aynıdır.
 - `dogrulanan`: yalnızca doğruluk editörü; kaynağını açarak doğruladığın haber sayısı.
 - `kategori`: `dogruluk`, `kaynak`, `eksik-bilgi`, `etiket`, `secim`, `editoryal`, `dil`, `terim`, `atolye`, `tasarim` ya da `teknik`.
 - `onem`:

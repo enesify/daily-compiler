@@ -9,7 +9,7 @@ Bunlar yayıncının verdiği kararlardır; bulgular aksini gösterse bile deği
 - Manşet yapay zekâ ya da yazılım geliştirme haberidir; güvenlik manşete zorlanmaz.
 - Bir şirkete günlük haber sınırı yoktur. “Günün örüntüsü” bölümü yoktur.
 - Okur kitlesi çeşitlidir; seçim tek bir teknoloji yığınına göre daraltılmaz. Java & Spring bölümü her sayıda kalır.
-- Puanlama ve ölçek tartışması park edildi; puan ölçeği değiştirilmez.
+- Puan ölçeği altın sayılara bağlıdır (`kurallar/ALTIN.md`: altın sayı 9). Altın sayılar yalnızca yayıncının onayıyla değişir ya da eklenir; görev en fazla aday önerir.
 - “zekâ” şapkalı yazılır. Grafiklerde yorum, kalabalık ve eksik değer açıklaması yoktur.
 - `kurallar/TASARIM.md` ilkeleri.
 
