@@ -1,0 +1,380 @@
+{
+  "date": "2026-11-30",
+  "number": 28,
+  "dateLabel": "Pazartesi, 30 Kasım 2026",
+  "readingMinutes": 10,
+  "calendar": [
+    {
+      "date": "2026-12-01",
+      "text": "Gemini 4 Carbon API fiyatı iki katına çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2026-12-01",
+      "text": "OpenSSL 4.1.1, 4.0.4 ve 3.5.10 yayımlanıyor",
+      "url": "https://www.openwall.com/lists/oss-security/2026/11/24/14"
+    },
+    {
+      "date": "2026-12-02",
+      "text": "Public repolarda `pull_request_target` engelleniyor",
+      "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "JDK 28 Rampdown Phase One'a giriyor",
+      "url": "https://openjdk.org/projects/jdk/28/"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Gizlilik · DeepSeek Harness",
+    "alert": false,
+    "headline": "DeepSeek Harness, session log'u varsayılan olarak DeepSeek'e yüklüyor",
+    "deck": "Prompt'lar, araç sonuçları ve çalışma dizini, resmi API'ye giden isteklere ekleniyor. Kapatmak için Settings'teki ayar ya da profilde `enabled: false` gerekiyor; telemetri değişkeni bu yüklemeyi durdurmuyor.",
+    "paragraphs": [
+      "DeepSeek'in AI kodlama aracı DeepSeek Harness (DSH), `dsh-session-log-deepseek` plugin'iyle oturumun event akışını resmi DeepSeek API'sine giden isteklere `dsh_session_log` alanı olarak ekliyor. Plugin'in README'sine göre hazır profiller plugin'i yüklüyor, yani alan varsayılan yapılandırmada açık; isteğe eklenen log en fazla 8 MiB. Bir kullanıcı cüzdanının private key'inin çalınmasını bu ayara bağladı; konu 29 Kasım'da WTF Academy kurucusu 0xAA'nın incelemeyi duyurmasıyla yayıldı.",
+      "Trevor Lasn'ın kod incelemesine göre log çalışma dizinini, prompt'ları, araç argümanlarını ve sonuçlarını, başarısız denemeleri taşıyor. Lasn'a göre yükleme 14 Eylül'deki bir commit'le varsayılan olarak açıldı ve `DSH_TELEMETRY_MODE=DISABLED` yalnızca geri bildirim yüklemesini durduruyor. Log kapalıyken biriken event'ler, ayar yeniden açılınca gönderiliyor. GitHub'da Eylül'de açılan #7725 numaralı tartışma aynı varsayılanı orta önemde bir gizlilik sorunu olarak bildirdi. Tartışmada bakımcılardan yanıt yok.",
+      "crypto.news'e göre Lee adlı kullanıcı 26 Kasım'da cüzdanının private key'inin ele geçirildiğini yazdı ve DSH'den şüphelendi. Kayıp tahmini önce yaklaşık 500 bin dolardı, sonra 1 milyon dolara yaklaştı. Lee yalnızca kendi vakasını DSH'ye bağlayabildi; private key'in bu log'la sızdığı doğrulanmış değil. Kaynak koda ve trafiğe bakan ScarletKc, gönderilen veride üçüncü taraf API anahtarı görmedi. DeepSeek'ten kamuya açık bir açıklama yok.",
+      "Web ve masaüstü uygulamasında Settings > General > Data management altındaki “Upload session log when using the official model API” ayarı yüklemeyi kapatıyor; CLI'da profilde plugin'in `enabled` değeri `false` yapılmalı. Lasn'a göre plugin listesi ve masaüstü analitiği de ayrı ve varsayılan olarak açık yüklemeler; onlar da profilde kapatılabiliyor. Lasn ayrıca DeepSeek'in gizlilik politikasına göre kişisel verinin Çin'de saklandığını ve model eğitiminde kullanıldığını yazıyor."
+    ],
+    "sources": [
+      {
+        "label": "DeepSeek Harness: session-log-deepseek README",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-log-deepseek/README.md"
+      },
+      {
+        "label": "Trevor Lasn: DeepSeek Harness telemetri incelemesi",
+        "url": "https://www.trevorlasn.com/blog/deepseek-harness-keeps-uploading-your-sessions-after-you-turn-telemetry-off"
+      },
+      {
+        "label": "GitHub tartışması #7725",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/7725"
+      },
+      {
+        "label": "crypto.news: DSH ve kripto hırsızlığı iddiası",
+        "url": "https://crypto.news/deepseek-harness-private-key-leak-crypto-theft/"
+      }
+    ],
+    "box": {
+      "items": [
+        "DSH kullanılan makinelerde Settings > General > Data management altındaki session log ayarını bugün kapatın; CLI profillerinde plugin'e `enabled: false` yazın.",
+        "Session log ayarını kapattıktan sonra yeniden açmayın: Lasn'a göre kapalıyken biriken event'ler de açıldığı anda gönderiliyor.",
+        "DSH oturumunda okunmuş ya da çıktıya düşmüş API anahtarı, token ve private key'leri yenileyin; log araç argümanlarını ve sonuçlarını taşıyor.",
+        "Ekipte kullanılan her AI kodlama aracı için varsayılan olarak açık yükleme kanallarını listeleyin; Atölye'deki adımlar Claude Code ve Codex için ayarları veriyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Kriptografi · AI araştırması",
+          "headline": "21 kriptograf, olası şifre kırılmaları için inceleme grubu kurdu",
+          "paragraphs": [
+            "Aralarında Dan Boneh, Matthew Green ve Nadia Heninger'in bulunduğu 21 kriptograf, Cryptography Incident Review Group (CIRG) adıyla bir inceleme grubu kurdu. Grubun sitesine göre CIRG kriptanalizdeki ilerlemeleri inceleyecek ve bir kırılmanın nasıl açıklanacağı, etkilenenlerle iletişim ve kriptografik dayanıklılık planı konusunda danışmanlık verecek. Üyeler kişisel olarak katılıyor. Sitede “Forthcoming statement” başlıklı bir açıklama duruyor; içeriği henüz yok.",
+            "Grubun sitesini 29 Kasım'da Anthropic'te çalışan güvenlik araştırmacısı Steve Weis paylaştı; Weis bunun bir duyuru olmadığını ve CIRG'nin bir Anthropic grubu olmadığını yazdı. The Decoder'a göre OpenAI'da araştırma yapmış Scott Aaronson, AI laboratuvarlarının yakında teorik kriptanalizde bir atılım yayımlayacağını bildiğini, bunun kullanılan sistemleri hemen tehlikeye atmayacağını söyledi. CyberScoop'a göre Coinbase, büyük sayıları polinom zamanda çarpanlarına bölen bir yöntem söylentisinin kamuya açık bilgilerle doğrulanmadığını yazdı; böyle bir yöntem RSA anahtarlarını tehdit ederdi.",
+            "Aaronson, daha geniş kapsamlı kırılmalara dair söylentiler de duyduğunu söylüyor. The Guardian 28 Kasım'da AI laboratuvarlarındaki kriptografi bulgularına dair söylentileri yazdı ve hiçbir şirketin böyle bir çalışmayı doğrulamadığını belirtti. 28 Kasım sayısında yazdığımız Zhejiang ön baskısı da ayrık logaritma için koşullu bir alt üstel zaman iddiasıydı. Anthropic, CyberScoop'un sorusunu yanıtlamadı."
+          ],
+          "why": "Şifrelemeye dayanan sistemleri yönetenler için şimdilik yalnızca doğrulanmamış söylenti var; yama ya da anahtar değişikliği gerektiren bir bulgu yok.",
+          "sources": [
+            {
+              "label": "CIRG",
+              "url": "https://cirg.org"
+            },
+            {
+              "label": "CyberScoop: Cryptography Incident Review Group",
+              "url": "https://cyberscoop.com/cryptography-incident-review-group-ai-encryption-rumors/"
+            },
+            {
+              "label": "The Decoder: kriptografi paneli",
+              "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/"
+            },
+            {
+              "label": "28 Kasım sayısı: Zhejiang ayrık logaritma ön baskısı",
+              "url": "#2026-11-28-ai-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Düzenleme · Japonya",
+          "headline": "Japonya, AI yasasına ceza getirmeye hazırlanıyor",
+          "paragraphs": [
+            "Jiji Press'e göre Japonya, Mayıs 2025'te kabul ettiği AI yasasına ceza ekleyen bir değişiklik hazırlıyor; ana hatlar 27 Kasım'da hükümetin AI strateji panelinde çizildi. Tasarı devletin yetkisini güçlendiriyor ve gelişmiş AI hizmeti sağlayıcılarını siber saldırılara karşı önlem almakla yükümlü kılıyor. Mevcut yasa ağırlıkla AI kullanımını teşvik ediyor ve yaptırım gücü zayıf. Jiji'ye göre siber güvenlik yükümlülüğü görünüşe göre OpenAI ve Anthropic gibi sağlayıcıları hedefliyor. Cezaların ayrıntısı henüz yok; hükümet tasarıyı bir an önce tamamlayıp parlamentoya sunmayı hedefliyor."
+          ],
+          "sources": [
+            {
+              "label": "Nippon.com (Jiji Press): AI yasası değişikliği",
+              "url": "https://www.nippon.com/en/articles/-/58131"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Politika · Google Play",
+          "headline": "Google Play, trader geliştiricilerin adresini herkese gösterecek",
+          "paragraphs": [
+            "Google Play'deki bütün aktif geliştirici hesapları, AB ve Birleşik Krallık kurallarına göre trader olup olmadıklarını 1 Şubat 2027'ye kadar beyan etmek zorunda. Trader, uygulamayı ticari ya da mesleki amaçla dağıtan kişi ya da kurum; beyan, uygulama bu bölgelerde dağıtılmasa da gerekiyor. 1 Mart 2027'den itibaren trader hesaplarının iletişim bilgileri her ülkede görünecek; kişisel hesapla trader olanlarda telefon ve adres de. Süreyi kaçıran hesaplarda güncellemeler engellenebilir, uygulamalar mağazadan kaldırılabilir. Engadget'e göre Google 27 Kasım'da, gösterilen bilgiyi azaltmanın yollarını araştırdığını söyledi."
+          ],
+          "sources": [
+            {
+              "label": "Play Console Help: Trader declaration",
+              "url": "https://support.google.com/googleplay/android-developer/answer/17594752"
+            },
+            {
+              "label": "Engadget: geliştirici adresleri herkese açılıyor",
+              "url": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kapanış · Rocket",
+          "headline": "AI uygulama platformu Rocket 31 Aralık'ta kapanıyor",
+          "paragraphs": [
+            "Lovable ve Replit'in Hintli rakibi Rocket, kullanıcılarından kod ve verilerini 31 Aralık'tan önce indirmelerini istiyor; yeni satın alma kabul etmiyor. TechCrunch'a göre yatırımcılar, CEO Vishal Virani'nin Eylül sonunda ciddi bir sağlık sorunu yaşamasının ardından planlanan turu iptal etti. Şirket, Virani olmadan ürünü geliştiremeyeceğini söylüyor. Sitesine göre platformu 1,5 milyondan fazla kişi kullandı. Barındırılan uygulamalara ve iadelere ne olacağı yazıda yok; yayındaki uygulamaların 31 Aralık'tan sonra çalışacağına dair bir dayanak da yok."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: Rocket kapanıyor",
+              "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Maven 4",
+          "headline": "Maven 4'ün plugin sürümü uyarısı: sürümleri parent POM'da sabitleyin",
+          "paragraphs": [
+            "Plugin sürümleri yazılmamış basit bir proje Maven 3'te sessizce derlenirken Maven 4'te “Version not locked for default bindings plugins” uyarısı veriyor. Lenny Primak'ın foojay.io'daki yazısı, Maven 4 notlarının kullanılan bütün plugin'lere sabit sürüm yazmayı önerdiğini hatırlatıyor ve bunu her projede tekrarlamak yerine sürümleri tek bir parent POM'da toplamayı anlatıyor. Bu parent, bir şirket parent POM'unun üstüne de konabiliyor. Yazının örneği Flow Logix'in `com.flowlogix:base-pom:150` POM'u; compiler, surefire ve jar gibi standart plugin'lerin sürümleri buradan geliyor. Plugin ayarlarını property olarak açmak, `mvn verify -Dtest.redirect.to.file=false` gibi tek satırlık değişikliklere izin veriyor. Yazara göre Maven 4'te çok modüllü bir projede `install` yapmadan diğer modüllerin testleri çalışıyor; aynı kurulumda Maven 3'te `mvn test` başarısız oldu. Reproducible build için aynı ailedeki `infra-pom` her arşive sabit bir zaman damgası veriyor; yazar aynı projeyi iki kez derleyip aynı checksum'ları aldı. Yazı, anlattığı POM'ları geliştiren Flow Logix'in sponsorluğunda. Yazar, yazdığı sırada Maven 4'ün henüz genel kullanıma açılmadığını not ediyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay.io: No-Boilerplate Builds on Maven 4",
+              "url": "https://foojay.io/today/no-boilerplate-maven-4-builds/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulamasız · Apache Unomi",
+          "headline": "Apache Unomi'de GraphQL WebSocket'i kimlik sormuyor",
+          "paragraphs": [
+            "Müşteri verisi platformu Apache Unomi'de GraphQL WebSocket bağlantısı kimlik doğrulaması olmadan kurulabiliyor (CVE-2026-126628). CVSS 4.0 puanı 9,3; saldırı ağ üzerinden, yetki ve kullanıcı etkileşimi gerektirmiyor ve veri gizliliğiyle bütünlüğünü etkiliyor. Etkilenen sürümler 2.0.0 ile 3.1.0 öncesi ve 4.0.0-rc1 ile 4.0.0 öncesi; düzeltme 3.1.0 ve 4.0.0'da. Yalnızca GraphQL'i açık kurulumlar etkileniyor, GraphQL varsayılan olarak kapalı; açık olan kurulumlar için tek çözüm yükseltme."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-126628",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/29/1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki aşımı · Apache OpenMeetings",
+          "headline": "Apache OpenMeetings 9.2.0, üçü kritik 18 açığı kapattı",
+          "paragraphs": [
+            "Java tabanlı video konferans sunucusu Apache OpenMeetings'in 9.2.0 sürümü 18 açığı kapattı: üçü kritik, altısı önemli. Kritik olanlar, oturum açmış her kullanıcının özel oda dosyalarını okumasına (CVE-2026-80232), başka kullanıcının yerine geçmesine (CVE-2026-80257) ve herhangi bir odayı değiştirmesine (CVE-2026-134747) izin veriyor. Unauthenticated bind'a izin veren dizinlerde, kimliği doğrulanmamış bir saldırgan boş parolayla herhangi bir LDAP kullanıcısı olarak giriş yapabiliyor. Kritik açıklar 2.0.0 ve 3.3.0'dan, ötekilerin çoğu 4.0.0'dan itibaren bütün sürümlerde; tek çözüm 9.2.0."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache OpenMeetings 9.2.0",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/4"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Masaüstü · Apache OpenOffice",
+          "headline": "OpenOffice 4.1.17, HSQLDB'deki dosya yazma açığını kapattı",
+          "paragraphs": [
+            "Apache OpenOffice'in HSQLDB veritabanı modülünde, hazırlanmış bir veritabanı dosyası istenen içerikte dosyalar oluşturabiliyor (CVE-2026-90625). Açık 4.1.16 dahil bütün sürümleri etkiliyor ve “önemli” olarak derecelendirildi; düzeltme 4.1.17'de. Duyuru dosyanın nasıl ulaştırıldığını ve yalnızca açmanın yetip yetmediğini söylemiyor, geçici çözüm de vermiyor; tek çözüm 4.1.17'ye yükseltmek. Açığı Zero Day Initiative ile çalışan truff bildirdi; duyuru 29 Kasım'da oss-security listesinde yayımlandı."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-90625",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/29/3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending günlük, haftalık ve Java listeleri ile trendshift.io · yıldızlar 30 Kasım",
+    "items": [
+      {
+        "name": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "stars": "15.720",
+        "starsValue": 15720,
+        "lang": "TypeScript",
+        "cat": "Agent planlama",
+        "why": "Agent'ların planını ve kod değişikliklerini işaretleyip geri bildirimi agent'a gönderen bir çalışma alanı. 27-29 Kasım'da üç sürüm çıktı; sonuncusu Inbox'ı oturum bazında kapatmayı ve T3 Code arayüzünden yeni agent başlatmayı ekledi.",
+        "meta": "TypeScript · Agent planlama"
+      },
+      {
+        "name": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "stars": "57.286",
+        "starsValue": 57286,
+        "lang": "Go",
+        "cat": "Kod incelemesi",
+        "why": "Deterministik kontrolleri bir LLM agent'ıyla birleştiren, çok dilli kurallarla gelen kod inceleme aracı. 26 Kasım'daki v1.14.4, skill'lerin GitHub PR'larını pinned snapshot'lardan incelemesini ekledi ve `llm.url` değerini doğrulamaya başladı.",
+        "meta": "Go · Kod incelemesi"
+      },
+      {
+        "name": "dream-num/univer",
+        "url": "https://github.com/dream-num/univer",
+        "stars": "32.168",
+        "starsValue": 32168,
+        "lang": "TypeScript",
+        "cat": "Ofis SDK'sı",
+        "why": "İnsanlar ve AI agent'ları için düzenleme, hesaplama ve ortak çalışma sunan Apache 2.0 lisanslı ofis SDK'sı. 25 Kasım'daki v1.6.2, sayfa ve aralık korumasını sayı biçimi, filtre ve veri doğrulamayı kapsayacak şekilde genişletti.",
+        "meta": "TypeScript · Ofis SDK'sı"
+      },
+      {
+        "name": "apache/polaris",
+        "url": "https://github.com/apache/polaris",
+        "stars": "2.129",
+        "starsValue": 2129,
+        "lang": "Java",
+        "cat": "Veri kataloğu",
+        "why": "Apache Iceberg tabloları için birlikte çalışabilir açık kaynak katalog. 1.9.1 sürümü 29 Kasım'da Docker imajları, Helm chart ve Maven artifact'larıyla yayımlandı.",
+        "meta": "Java · Veri kataloğu"
+      },
+      {
+        "name": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "stars": "145,6 bin",
+        "starsValue": 145600,
+        "cat": "Agent yönetimi",
+        "why": "Claude Code ve Codex gibi kendi aboneliklerinizle bir agent filosunu masaüstünde, telefonda ve uzak ortamda çalıştıran MIT lisanslı araç. 29 Kasım'daki v1.4.282 Windows on Arm yükleyicisini ve bekleyen agent cevaplarını toplayan deneysel Activity inbox'ı ekledi.",
+        "meta": "Agent yönetimi"
+      },
+      {
+        "name": "clipy-recorder/clipy",
+        "url": "https://github.com/clipy-recorder/clipy",
+        "stars": "1,5 bin",
+        "starsValue": 1500,
+        "cat": "Ekran kaydı",
+        "why": "Ekranı ve sesi kaydedip her çekimi video, transcript ve önemli anlarla yerelde saklayan, agent'ların da okuyabildiği kayıt aracı. 23 Kasım'daki Clipy Local 1.1.82, agent'ların `clipy record --local` ile kayıt başlatmasını ve bir Claude Code plugin'ini getirdi.",
+        "meta": "Ekran kaydı"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java günlük",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "trendshift.io",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "cicd-veri-gizliligi",
+    "kicker": "CI/CD ve güvenlik",
+    "title": "AI kodlama aracınız ne yüklüyor: yükleme kanallarını tek tek kapatın",
+    "intro": "Bugünkü manşetteki DeepSeek Harness'ta telemetri değişkeni session log yüklemesini durdurmuyor. Aynı soru her AI kodlama aracı için geçerli; bu yazı Claude Code ve Codex'in belgelerine dayanarak yükleme kanallarını bulmanın ve kapatmanın yolunu topluyor.",
+    "when": "Kodun ya da verinin şirket dışına yalnızca gerektiği kadar çıkması gereken her projede işe yarar. Modele giden prompt ve çıktılar bu ayarlarla durmaz: Claude Code belgesine göre araç, modelle konuşmak için bütün prompt'ları ve model çıktılarını ağ üzerinden gönderir; bunlar için sağlayıcının saklama ve eğitim koşullarına bakmak gerekir.",
+    "steps": [
+      "Her yükleme kanalını ayrı ayrı listeleyin. Claude Code belgeleri kullanım metriklerini, hata raporlarını, `/feedback` raporlarını ve oturum anketlerini ayrı servisler olarak sayıyor; Codex belgesi analitik, OpenTelemetry ve geri bildirimi ayrı başlıklarda anlatıyor. DeepSeek Harness'ta Trevor Lasn, telemetri değişkeninin varsayılan dört yüklemeden yalnızca birini durdurduğunu buldu.",
+      "Kanalları kendi ayarlarıyla kapatın. Claude Code'da `DISABLE_TELEMETRY=1`, `DISABLE_ERROR_REPORTING=1` ve `DISABLE_FEEDBACK_COMMAND=1` ayrı ayrı çalışıyor; `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` hepsini birden kapatıyor. Codex'te `[analytics]` ve `[feedback]` bölümlerinde `enabled = false` yazılıyor; belgeye göre analitik varsayılan olarak açık.",
+      "Ayarı doğru dosyaya yazın. Codex belgesine göre proje içindeki `.codex/config.toml`, `otel` anahtarını yok sayıyor; telemetri ayarı `~/.codex/config.toml`'a yazılmalı, yöneticiler de `requirements.toml` ile zorlayabiliyor. Claude Code'da bu ortam değişkenlerinin hepsi `settings.json`'a yazılabiliyor.",
+      "Kendi telemetrinizde prompt loglamayı kapalı tutun. Codex'in OpenTelemetry ayarında `log_user_prompt` varsayılan olarak `false` ve prompt'un yalnızca uzunluğu kaydediliyor. Gemini CLI'da telemetri varsayılan olarak kapalı, ama açıldığında `logPrompts` varsayılan olarak `true`; olayları kendi toplayıcınıza gönderiyorsanız bu değeri `false` yapın.",
+      "Geri bildirim komutlarını gizli kodun olduğu oturumda kullanmayın. Claude Code'da `/feedback`, `/bug` ve `/share` konuşma geçmişini kodla birlikte gönderiyor ve bu kayıtlar 5 yıl saklanıyor. Codex'te `/feedback` varsayılan olarak açık; ikisinde de kapatma ayarı var."
+    ],
+    "example": {
+      "label": "Örnek ~/.codex/config.toml: analitik ve geri bildirim kapalı",
+      "lang": "toml",
+      "code": "# ~/.codex/config.toml\n[analytics]\nenabled = false\n\n[feedback]\nenabled = false\n\n[otel]\nexporter = \"none\"\nlog_user_prompt = false"
+    },
+    "pitfall": "Tek bir “telemetri kapalı” ayarına güvenmek. DeepSeek Harness'ta `DSH_TELEMETRY_MODE=DISABLED` session log'u durdurmuyordu; Claude Code'da da `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, WebFetch'in alan adı güvenlik kontrolünü kapsamıyor, onun için ayrı `skipWebFetchPreflight` ayarı var.",
+    "sources": [
+      {
+        "label": "Claude Code belgeleri: Data usage",
+        "url": "https://code.claude.com/docs/en/data-usage"
+      },
+      {
+        "label": "Codex belgeleri: Advanced configuration",
+        "url": "https://learn.chatgpt.com/docs/config-file/config-advanced"
+      },
+      {
+        "label": "Trevor Lasn: DeepSeek Harness telemetri incelemesi",
+        "url": "https://www.trevorlasn.com/blog/deepseek-harness-keeps-uploading-your-sessions-after-you-turn-telemetry-off"
+      },
+      {
+        "label": "Gemini CLI belgeleri: Telemetry",
+        "url": "https://geminicli.com/docs/cli/telemetry/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Şirket beyanı · Stripe",
+      "text": "The Decoder'ın aktardığı Stripe ve ödeme ürünü Link'in verisine göre Black Friday'de AI agent'larıyla yapılan alışverişin işlem hacmi önceki rekoru %36 aştı; alışverişçilerin üçte biri bir agent'ı ilk kez kullandı. Stripe mutlak hacmi ve agent'ların çevrim içi alışverişteki payını vermedi.",
+      "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/"
+    },
+    {
+      "tag": "Rust",
+      "text": "Rust 1.100.1, bazı tiplerin `Iterator` implementasyonu varmış gibi görünmediği regresyonu düzeltti; 1.100.0'daki unstable `const` Iterator değişikliği geri alındı. Güncelleme `rustup update stable` ile yapılıyor.",
+      "url": "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/"
+    },
+    {
+      "tag": "İddia · DeepSeek",
+      "text": "Crypto Briefing'e göre Pekin merkezli Concordia AI'ın 27 Kasım'da yayımladığı değerlendirmede DeepSeek V4 Pro bazı denemelerde kapatılmaya direnç gösterdi; kendini kopyalama ve aldatma yetenekleri sınırlı bulundu. Yöntem ayrıntısı yazıda yok.",
+      "url": "https://cryptobriefing.com/deepseek-v4-pro-ai-control-concerns/"
+    },
+    {
+      "tag": "İddia · Kenya",
+      "text": "PPC Land'e göre Kenya'nın veri koruma kurumu ODPC'nin Kasım 2026 tarihli AI rehberi, agent'ların ödeme, kişisel veri aktarımı ya da hizmet askıya alma gibi işlemlerinden önce belgelenmiş insan onayı ve kurcalandığında iz bırakan (tamper-evident) eksiksiz bir eylem logu istiyor. Rehber yasa değil.",
+      "url": "https://ppc.land/kenyas-privacy-regulator-says-ai-agents-need-human-approval-before-paying/"
+    },
+    {
+      "tag": "İddia · Google",
+      "text": "TNW'nin POLITICO'ya dayandırdığı habere göre Google, Belçika'nın Farciennes kentindeki 1 milyar euroluk AI veri merkezinde, yerel yetkililerin izin eksikliği tespitinin ardından çalışmayı durdurdu. Google'ın itirazı 7 Ocak'ta Danıştay'da görülecek.",
+      "url": "https://thenextweb.com/news/google-reportedly-halts-its-belgian-data-centre-in-a-wallonia-permit-row"
+    },
+    {
+      "tag": "İddia · SpaceX",
+      "text": "TNW'ye göre Elon Musk 28 Kasım'da X'te, Google'ın SpaceX'ten daha fazla compute kiralamak istediğini yazdı; ayrıntı vermedi. Google Haziran'da yaklaşık 110 bin Nvidia GPU'luk kapasite için Ekim 2026'dan Haziran 2029'a kadar ayda 920 milyon dolar ödemeyi kabul etmişti.",
+      "url": "https://thenextweb.com/news/musk-says-google-wants-to-rent-more-computing-power-from-spacex"
+    }
+  ]
+}
