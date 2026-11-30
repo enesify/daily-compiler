@@ -445,7 +445,8 @@
    "kok": "kod",
    "kural": "assets/style.css: repo bölümü kaynak alt satırının masaüstündeki max-width sınırı satırı erken kırıyor",
    "not": "",
-   "id": "b36"
+   "id": "b36",
+   "kapandi": "2026-11-30: bölüm başlığının alt satırı 62ch sınırından çıkarıldı (style.css)"
   },
   {
    "kategori": "teknik",

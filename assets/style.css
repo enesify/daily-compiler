@@ -630,7 +630,7 @@ details.src-more[open]>summary{display:none}
 @media (max-width:620px){footer{flex-direction:column;align-items:flex-start;gap:10px}footer .ft-logo .logo{width:140px}}
 
 /* Okunur satır uzunluğu: metin hiçbir ekranda ~80 karakteri geçmez (yatay telefon ve tablet dahil) */
-main p:not(.src):not(.stat),main li,.lead p.deck{max-width:62ch}
+main p:not(.src):not(.stat):not(.sec-h>p),main li,.lead p.deck{max-width:62ch}
 /* Tek sütunda kaynak satırı ve repo kartı da metin sütunundan geniş olmaz */
 @media (max-width:900px){.repo{max-width:62ch}main .src{max-width:47em}}  /* .src küçük etiket yazısında: 47em ≈ metnin 62ch genişliği */
 

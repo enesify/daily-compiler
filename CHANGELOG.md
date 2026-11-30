@@ -6,6 +6,24 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Ara sürüm (v1.1):** yeni özellik ya da tasarım değişikliği
 - **Düzeltme (v1.0.1):** hata düzeltmeleri
 
+## v1.2 · 30 Kasım 2026
+
+### İçerik kuralları (1 Aralık sayısından itibaren denetlenir)
+- Yapay Zekâ & LLM: kriptografi, matematik ve donanım haberleri ancak ana konusu AI ise; 6 haberin altında en az 3 ek arama ve bulgu kaydında `aday` alanı (bulunan, ek arama, elenen adaylar ve nedenleri); Pazartesi arama sınırı 30
+- Manşet: okurdan eylem beklemeyen yanıt, yalanlama ya da tartışma manşet olmaz
+- Geliştirme & Araçlar her sayıda; haber geliştiricinin bir kararını etkilemeli, yoksa tek okuma yazısı (tam genişlik); okuma yazısı iç süreci anlatmaz
+- Güvenlik: aynı duyuru listesinden en fazla 2 haber; kırmızıya ayrılmış sözcükler petrol haberde kullanılmaz
+- Kısa Kısa: en fazla 2 İddia, konu dışı iddia yok
+- Büyük haber en az iki dış kaynağa dayanır
+- Denetim: bölüm eksikliği, ikinci okuma yazısı, ikiden fazla İddia `tools/kontrol.py`'de HATA; diğerleri UYARI; aday kaydı `tools/inceleme.py`'de HATA. Sayfadaki okuma süresi ile kontrol aracı aynı hesabı kullanıyor (sayfa Atölye'yi saymıyordu)
+
+### Tasarım (17-30 Kasım)
+- Editörün önerileri (eski Pratik çıkarım) ve Acil önlemler (eski Bugün yamala) aynı kutu: gri zemin, solda kalın çizgi (petrol / kırmızı), kod yazısıyla çerçeveli numaralar; Atölye adımları da aynı numarayı kullanır
+- Kaynak notları (doğrulanmamış iddia, şirketin kendi beyanı) hafif zeminli italik not; Hakkında'dan etiketler ve düzeltmeler bölümü kaldırıldı
+- Telefonda Devamı düğmesi zeminli; kaynaklar ve tablolar haberle birlikte açılır; manşet tablosu her ekranda metnin altında
+- Benchmark bandında tek bağlantı (Sıralamanın devamı); altbilgide küçük tam logo; yeni 404 sayfası; masthead “Her sabah derlenir”
+- Denetim: `tools/ekran.py` yatay telefon, satır uzunluğu, bölünen kod ve kimlikler, katlama; tasarım editörü `kurallar/TASARIM.md` ile; haftalık iyileştirme görevi (`kurallar/HAFTALIK.md`)
+
 ## v1.1 · 17 Kasım 2026
 
 ### Yeni bölüm: Atölye

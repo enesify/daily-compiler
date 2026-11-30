@@ -14,6 +14,8 @@ import json
 import os
 import re
 import sys
+import urllib.parse
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -220,12 +222,52 @@ def main():
         for i, a in enumerate(s.get("articles") or []):
             anchors[str(a.get("id") or f"{s.get('id') or 'bolum'}-{i + 1}")] = a
 
+    YENI = (d.get("date") or "") >= "2026-12-01"   # içerik incelemesinden gelen kesin kurallar
+
+    def dis_kaynak(a):
+        return [x for x in (a.get("sources") or []) if not str(x.get("url") or "").startswith("#")]
+
+    def alan(u):
+        h = urllib.parse.urlparse(str(u or "")).netloc.lower()
+        return h[4:] if h.startswith("www.") else h
+
+    if YENI:
+        # Manşet: okurdan eylem beklemeyen yanıt ya da tartışma olmaz
+        lt = " ".join([L.get("kicker") or "", L.get("headline") or ""])
+        if re.search(r"reddetti|yalanladı|tartışma|iddiasına yanıt|X'te|X paylaşım", lt):
+            W("manşet bir yanıt, yalanlama ya da tartışma gibi görünüyor; okurdan eylem beklemiyorsa manşet olmaz")
+        for s in secs:
+            sid = s.get("id") or ""
+            arts = s.get("articles") or []
+            ok = [a for a in arts if (a.get("kicker") or "").startswith("Okuma")]
+            if len(ok) > 1:
+                E(f"{sid}: {len(ok)} okuma yazısı var (en fazla 1)")
+            for i, a in enumerate(arts):
+                aid = f"{sid}-{i + 1}"
+                metin = " ".join(a.get("paragraphs") or [])
+                if re.search(r"[Pp]encere(si)? (içinde|dışında)", metin):
+                    W(f"{aid}: metin iç süreci anlatıyor (“pencere içinde/dışında”); okur bu kavramı bilmez")
+                if not a.get("alert") and re.search(r"aktif istismar|zehirlenmiş|kimlik doğrulamasız", (a.get("kicker") or "").replace("İ", "i"), re.I):
+                    W(f"{aid}: kırmızı olmayan haberin kicker'ında kırmızıya ayrılmış sözcük var: {a.get('kicker')} (“Kimlik doğrulama · Ürün” yaz)")
+                if a.get("big") and len(dis_kaynak(a)) < 2:
+                    W(f"{aid}: büyük haber {len(dis_kaynak(a))} dış kaynağa dayanıyor (en az 2; iç atıflar sayılmaz)")
+                if sid == "ai" and re.match(r"\s*(Kriptografi|Matematik|Donanım)\b", a.get("kicker") or ""):
+                    W(f"{aid}: Yapay Zekâ bölümünde {a.get('kicker')}; ana konusu AI değilse Kısa Kısa'ya ya da ilgili bölüme gider")
+            if sid == "guvenlik":
+                say = Counter(alan(dis_kaynak(a)[0].get("url")) for a in arts if dis_kaynak(a))
+                for h, n in say.items():
+                    if n > 2:
+                        W(f"guvenlik: {n} haberin ilk kaynağı {h} (aynı listeden en fazla 2)")
+        idd = [b for b in (d.get("briefs") or []) if re.match(r"\s*İddia\b", b.get("tag") or "")]
+        if len(idd) > 2:
+            E(f"Kısa Kısa'da {len(idd)} İddia kısası (en fazla 2)")
+
     # Her sayıda bulunan bölümler (haber yoksa “Okuma · Konu” yazısı)
     if (d.get("date") or "") >= "2026-11-29":
         ids = {s.get("id") for s in secs if s.get("articles")}
         for sid, ad in (("gelistirme", "Geliştirme & Araçlar"), ("java", "Java & Spring")):
             if sid not in ids:
-                W(f"{ad} ({sid}) bölümü yok; her sayıda bulunur, pencere içinde haber yoksa “Okuma · Konu” yazısı konur")
+                (E if YENI else W)(f"{ad} ({sid}) bölümü yok; her sayıda bulunur, pencere içinde haber yoksa “Okuma · Konu” yazısı konur")
 
     # Manşet
     if len(L.get("headline") or "") > 80:
@@ -281,7 +323,8 @@ def main():
         tek_okuma = (sid in ("java", "gelistirme") and len(arts) == 1
                      and (arts[0].get("kicker") or "").startswith("Okuma") and arts[0].get("size") == 12)
         if not lo <= len(arts) <= hi and not tek_okuma:
-            (E if sid == "guvenlik" and len(arts) > hi else W)(f"{sid}: {len(arts)} haber var ({lo}-{hi} beklenir)")
+            ek = "; en az 3 ek arama yap ve bulgu kaydının `aday` alanını doldur" if YENI and sid == "ai" and len(arts) < lo else ""
+            (E if sid == "guvenlik" and len(arts) > hi else W)(f"{sid}: {len(arts)} haber var ({lo}-{hi} beklenir){ek}")
         row = []
         for i, a in enumerate(arts):
             where = f"{sid}-{i + 1}"
@@ -572,7 +615,9 @@ def main():
         if len(sentences(b.get("text"))) > 3:
             W(f"briefs[{i}]: {len(sentences(b.get('text')))} cümle (tek-iki cümle beklenir)")
 
-    total_words = sum(words(v) for k, v in strings(d) if not k.endswith(".url"))
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from build import reading_words   # sayfadaki okuma süresiyle aynı hesap
+    total_words = reading_words(d)
     rm = d.get("readingMinutes")
     if isinstance(rm, (int, float)) and abs(rm - round(total_words / 200)) > 2:
         W(f"readingMinutes {rm}; ölçülen ~{round(total_words / 200)} dk (sayfa ölçülen değeri basar)")

@@ -225,6 +225,87 @@
       "sorun": "Kısa Kısa'nın ilk maddesinde kaynak notu iki kez basıldı: etikette 'İddia · Anthropic', metin de 'İddia · ' ile başlıyordu.",
       "neden": "olcum-yok",
       "cozum": "Metindeki önek silindi; kontrol.py'de bu durum UYARI'dan HATA'ya çevrildi (metin 'İddia'/'Şirket beyanı' ile başlayamaz). Tasarım incelemesindeki diğer düzeltmeler: telefonda katlı haberde tablo Devamı ile açılıyor, Atölye adımı tablette bölünmüyor, büyük rakam şeridi metin genişliğinde, repo ve altbilgi bağlantıları dokunmatikte 44 px."
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Yapay Zekâ bölümü 3 sayıdır 2-3 haber; 6-8 kuralı yalnızca UYARI, azlığın nedeni kayıtlı değildi",
+      "neden": "olcum-yok",
+      "cozum": "Yapay Zekâ 6'nın altındaysa en az 3 ek arama ve bulgu kaydında aday.ai alanı zorunlu (inceleme.py HATA); Pazartesi arama sınırı 30"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Yapay Zekâ bölümüne ana konusu AI olmayan kriptografi haberleri girdi (28 ve 30 Kasım)",
+      "neden": "kural-yok",
+      "cozum": "KURALLAR: kriptografi, matematik, donanım ancak ana konusu AI ise; kontrol.py UYARI"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Kısa Kısa'da 6 kısanın 4'ü İddia, bir kısmı okurla ilgisiz (28 ve 30 Kasım)",
+      "neden": "kural-yok",
+      "cozum": "KURALLAR: en fazla 2 İddia, konu dışı iddia yok; kontrol.py HATA"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-29",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Java'da iki okuma yazısı ve okura sızan 'pencere içinde haber yok' cümlesi",
+      "neden": "olcum-yok",
+      "cozum": "Birden fazla okuma yazısı HATA; 'pencere içinde/dışında' UYARI; Geliştirme/Java bölümü eksikliği HATA"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-29",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Manşet okurdan eylem beklemeyen bir yalanlama (Anthropic sabotaj iddiası)",
+      "neden": "kural-yok",
+      "cozum": "KURALLAR ve EDITOR: yanıt, yalanlama, tartışma manşet olmaz; kontrol.py UYARI"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Güvenlik bölümünün üç haberi de oss-security listesinden",
+      "neden": "kural-yok",
+      "cozum": "Aynı listeden en fazla 2 haber; kontrol.py UYARI"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Kırmızı olmayan Unomi haberinde 'Kimlik doğrulamasız' kicker'ı",
+      "neden": "kural-yok",
+      "cozum": "Kırmızıya ayrılmış sözcükler petrol haberde kullanılmaz; kontrol.py UYARI"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-27",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Büyük haberler tek dış kaynaklı şirket beyanı",
+      "neden": "olcum-yok",
+      "cozum": "Büyük haber en az 2 dış kaynak; kontrol.py UYARI"
+    },
+    {
+      "tarih": "2026-11-30",
+      "sayi": "2026-11-30",
+      "bulan": "harici",
+      "kategori": "icerik",
+      "sorun": "Sayfadaki okuma süresi kontrol.py'den farklı; sayfa Atölye'yi saymıyordu",
+      "neden": "olcum-yok",
+      "cozum": "build.py reading_words Atölye'yi sayıyor; kontrol.py aynı fonksiyonu kullanıyor"
     }
   ]
 }

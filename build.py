@@ -640,8 +640,8 @@ def date_parts(cur):
     return (rest, day) if rest else (label, "")
 
 
-def reading_minutes(cur):
-    """Okuma süresi metnin kelime sayısından (dakikada 200 kelime); bağlantı adresleri sayılmaz."""
+def reading_words(cur):
+    """Sayfada okunan metnin kelime sayısı; bağlantı adresleri ve kimlikler sayılmaz."""
     n = 0
     def walk(o, k=""):
         nonlocal n
@@ -654,8 +654,13 @@ def reading_minutes(cur):
                 walk(v, k)
         elif isinstance(o, str):
             n += len(o.split())
-    walk({k: v for k, v in cur.items() if k in ("lead", "sections", "briefs", "repos", "calendar", "corrections")})
-    return max(1, round(n / 200))
+    walk({k: v for k, v in cur.items() if k in ("lead", "sections", "atolye", "briefs", "repos", "calendar", "corrections")})
+    return n
+
+
+def reading_minutes(cur):
+    """Okuma süresi (dakikada 200 kelime); tools/kontrol.py de bu hesabı kullanır."""
+    return max(1, round(reading_words(cur) / 200))
 
 
 def masthead(ctx, cur=None, title=""):

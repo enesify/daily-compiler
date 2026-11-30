@@ -62,6 +62,23 @@ def denetle(d, yol):
         if b.get("id") in ids:
             s.append(f"{w}: id tekrar ediyor")
         ids.add(b.get("id"))
+    # Yapay Zekâ bölümü 6'nın altındaysa aday kaydı (1 Aralık 2026'dan itibaren)
+    t = str(d.get("tarih") or "")
+    sayi = os.path.join(os.path.dirname(os.path.abspath(yol)), "..", "..", "issues", f"{t}.json")
+    if t >= "2026-12-01" and os.path.exists(sayi):
+        with open(sayi, encoding="utf-8") as f:
+            ai = next((x for x in json.load(f).get("sections") or [] if x.get("id") == "ai"), {})
+        n = len(ai.get("articles") or [])
+        if n < 6:
+            a = (d.get("aday") or {}).get("ai") or {}
+            if not isinstance(a.get("bulunan"), int) or not isinstance(a.get("ek_arama"), int) or not isinstance(a.get("elenen"), list):
+                s.append(f"Yapay Zekâ bölümünde {n} haber var: aday.ai {{bulunan, ek_arama, elenen[]}} yazılmalı (GOREV.md, Bulgu kaydı)")
+            else:
+                if a["ek_arama"] < 3:
+                    s.append(f"aday.ai.ek_arama {a['ek_arama']}; 6'nın altında kalınca en az 3 ek arama yapılır")
+                for i, e in enumerate(a["elenen"]):
+                    if not str(e.get("baslik") or "").strip() or not str(e.get("neden") or "").strip():
+                        s.append(f"aday.ai.elenen[{i}]: baslik ve neden yazılmalı")
     return s
 
 

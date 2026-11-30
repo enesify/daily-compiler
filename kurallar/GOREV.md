@@ -74,9 +74,12 @@ Bunlar sonucu değiştirmez, yalnızca süreyi ve token kullanımını azaltır:
       "kural": "TERIMLER.md yasak çeviriler tablosunda “dallarda” biçimi yok; kalıp genişletilmeli",
       "not": ""
     }
-  ]
+  ],
+  "aday": {"ai": {"bulunan": 9, "ek_arama": 3, "elenen": [{"baslik": "…", "neden": "pencere dışı"}]}}
 }
 ```
+
+`aday` alanı Yapay Zekâ & LLM bölümünde 6'dan az haber varsa zorunludur (1 Aralık 2026'dan itibaren; `tools/inceleme.py` HATA verir): `bulunan` pencere içinde bulunan aday sayısı, `ek_arama` 6'nın altında kalınca yapılan ek arama sayısı (en az 3), `elenen` her elenen aday için başlık ve kısa neden (`pencere dışı`, `tekrar`, `kaynak tarihsiz`, `konu dışı`, `zayıf` gibi). Bu kayıt, azlığın haber kıtlığından mı kurallardan mı geldiğini haftalık görevde görmeyi sağlar.
 
 - `puan`, `gerekce`, `dogrulanan`: editörlerin dosyalarından olduğu gibi alınır. Puanlar taslağın düzeltilmeden önceki halini ölçer; yazarın kalitesini izlemek için. Tasarım editörü çalışmadıysa `puan.tasarim` `null` olur.
 - Editör bulgularının alanları (`kategori`, `onem`, `konum`, `sorun`, `kanit`) aynen alınır; `ekran.py` ve `kontrol.py`'nin UYARI satırları da `teknik` ya da ilgili kategoride bulgu olarak eklenir.

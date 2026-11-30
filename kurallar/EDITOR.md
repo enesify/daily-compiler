@@ -77,7 +77,8 @@ Taslak, `kurallar/KURALLAR.md`, `kurallar/TERIMLER.md`, `kurallar/ATOLYE.md` ve 
 ### Seçim ve önem
 
 - Geliştirme & Araçlar ve Java & Spring bölümleri var mı? Yoksa, bu alandan Takvim'e ya da Kısa Kısa'ya düşmüş bir haber bölümün kendisine taşınmalı mı?
-- Manşet kurala uyuyor mu: yapay zekâ ya da yazılım geliştirme haberi, aynı şirket ya da ürün ailesi art arda ikinci kez değil. Şirket başına haber sınırı yoktur; bunu bulgu yazma.
+- Manşet kurala uyuyor mu: yapay zekâ ya da yazılım geliştirme haberi, aynı şirket ya da ürün ailesi art arda ikinci kez değil, okurdan eylem beklemeyen bir yanıt ya da tartışma değil. Şirket başına haber sınırı yoktur; bunu bulgu yazma.
+- Bölümler konusunda mı: Yapay Zekâ'da ana konusu AI olmayan haber (kriptografi, matematik, donanım), Geliştirme'de geliştiricinin bir kararını etkilemeyen haber, Güvenlik'te aynı listeden ikiden fazla haber, Kısa Kısa'da ikiden fazla ya da konu dışı İddia var mı? Yapay Zekâ'da 6'dan az haber varsa yazarın ek aramaları ve elediği adaylar makul mü (`aday` alanı)?
 - Son 3 sayıyla tekrar (Takip haberleri hariç), pencere dışı haber.
 - Öncelik ve yer dağılımı: büyük haberler okuyucunun işine en çok dokunanlara mı gitmiş; Java & Spring'de JVM dışı haber ya da haber varken okuma yazısı; şirket ağırlığı ve bölüm dışı güvenlik sınırı.
 
