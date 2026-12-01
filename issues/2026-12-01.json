@@ -1,0 +1,627 @@
+{
+  "date": "2026-12-01",
+  "number": 29,
+  "dateLabel": "Salı, 1 Aralık 2026",
+  "readingMinutes": 16,
+  "calendar": [
+    {
+      "date": "2026-12-02",
+      "text": "Public repolarda `pull_request_target` engelleniyor",
+      "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2"
+    },
+    {
+      "date": "2026-12-03",
+      "text": "Rejetto HFS açığı için CISA'nın yama son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-07",
+      "text": "Slack ve GitHub'da `@Cursor` yerine `@Build` geçiyor",
+      "ref": "manset"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "TYPO3 açığı için CISA'nın yama son tarihi",
+      "ref": "guvenlik-2"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Ürün · Grok Build",
+    "alert": false,
+    "headline": "Cursor artık Grok Build: `@Cursor` çağrıları 7 Aralık'ta `@Build` oluyor",
+    "deck": "Eski Cursor planları fiyat ve özellikleriyle sürüyor. Yeni plan The X Subscription'a geçiş isteğe bağlı ama kalıcı; bu planda üçüncü taraf modeller pakete dahil değil, Premium ve üstünde ön ödemeli krediden API liste fiyatıyla faturalanıyor.",
+    "paragraphs": [
+      "Cursor'ın masaüstü uygulaması artık Grok Build adını taşıyor; duyuruya göre IDE, agent oturumları ve üçüncü taraf modeller eskisi gibi çalışıyor. Slack, GitHub, Linear ve Jira'da agent'ı çağıran ekipler 7 Aralık'tan itibaren `@Cursor` yerine `@Build` yazmalı. Komut satırından ve API'den `agent` çağıran otomasyonlar olduğu gibi çalışıyor. Değişikliği SpaceX'in AI birimi SpaceXSI 30 Kasım'da duyurdu; SpaceX Cursor'ı Ağustos'ta 60 milyar dolara satın almıştı.",
+      "Duyuruda fiyat yok, ama `cursor.com/pricing` artık Grok'un fiyat sayfasına yönleniyor. Grok Build belgesine göre yeni müşteriler The X Subscription ile başlıyor ve bu plana geçen eski planına dönemiyor. Eski Pro, Pro+, Ultra ve Teams planlarında üçüncü taraf modeller ayrı bir “Other Models” havuzundan düşüyor; yeni planda bu havuz yok. Belgeye göre her yeni ücretli plan, yerine geçtiği eski planın en az iki katı birinci taraf kodlama kullanımı içeriyor.",
+      "Uygulamanın Agents Window'u baştan yazıldı ve artık VS Code'un iç yapısına bağlı değil; şirkete göre daha az bellek kullanıyor ve 3 kat daha hızlı tepki veriyor. Yeni pencere şimdilik açık betada. Terminal uygulaması Grok Build TUI, Cursor'ın agent harness'ını ve Anthropic, Google ve açık modelleri kullanıyor. `/import-claude` komutu Claude Code'un izin, ortam değişkeni, MCP sunucusu ve hook ayarlarını taşıyor; `/resume-claude` ve `/resume-codex` o araçlarda başlamış oturumları sürdürüyor.",
+      "Duyuru veri kullanımına değinmiyor. Cursor'ın 3 Eylül tarihli veri kullanımı sayfası artık Grok Build bandı taşıyor, koşulları ise aynı: Privacy Mode açıkken müşteri verisi eğitimde kullanılmıyor. Kapalıyken kod tabanı verisi, prompt'lar ve kod parçaları modelleri eğitmek için saklanabiliyor. Startup Fortune'a göre OpenAI modellerine erişim, bir Cursor çalışanının bilgisine göre 25 Kasım'a kadar uzatılmıştı; yayın GPT kullanan ekiplerin modelin durumunu doğrulamasını öneriyor."
+    ],
+    "table": {
+      "title": "Grok Build planları ve üçüncü taraf modeller (aylık)",
+      "cols": [
+        "Plan",
+        "Fiyat",
+        "Üçüncü taraf modeller"
+      ],
+      "rows": [
+        [
+          "Eski Cursor Pro",
+          "20 $",
+          "“Other Models” havuzundan, API fiyatıyla"
+        ],
+        [
+          "Free / Plus",
+          "0 $ / 8 $",
+          "yok"
+        ],
+        {
+          "cells": [
+            "Premium",
+            "30 $",
+            "ön ödemeli krediden, API liste fiyatıyla"
+          ],
+          "highlight": true
+        },
+        [
+          "Super / Ultra",
+          "100 $ / 200 $",
+          "ön ödemeli krediden, API liste fiyatıyla"
+        ],
+        [
+          "Teams Standard / Premium",
+          "40 $ / 120 $ (seat başına)",
+          "karşılığı Premium (30 $) ve Super (100 $) seat'i"
+        ]
+      ],
+      "note": "Grok Build belgesi ve Startup Fortune; belgeye göre eski Pro'nun en yakın karşılığı Premium. Fiyatlara vergi dahil değil."
+    },
+    "sources": [
+      {
+        "label": "Grok: Cursor artık Grok Build",
+        "url": "https://grok.com/news/cursor-is-now-grok-build"
+      },
+      {
+        "label": "Grok Build belgesi: eski Cursor planları",
+        "url": "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans"
+      },
+      {
+        "label": "Cursor: veri kullanımı",
+        "url": "https://cursor.com/data-use"
+      },
+      {
+        "label": "Startup Fortune: Cursor artık Grok Build",
+        "url": "https://startupfortune.com/cursor-is-now-grok-build-as-spacex-folds-its-coding-app-into-grok/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Slack, GitHub, Linear ve Jira'daki `@Cursor` çağrılarını, PR şablonlarını ve ekip dokümanlarını 7 Aralık'tan önce `@Build`'e çevirin; komut satırından `agent` çağıran CI adımları değişmeden kalabilir.",
+        "Eski bir Cursor planındaysanız The X Subscription'a geçmeden önce son ayların üçüncü taraf model harcamasını çıkarın: geçiş geri alınamıyor ve bu kullanım yeni planda pakete dahil değil. GPT modelleri kullanıyorsanız erişimin sürüp sürmediğini de kontrol edin.",
+        "Ekip hesaplarında Privacy Mode'un açık olduğunu ayarlardan doğrulayın; kapalıysa kod ve prompt'lar model eğitimi için saklanabiliyor.",
+        "`/import-claude` çalıştırmadan önce Claude Code'daki izin kurallarını ve hook'ları gözden geçirin; komut izinleri ve ortam değişkenleri de Grok Build'e taşınıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic, sonraki modelinin eğitimini en az altı hafta erteledi",
+          "paragraphs": [
+            "Anthropic'in sonraki modelinin pretraining'i Kasım'dan Ocak'a, en az altı hafta ertelendi. Dario Amodei'nin 30 Kasım'daki yazısına göre amaç model ağırlıklarının korunmasını ve alignment kalitesini iyileştirmek; erteleme belirli bir güvenlik olayına bağlı değil. Ocak'ta ilerleme yeterli görülmezse süre uzayacak. Reinforcement learning (RL), pretraining ve inference'ta çalışan düzinelerce teknik çalışan alignment, güvenlik ve izleme işlerine geçti; 100'den fazlası daha kaydırılıyor.",
+            "Amodei, yeni frontier modellerin genel sürümünü kötüye kullanım sınıflandırıcıları iyileşene kadar durdurduklarını da yazıyor; hangi modellerin etkilendiğini söylemiyor. Şirket deney olarak, frontier'ı ilerleten bir modeli eğittikten sonraki 14 gün onu gelecekteki modelleri geliştirme araştırmasında kullanmayacak. Amodei yasalar için beş ilke öneriyor. İlk üçü risk değerlendirmesi ve olay bildirimi, devletin ya da lisanslı üçüncü tarafların zorunlu testi ve şirket içine yerleştirilen bağımsız değerlendiriciler. Diğer ikisi yetenek eşiklerinde güvenlik şartı ve recursive self-improvement için 60-90 günlük bekleme.",
+            "TechCrunch'ın görüştüğü CivAI araştırma direktörü Andrew Yoon hem 14 günü hem 60-90 günü “çok hızlı” buluyor. LawAI'dan Charlie Bullock ise şirketin lobi faaliyetinin bağımsız denetime direnen bir çizgide olduğunu savunuyor. Anthropic sözcüsü, şirketin zarar öncesi denetim konusundaki tutumunun yıllar içinde değiştiğini söyledi."
+          ],
+          "why": "Claude'a bağlı ekipler kısa vadede yeni bir frontier modeli beklememeli: genel sürüm, kötüye kullanım sınıflandırıcıları iyileşene kadar duruyor.",
+          "sources": [
+            {
+              "label": "Dario Amodei: We Must Pace the Frontier, Part 2",
+              "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2"
+            },
+            {
+              "label": "TechCrunch: Anthropic sonraki modelini erteledi",
+              "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · OpenAI",
+          "headline": "OpenAI: her yetenek eşiği güvenlik önlemine bağlanmalı",
+          "paragraphs": [
+            "OpenAI'a göre süper zekânın insanlara kıyasla ne kadar akıllı olabileceğine, zamanla gevşeyebilen sınırlar konmalı. Sam Altman ve Greg Brockman'ın 30 Kasım'daki yazısında her yetenek eşiğini aşmak, yeterli güvenlik önleminin gösterilmesine bağlanıyor. Eşik ölçüsü olarak şirketin perplexity'ye dayanan “model IQ” ölçümü ve diğer değerlendirmeler öneriliyor; ilk eşikte ölçüt modelin izlenebilirliği. Yazıda sayısal eşik ya da somut önlem tanımı yok. OpenAI perplexity ilerlemesini düzenli yayımlayacağını ve Eylül'de en yetenekli modellerinin eğitimini güvenlik çalışması için durdurduğunu yazıyor. Yazı, farklı teknik yaklaşımlara uyan ve tutarlı uygulanan ortak standartlar istiyor; tek bir kazanan yerine çok şirketli bir rekabeti savunuyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: People must remain in control of the future",
+              "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Rapor · Açık modeller",
+          "headline": "Hugging Face: açık modeller frontier'ın iki-beş ay gerisinde",
+          "paragraphs": [
+            "Önde gelen açık modeller, Hugging Face'in 30 Kasım'da yayımlanan Sonbahar 2026 raporuna göre AI World'ün birden çok benchmark'ı birleştiren sıralamasında kapalı modellerin iki ila beş ay gerisinde; gecikme ölçüye göre değişiyor. Bilimde geride kalış belirgin: Terminal-Bench-Science'ta en iyi açık model %13'te, GPT-6 Astra %63'te; rapor bu farkın daralmasını bekliyor. Aynı harness'la ölçülen kodlama agent'ı testi DeepSWE'de GLM-5.3, Claude Fable 5'le neredeyse aynı oranda görev çözüyor ve görev başına yaklaşık üçte bir maliyetle çalışıyor. Hub'da en çok beğenilen açık modeller artık çoğunlukla Çinli laboratuvarlardan; Qwen ailesinin 170 binden fazla türev modeli var. Verinin çoğu üçüncü taraf sıralamalarından geliyor."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: State of Open Source, Fall 2026",
+              "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · Ai2",
+          "headline": "Ai2, 1.707 ara checkpoint'iyle beş küçük açık model yayımladı",
+          "paragraphs": [
+            "Olmicro ailesindeki beş base model 275 milyon ile 2,7 milyar parametre arasında; eğitim verisi, kodu, değerlendirmeleri ve 1.707 ara checkpoint'i açık. Duyuruda lisans yazmıyor, kullanmadan önce repodaki lisansa bakmak gerekiyor. Katmanların yaklaşık %80'i recurrent Gated DeltaNet, kalanı full attention; bağlam 64 bin token. Ai2'nin tahminine göre 2,7B model uzun bağlamda bağlam için SmolLM3-3B'nin yaklaşık üçte biri kadar bellek kullanıyor. Kendi değerlendirmesinde 2,7B, yarıdan az token'la eğitilmesine rağmen SmolLM3-3B'ye yakın puan alıyor. Ai2 ara checkpoint'leri yeteneklerin ne zaman ortaya çıktığını ve ezberlemeyi incelemek için yayımladığını söylüyor."
+          ],
+          "sources": [
+            {
+              "label": "Ai2: Introducing Olmicro",
+              "url": "https://huggingface.co/blog/allenai/olmicro"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · AWS",
+          "headline": "AWS: Project C2, 22 açık kaynak projede 800'den fazla hata buldu",
+          "paragraphs": [
+            "Project C2, AWS'nin kendi ölçümüne göre 22 popüler açık kaynak projede race condition ve thread safety hataları dahil 800'den fazla hata buldu; projelerin adları verilmedi ve bağımsız bir doğrulama yok. Araç LLM'leri automated reasoning ile birleştiriyor: kodu ve belgeleri okuyup sistemin ne yapması gerektiğini çıkarıyor, kodun buna uyduğunu kanıtlamaya çalışıyor. Uyuşmazlıkta hatayı yeniden üreten bir test, önem derecesi ve kanıtlanmış bir düzeltme üretiyor. Bir Rust profil kütüphanesinde dokuz thread safety hatası bulunmuş; AWS yöntemi Aurora, DynamoDB ve EBS'te de kullanıyor. AWS 30 Kasım'da duyurduğu aracı şimdilik sınırlı sayıda müşteriye açıyor."
+          ],
+          "sources": [
+            {
+              "label": "Amazon: Project C2",
+              "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · DoorDash",
+          "headline": "DoorDash: aramayı modelden ayırınca arama maliyeti %98 düştü",
+          "paragraphs": [
+            "Arama sonuçlarını modelin yerleşik aramasından değil ayrı bir gateway'den almak, DoorDash'in ölçümünde sorgu anlama sistemindeki arama sağlayıcı maliyetini doğruluğu düşürmeden %98'den fazla azalttı. MCP uyumlu Decoupled Search Grounding (DSG) aramayı modelden ayırıyor, sonuçları önbellekte tutuyor ve bir sağlayıcı hata verince diğerine geçiyor. Gateway Serper, Bright Data, Firecrawl, Exa ve Tavily'yi destekliyor; sağlayıcı değiştirmek için modeli değiştirmek gerekmiyor. InfoQ'nun aktardığı sonuçlarda inference maliyeti hariç. Güncel bilgi isteyen soruları ölçen FreshQA'da yerleşik arama daha iyi sonuç verdi."
+          ],
+          "sources": [
+            {
+              "label": "InfoQ: DoorDash aramayı LLM'den ayırdı",
+              "url": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/"
+            }
+          ],
+          "table": {
+            "title": "7.988 perakende sorgusu",
+            "cols": [
+              "Yöntem",
+              "Doğruluk",
+              "1.000 sorgunun arama maliyeti"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "DSG gateway (Gemini Flash + Serper)",
+                  "%93,90",
+                  "0,11 $"
+                ],
+                "highlight": true
+              },
+              [
+                "Google'ın yerleşik araması",
+                "%93,40",
+                "7,90 $"
+              ]
+            ],
+            "note": "DoorDash'in kendi ölçümü, InfoQ'nun aktardığı biçimiyle; inference maliyeti hariç."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Agent · Kiro",
+          "headline": "Kiro Crew ekipçe paylaşılıyor: ortak bellek ve skill",
+          "paragraphs": [
+            "AWS'nin kodlama aracı Kiro'nun açık kaynak agent çalışma alanı Kiro Crew artık bir ekip tarafından ortak kullanılabiliyor. AWS'ye göre ekip tek bir crew'u aynı bellek, skill ve zamanlanmış işlerle paylaşıyor ve bir geliştiricinin düzeltmesi herkes için skill'e dönüşüyor. Crew'a kod incelemesi, bağımlılık güncellemesi ve alarm incelemesi gibi sürekli işler verilebiliyor. Crew'un kendi kimliği, hesapları, izinleri ve inference bütçesi var; açtığı pull request'ler bu kimliği taşıyor ve repodaki onay kurallarını aşamıyor. Skill'ler, erişimi olan herkesin okuyup düzenleyebildiği dosyalar. Kişisel bellek ekip belleğinden ayrı kalıyor."
+          ],
+          "sources": [
+            {
+              "label": "Amazon: shared Kiro Crew",
+              "url": "https://www.aboutamazon.com/news/aws/kiro-crew-shared-ai-agent-enterprise"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · GitHub Copilot",
+          "headline": "JetBrains'te Copilot zamanlanmış görev çalıştırabiliyor",
+          "paragraphs": [
+            "GitHub Copilot'un JetBrains eklentisine önizleme olarak Automation geldi: görevler oluşturulup düzenli aralıklarla çalışacak şekilde zamanlanabiliyor. Aynı güncellemeyle 2025.2 sürümlü IDE'ler desteklenmiyor; Copilot güncellemelerini almak için 2025.3 ya da sonrasına geçmek gerekiyor. Agent artık Microsoft Foundry ve Azure OpenAI modellerini kullanabiliyor, thinking effort da seçilebiliyor. Copilot uygulamasında başlayan bir oturum IntelliJ IDEA'da sürdürülebiliyor. JetBrains'in yerleşik MCP sunucusu entegrasyonu 2026.1 ve sonraki IDE'lerde genel kullanıma açıldı. GitHub değişiklikleri 30 Kasım'da duyurdu."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: JetBrains için Copilot",
+              "url": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Tedarik zinciri · npm",
+          "headline": "npm'de staged paketler tek 2FA onayıyla toplu yayımlanıyor",
+          "paragraphs": [
+            "npm'in staged publishing özelliğinde birden çok staged sürüm tek bir grupta toplanıp tek bir iki faktörlü doğrulama (2FA) onayıyla birlikte yayımlanabiliyor. Onay, o anda gösterilen paket ve sürümlerin tam listesini kapsıyor; bir grupta her paketten en fazla bir sürüm olabiliyor. GitHub'a göre daha önce her sürüm ayrı 2FA istiyordu ve sırayla yayımlama, birbirine bağımlı paketleri arada uyumsuz bırakıp kurulumları bozabiliyordu. Şirket, 2FA'yı atlayan erişim token'larıyla yayın yapan monorepo'lar için staged publishing'i ileride zorunlu yedek yol yapmayı hedefliyor; adımlar npm'in staged publishing belgesinde."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: npm toplu onay",
+              "url": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages"
+            },
+            {
+              "label": "npm Docs: staged publishing",
+              "url": "https://docs.npmjs.com/staged-publishing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Yetki aşımı · Apache Struts",
+          "headline": "Struts'ta path farkıyla yetki kontrolü atlanabiliyor: 7.5.0 ve 6.13.0",
+          "paragraphs": [
+            "Apache Struts uygulamalarında container'da, bir filtrede ya da reverse proxy'de tanımlanan path tabanlı yetki kontrolü atlanabiliyor. Struts, çalışacak action'ı servlet container'ın çözümleyip normalleştirdiği path'ten değil ham istek path'inden seçiyor; bir path için verilen izin başka bir action'ı çalıştırabiliyor. `security-constraint` kuralları, URL deseni filtreleri ve `struts.action.excludePattern` da atlatılabiliyor. Yetkiyi action üzerindeki bir interceptor'da denetleyen uygulamalar etkilenmiyor.",
+            "“Important” dereceli S2-086 (CVE-2026-133642), 30 Kasım'da yayımlanan Struts duyurularının en ağırı. Duyuruya göre yalnızca yapılandırmayla geçici çözüm yok; desteği bitmiş 2.x sürümleri için düzeltme yok, 6.x ve 7.x'te yükseltmek gerekiyor. Yükseltmeden sonra REST plugin `;edit` biçimli URL'leri tanımıyor, `/edit` kullanılmalı.",
+            "Bean Validation plugin'indeki S2-081'de, gönderilen değeri içeren doğrulama mesajı ifade olarak değerlendirilip uzaktan kod çalıştırmaya yol açabiliyor. Düzeltme yine 6.13.0 ve 7.5.0'da; 2.5 serisi için düzeltme yok. Struts 7 yalnızca varsayılan olarak açık OGNL allowlist kapatılmışsa etkileniyor; plugin'i kullanmayan uygulamalar etkilenmiyor. Düşük dereceli S2-088'deki HTTP metodu kısıtlaması açığı 6.13.0 dahil 6.x'te düzeltilmeyecek; geçici çözüm, kısıtlama anotasyonunu action sınıfına taşımak. Aynı gün yayımlanan S2-079'a göre 6.9.0'da sınıf düzeyindeki kısıtlama da uygulanmıyor; düzeltme 6.10.0'da."
+          ],
+          "why": "Yetkiyi container ya da proxy kurallarıyla denetleyen Struts uygulamalarında yükseltmeden başka çözüm yok; 2.x sürümleri için düzeltme çıkmayacak.",
+          "sources": [
+            {
+              "label": "Apache Struts: S2-086",
+              "url": "https://cwiki.apache.org/confluence/spaces/WW/pages/462816260/S2-086"
+            },
+            {
+              "label": "oss-security: CVE-2026-133637 (S2-081)",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/6"
+            },
+            {
+              "label": "oss-security: CVE-2026-133644 (S2-088)",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/13"
+            },
+            {
+              "label": "oss-security: CVE-2026-133649 (S2-079)",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/14"
+            }
+          ],
+          "table": {
+            "title": "S2-086: etkilenen ve düzeltilmiş sürümler",
+            "cols": [
+              "Seri",
+              "Etkilenen",
+              "Düzeltme"
+            ],
+            "rows": [
+              [
+                "2.1-2.3 (desteği bitti)",
+                "2.1.2-2.3.37",
+                "–"
+              ],
+              [
+                "2.5 (desteği bitti)",
+                "2.5.0-2.5.33",
+                "–"
+              ],
+              [
+                "6.x",
+                "6.0.0-6.12.0",
+                "6.13.0"
+              ],
+              {
+                "cells": [
+                  "7.x",
+                  "7.0.0-7.4.0",
+                  "7.5.0"
+                ],
+                "highlight": true
+              }
+            ],
+            "note": "Apache Struts S2-086 duyurusu"
+          }
+        },
+        {
+          "size": 4,
+          "kicker": "Geçiş · Spring AI",
+          "headline": "Session API'ye geçişte eski konuşmalar elle kopyalanıyor",
+          "paragraphs": [
+            "Spring AI 2.1'de deprecated olan ve 3.0.0'da kaldırılacak `ChatMemory`'den Session API'ye geçerken dönüştürme aracı yok ve JDBC şeması yeni; eski mesajlar `findOrCreate` ve `appendMessage` ile, system mesajları atlanarak elle kopyalanabiliyor. Spring blogundaki 30 Kasım tarihli rehbere göre system mesajları artık saklanmıyor, her istekte `defaultSystem(...)` ya da `.system(...)` ile verilmeli. Oturumların süresi varsayılan olarak 60 günde doluyor ama kendiliğinden silinmiyor; `deleteExpiredSessions` zamanlanmalı. Cassandra, Neo4j, MongoDB ve Redis için henüz session karşılığı yok. Session API'nin önceki topluluk sürümü `org.springaicommunity:spring-ai-session` 1 Aralık'ta arşivleniyor; yerine `org.springframework.ai:spring-ai-session` geçiyor ve ikisi aynı classpath'te tutulmamalı."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: ChatMemory'den Session API'ye",
+              "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api"
+            },
+            {
+              "label": "21 Kasım sayısı: Spring AI 2.1 GA",
+              "url": "#2026-11-21-java-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Rejetto HFS 3.0.0-3.2.0: 3.2.1'e yükseltin; yetkisiz yönetici erişimine ve `server_code` ayarına bakın.",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "TYPO3 Form Framework: 13.4.40 LTS, 14.3.12 LTS ya da ilgili ELTS'e geçin; yükleme klasörüne CSP uygulayın.",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "PolinRider: `.vscode/tasks.json`'da `folderOpen` arayın, force-push'u ruleset'le engelleyin.",
+          "ref": "guvenlik-3"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · Rejetto HFS",
+          "alert": true,
+          "headline": "Rejetto HFS'te oturum taklidi istismar ediliyor: 3.2.1'e geçin",
+          "paragraphs": [
+            "Rejetto HTTP File Server'da (HFS) kimliği doğrulanmamış saldırganın yönetici oturumu taklit edip kod çalıştırmasını sağlayan CVE-2026-61500 aktif istismar ediliyor; CISA açığı 30 Kasım'da KEV'e ekledi. HFS 3.0.0-3.2.0, oturum çerezini imzalayan anahtarı `Math.random()` ile üretiyor ve aynı üretecin çıktısını girişte istemciye gösteriyor. Saldırgan anahtarı çıkarıp `server_code` ayarıyla kod çalıştırıyor. Düzeltme 3.2.1'de. eSecurity Planet'e göre VulnCheck istismarı 1 Ekim'den beri görüyor; yükselttikten sonra yetkisiz yönetici erişimine ve `server_code` değişikliklerine bakın."
+          ],
+          "sources": [
+            {
+              "label": "VulnCheck: HFS session forgery",
+              "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key"
+            },
+            {
+              "label": "CISA KEV kataloğu",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "eSecurity Planet: HFS istismarı",
+              "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-rejetto-hfs-cve-2026-61500-exploitation/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · TYPO3",
+          "alert": true,
+          "headline": "TYPO3'ün form yükleme hatası dosya yolunu sızdırıyor, KEV'de",
+          "paragraphs": [
+            "TYPO3 Form Framework'ünde başarısız bir dosya yüklemesinin ham hata mesajı, oturuma özel klasörü ve geçici yükleme dizinini gösteriyor; saldırganlar bununla yükledikleri dosyanın public URL'sini buluyor. TYPO3'ün 17 Kasım duyurusu açığın (CVE-2026-125160) aktif istismar edildiğini yazıyor; CISA 30 Kasım'da KEV'e ekledi. Form HTML gibi dosyaları kabul ediyor ve klasöre kısıtlayıcı Content-Security-Policy uygulanmıyorsa XSS'e varıyor. Düzeltme 10.4.63, 11.5.57 ve 12.4.52 ELTS ile 13.4.40 ve 14.3.12 LTS'te. Apache'de `fileadmin/.htaccess` bu politikayı uyguluyor; nginx elle yapılandırılmalı."
+          ],
+          "sources": [
+            {
+              "label": "TYPO3: TYPO3-CORE-SA-2026-029",
+              "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+            },
+            {
+              "label": "CISA KEV kataloğu",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · PolinRider",
+          "headline": "PolinRider en az 7.609 GitHub reposuna bulaştı",
+          "paragraphs": [
+            "Kuzey Kore'ye atfedilen PolinRider kampanyası, Apiiro'nun tahminine göre 2.330 hesaba ait en az 7.609 repoya bulaştı; Cloud Security Alliance'ın 29 Kasım notu bulguları derliyor. Ele geçirilen makinedeki script son commit'e zararlı kod ekleyip yazarı ve tarihi koruyarak force-push yapıyor. `runOn: folderOpen` içeren `.vscode/tasks.json`'ı, yapılandırma dosyalarında uzun boşluklara gizlenmiş JavaScript'i `git log -S` ile geçmişte de arayın. Kodun çalıştığı makineyi yeniden kurun, kimlik bilgilerini temiz bir makineden yenileyin; force-push'u ruleset'le engelleyin."
+          ],
+          "sources": [
+            {
+              "label": "CSA: PolinRider araştırma notu",
+              "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-polinrider-github-repo-poisoning-20261129/"
+            },
+            {
+              "label": "6 Kasım sayısı: PolinRider loader",
+              "url": "#2026-11-06-guvenlik-4"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Yetki aşımı · Apache Camel",
+          "headline": "Camel'in undertow bileşeni WebSocket'te rol denetlemiyor",
+          "paragraphs": [
+            "Apache Camel'in `camel-undertow` bileşeninde yapılandırılan `securityProvider` ve `allowedRoles`, WebSocket endpoint'lerinde uygulanmıyor; korunması gereken bir route'a yetki denetimi olmadan ulaşılabiliyor (CVE-2026-105966, CVSS 7,5). Aynı gün duyurulan iki açıkta `camel-netty-http` rolleri tam eşleşme yerine alt string'le karşılaştırıyor, `camel-spring-ws` ise Camel'in iç header'larını SOAP yanıtına koyuyor. Üçü de 4.0.0 ile 4.18.6 öncesini ve 4.19.0 ile 4.22.2 öncesini etkiliyor; düzeltme 4.18.6, 4.22.2 ve 4.23.0'da. Açıkları Andrea Cosentino, Claude Security aracıyla buldu."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-105966",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/17"
+            },
+            {
+              "label": "oss-security: CVE-2026-105968",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/18"
+            },
+            {
+              "label": "oss-security: CVE-2026-103873",
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/30/16"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "mimari-guvenilirlik",
+    "kicker": "Mimari ve tasarım",
+    "title": "LLM çağrısında zaman aşımı, sınırlı yeniden deneme ve yedek sağlayıcı",
+    "intro": "Model API'leri yük altında 429, 529 ya da zaman aşımı döndürür; çağrıyı körlemesine tekrarlamak hem limiti tüketir hem kullanıcıyı bekletir. Hangi hatanın ne kadar bekleyip yeniden deneneceğini baştan belirlerseniz kesinti, kullanıcıya uzun bir bekleme olarak yansımaz.",
+    "when": "Kullanıcının beklediği ya da bir iş akışının parçası olan senkron model çağrılarında işe yarar. Çok uzun işler için uygun değildir: Anthropic'in hata belgesi 10 dakikayı aşan istekler için streaming'i ya da Message Batches API'yi öneriyor.",
+    "steps": [
+      "Zaman aşımını işe göre kısaltın. Anthropic Python SDK'sında varsayılan zaman aşımı 10 dakika; `timeout` istemci düzeyinde ya da `with_options` ile istek başına değiştirilebiliyor. SDK belgesine göre zaman aşımına uğrayan istek de varsayılan olarak iki kez daha deneniyor; bekleme bütçesini hesaplarken bunu sayın.",
+      "Yeniden denemeyi sınırlayın ve sunucunun sinyaline uyun. SDK varsayılan olarak bağlantı hatalarını, zaman aşımlarını ve 408, 409, 429 ve 5xx yanıtlarını en fazla iki kez tekrar deniyor. Yanıtta `retry-after` varsa o kadar bekliyor, `x-should-retry` header'ı varsa ona uyuyor. SDK kullanmıyorsanız Anthropic'in hata belgesi bu iki header'a uymayı, backoff ve deneme sınırı koymayı öneriyor.",
+      "Beklemeye rastgele gecikme ekleyin. OpenAI'ın rate limit rehberi bekleme süresini her başarısız denemede artırmayı, isteklerin aynı anda dönmemesi için rastgele jitter eklemeyi ve hem deneme sayısını hem toplam süreyi sınırlamayı öneriyor. Rehbere göre başarısız istekler de dakikalık limite sayılıyor.",
+      "Geçmeyecek hatayı tekrar etmeyin. Anthropic'in hata belgesine göre usage tier harcama sınırından gelen 429'da `retry-after` header'ı yok ve erişim yeniden açılana kadar başarısız olmaya devam ediyor; yeniden denemek bunu çözmüyor. 529 ise API'nin bütün kullanıcılarda yaşanan yoğunlukla geçici olarak aşırı yüklendiğini söylüyor; SDK bunu 5xx olarak 1. ve 2. adımdaki sınırlarla yeniden deniyor.",
+      "Dış bağımlılığa yedek sağlayıcı ve önbellek koyun. InfoQ'nun aktardığına göre DoorDash'in DSG gateway'i bir arama sağlayıcısı hata verir ya da zaman aşımına uğrarsa yapılandırılmış başka bir sağlayıcıyı deniyor ve dış aramayı yalnızca önbellekte sonuç yoksa yapıyor.",
+      "Uzun yanıtlarda streaming kullanın. SDK belgesine göre büyük `max_tokens` ile streaming'siz istek, boştaki bağlantıyı düşüren ağlarda yanıt gelmeden başarısız olabiliyor; SDK yaklaşık 10 dakikayı aşacağı beklenen streaming'siz isteği `ValueError` ile reddediyor."
+    ],
+    "example": {
+      "label": "Örnek: zaman aşımı ve sınırlı yeniden deneme (Python)",
+      "lang": "python",
+      "code": "import anthropic\n\nclient = anthropic.Anthropic(\n    timeout=30.0,   # varsayılan 10 dakika\n    max_retries=2,  # 408, 409, 429, 5xx\n)\n\ndef ozetle(metin: str) -> str | None:\n    try:\n        yanit = client.messages.create(\n            model=\"claude-opus-5-5\",\n            max_tokens=1024,\n            messages=[{\"role\": \"user\",\n                       \"content\": metin}],\n        )\n    except anthropic.APITimeoutError:\n        return None  # yedek yol: önbellek\n    except anthropic.RateLimitError as e:\n        rid = e.response.headers.get(\"request-id\")\n        print(\"429, request-id:\", rid)\n        return None\n    return next((b.text for b in yanit.content\n                 if b.type == \"text\"), None)"
+    },
+    "pitfall": "Stream içindeki hatayı yeniden denenmiş saymak: Anthropic'in hata belgesine göre SDK, 200 yanıtından sonra stream'de gelen hatayı yeniden denemiyor. Stream kullanan çağrıda bu hatayı ayrıca yakalayın.",
+    "sources": [
+      {
+        "label": "Anthropic: Python SDK, yeniden deneme ve zaman aşımı",
+        "url": "https://platform.claude.com/docs/en/api/sdks/python"
+      },
+      {
+        "label": "Anthropic: API hataları",
+        "url": "https://platform.claude.com/docs/en/api/errors"
+      },
+      {
+        "label": "OpenAI: rate limit rehberi",
+        "url": "https://developers.openai.com/api/docs/guides/rate-limits"
+      },
+      {
+        "label": "InfoQ: DoorDash'in arama ağ geçidi",
+        "url": "https://www.infoq.com/news/2026/11/doordash-decoupled-search/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük, haftalık ve Java listeleri · yıldızlar 1 Aralık",
+    "items": [
+      {
+        "name": "openvinotoolkit/openvino",
+        "url": "https://github.com/openvinotoolkit/openvino",
+        "stars": "13.337",
+        "starsValue": 13337,
+        "lang": "C++",
+        "cat": "Inference",
+        "why": "Intel'in AI modellerini optimize edip çalıştırmak için açık kaynak araç seti. 30 Kasım'da çıkan 2026.5.0 bir GGUF frontend önizlemesi getirdi; Python 3.10 desteğini bıraktı ve CPU plugin'i için AVX2 şartı koydu.",
+        "meta": "C++ · Inference"
+      },
+      {
+        "name": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "stars": "59.990",
+        "starsValue": 59990,
+        "lang": "TypeScript",
+        "cat": "MCP",
+        "why": "Kodlama agent'larına Chrome DevTools'u açan MCP sunucusu. 24 Kasım'daki v1.14.0, sekmeleri arka planda açan `--backgroundNewPages` flag'ini ve ağ isteklerini engelleyen mock'ları ekledi.",
+        "meta": "TypeScript · MCP"
+      },
+      {
+        "name": "ag-ui-protocol/ag-ui",
+        "url": "https://github.com/ag-ui-protocol/ag-ui",
+        "stars": "22.297",
+        "starsValue": 22297,
+        "lang": "TypeScript",
+        "cat": "Agent protokolü",
+        "why": "Agent'ları frontend uygulamalarına bağlayan Agent-User Interaction protokolü. 27 Kasım sürümünde Mastra ve LangGraph adapter'ları her koşuya özel yönlendirmeyi varsayılan olarak açtı; 21 Kasım'da ADK adapter'ındaki bir yetki atlatma açığı kapatıldı.",
+        "meta": "TypeScript · Agent protokolü"
+      },
+      {
+        "name": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "stars": "19.577",
+        "starsValue": 19577,
+        "lang": "Python",
+        "cat": "Video",
+        "why": "Uzun videoları altyazılı kısa kliplere çeviren, yerelde çalışan AI aracı. 29 Kasım'daki v1.6.4, API anahtarı yerine mevcut ChatGPT aboneliğiyle giriş seçeneğini beta olarak ekledi.",
+        "meta": "Python · Video"
+      },
+      {
+        "name": "langchain4j/langchain4j",
+        "url": "https://github.com/langchain4j/langchain4j",
+        "stars": "13.460",
+        "starsValue": 13460,
+        "lang": "Java",
+        "cat": "LLM kütüphanesi",
+        "why": "Java'da LLM uygulamaları yazmak için kütüphane. 27 Kasım'da 1.24.1 ile birlikte 1.19.7 ve 1.11.14 bakım sürümleri de çıktı; regex ve parser limitleri eski hatlara da taşındı.",
+        "meta": "Java · LLM kütüphanesi"
+      },
+      {
+        "name": "apache/nifi",
+        "url": "https://github.com/apache/nifi",
+        "stars": "6.348",
+        "starsValue": 6348,
+        "lang": "Java",
+        "cat": "Veri akışı",
+        "why": "Sistemler arasında veri akışlarını görsel olarak kurup yöneten Apache projesi. 26 Kasım'daki 2.13.0, 215'ten fazla issue'yu kapattı; işlemciler için virtual thread zamanlama stratejisi ve Protobuf record writer ekledi.",
+        "meta": "Java · Veri akışı"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java günlük",
+        "url": "https://github.com/trending/java?since=daily"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "İddia · Anthropic",
+      "text": "The Decoder'a göre kriptograf Nadim Kobeissi, Anthropic'in bu hafta Claude'a prompt verilerek bulunmuş görünen bir kriptanaliz sonucu yayımlayacağını yazdı. Makalenin başlığını paylaşan Jack Cable'a göre konu ML-KEM, Falcon ve ML-DSA gibi lattice tabanlı şemalar. Kobeissi sonucun RSA'yı etkilemediğini söylüyor; Anthropic resmi açıklama yapmadı.",
+      "url": "https://the-decoder.com/anthropic-reportedly-used-claude-to-find-a-potential-flaw-in-encryption-meant-to-withstand-future-quantum-computers/",
+      "ref": "#2026-11-30-ai-1"
+    },
+    {
+      "tag": "GitHub · OAuth",
+      "text": "GitHub, 1 Şubat 2027'den itibaren redirect URI'sinde `#` fragment bulunan OAuth isteklerini reddedecek; GitHub App ve OAuth app geliştiricileri callback URL'sinden fragment'ı kaldırmalı. Değişiklik github.com'u kapsıyor, GitHub Enterprise Server'ı değil.",
+      "url": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps"
+    },
+    {
+      "tag": "GitHub Copilot",
+      "text": "Claude Opus 4.8 (fast), Anthropic'in erişimi sonlandırmasıyla 30 Kasım'da bütün Copilot deneyimlerinden kaldırıldı; önerilen yerine geçen model en güncel Claude Opus. Bu modeli kullanan workflow ve entegrasyonlar desteklenen bir modele çevrilmeli.",
+      "url": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026"
+    },
+    {
+      "tag": "Açık model · IBM",
+      "text": "IBM, belge sayfalarını tek adımda yapılandırılmış çıktıya (Markdown, HTML ya da JSON) çeviren Granite Docling V2'yi 2B ve 500M boyutlarında Apache 2.0 lisansıyla yayımladı. IBM'e göre 500M model tek GPU'da saniyede 18,49 sayfa işliyor.",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+    },
+    {
+      "tag": "Altyapı · Nvidia",
+      "text": "Nvidia, ABD dışındaki neocloud'lardan (GPU kiralayan yeni bulut sağlayıcıları) GPU'ların kimliğini ve konumunu ABD ihracat denetimleri için doğrulayan Fleet Intelligence aracını kullanmalarını isteyecek. Araç şu anda sahada 100.000'den fazla veri merkezi GPU'sunu kapsıyor.",
+      "url": "https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs"
+    },
+    {
+      "tag": "JDK 28",
+      "text": "Vector API, JEP 548 ile JDK 28'de 13. kez incubator olarak gelmeye aday; bu tur `Vector<Float16>` desteği ekliyor. InfoQ'ya göre hedefleme incelemesi 1 Aralık'ta bitiyor.",
+      "url": "https://www.infoq.com/news/2026/11/java-news-roundup-nov23-2026/"
+    }
+  ]
+}
