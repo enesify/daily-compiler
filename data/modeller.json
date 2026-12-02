@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-28",
- "eksik_onaylandi": "2026-11-28",
+ "updated": "2026-12-02",
+ "eksik_onaylandi": "2026-12-02",
  "sources": {
   "aa": {
    "name": "Artificial Analysis",
@@ -70,7 +70,7 @@
    "acik": false,
    "zeka": 65,
    "maliyet": 26.54,
-   "sure": 40.4,
+   "sure": 41.7,
    "kodlama": 61.3,
    "kod_maliyet": 48.11
   },
@@ -82,7 +82,7 @@
    "acik": false,
    "zeka": 62,
    "maliyet": 4.0,
-   "sure": 16.8,
+   "sure": 17.2,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -94,7 +94,7 @@
    "acik": false,
    "zeka": 62,
    "maliyet": 6.44,
-   "sure": 26.2,
+   "sure": 22.8,
    "kodlama": 65.4,
    "kod_maliyet": 10.67
   },
@@ -106,7 +106,7 @@
    "acik": false,
    "zeka": 60,
    "maliyet": 7.76,
-   "sure": 41.3,
+   "sure": 34.3,
    "kodlama": 61.5,
    "kod_maliyet": 8.52
   },
@@ -118,7 +118,7 @@
    "acik": false,
    "zeka": 59,
    "maliyet": 10.04,
-   "sure": 24.7,
+   "sure": 25.1,
    "kodlama": 58.1,
    "kod_maliyet": 11.88
   },
@@ -130,7 +130,7 @@
    "acik": false,
    "zeka": 57,
    "maliyet": 1.01,
-   "sure": 11.7,
+   "sure": 10.3,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -142,7 +142,7 @@
    "acik": false,
    "zeka": 55,
    "maliyet": 10.02,
-   "sure": 31.1,
+   "sure": 31.4,
    "kodlama": 54.4,
    "kod_maliyet": 8.63
   },
@@ -154,7 +154,7 @@
    "acik": false,
    "zeka": 54,
    "maliyet": 3.16,
-   "sure": 14.3,
+   "sure": 15.7,
    "kodlama": 61.4,
    "kod_maliyet": 8.09
   },
@@ -166,7 +166,7 @@
    "acik": false,
    "zeka": 51,
    "maliyet": 0.96,
-   "sure": 16.3,
+   "sure": 15.3,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -178,7 +178,7 @@
    "acik": false,
    "zeka": 51,
    "maliyet": 7.06,
-   "sure": 24.8,
+   "sure": 24.6,
    "kodlama": 56.5,
    "kod_maliyet": 9.14
   },
@@ -202,7 +202,7 @@
    "acik": true,
    "zeka": 47,
    "maliyet": 3.68,
-   "sure": 32.8,
+   "sure": 35.0,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -214,7 +214,7 @@
    "acik": false,
    "zeka": 44,
    "maliyet": 6.95,
-   "sure": 20.1,
+   "sure": 19.3,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -226,7 +226,31 @@
    "acik": false,
    "zeka": 43,
    "maliyet": 3.27,
-   "sure": 15.3,
+   "sure": 20.2,
+   "kodlama": null,
+   "kod_maliyet": null
+  },
+  {
+   "ad": "Step 5",
+   "kisa": "Step 5",
+   "saglayici": "StepFun",
+   "ayar": "",
+   "acik": false,
+   "zeka": 40,
+   "maliyet": 2.53,
+   "sure": 8.3,
+   "kodlama": null,
+   "kod_maliyet": null
+  },
+  {
+   "ad": "Amazon Ergo",
+   "kisa": "Ergo",
+   "saglayici": "Amazon",
+   "ayar": "",
+   "acik": true,
+   "zeka": 38,
+   "maliyet": 1.67,
+   "sure": 14.3,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -238,7 +262,7 @@
    "acik": false,
    "zeka": 37,
    "maliyet": 0.41,
-   "sure": 15.4,
+   "sure": 15.0,
    "kodlama": 48.4,
    "kod_maliyet": 1.14
   },
@@ -250,7 +274,7 @@
    "acik": false,
    "zeka": 36,
    "maliyet": 0.14,
-   "sure": 3.9,
+   "sure": 4.1,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -262,7 +286,7 @@
    "acik": false,
    "zeka": 35,
    "maliyet": 7.77,
-   "sure": 22.5,
+   "sure": 21.5,
    "kodlama": 48.6,
    "kod_maliyet": 10.19
   },
@@ -274,7 +298,7 @@
    "acik": true,
    "zeka": 35,
    "maliyet": 1.03,
-   "sure": 13.2,
+   "sure": 12.9,
    "kodlama": null,
    "kod_maliyet": null
   },
@@ -286,31 +310,7 @@
    "acik": true,
    "zeka": 32,
    "maliyet": 0.6,
-   "sure": 13.1,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "GLM-5.3",
-   "kisa": "GLM-5.3",
-   "saglayici": "Z AI",
-   "ayar": "max",
-   "acik": true,
-   "zeka": 32,
-   "maliyet": 5.01,
-   "sure": 25.2,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "ERNIE 5.5 Flash Preview",
-   "kisa": "ERNIE 5.5 Flash",
-   "saglayici": "Baidu",
-   "ayar": "",
-   "acik": true,
-   "zeka": 31,
-   "maliyet": 1.14,
-   "sure": 12.9,
+   "sure": 13.9,
    "kodlama": null,
    "kod_maliyet": null,
    "yalniz": [

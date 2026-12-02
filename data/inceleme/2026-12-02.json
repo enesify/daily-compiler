@@ -1,0 +1,727 @@
+{
+ "tarih": "2026-12-02",
+ "sayi": 30,
+ "puan": {
+  "icerik": 7.0,
+  "dogruluk": 6.0,
+  "dil": 7.5,
+  "tasarim": 8.0
+ },
+ "gerekce": {
+  "icerik": "Manşet lisans şartını ve model kartının sınırlarını öne çıkarıyor, ama Yapay Zekâ bölümü 5 haberde kalmış ve bölümün büyük yerini AI'dan çok kriptografiyle ilgili bir Takip almış; tüketici gizliliği ve benchmark'sız bir model haberi bölümü dolduruyor.",
+  "dogruluk": "Güvenlik ve Geliştirme haberleri kaynakla büyük ölçüde örtüşüyor; ama manşette bağımsız ölçüm çerçevesi kendi benchmark verimizle çelişiyor, fiyat ve Kiro bilgisinin kaynağı yok, Eka-1, AWS Context ve Movable Type'ta kaynakta olmayan ayrıntılar var.",
+  "dil": "Cümleler genelde kısa ve sonuçla açılıyor; açıklanmamış jargon (ECH, expansion, unstructured lattice, Daybreak, Turbo), birkaç terim tutarsızlığı (serileştirme/deserialization, taban/baseline) ve belirsiz başlık ifadeleri var.",
+  "tasarim": "Bileşenler tutarlı, tek kırmızı yalnızca aktif istismarlı Movable Type haberinde, kutular ve numaralar kurala uygun; puanı düşüren, bir kimliğin, bir komutun ve tireli adların satır sonunda bölünmesi."
+ },
+ "dogrulanan": 21,
+ "bulgular": [
+  {
+   "id": "b1",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "manset · paragraphs[1] ve table.note",
+   "sorun": "'Bağımsız koşulan tek ölçüm olan Artificial Analysis'in AutomationBench-AA tablosu' ifadesi yanlış ve dengesiz. Amazon'un tablosunda † (bağımsız) işareti başka satırlarda da var (FrontierSWE v2'de Opus 5.5 ve GPT-6 Astra, Terminal-Bench 4.0'da GPT-6 Astra). Daha önemlisi, sitenin kendi benchmark verisindeki bağımsız Artificial Analysis Intelligence Index Ergo'yu 38'de gösteriyor: Kimi K3.1 Pro 47, Opus 5.5 59, GPT-6.2 Astra 62. Metin yalnızca Ergo'nun Opus'u 0,5 puan geçtiği bağımsız ölçümü veriyor; bu, eşit muamele ilkesine de aykırı.",
+   "kanit": "aboutamazon.com/amazon-ergo tablosunda '† = independently run public leaderboard' işareti birden çok satırda var. data/modeller.json: Amazon Ergo zeka 38, maliyet 1,67, süre 14,3; Kimi K3.1 Pro 47; Claude Opus 5.5 59; GPT-6.2 Astra 62.",
+   "durum": "duzeltildi",
+   "kok": "belirsiz",
+   "kural": "KURALLAR.md §2 Eşit muamele ve Rakamlar: benchmark sayfasındaki bağımsız ölçümün (zekâ endeksi) manşette şirket ölçümlerinin yanında verilmesi gerektiği açık yazmıyor; yalnızca 'değer aynı olmalı' deniyor.",
+   "not": "Zekâ endeksi satırı tabloya, görev başı maliyet metne eklendi; 'tek' sözcüğü çıktı. Ergo benchmark verisine de eklendi."
+  },
+  {
+   "id": "b2",
+   "kategori": "kaynak",
+   "onem": "kritik",
+   "konum": "manset · deck, headline, paragraphs[0]",
+   "sorun": "Manşetin dört kaynağının hiçbirinde Bedrock fiyatı (1 ve 3 dolar), önbellekten okunan girdinin 0,03 dolarlık fiyatı, saniyede 400 token ve Kiro'da kullanılabilirlik yazmıyor. 1 ve 3 dolar ile 400 token yalnızca Kısa Kısa'daki tbreak yazısında geçiyor. 0,03 dolar ve Kiro hiçbir yerde bulunamadı.",
+   "kanit": "aboutamazon.com/amazon-ergo (metnin 0-100 bin ve 550-650 bin karakter aralıkları), HF model kartı ve LICENSE fiyat ya da Kiro içermiyor. tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman: '$1 per million input tokens and $3 per million output tokens', 'more than 400 tokens per second'. Aramalarda 0,03 dolar ve Kiro için kaynak bulunamadı.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Fiyat (1/0,03/3 dolar) ve 400 token/sn HF model kartının Get started bölümünde yazıyor, kaynak doğru; metin 'model kartına göre' diye atfedildi. Kiro bilgisinin kaynağı manşet kaynaklarında olmadığı için çıkarıldı."
+  },
+  {
+   "id": "b3",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "ai-4 · Hintli Soket, Eka-1'in ağırlıklarını Apache 2.0 ile açtı",
+   "sorun": "'Habere göre benchmark sonucu yok; model ancak kendi görevlerinizde ölçülerek seçilebilir' cümlesi yanlış. Hugging Face model kartında yedi modelle karşılaştırmalı bir benchmark tablosu var ve Eka-1 çoğunda önde değil. Aktif parametre de kartta 3,6 milyar. Ayrıca M3 MacBook'ta çalıştığı bilgisi TechCrunch'ın değil, CEO Abhishek Upperwal'ın iddiası.",
+   "kanit": "huggingface.co/soketlabs/EKA-1 kartında GSM8K, MATH500, MMLU-Redux, HumanEval, MBPP, BoolQ ve IFEval tablosu var; 26,3B toplam, 3,6B aktif. TechCrunch: 'CEO Abhishek Upperwal claims ... run locally on an M3 MacBook'.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md §2 Asıl kaynak: açık model haberinde birincil kaynak (model kartı) açılmadan yalnızca habere dayanılmış; kural açık.",
+   "not": "Aktif parametre 3,6 milyar, benchmark tablosu ve CEO atfı eklendi; HF kartı kaynaklara girdi."
+  },
+  {
+   "id": "b4",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "briefs[3] · AWS Context",
+   "sorun": "Kısada ücretsiz context graph desteğinin kapsadığı servisler (Aurora, RDS, DynamoDB, Athena, Redshift, S3 Tables) sayılıyor ama bu liste verilen kaynakta yok. Kaynakta yalnızca 'AWS'nin kendi veritabanı ve analitik servisleri için ücretsiz' yazıyor.",
+   "kanit": "tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman: 'free for AWS's own database and analytics services'. Servis listesi yok.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Servis listesi çıkarıldı, kaynaktaki ifade kullanıldı."
+  },
+  {
+   "id": "b5",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "guvenlik-1 · Movable Type'taki komut enjeksiyonu saldırıda: mt-wizard.cgi",
+   "sorun": "Haber açığın `mt-wizard.cgi`'de olduğunu ve Six Apart'ın saldırıları '1 Aralık'ta' doğruladığını kesin dille yazıyor; kaynakta ikisi de yok. JPCERT/CC açığın bulunduğu dosyayı adlandırmıyor; `mt-wizard.cgi`'yi yalnızca geçici çözümde (silinmesi) anıyor. İstismarın gözlendiği tarih de verilmiyor; 1 Aralık uyarının yayım tarihi.",
+   "kanit": "jpcert.or.jp/english/at/2026/at260036.html: 'Six Apart Ltd. reports that attacks exploiting this vulnerability have been observed', yalnızca geçici çözümde 'delete mt-wizard.cgi'. Yayım tarihi 1 Aralık 2026.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md §2 Kaynakta yazmayan yazılmaz: araştırma sırasında ikincil kaynaklardan (rescana, mallory) gelen 'açık mt-wizard.cgi'de' bilgisi birincil kaynakmış gibi yazıldı.",
+   "not": "Başlık ve ilk cümle JPCERT/CC'nin söylediğine indirildi."
+  },
+  {
+   "id": "b6",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "java-1 · Spring ekibinden virtual thread uyumlu stream-source 0.8.0",
+   "sorun": "'Rossen Stoyanchev'e göre kütüphane, JDK standart bir channels özelliği getirene kadar ara çözüm' nitelendirmesi kaynağın söylediğini aşıyor. Yazar kütüphanenin geçici olduğunu söylemiyor; yalnızca JDK'da bir channels önerisi olursa ona uyum sağlayacaklarını yazıyor.",
+   "kanit": "spring.io/blog/2026/12/01/stream-source-announcement: 'When the JDK has a proposal for \"channels\", we will adapt accordingly.'",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b7",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "guvenlik-3 · OpenSSL 4.x'te ECH açıkları: 4.1.1 ve 4.0.4'e geçin",
+   "sorun": "Başlık ve metin bellek tüketme açığını (CVE-2026-123780) ECH'ye bağlıyor. Oysa açık ECH kullanmayan ve yalnızca TLS 1.2 çalıştıran sunucuları da etkiliyor; ECH kullanmadığı için etkilenmediğini düşünen okur yanılır. Üç orta önemdeki açıktan biri (CVE-2026-120667, ASN.1 heap taşması) ECH'yle ilgili değil ve metinde hiç geçmiyor.",
+   "kanit": "openwall.com/lists/oss-security/2026/12/01/7: CVE-2026-123780 'even when it refuses them or doesn't use ECH', 'Default configuration is affected, including TLS 1.2-only servers'. CVE-2026-120667: ASN.1 yeniden kodlamada heap taşması, 4 GiB'lık girdi gerekiyor.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b8",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "guvenlik-3 · OpenSSL",
+   "sorun": "Duyurudaki dördüncü açık (CVE-2026-120666, AES-SIV, düşük önem) 3.5 ve 3.0'ı da etkiliyor; düzeltmesi 3.5.10'da, 3.0.24 yalnızca premium destekte. Metin '3.5 ve 3.0 bu üç açıktan etkilenmiyor' dedikten sonra 3.x kullanıcısına yapacak bir şey bırakmıyor. Düzeltilmiş 3.5.10 sürümü kaynakta var, metinde yok.",
+   "kanit": "openwall.com/lists/oss-security/2026/12/01/7: 'Fixed versions: 4.1.1, 4.0.4, and 3.5.10. 3.0.24 is available only to premium support customers'; CVE-2026-120666 4.1, 4.0, 3.5 ve 3.0'ı etkiliyor.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b9",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "guvenlik · patch[0] ve guvenlik-1",
+   "sorun": "Movable Type Premium'un etkilenen sürümleri (9.3.1, 9.0.11 ve 2.19 ile öncesi) Acil önlemler maddesinde yok. Premium'un düzeltilmiş sürümleri ne haberde ne maddede var. Movable Type Cloud'un 1 Aralık güncellemesiyle düzeltildiği de yazılmamış.",
+   "kanit": "jpcert.or.jp/english/at/2026/at260036.html: 'Movable Type Premium ... 2.19 and earlier'; 'Movable Type Cloud was already fixed in the December 1, 2026 updates'. Premium'un düzeltilmiş sürümleri sayfada yok.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Premium'un düzeltilmiş sürümü JPCERT sayfasında yok; yazılmadı. Cloud eklendi."
+  },
+  {
+   "id": "b10",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "ai-2 · AWS, agent'lara harcama ve eylem sınırı koyan iki araç açtı",
+   "sorun": "'%40-50 düşürüyor' rakamı kaynağın koşullarını taşımıyor. Kaynak bunu bir ailedeki en yetenekli modeli her zaman kullanmaya göre ve ilk sonuçlar olarak veriyor. Smart routing Gateway'in değil, ayrı duyurulan bir özellik. İkisi de 'gated preview'da.",
+   "kanit": "aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs: early results show '40% to 50% lower inference costs' than always using the most capable model in a family; 'gated preview'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b11",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "briefs[0] · Amazon Athena DuckDB",
+   "sorun": "Rakamların kapsamı karışmış. Kaynakta 'iki kata kadar hızlı' genel bir iddia; '%50'ye kadar ucuz' ise yalnızca 100 GB ve üzeri sorgular için. Kısa iki rakamı da 100 GB koşuluna bağlıyor.",
+   "kanit": "aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries: 'Queries can run up to twice as fast. For queries of 100 GB or more, costs drop by up to 50%.'",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b12",
+   "kategori": "atolye",
+   "onem": "onemli",
+   "konum": "atolye.example · <version>LATEST</version>",
+   "sorun": "Örnek pom.xml plugin sürümünü `LATEST` ile veriyor. Maven 3, POM'daki plugin'ler için LATEST/RELEASE meta-sürümlerini tekrarlanabilir build gerekçesiyle desteklemiyor; uyarı verir ya da build tekrarlanabilir olmaz. PIT quickstart örnekleri LATEST kullanıyor ama bu sayfa sürümün açıklamasını yapmıyor.",
+   "kanit": "pitest.org/quickstart/maven/ örneklerinde `<version>LATEST</version>` var, açıklama yok. Maven 3.x Compatibility Notes: 'Maven 3.x no longer supports usage of these metaversions in the POM' (plugin sürümleri için).",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "kurallar/ATOLYE.md §4 Örnek: kaynaktaki örneğin build aracının güncel kurallarına uygun olup olmadığını denetleme yükümlülüğü yazmıyor; kaynak (PIT quickstart) LATEST kullanıyor.",
+   "not": "Sürüm bir property'ye alındı, yorum satırı eklendi."
+  },
+  {
+   "id": "b13",
+   "kategori": "atolye",
+   "onem": "onemli",
+   "konum": "atolye.pitfall · finally blokları",
+   "sorun": "`finally` bloğu için ayrı mutant uyarısı güncel değil. PIT, derleyicinin kopyaladığı finally kodunu varsayılan olarak tek mutasyona indiriyor (`detectInlinedCode`; quickstart'a göre 0.29'dan, SSS'ye göre 0.28'den beri açık). Uyarı yalnızca bu tespitin emin olamadığı durumlarda geçerli.",
+   "kanit": "pitest.org/quickstart/maven/: 'detectInlinedCode (on by default since 0.29) ... creates one mutation for them instead of several'. pitest.org/faq/: 'experimental support for detecting this inlined code has been active by default since 0.28'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b14",
+   "kategori": "eksik-bilgi",
+   "onem": "kucuk",
+   "konum": "gelistirme-1 · Claude Security plugin'i GitHub Actions'ta",
+   "sorun": "Metin yalnızca maliyet uyarısını veriyor. Belgelerin model önerisi eksik: Fable'ı önerip küçük PR taramalarında Sonnet 5.5 ya da Opus 5.5'in iyi çalıştığını, mümkünse merge öncesi son taramanın Fable ile yapılmasını söylüyor. Ayrıca workload identity federation ayrı bir seçenek değil, API anahtarıyla birlikte önerilen yöntem.",
+   "kanit": "github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md: 'Fable is the default, and we recommend it. Sonnet 5.5 or Opus 5.5 also performs well on smaller pull-request scans ... We recommend a final scan on Fable before merging'; 'Claude API key (anthropic_api_key), recommended with workload identity federation'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b15",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "briefs[1] · GPT-6 Cyber",
+   "sorun": "Kredi kapsamı eksik ve kayık yazılmış. 25 milyon dolar, 'Daybreak'i Bedrock'ta kullanacak müşteriler' için değil, temel hizmet sektörlerindeki uygun AWS müşterileri için ayrılmış bir havuz; müşteri başına 50 bin dolar. Erişim de Daybreak Red üzerinden.",
+   "kanit": "aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai: 'GPT-6 Cyber ... through Daybreak Red'; '$25 million in AWS credits ... each eligible customer in essential services industries receives $50,000'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b16",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "briefs[2] · Trainium3SR",
+   "sorun": "Kaynak yeni çipi 'SRAM tabanlı' diye değil, 'on-chip memory' etrafında kurulu diye tanımlıyor. 2.200 token/sn de AWS'nin beyanı; etikette 'Şirket beyanı' yok.",
+   "kanit": "tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman: 'a new chip built around on-chip memory'; 'as much as 2,200 tokens per second'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b17",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "guvenlik-2 ve guvenlik-3 · `exim -bV`, `openssl version`",
+   "sorun": "Sürüm kontrol komutları kaynak duyurularda yok. Komutlar doğru ve geçerli, ama kaynakta yazmayan ekleme sayılır.",
+   "kanit": "openwall.com/lists/oss-security/2026/12/01/6 ve /7 sürüm kontrol yöntemi vermiyor.",
+   "durum": "birakildi",
+   "kok": "belirsiz",
+   "kural": "KURALLAR.md §4 Güvenlik: 'nasıl kontrol edileceği' isteniyor, ama kaynakta olmayan genel bilinen sürüm komutunun yazılıp yazılamayacağı açık değil.",
+   "not": "`exim -bV` ve `openssl version` bu araçların genel bilinen sürüm komutları; okurun kontrol adımı olarak bırakıldı."
+  },
+  {
+   "id": "b18",
+   "kategori": "kaynak",
+   "onem": "kucuk",
+   "konum": "calendar[0] · JDK 28 Rampdown Phase One",
+   "sorun": "openjdk.org/projects/jdk/28/ iki denemede de 403 verdi; 3 Aralık tarihi doğrudan doğrulanamadı. InfoQ'nun 19 Ekim derlemesi önerilen takvimde aynı tarihi veriyor.",
+   "kanit": "openjdk.org/projects/jdk/28/ iki kez HTTP 403 döndü. infoq.com/news/2026/10/java-news-roundup-oct19-2026: Rampdown Phase One 3 Aralık 2026.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "openjdk.org sayfası bot korumasıyla 403 veriyor; tarih InfoQ'da aynı ve önceki sayıların takviminde de bu kaynakla geçti."
+  },
+  {
+   "id": "b19",
+   "kategori": "kaynak",
+   "onem": "kucuk",
+   "konum": "gelistirme-1 · ClaudeDevs X bağlantısı",
+   "sorun": "x.com bağlantısı açılmadı (HTTP 402); duyurunun tarihi doğrulanamadı. Asıl kaynak CI.md açılıyor ve metindeki olguları karşılıyor.",
+   "kanit": "x.com/ClaudeDevs/status/2127487260300079139: HTTP 402.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Duyuru yalnızca X'te; asıl olgular CI.md'den doğrulandı."
+  },
+  {
+   "id": "b20",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "sections.ai (5 haber) · bulgu kaydı aday alanı",
+   "sorun": "Yapay Zekâ & LLM bölümü 6'nın altında (5 haber) ve yazarın `aday` kaydı yok; kaç aday bulunduğu, hangilerinin neden elendiği belgelenmemiş. Bu arada Kısa Kısa'da bölüme aday olabilecek AI haberleri duruyor (GPT-6 Cyber'ın Bedrock'a gelmesi, Trainium3SR) ve notlarda re:Invent'ten 'IAM for agents' gibi kullanılmamış bir agent altyapısı adayı var.",
+   "kanit": "KURALLAR.md §4 Yapay Zekâ: 6'nın altında kalınan gün bulgu kaydında `aday` alanıyla belgelenir; /tmp/dc/notlar.md 're:Invent ... IAM for agents' satırı.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "`aday` alanı yazıldı; bölüm 5 haberde kaldı. GPT-6 Cyber ve Trainium3SR'ın bölüm haberi olacak kadar olgusu yok, Kısa Kısa'da kaldı."
+  },
+  {
+   "id": "b21",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "ai-1 · Anthropic'in lattice saldırısı ML-KEM'i pratikte kırmıyor",
+   "sorun": "Bölümün tek büyük (8 kolon) haberi ana konusu kriptografi olan bir Takip. Haberin olguları (CIRG'nin değerlendirmesi, ML-KEM güvenlik seviyesi, hibrit kurulum) post-quantum geçişle ilgili; AI yalnızca saldırıyı bulan araç olarak geçiyor. Buna karşılık agent kullanan ekiplerin harcamasına ve yetkisine doğrudan dokunan AWS Bedrock Gateway ve Greenlight (ai-2) iki ürün birden tek 4 kolonluk habere sıkışmış.",
+   "kanit": "KURALLAR.md §4: kriptografi haberleri ancak ana konusu bir AI modeli ya da sistemiyse Yapay Zekâ'ya girer; Yer dağılımı: 8 kolon okuyucunun işine en çok dokunan habere gider.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md §4 Yer dağılımı ve Yapay Zekâ: 8 kolonun okurun işine en çok dokunan habere gitmesi kuralı açık; Takip haberine büyük yer verildi.",
+   "not": "AWS Gateway/Greenlight büyük habere, lattice Takip'i 4 kolona indi."
+  },
+  {
+   "id": "b22",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "manset · başlık, deck ve 1. paragraf (fiyat)",
+   "sorun": "Başlık fiyatı ('çıktı 3 dolar') ana olgu yapıyor ama sayının hiçbir yerinde bu fiyatın karşılaştırıldığı model fiyatları yok. Tablo yalnızca puanları veriyor; okur Ergo'nun Kimi K3.1 Pro, Opus 5.5 ya da GPT-6 Astra'ya göre ne kadar ucuz olduğunu göremiyor. Box'taki 'Kimi ile yan yana koşun' önerisinin maliyet tarafı da boşta kalıyor.",
+   "kanit": "ALTIN.md: ilk cümle sonucu söyler, rakamla (18 Kasım: 'Astra %20 ucuz, Sol aynı fiyatta'); karşılaştırmalı rakamlar tablodadır. /tmp/dc/notlar.md'de Amazon'un görev başına maliyet karşılaştırması da var (14,3 dk 1,41 $ ve Kimi 21,7 dk 1,58 $).",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Artificial Analysis'in görev başı maliyeti (1,67'ye karşı 3,68 dolar) eklendi."
+  },
+  {
+   "id": "b23",
+   "kategori": "editoryal",
+   "onem": "onemli",
+   "konum": "manset · box[2] ve deck/4. paragraf (gelir eşiği)",
+   "sorun": "Gelir eşiği sayı içinde üç farklı biçimde geçiyor: deck'te 'yıllık geliri', 4. paragrafta '12 ayda brüt geliri', Editörün önerilerinde '12 aylık grup gelirinizi'. 'Grup' geliri metinde yok; editoryal alan metinde olmayan bir ayrıntı getiriyor. Ayrıca 'yıllık' ile 'son 12 ay' aynı şey değil.",
+   "kanit": "KURALLAR.md §6: Editörün önerilerinde metinde olmayan olgu yazılmaz; §2 Rakamlar: aynı rakam sayı boyunca tutarlı.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b24",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "ai-3 · Google, arama geçmişini AI eğitiminden ayıran ayar ekliyor",
+   "sorun": "Tüketici hesabı gizlilik ayarı; yazılımcının araç, model ya da maliyet kararını etkilemiyor, okurdan bir eylem beklenmiyor. Ayar daha açılmadı ('önümüzdeki aylarda'). Kaynak 30 Kasım tarihli, 48 saatlik pencerenin kenarında.",
+   "kanit": "KURALLAR.md §4 Kısa Kısa: tüketici ürünü ve dolgu haberi koyma; §1: önem, kaç okuru ne kadar derinden etkilediğiyle ölçülür.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Google'ın arama geçmişini AI eğitiminde kullanma politikası bir AI veri politikası değişikliği; pencere içinde yerini alacak daha güçlü bir AI haberi bulunamadı."
+  },
+  {
+   "id": "b25",
+   "kategori": "editoryal",
+   "onem": "onemli",
+   "konum": "ai-1 · 2. paragraf son cümle (Mark Chen)",
+   "sorun": "The Decoder'ın The Information'a dayandırdığı, 12 Kasım tarihli OpenAI iddiası, etiketsiz olarak büyük haberin ortasına konmuş. Haberin konusuyla (ML-KEM pratikte kırılmıyor) bağı zayıf, okura bir şey söylemiyor ve pencere dışında bir olguyu tek ve ikincil kaynağa dayanarak bölüm haberine taşıyor.",
+   "kanit": "KURALLAR.md §2 Etiketler ve §4 Kısa Kısa: tek ve ikincil kaynağa dayanan gelişme yalnızca Kısa Kısa'da 'İddia' etiketiyle yer alabilir.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Cümle çıkarıldı."
+  },
+  {
+   "id": "b26",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "briefs[0], briefs[1], briefs[2], briefs[3] (AWS re:Invent)",
+   "sorun": "Altı kısanın dördü aynı gün aynı şirketin re:Invent duyuruları (Athena, GPT-6 Cyber, Trainium3SR, AWS Context); manşet, ai-2 ve ai-5 de AWS ya da Bedrock. Kısa Kısa çeşitliliğini yitiriyor; Trainium3SR (donanım, sınırlı önizleme) okura eylem bırakmıyor.",
+   "kanit": "KURALLAR.md §4 Yer dağılımı: bir şirketin aynı gündeki duyurularını tek haberde birleştir.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Trainium3SR kısası 'Şirket beyanı' olarak düzeltildi; AWS kısaları üçe indi (Athena, Trainium, Context) ve farklı konularda. re:Invent günü olduğu için ağırlık bilinçli."
+  },
+  {
+   "id": "b27",
+   "kategori": "etiket",
+   "onem": "onemli",
+   "konum": "briefs[2] · Altyapı · AWS (Trainium3SR)",
+   "sorun": "'Saniyede 2.200 token'a ulaşıyor' AWS'nin kendi ürünü hakkındaki ölçümü, ama kesin olgu gibi yazılmış ve etiket 'Altyapı'. Aynı sayıda Athena kısası aynı türden ölçüm için 'Şirket beyanı' etiketi almış; tutarsız.",
+   "kanit": "KURALLAR.md §2 Etiketler: şirketin kendisi hakkındaki ölçümü 'Şirket beyanı · Konu'; ölçüm şirkete atfedilir.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b28",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-4 · son cümle",
+   "sorun": "Haber 'benchmark sonucu yok' cümlesiyle bitiyor; ardından gelen 'model ancak kendi görevlerinizde ölçülerek seçilebilir' haber cümlesi gibi yazılmış bir yorum.",
+   "kanit": "EDITOR.md Okur editörü: 'açıklanmadı' cümlesiyle biten haber; KURALLAR.md §2: yorum yalnızca editoryal alanlarda.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Model kartındaki benchmark tablosu eklendi (doğruluk bulgusu ile birleşti)."
+  },
+  {
+   "id": "b29",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "guvenlik-3 · OpenSSL 4.x'te ECH açıkları",
+   "sorun": "ECH (Encrypted Client Hello) başlıkta ve metinde açıklanmadan geçiyor. Metin 'üç orta önemde açık' diyor ama yalnızca ikisini anlatıyor, sonra 'bu üç açıktan' diyor; okur üçüncüsünü arıyor.",
+   "kanit": "KURALLAR.md §5 Jargon: yaygın olmayan protokol ilk geçtiği yerde 3-8 kelimeyle açıklanır.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b30",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "guvenlik-2 · Exim 4.100.3",
+   "sorun": "'Bu yazmanın ardından root yetkisiyle çalışan bir expansion işlemi geliyor' cümlesi düz çeviri ve okur için anlamı belirsiz: Exim'in string expansion'ı açıklanmamış, sonucun (root yetkisiyle kod çalıştırma olasılığı mı?) ne olduğu söylenmiyor.",
+   "kanit": "KURALLAR.md §5: açıklanmamış jargon, çeviri kokan cümle.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b31",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-1 · 2. paragraf",
+   "sorun": "'unstructured lattice', 'module-lattice' açıklanmadan art arda geçiyor. 'CIRG saldırının yakında iyileşebileceğini, açık sorunun bunun NIST standartlarını kırma maliyetini düşürüp düşürmeyeceği olduğunu yazıyor' cümlesi çeviri kokuyor, 'bunun' belirsiz. 1. paragrafta 'sonuçların ... pratik bir sonucu' tekrarı var.",
+   "kanit": "KURALLAR.md §5 Jargon ve Kısa cümle.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Haber 4 kolona kısaltılırken cümle yeniden kuruldu."
+  },
+  {
+   "id": "b32",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "manset · headline",
+   "sorun": "'çıktı 3 dolar' birimsiz ve iki anlamlı: 'çıktı' fiil gibi de okunuyor ('3 dolara çıktı'). Milyon token başına olduğu başlıkta yok.",
+   "kanit": "KURALLAR.md §5 Başlık: tek ana olgu, doğrulanabilir ve anlaşılır.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b33",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-5 · headline",
+   "sorun": "'önizlemede ve ek ücretsiz' kulağa bozuk geliyor; 'ek ücretsiz' bir sıfat gibi okunuyor.",
+   "kanit": "KURALLAR.md §5 Başlık.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b34",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-5 · 'Duyuru bölgeleri ve desteklenen Claude modellerini tek tek saymıyor.'",
+   "sorun": "Eksiklik sonucu söylenmeden yazılmış; okur için önemli olan veri yerleşimi/model seçimi kararı mı, yoksa okuru etkilemeyen bir ayrıntı mı belli değil.",
+   "kanit": "EDITOR.md: kararı etkileyen eksiklik sonucuyla birlikte söylenir; etkilemeyen yazılmaz.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b35",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "manset 1. paragraf ve ai-4 1. cümle",
+   "sorun": "İki haber aynı kalıpla açılıyor: 'Amazon'un ... Ergo, ağırlıklarıyla birlikte indirilebiliyor' ve 'Soket AI'ın ... Eka-1 modeli Hugging Face'te ... indirilebiliyor'.",
+   "kanit": "KURALLAR.md §5: aynı sayıda iki haber aynı kalıpla açılmaz.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b36",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "gelistirme-2 · 2. cümle",
+   "sorun": "'enterprise başına 500 ve 1.000 organizasyon, 50 bin ve 100 bin kullanıcı sınırı' — hangi rakamın soft, hangisinin hard limit olduğu okurdan tahmin etmesi isteniyor; paragrafta altı rakam birikmiş.",
+   "kanit": "KURALLAR.md §5 Rakam seç: rakamlar birikiyorsa tabloya taşı.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b37",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "gelistirme-1 · başlık; java-2 ve guvenlik-3 başlıkları",
+   "sorun": "'PR'ları açık için tarıyor' düz çeviri ('scan for vulnerabilities'). 'Gremlin Server'da ... 3.7.7 ve 3.8.2'ye geçin' ve 'OpenSSL ... 4.1.1 ve 4.0.4'e geçin' başlıklarında okur iki sürüme birden geçmiyor; seriye göre biri.",
+   "kanit": "KURALLAR.md §5 İngilizce kalıbı kelime kelime çevirme.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b38",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "java-2 · 'GraphBinary serileştirmesinde' / 'deserialization açığı'",
+   "sorun": "Aynı kavram aynı haberde iki dilde: başlık ve ilk cümle 'deserialization/deserialize', sonra 'serileştirme'. Yazılımcı 'serialization' der.",
+   "kanit": "KURALLAR.md §5 Terim: bir kavrama sayı boyunca tek terim; TERIMLER.md ölçütü.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "kurallar/TERIMLER.md İngilizce kalır listesinde serialization/deserialization yok.",
+   "not": "'serialization kodunda' yazıldı."
+  },
+  {
+   "id": "b39",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "java-1 · 'Taban Java 17'",
+   "sorun": "'baseline' sözlükte İngilizce kalanlar listesinde; 'taban' çevirisi ayrıca yasak 'taban model' kalıbına yakın.",
+   "kanit": "TERIMLER.md İngilizce kalır: baseline.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "kurallar/TERIMLER.md: 'baseline' listede var ama 'taban Java 17' gibi kullanım yasak çeviriler tablosunda yok; kontrol.py yakalamıyor.",
+   "not": "'En az Java 17 gerekiyor'."
+  },
+  {
+   "id": "b40",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "atolye.steps[4] · 'insanın döngüde kalması'",
+   "sorun": "'human-in-the-loop' kelime kelime çevrilmiş; yazılımcı İngilizcesini kullanır. Adımın ilk cümlesi de ('Üretilen testleri insan incelesin.') diğer adımlar gibi 'siz' kipinde değil.",
+   "kanit": "KURALLAR.md §5 Terim; ATOLYE.md §4: adımlar emir kipiyle, okura 'siz' diye.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "kurallar/TERIMLER.md: human-in-the-loop için karar yok.",
+   "not": ""
+  },
+  {
+   "id": "b41",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "guvenlik-1 · 'OS komut enjeksiyonu'",
+   "sorun": "Emin değilim: Türk yazılımcı çoğunlukla 'command injection' der; arşivde 'enjeksiyon' Türkçe kullanılmış (Airflow: 'şablon enjeksiyonu'), sözlükte karar yok.",
+   "kanit": "TERIMLER.md'de injection için kayıt yok; arşiv #2026-11-27-guvenlik-2.",
+   "durum": "birakildi",
+   "kok": "eksik",
+   "kural": "kurallar/TERIMLER.md: 'komut enjeksiyonu' / 'command injection' için karar yok; arşivde Türkçe kullanım var.",
+   "not": "Arşivle tutarlı kalması için 'komut enjeksiyonu' bırakıldı; sözlükte karar verilmeli."
+  },
+  {
+   "id": "b42",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-2 · 'Kiro için power' ve 'smart routing'",
+   "sorun": "Kiro'nun 'power' özelliği ve Gateway'in 'smart routing'i açıklanmadan geçiyor; haberin bittiği %40-50 rakamı neyi yaptığı bilinmeyen bir özelliğe ait.",
+   "kanit": "KURALLAR.md §5 Jargon.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "smart routing ayrı paragrafta açıklandı; Kiro 'power' adı ürün özelliği adı olarak kaldı."
+  },
+  {
+   "id": "b43",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "briefs[1] · Daybreak",
+   "sorun": "'Daybreak programı' açıklanmadan geçiyor; arşivde işlenmiş ama iç atıf yok.",
+   "kanit": "Arşiv: #2026-11-18-manset ('onaylı savunmacılara daha az ret verilen Daybreak programı'), #2026-11-14-kisa-4.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Kaynakta Daybreak'in tanımı yok; 'Daybreak Red programı' diye geçti, uydurma açıklama eklenmedi."
+  },
+  {
+   "id": "b44",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "repos · StarRocks/starrocks ve deepseek-ai/DeepInfer",
+   "sorun": "StarRocks'ta 'FE' ve 'BE' açıklanmadan kısaltma olarak geçiyor. DeepInfer'de 'yüksek performanslı' projenin kendi tanıtım sıfatı.",
+   "kanit": "KURALLAR.md §5 Jargon; §2 Eşit muamele, övgü sıfatı yok.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b45",
+   "kategori": "secim",
+   "onem": "kucuk",
+   "konum": "briefs[4] · Görüş · George Hotz",
+   "sorun": "Kişisel blog yazısında bir beklenti; okurun bir kararına dokunmuyor, dolgu kısa gibi duruyor.",
+   "kanit": "KURALLAR.md §4 Kısa Kısa: dolgu haberi koyma.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Görüş kısası; tanınmış bir geliştiricinin modellerin kodlama yeteneğine dair değerlendirmesi, Kısa Kısa için kabul edilebilir."
+  },
+  {
+   "id": "b46",
+   "kategori": "atolye",
+   "onem": "kucuk",
+   "konum": "atolye · when / steps",
+   "sorun": "Yöntem yalnızca JVM ve PIT üzerinden anlatılıyor; okur kitlesinin JVM dışındaki kısmı (TypeScript, Python, Go) bugün uygulayacağı aracı bulamıyor. Aynı sayıda Java & Spring bölümü de var.",
+   "kanit": "ATOLYE.md §3: öteki yaygın araçlarda karşılığı varsa tek cümleyle anılır; §4: örnek dili günden güne çeşitlenir.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Konu bankasındaki konu PIT'i adıyla anıyor; Stryker ve mutmut için kaynak açılmadı, kaynaksız cümle eklenmedi."
+  },
+  {
+   "id": "b47",
+   "kategori": "tasarim",
+   "onem": "onemli",
+   "konum": "atolye.steps[0] · “PIT'i build'e ekleyin”",
+   "sorun": "Okurun kopyalayacağı `mvn test-compile org.pitest:pitest-maven:mutationCoverage` komutu dört ekranın hepsinde satır içinde ikiye bölünüyor. Telefonda “org.pitest:” sonrasından, masaüstünde “pitest-maven:” sonrasından bölünüyor. Tablette “pitest-” / “maven:mutationCoverage” diye tirenin içinden bölünüyor; komut görünüşte tireli iki parçaya ayrılıyor. Kodun kendi içinden bölünmesi tools/ekran.py'nin yalnızca kısa kodlar için yaptığı denetime takılmıyor.",
+   "kanit": "/tmp/dc/ekran/telefon-sec-atolye.png, /tmp/dc/ekran/tablet-sec-atolye.png, /tmp/dc/ekran/masaustu-sec-atolye.png (01 numaralı adım)",
+   "durum": "duzeltildi",
+   "kok": "denetlenebilir",
+   "kural": "tools/ekran.py yalnızca kısa kodların bölünmesini denetliyor; satır içi uzun komutların bölünmesini de bulgu olarak verebilir.",
+   "not": "Komut örnek bloğuna yorum satırı olarak taşındı."
+  },
+  {
+   "id": "b48",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "guvenlik-2 · Exim 4.100.3, SMTP header'ındaki sınır dışı yazmayı kapattı",
+   "sorun": "Açığın kimliği “EXIM-Security-2026-11-82.1” telefonda dikeyde “EXIM-Security-2026-11-” / “82.1”, yatayda “EXIM-Security-2026-” / “11-82.1” diye satır sonunda bölünüyor. Kimlik bölünmemeli; tools/ekran.py bunu yakalamadı, CVE biçiminde olmayan kimlikleri tanımıyor olabilir.",
+   "kanit": "/tmp/dc/ekran/telefon-sec-guvenlik.png (Exim haberi, 6.-7. satır), /tmp/dc/ekran/yatay-sec-guvenlik.png",
+   "durum": "duzeltildi",
+   "kok": "denetlenebilir",
+   "kural": "tools/ekran.py kimlik kalıbı CVE/GHSA dışındaki tireli kimlikleri (EXIM-Security-…) tanımıyor.",
+   "not": "Kimlik backtick içine alındı."
+  },
+  {
+   "id": "b49",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "briefs[1..3] · Kısa Kısa etiketleri",
+   "sorun": "Kısa Kısa etiketlerinin sırası tutarsız. Haberlerin kicker'ları ve diğer kısalar “tür · şirket” sırasında (“Altyapı · AWS”, “Görüş · George Hotz”, “Güvenlik · Samba”). Buna karşın “AWS · Veri” şirketi önce yazıyor, “OpenAI · AWS” ise tür yerine ikinci bir şirket adı taşıyor. Aynı bilgi aynı bileşenle gösterilmeli; okur etiketin ilk sözcüğünü tür diye okuyor.",
+   "kanit": "/tmp/dc/ekran/masaustu-sec-kisa.png, /tmp/dc/ekran/telefon-sec-kisa.png",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b50",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "calendar[2] ve briefs[5] · Samba güvenlik sürümleri",
+   "sorun": "Samba'nın 10 Aralık'taki güvenlik sürümleri hem Takvim'de hem Kısa Kısa'da aynı kaynağa bağlanıyor. Kısa, Takvim satırına yalnızca “ayrıntılar sürümle gelecek, hemen güncelleyin” bilgisini ekliyor. TASARIM.md “Aynı bilgi iki yerde verilmez” diyor; ikisi aynı ekranda alt alta okununca dolgu gibi duruyor.",
+   "kanit": "/tmp/dc/ekran/masaustu-cal-list.png (10 Aralık satırı), /tmp/dc/ekran/masaustu-sec-kisa.png (Güvenlik · Samba)",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Samba Takvim'den çıkarıldı, Kısa Kısa'da kaldı."
+  },
+  {
+   "id": "b51",
+   "kategori": "teknik",
+   "onem": "kucuk",
+   "konum": "repos · deepseek-ai/DeepInfer",
+   "sorun": "ekran.py: telefonda “Ascend 950” satır sonunda bölünüyor",
+   "kanit": "tools/ekran.py çıktısı (BÖLÜNEN)",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Bölünmeyen boşluk kullanıldı."
+  },
+  {
+   "id": "b52",
+   "kategori": "teknik",
+   "onem": "kucuk",
+   "konum": "guvenlik.patch[0]",
+   "sorun": "kontrol.py HATA: Acil önlemler maddesi 112 karakter",
+   "kanit": "tools/kontrol.py",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b53",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "atolye.steps[4]",
+   "sorun": "kontrol.py UYARI: “ayırma” (allocation kalıbı); anlam 'ayırt etme'",
+   "kanit": "tools/kontrol.py",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Yanlış pozitif ama 'ayırt etme' daha doğru."
+  },
+  {
+   "id": "b54",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai · Eka-1",
+   "sorun": "kontrol.py UYARI: paragrafta 10 rakam",
+   "kanit": "tools/kontrol.py",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b55",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "gelistirme-2 · GitHub limitleri",
+   "sorun": "kontrol.py UYARI: ilk cümle tarihli duyuru kalıbıyla açılıyor",
+   "kanit": "tools/kontrol.py",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  }
+ ],
+ "aday": {
+  "ai": {
+   "bulunan": 11,
+   "ek_arama": 3,
+   "elenen": [
+    {
+     "baslik": "Weight2Shell: aynı ağırlıklar farklı donanımda farklı davranıyor (CertiK)",
+     "neden": "pencere dışı (birincil kaynak 25 Kasım)"
+    },
+    {
+     "baslik": "Hugging Face: harness adapter'ları",
+     "neden": "pencere dışı (20 Kasım)"
+    },
+    {
+     "baslik": "OpenAI: People must remain in control of the future",
+     "neden": "tekrar (1 Aralık ai-2)"
+    },
+    {
+     "baslik": "Meta Fuxi birleşik multimodal kodu",
+     "neden": "zayıf: ağırlık ve makale yok, kaynak toplayıcı"
+    },
+    {
+     "baslik": "Mistral Clipstral multimodal embedding",
+     "neden": "kaynak tarihsiz: yalnızca X gönderisi, doğrulanamadı"
+    },
+    {
+     "baslik": "Hetzner inference API",
+     "neden": "kaynak tarihsiz"
+    },
+    {
+     "baslik": "NL2Repo-Pro benchmark",
+     "neden": "zayıf: yalnızca toplayıcı, birincil kaynak bulunamadı"
+    },
+    {
+     "baslik": "Newsom'un AI güvenlik kararnamesi",
+     "neden": "zayıf: henüz imzalanmadı, yalnızca niyet"
+    },
+    {
+     "baslik": "GPT-6 Cyber Bedrock'ta",
+     "neden": "zayıf: bölüm haberi için olgu az, Kısa Kısa'ya"
+    },
+    {
+     "baslik": "Trainium3SR ve Trainium4",
+     "neden": "konu dışı: donanım, Kısa Kısa'ya"
+    }
+   ]
+  }
+ }
+}

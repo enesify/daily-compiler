@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-02",
+  "number": 30,
+  "dateLabel": "Çarşamba, 2 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-03",
+      "text": "JDK 28 Rampdown Phase One'a giriyor",
+      "url": "https://openjdk.org/projects/jdk/28/"
+    },
+    {
+      "date": "2026-12-07",
+      "text": "Slack ve GitHub'da `@Cursor` yerine `@Build` geçiyor",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Amazon",
+    "alert": false,
+    "headline": "Amazon'un açık ağırlıklı kodlama modeli Ergo: milyon çıktı token'ı 3 dolar",
+    "deck": "1,1 trilyon parametreli Ergo Hugging Face'ten indirilebiliyor; Bedrock'ta milyon girdi token'ı 1, çıktı token'ı 3 dolar. Lisans ticari kullanıma açık, ama modeli dışarıya servis olarak sunan ve bağlı şirketleriyle birlikte 12 aylık brüt geliri 20 milyon doları aşan şirketler önce Amazon'la ayrı sözleşme imzalamalı.",
+    "paragraphs": [
+      "Amazon'un kodlama ve agent işleri için eğittiği Ergo, ağırlıklarıyla birlikte indirilebiliyor. Mixture-of-experts mimarili model toplam 1,1 trilyon parametreli; her token'da bunların 55 milyarı çalışıyor. Context window 1 milyon, en uzun çıktı 128 bin token. 1 Aralık'ta yayımlanan model Amazon Bedrock'tan da kullanılabiliyor. Model kartına göre Bedrock'ta önbellekten okunan girdinin milyon token'ı 0,03 dolar ve saniyede 400'ün üzerinde token üretiliyor.",
+      "Duyurudaki rakamların çoğu Amazon'un kendi ölçümü; tablonun yalnızca bazı hücreleri bağımsız liderlik tablolarından geliyor. Artificial Analysis'in bağımsız zekâ endeksinde Ergo, Kimi K3.1 Pro ve Opus 5.5'in belirgin biçimde gerisinde. Aynı ölçümde görev başı maliyeti ise Kimi K3.1 Pro'nunkinin yarısından az: 1,67'ye karşı 3,68 dolar. Amazon'un tablosunu satır satır sayan bağımsız bir incelemeye göre Kimi K3.1 Pro 12 ölçümün 8'inde önde.",
+      "Model kartı sınırları açıkça yazıyor: Ergo bu sürümde görüntü, ekran görüntüsü ya da diyagram okuyamıyor. Her zaman reasoning yaptığı için basit işlerde fazladan çıktı token'ı harcıyor. Genel bilgi ve bilimsel reasoning ölçümlerinde görece düşük puan beklenmeli; kart, modelin doğru görünüp çalışmayan kod üretebileceğini de not ediyor. Kendi donanımında çalıştıracaklar için ağırlıklar MXFP4'te 626 GB, BF16'da 2,22 TB; SGLang ve vLLM modeli ilk günden destekliyor.",
+      "Amazon Ergo Open-Weights License ücretsiz; modeli çalıştırmaya, fine-tuning'e, değiştirip ticari üründe dağıtmaya izin veriyor. Lisans metnindeki şart, modeli üçüncü taraflara inference ya da fine-tuning için sunan şirketleri ilgilendiriyor. Bağlı şirketleriyle birlikte herhangi bir 12 aylık dönemde brüt geliri 20 milyon doları aşan böyle bir şirket, önce Amazon'la yazılı sözleşme yapmalı. Şirket içi kullanım, araştırma ve modeli kendi ürününün bir özelliği olarak kullanmak bu şartın dışında. Lisans, eğitim verisini tersine mühendislikle çıkarmayı ve güvenlik önlemlerini atlatmayı yasaklıyor."
+    ],
+    "table": {
+      "title": "Ergo ve üç rakip: bağımsız ve Amazon ölçümleri (yüksek daha iyi)",
+      "cols": [
+        "Ölçüm",
+        "Ergo",
+        "Kimi K3.1 Pro",
+        "Opus 5.5",
+        "GPT-6 Astra"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Zekâ endeksi (Artificial Analysis)",
+            "38",
+            "47",
+            "59",
+            "–"
+          ],
+          "highlight": true
+        },
+        [
+          "AutomationBench-AA",
+          "70,0",
+          "73,3",
+          "69,5",
+          "68,5"
+        ],
+        [
+          "DeepSWE",
+          "74,2",
+          "77,9",
+          "71,3",
+          "71,2"
+        ],
+        [
+          "Terminal-Bench Science 0.1",
+          "21,3",
+          "35,7",
+          "61,2",
+          "67,9"
+        ],
+        [
+          "FMR-Bench AI SWE (Amazon'un iç testi)",
+          "65,4",
+          "58,6",
+          "85,3",
+          "80,8"
+        ]
+      ],
+      "note": "Zekâ endeksi ve AutomationBench-AA Artificial Analysis'in bağımsız ölçümü; zekâ endeksinde GPT-6 Astra yok. Diğer satırlar Amazon'un duyurusundan."
+    },
+    "sources": [
+      {
+        "label": "Amazon: Ergo duyurusu",
+        "url": "https://www.aboutamazon.com/amazon-ergo"
+      },
+      {
+        "label": "Hugging Face: Ergo model kartı",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      },
+      {
+        "label": "Hugging Face: Amazon Ergo Open-Weights License",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md"
+      },
+      {
+        "label": "DEV Community: Ergo'nun kendi tablosunda Kimi 12 ölçümün 8'inde önde",
+        "url": "https://dev.to/frankchu/ergos-own-table-kimi-wins-8-of-12-benchmarks-1929"
+      }
+    ],
+    "box": {
+      "items": [
+        "Ergo'yu seçmeden önce kendi görev setinizde Kimi K3.1 Pro ile yan yana koşun; Amazon'un tablosunda Kimi 12 ölçümün 8'inde önde, Ergo'nun avantajı Artificial Analysis'in ölçtüğü görev başı maliyette.",
+        "Ekran görüntüsü ya da diyagram okuyan agent workflow'larınızı Ergo'ya taşımayın; bu sürüm yalnızca metin okuyor.",
+        "Ergo'yu müşterilerinize API olarak sunmayı planlıyorsanız bağlı şirketlerle birlikte 12 aylık brüt gelirinizi lisanstaki 20 milyon dolar eşiğiyle karşılaştırın; eşiği aşıyorsanız yayına almadan önce Amazon'la sözleşme gerekiyor.",
+        "Kendi sunucunuzda çalıştıracaksanız MXFP4 ağırlıklarının 626 GB tuttuğunu kapasite planına katın ve ilk denemeyi SGLang ya da vLLM ile yapın."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Agent altyapısı · AWS",
+          "headline": "AWS, agent'lara harcama limiti ve kural denetimi getiriyor",
+          "paragraphs": [
+            "Bedrock Gateway, kullanıcı, grup ya da IAM rolü başına dolar cinsinden harcama limiti koyuyor. Limit dolunca istek modele ulaşmadan duruyor; her yanıtta kalan bütçe görünüyor ve limit değişiklikleri CloudTrail'e yazılıyor. Yönetici, kimin hangi modeli kullanabileceğini seçebiliyor ve limit aşılınca hesaptaki bütün Bedrock harcamasını durdurabiliyor. Gateway, Bedrock dışındaki sağlayıcıların ve şirketin kendi barındırdığı modellerin önüne de konabiliyor; Okta, Microsoft Entra ID ya da IAM ile çalışıyor.",
+            "Aynı duyurudaki smart routing, bir model ailesi içinde her isteği zorluğuna göre daha büyük ya da daha ucuz modele yönlendiriyor. AWS'nin ilk sonuçlarına göre ailenin en güçlü modelini her zaman kullanmaya kıyasla maliyet %40-50 düşüyor; monday.com kendi iç ölçümünde ortalama %57 tasarruf bildiriyor. Uygulamada model ID'si yerine router ID'si yazılıyor; bir test modu, trafiği değiştirmeden hangi modelin seçileceğini ve tahmini tasarrufu gösteriyor.",
+            "Greenlight ise doğal dille yazılan kuralları matematiksel temsile çevirip agent'ın her eylemini çalışmadan önce denetliyor. Kurallar agent harness'ının dışındaki bir motorda çalışıyor; agent onları göremiyor ve değiştiremiyor, kuralı çiğneyen eylem engelleniyor. Üçü de 1 Aralık'ta açıldı: Gateway ve smart routing başvuruyla erişilen gated preview'da, Greenlight önizlemede. Greenlight, Kiro için power, Claude Code ve Codex için plugin olarak geliyor."
+          ],
+          "why": "Agent harcamasını ve eylemlerini agent'ın dışından sınırlamak isteyen ekipler bunu artık uygulama koduna yazmadan deneyebilir.",
+          "sources": [
+            {
+              "label": "Amazon: Bedrock Gateway ve smart routing",
+              "url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs"
+            },
+            {
+              "label": "Amazon: AWS Greenlight",
+              "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents"
+            },
+            {
+              "label": "tbreak: re:Invent 2026 açılış konuşmasındaki duyurular",
+              "url": "https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Agent altyapısı · Anthropic",
+          "headline": "Claude Managed Agents Bedrock'ta önizlemede: ek ücret yok",
+          "paragraphs": [
+            "Anthropic'in geliştirdiği ve uzun süren Claude agent'larını çalıştıran Claude Managed Agents, 1 Aralık'tan itibaren Amazon Bedrock'ta 14 AWS bölgesinde önizlemede. Hizmeti AWS işletiyor; agent'ın girdi ve çıktı verisi AWS içinde kalıyor ve at-rest şifreleniyor, araçlar ve kod müşterinin kendi AWS hesabında çalışıyor. Agent ve oturumlara erişim IAM ile yönetiliyor, etkinlik CloudTrail ve CloudWatch'tan izlenebiliyor. Managed Agents için ayrıca ücret yok; yalnızca kullanılan Claude modelleri ve AWS kaynakları faturalanıyor. Hizmet, Bedrock'taki Anthropic modelleriyle aynı şartlara tabi."
+          ],
+          "sources": [
+            {
+              "label": "AWS: Claude Managed Agents for Amazon Bedrock önizlemede",
+              "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Takip · Anthropic",
+          "headline": "Anthropic'in lattice saldırısı ML-KEM'i pratikte kırmıyor",
+          "paragraphs": [
+            "Anthropic'in yayımlanmamış Claude modelleriyle bulduğu saldırı, ML-KEM ve ML-DSA'nın dayandığı bazı module-lattice problemlerini kuantum bilgisayarda teoride daha hızlı çözüyor. 21 kriptografın kurduğu CIRG'ye göre ölçeği “galactic”: ML-KEM-512 ve ML-DSA-44'e karşı 2 üzeri 1000 kuantum işlem bile yetmiyor. Klasik bilgisayarla yapılan saldırılarda iyileşme yok. CIRG'ye göre saldırı iyileştirilebilir; açık soru, bunun standartları kırmayı ucuzlatıp ucuzlatmayacağı. Öneri değişmiyor: post-quantum geçişe devam, en yüksek güvenlik seviyesi ve farklı matematiğe dayanan hibrit şemalar."
+          ],
+          "sources": [
+            {
+              "label": "CIRG: Anthropic'in lattice bulgularına ilk değerlendirme",
+              "url": "https://cirg.org/statements/1/"
+            },
+            {
+              "label": "MIT Technology Review: Anthropic'in kriptografi sonucu",
+              "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"
+            },
+            {
+              "label": "30 Kasım sayısı: 21 kriptograf inceleme grubu kurdu",
+              "url": "#2026-11-30-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Soket AI",
+          "headline": "Hintli Soket, Eka-1'in ağırlıklarını Apache 2.0 ile açtı",
+          "paragraphs": [
+            "M3 çipli bir MacBook'ta çalışabildiği söylenen Eka-1'in ağırlıkları Hugging Face'te Apache 2.0 lisansıyla yayımlandı. Soket AI'ın modeli toplam 26,3 milyar parametreli; model kartına göre her token'da 3,6 milyarı çalışıyor. Model matematik, kodlama, reasoning ve agent görevlerine odaklanıyor; Hint dillerinin yanı sıra Sinhala, Peştuca ve Birmanca gibi dilleri de destekliyor. Kartın yedi benchmark'lık tablosunda Eka-1 HumanEval ve HumanEval+'ta karşılaştırılan modellerin önünde, MMLU-Redux ve IFEval'da çoğunun gerisinde. MacBook iddiası TechCrunch'a konuşan CEO Abhishek Upperwal'a ait."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: EKA-1 model kartı",
+              "url": "https://huggingface.co/soketlabs/EKA-1"
+            },
+            {
+              "label": "TechCrunch: Soket'in 27 milyon dolarlık turu ve Eka-1",
+              "url": "https://techcrunch.com/2026/12/01/india-leads-sokets-27m-round-after-vcs-doubted-its-ai-model-ambitions/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Gizlilik · Google",
+          "headline": "Google, arama geçmişini AI eğitiminden ayıran ayar ekliyor",
+          "paragraphs": [
+            "Google kullanıcıları, arama geçmişini saklamaya devam ederken bu verinin üretken AI modellerini eğitmekte kullanılmasını ayrı bir ayarla kapatabilecek. Şirket 30 Kasım'da, yıl içinde açıkladığı politikadan döndü; o politikada eğitimden çıkmanın tek yolu arama geçmişini tümden kapatmaktı. Kapsamda Search, Maps, Shopping, Flights, Hotels, News ve Translate geçmişi var. EFF ve Consumer Federation of America politikayı eleştirmişti. TechCrunch'a göre yeni ayar gelecekteki etkinliği kapsıyor ve önümüzdeki aylarda bütün dünyada açılacak."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: Google AI eğitimi politikasından döndü",
+              "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Kod incelemesi · Claude Code",
+          "headline": "Claude Security plugin'i GitHub Actions'ta PR'larda açık arıyor",
+          "paragraphs": [
+            "Claude Code'un güvenlik plugin'i artık GitHub Action olarak çalışıyor: her pull request'teki değişiklikleri açık için tarıyor, bulguları yorum olarak yazıyor ve commit edilebilir düzeltme öneriyor. Action ayrıca zamanlanmış görevle bütün repoyu tarayıp raporu job özetine yazabiliyor. Bulgular `fail_on` eşiğini aşarsa job başarısız oluyor; varsayılan eşik her CRITICAL ve HIGH bulgu. Job ancak required status check yapılırsa merge'ü engelliyor.",
+            "Kimlik doğrulama için workload identity federation ile kullanılması önerilen bir Claude API anahtarı ya da Bedrock, Vertex veya Foundry gerekiyor; Claude aboneliği yetmiyor. Belgeler varsayılan model Fable 5.2'yi öneriyor; küçük PR'larda Sonnet 5.5 ya da Opus 5.5'in de iyi çalıştığını, merge öncesi son taramanın Fable ile yapılmasını söylüyor. Zamanlanmış taramalarda Fable, Opus'tan birkaç kat pahalı. Action yalnızca GitHub'ın barındırdığı Linux runner'larda çalışıyor; Enterprise Server ve GHE.com desteklenmiyor.",
+            "Belgeler sınırları da sayıyor. Merge queue ve push event'lerinde tarama yapılmıyor ve atlanan koşu başarılı sayılıyor; required check bu yüzden taramasız geçebiliyor. PR metni taramayı yönlendirebiliyor ve tarama PR'daki kodu çalıştırabiliyor; action yalnızca push yetkisi olan herkese güvenilen repolar için öneriliyor. Public repoda inceleme yorumu kapanmamış bir açığı ifşa edebilir. Action `sudo` ile çalıştığı için tam commit SHA'sıyla sabitlenmeli. Belgelere göre temiz bir inceleme, açık olmadığının kanıtı değil."
+          ],
+          "why": "PR'larda AI güvenlik taraması kuracak ekipler, merge queue'daki boşluğu ve model maliyetini required check yapmadan önce hesaba katmalı.",
+          "sources": [
+            {
+              "label": "Anthropic: Claude Security plugin'i GitHub Actions'ta (CI.md)",
+              "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md"
+            },
+            {
+              "label": "ClaudeDevs: GitHub Action duyurusu",
+              "url": "https://x.com/ClaudeDevs/status/2127487260300079139"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Limit · GitHub",
+          "headline": "GitHub 5 Ocak'ta organizasyon ve enterprise sınırı koyuyor",
+          "paragraphs": [
+            "Organizasyon başına kullanıcı ve team sayısına 5 Ocak 2027'den itibaren 25 bin soft, 50 bin hard limit geliyor. Enterprise Cloud'da enterprise başına organizasyon sınırı 500 soft, 1.000 hard; kullanıcı sınırı 50 bin soft, 100 bin hard. Soft limitte yöneticiler banner ve e-posta alıyor. Hard limitte mevcut organizasyon, kullanıcı ve team'ler silinmiyor; üye eklemek ya da organizasyon açmak gibi işlemler engellenebiliyor. Kural Free, Team, Enterprise Cloud ve GHE.com'u kapsıyor, GitHub Enterprise Server'ı kapsamıyor. Hâlihazırda sınırın üstündeki hesaplara özel limit verilebiliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: platform limitleri",
+              "url": "https://blog.github.com/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kütüphane · Spring",
+          "headline": "Spring ekibinden virtual thread uyumlu stream-source 0.8.0",
+          "paragraphs": [
+            "Spring ekibi, virtual thread'lerle uyumlu veri akışı için Spring'e bağımlı olmayan küçük bir Java kütüphanesi yayımladı. Tüketici, try-with-resources içinde `Source<T>` üzerinde `receiveNext()` ve `next()` ile döngü kuruyor. Üretici ile tüketici farklı thread'lerdeyse `Exchange`, bir `BlockingQueue` üzerinden backpressure sağlıyor. En az Java 17 gerekiyor; Java 21 ve sonrasında varsayılan olarak virtual thread kullanılıyor. Proje deneysel, 1.0 Mayıs 2027'de hedefleniyor; Spring AI 3.0 ile MCP Java SDK'nın da onu kullanması planlanıyor. Rossen Stoyanchev, JDK'ya bir “channels” önerisi gelirse kütüphanenin ona uyarlanacağını yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: stream-source duyurusu",
+              "url": "https://spring.io/blog/2026/12/01/stream-source-announcement"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Yetki yükseltme · Apache TinkerPop",
+          "headline": "Gremlin Server'da deserialization açığı: 3.7.7 ya da 3.8.2'ye geçin",
+          "paragraphs": [
+            "Apache TinkerPop'un graf sunucusu gremlin-server, GraphSON ve GraphBinary verisini güvensiz biçimde deserialize ediyor. Proje duyurusuna göre kimliği doğrulanmış bir kullanıcı bu yolla yetkisini yükseltip istediği kodu çalıştırabiliyor. “Important” önemdeki açık (CVE-2026-134135), 3.7.7 öncesi sürümleri ve 3.8.0 ile 3.8.1'i etkiliyor. Duyuruda geçici çözüm yok, tek öneri yükseltme. Aynı sürümler, gremlin-core'un GraphBinary serialization kodunda DoS saldırısına açık bir hatayı (CVE-2026-74249) da kapatıyor. Gremlin Server işletiyorsanız sürümü kontrol edip 3.7.7 ya da 3.8.2'ye geçin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: TinkerPop gremlin-server deserialization",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/01/2"
+            },
+            {
+              "label": "oss-security: TinkerPop GraphBinary DoS",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/01/1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Movable Type 9.3.1, 9.0.11, 8.8.7 ve Premium 2.19 ile öncesi: yükseltin ya da `mt-wizard.cgi`'yi silin",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · Movable Type",
+          "alert": true,
+          "headline": "Movable Type'ta istismar edilen komut enjeksiyonu: yükseltin",
+          "paragraphs": [
+            "Movable Type'taki OS komut enjeksiyonu (CVE-2026-125615) saldırılarda kullanılıyor: JPCERT/CC'nin 1 Aralık uyarısına göre Six Apart saldırılar gözlediğini bildirdi. Uzaktaki bir saldırgan istediği komutu çalıştırabiliyor. Movable Type ve Premium'un 9.3.2, 9.0.12 ve 8.8.8 öncesi sürümleriyle Premium 2.19 ve öncesi etkileniyor; Six Apart'a göre 3.3'ten bu yana yamasız bütün sürümler, desteği bitenler dahil, açık. Düzeltme bu üç sürümde; Movable Type Cloud 1 Aralık'ta düzeltildi. Hemen yükseltemiyorsanız `mt-wizard.cgi`'yi silin ve Six Apart'ın ele geçirilme kontrolü rehberine bakın."
+          ],
+          "sources": [
+            {
+              "label": "JPCERT/CC: Movable Type komut enjeksiyonu uyarısı",
+              "url": "https://www.jpcert.or.jp/english/at/2026/at260036.html"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sunucu · Exim",
+          "headline": "Exim 4.100.3, SMTP header'ındaki sınır dışı yazmayı kapattı",
+          "paragraphs": [
+            "Exim'in SMTP ile gelen header'ları çözen kodundaki hata, uzaktaki bir saldırganın bellekte sınır dışı yazma (out-of-bounds write) yapmasına izin veriyor. Exim duyurusuna göre bu yazmanın ardından, yapılandırmadaki değişkenleri işleyen string expansion root yetkisiyle çalışıyor. Açık “High” önemde ve CVE numarası yok; kimliği `EXIM-Security-2026-11-82.1`. Düzeltme, 4.100.2'deki düzeltmenin genişletilmiş hali olarak 4.100.3'te. Duyuru geçici çözüm vermiyor; Exim çalıştıran posta sunucularını 4.100.3'e yükseltin. Kurulu sürümü `exim -bV` çıktısında görebilirsiniz."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Exim 4.100.3 güvenlik sürümü",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/01/6"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "TLS · OpenSSL",
+          "headline": "OpenSSL 4.x'te bellek tüketme: 4.1.1 ya da 4.0.4'e geçin",
+          "paragraphs": [
+            "OpenSSL 4.1.1 ve 4.0.4, yalnızca 4.x serisini etkileyen üç orta önemde açığı kapatıyor. En geniş etkilisinde (CVE-2026-123780) aynı bağlantıda tekrar tekrar ClientHello gönderen biri, kimlik doğrulamadan sunucu belleğini tüketebiliyor; ECH kullanmayan ve yalnızca TLS 1.2 çalıştıran sunucular dahil varsayılan yapılandırmalar etkileniyor. ECH (TLS'te sunucu adını şifreleyen uzantı) kullanan istemcilerde DNS'i sahteleyebilen saldırgan sunucu adı doğrulamasını atlatabiliyor. Üçüncüsü 4 GiB'ı aşan ASN.1 girdisinde heap taşması. 3.5 serisi için çıkan 3.5.10, düşük önemde bir AES-SIV hatasını kapatıyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: OpenSSL güvenlik duyurusu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/01/7"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "sdlc-mutasyon-testi",
+    "kicker": "Test ve kod incelemesi",
+    "title": "AI'ın yazdığı testleri mutasyon testiyle sınayın: PIT ile adım adım",
+    "intro": "Satır coverage'ı, kodun test sırasında çalıştığını gösterir ama testin bir hatayı yakalayıp yakalamadığını göstermez. Mutasyon testi koda bilerek hata ekleyip testlerin bunu fark edip etmediğini ölçer; AI'a yazdırdığınız testlerin gerçekten bir şey doğrulayıp doğrulamadığını böyle görürsünüz.",
+    "when": "Test paketi olan JVM projelerinde, özellikle değişen kodda işe yarar. Mutasyon testi tek başına çalışmaz, var olan testlere ihtiyaç duyar; büyük bir kod tabanının tamamında koşmak da pahalıdır.",
+    "steps": [
+      "PIT'i build'e ekleyin. Maven'da `pitest-maven` plugin'ini ekleyip `mutationCoverage` hedefini çalıştırın (tam komut aşağıdaki örnekte); HTML rapor `target/pit-reports` altına yazılır. PIT koda hata ekler: testlerden biri başarısız olursa mutant öldürülmüş (killed), hepsi geçerse hayatta kalmış (survived) sayılır.",
+      "Kapsamı değişen koda daraltın. PIT'in SSS sayfası, mutasyon testini değiştirdiğiniz kodla sınırlamanın en etkili kullanım olduğunu yazıyor. `targetClasses` ve `targetTests` ile glob vererek mutasyona girecek sınıfları ve koşacak testleri seçin; tekrarlanan koşularda `-DwithHistory` önceki sonuçları kullanıp süreyi kısaltır.",
+      "Hayatta kalan mutantları agent'a verin. Meta'nın ACH sistemi, mevcut testlerin yakalamadığı mutantları test üretimi için prompt olarak kullanıyor. Raporu agent'a verip her hayatta kalan mutant için onu öldürecek bir test isteyin, ardından PIT'i yeniden koşup mutantın gerçekten öldüğünü görün.",
+      "Eşdeğer mutantları ayıklayın. Bazı mutantlar kodun davranışını değiştirmez, bu yüzden hiçbir test onları öldüremez. Meta'nın ölçümünde LLM tabanlı eşdeğerlik denetleyicisi tek başına 0,79 precision ve 0,47 recall verdi; yorumları silmek gibi basit bir statik ön işlemle bu değerler 0,95 ve 0,96'ya çıktı. Agent'ın “eşdeğer” dediği mutantı kendiniz kontrol edin.",
+      "Üretilen testleri kendiniz inceleyin. Meta'nın Ekim-Aralık 2024 denemesinde mühendisler üretilen testlerin %73'ünü kabul etti. Meta, doğru ve yanlış davranışı ayırt etme sorununun çözülmediğini ve yanlış pozitifleri düşük tutmak için testleri bir insanın onaylaması gerektiğini yazıyor.",
+      "Eşiği build'e bağlayın. `mutationThreshold`, öldürülen mutant oranı verdiğiniz yüzdenin altına düşerse build'i başarısız kılar; `coverageThreshold` aynısını satır coverage'ı için yapar."
+    ],
+    "example": {
+      "label": "Örnek pom.xml: PIT'i tek pakete sınırlamak (Maven)",
+      "lang": "xml",
+      "code": "<!-- Çalıştırma: mvn test-compile\n     org.pitest:pitest-maven:mutationCoverage -->\n<plugin>\n  <groupId>org.pitest</groupId>\n  <artifactId>pitest-maven</artifactId>\n  <!-- Maven Central'daki güncel sürüm -->\n  <version>${pitest.version}</version>\n  <configuration>\n    <targetClasses>\n      <param>com.ornek.siparis.*</param>\n    </targetClasses>\n    <targetTests>\n      <param>com.ornek.siparis.*</param>\n    </targetTests>\n    <mutationThreshold>70</mutationThreshold>\n    <outputFormats>\n      <param>HTML</param>\n      <param>XML</param>\n    </outputFormats>\n  </configuration>\n</plugin>"
+    },
+    "pitfall": "Agent'a “bütün mutantları öldür” demek, eşdeğer mutantlar yüzünden ulaşılamaz bir hedef koyar; Meta'nın ölçümünde LLM denetleyicisi ön işlem olmadan eşdeğer mutantların yarısından fazlasını kaçırıyordu. PIT, derleyicinin bir `finally` bloğunu kopyaladığı yerleri varsayılan olarak tek mutanta indirir; bu tespit tutmazsa kopyalardan yalnızca biri öldürülür ve kalanlar hayatta kalmış görünür.",
+    "sources": [
+      {
+        "label": "PIT: Maven quickstart",
+        "url": "https://pitest.org/quickstart/maven/"
+      },
+      {
+        "label": "PIT: SSS",
+        "url": "https://pitest.org/faq/"
+      },
+      {
+        "label": "Meta Engineering: LLM'ler ve mutasyon testi",
+        "url": "https://engineering.fb.com/2025/09/30/security/llms-are-the-key-to-mutation-testing-and-better-compliance/"
+      },
+      {
+        "label": "arXiv: Meta'da mutasyon güdümlü LLM test üretimi",
+        "url": "https://arxiv.org/abs/2501.12862"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve Java listeleri, trendshift.io · yıldızlar 2 Aralık",
+    "items": [
+      {
+        "name": "deepseek-ai/DeepInfer",
+        "url": "https://github.com/deepseek-ai/DeepInfer",
+        "stars": "27,1 bin",
+        "starsValue": 27100,
+        "cat": "Inference",
+        "why": "DeepSeek modellerini büyük ölçekte sunmak için inference framework'ü. Reponun 28 Kasım tarihli haberine göre DeepSeek-V4.1-Flash'ın SM100 GPU'lardaki ve Ascend 950DT NPU'lardaki performansı güncellendi.",
+        "meta": "Inference"
+      },
+      {
+        "name": "elementalsouls/Claude-BugHunter",
+        "url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "stars": "31.935",
+        "starsValue": 31935,
+        "lang": "Python",
+        "cat": "Güvenlik testi",
+        "why": "Sahibinin izin verdiği sistemlerde bug bounty ve dış red-team çalışmaları için 85 skill'lik Claude Code paketi. 29 Kasım'da paketin kendi araçlarındaki açıklar kapatıldı: curl probe'larındaki shell karakterleri ve dashboard'da DNS rebinding.",
+        "meta": "Python · Güvenlik testi"
+      },
+      {
+        "name": "microsoft/copilot-sdk",
+        "url": "https://github.com/microsoft/copilot-sdk",
+        "stars": "10.729",
+        "starsValue": 10729,
+        "lang": "Rust",
+        "cat": "Agent SDK",
+        "why": "GitHub Copilot agent'ını uygulamalara gömmek için SDK. 1 Aralık'ta v2.0.5 ve iki önizleme sürümü çıktı; önizlemede Assisted Permissions açıkken kurumsal `permissions.ask` kurallarına uyan istekler insan onayı istiyor.",
+        "meta": "Rust · Agent SDK"
+      },
+      {
+        "name": "StarRocks/starrocks",
+        "url": "https://github.com/StarRocks/starrocks",
+        "stars": "12.305",
+        "starsValue": 12305,
+        "lang": "Java",
+        "cat": "Analitik veritabanı",
+        "why": "Saniyenin altında yanıt veren analitik sorgular için sorgu motoru. 1 Aralık'ta GitHub'da yayımlanan 4.0.18, frontend (FE) düğümünün ZooKeeper bağımlılığını güvenlik için 3.9.6'ya yükseltiyor ve backend (BE) düğümlerindeki birkaç çökmeyi düzeltiyor.",
+        "meta": "Java · Analitik veritabanı"
+      },
+      {
+        "name": "Project-HAMi/HAMi",
+        "url": "https://github.com/Project-HAMi/HAMi",
+        "stars": "5,2 bin",
+        "starsValue": 5200,
+        "cat": "Kubernetes · GPU",
+        "why": "Kubernetes'te farklı üreticilerin GPU ve hızlandırıcılarını paylaştıran CNCF Incubating projesi. 1 Aralık'ta çıkan v2.11.1, HAMi-core'u vLLM'in CI'ında kullanılabilir hale getirdi.",
+        "meta": "Kubernetes · GPU"
+      },
+      {
+        "name": "baidu/Unlimited-SVG",
+        "url": "https://github.com/baidu/Unlimited-SVG",
+        "stars": "1,5 bin",
+        "starsValue": 1500,
+        "cat": "Görsel · SVG",
+        "why": "Herhangi bir görseli yapılandırılmış, düzenlenebilir SVG olarak yeniden çizen ve 0,5 milyar aktif parametre kullanan multimodal model. Model 1 Aralık'ta duyuruldu; Hugging Face Spaces ve ModelScope'ta denenebiliyor.",
+        "meta": "Görsel · SVG"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: Java günlük",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "trendshift.io",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Şirket beyanı · AWS",
+      "text": "Amazon Athena'nın sorgu motoru önizlemede DuckDB'ye geçti; AWS'ye göre sorgular iki kata kadar hızlı, 100 GB ve üzeri sorgularda maliyet %50'ye kadar düşük. Sorgular DuckDB'nin SQL lehçesini kullanıyor; büyük işleri birden çok sunucuya bölen DuckDB Scales, 2027'deki genel kullanıma açılışla açık kaynak olacak.",
+      "url": "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries"
+    },
+    {
+      "tag": "Güvenlik modeli · OpenAI",
+      "text": "OpenAI'ın güvenlik modeli GPT-6 Cyber, uygun AWS müşterilerine Bedrock'ta Daybreak Red programı üzerinden açıldı; GPT-6.2 Cyber'ın da yakında geleceği söyleniyor. AWS, temel hizmet sektörlerindeki uygun müşterilere kişi başı 50 bin dolar olmak üzere toplam 25 milyon dolarlık kredi ayırdı.",
+      "url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai"
+    },
+    {
+      "tag": "Şirket beyanı · AWS",
+      "text": "AWS, Trainium3'ü çip üstü belleğe dayanan yeni bir çiple eşleştiren inference sistemi Trainium3SR'ı sınırlı önizlemeye açtı; AWS'ye göre sistem Ergo'nun Turbo modunda saniyede 2.200 token'a ulaşıyor. 2027'nin ikinci yarısına planlanan Trainium4'ün hedefi Trainium3'ün 10 katı compute; önceki hedef 6 kattı.",
+      "url": "https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/"
+    },
+    {
+      "tag": "Veri · AWS",
+      "text": "AWS Context genel kullanıma açıldı: şirket verilerinin birbirine nasıl bağlandığını gösteren context graph'ı AWS'nin kendi veritabanı ve analitik servisleri için ücretsiz oluşturuyor. Snowflake ve Databricks desteği önizlemede, kod repoları için destek 2027 başında geliyor.",
+      "url": "https://tbreak.com/aws-reinvent-2026-keynote-announcements-matt-garman/"
+    },
+    {
+      "tag": "Görüş · George Hotz",
+      "text": "tinygrad'ın kurucusu George Hotz, 30 Kasım'daki yazısında son modellerin kendisini kısa programlama problemlerinde ve GPU kernel yazımında geçtiğini söyledi. Hotz, bir iki yıl içinde yerelde çalışan bir modelin kendisinden açıkça daha akıllı olmasını bekliyor.",
+      "url": "https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html"
+    },
+    {
+      "tag": "Güvenlik · Samba",
+      "text": "Samba 4.23, 4.24 ve 4.25 için güvenlik sürümleri 10 Aralık'ta çıkacak; açıkların ayrıntıları sürümlerle birlikte yayımlanacak. Samba ekibi sunucu yöneticilerinden sürümler çıkınca hemen güncellemelerini istiyor.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/1"
+    }
+  ]
+}

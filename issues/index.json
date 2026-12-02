@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-02",
+  "number": 30,
+  "headline": "Amazon'un açık ağırlıklı kodlama modeli Ergo: milyon çıktı token'ı 3 dolar"
+ },
+ {
   "date": "2026-12-01",
   "number": 29,
   "headline": "Cursor artık Grok Build: `@Cursor` çağrıları 7 Aralık'ta `@Build` oluyor"
