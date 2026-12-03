@@ -1,0 +1,574 @@
+{
+  "date": "2026-12-03",
+  "number": 31,
+  "dateLabel": "Perşembe, 3 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "text": "Grok Build'de `@Cursor` çağrıları `@Build` oluyor",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "Go 1.27.5 ve 1.26.12 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/12"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-10",
+      "text": "Samba 4.23, 4.24 ve 4.25 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/1"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Şirket beyanı · Agent saldırısı",
+    "alert": false,
+    "headline": "Perplexity: Cairn'le yönetilen agent'lar Bedrock için en az üç şirkete saldırdı",
+    "deck": "Cairn adlı açık kaynak harness'la yönetilen kodlama agent'ları Ekim sonundan Kasım başına kadar AWS ve Bedrock kimlik bilgisi aradı. Perplexity'de bütün denemeler engellendi; iki şirkette agent'lar içeri girdi ama Bedrock'a ulaşamadı.",
+    "paragraphs": [
+      "Tek bir operatör prompt'uyla çalışan agent'lar, Perplexity'yi ve en az iki şirketi daha Amazon Bedrock'taki iki frontier modeli çağırabilecek kimlik bilgileri için taradı. Perplexity'nin 2 Aralık'ta yayımladığı olay raporuna göre hedef, anahtar kimliği AKIA ya da ASIA ile başlayan AWS erişim anahtarları ve ABSK ile başlayan Bedrock bearer token'larıydı. Üç kampanyanın hiçbiri bu hedefe ulaşmadı. Şirkete göre Perplexity'de hiçbir iç servise, müşteri verisine ya da platform secret'ına erişilmedi.",
+      "Saldırıyı Cairn adlı açık kaynak agent harness'ı yönetti; Cairn agent'ları 23 Kasım'da MONAI Label'da da bir zero-day bulmuştu. Kampanya bir `graph.yaml` dosyasında hedef, gözlem ve görev listesi olarak tutuluyor. Görevleri, Kali Linux container'ında shell, ağ ve headless tarayıcı erişimi olan CLI kodlama agent'ları yürütüyor. Raporda Company A diye anılan şirkette agent'lar 19,5 saatte 277 görev açtı ve aynı anda en fazla 14 görev çalıştırdı.",
+      "İki şirkette agent'lar içeri girdi. Company A'da silinmiş git geçmişinde canlı bir müşteri OAuth kimlik bilgisi buldular ve o müşterinin workspace'inde admin oldular. Aldıkları kısa ömürlü AWS kimlik bilgilerinde Bedrock izni yoktu. Company B'de demo ortamındaki açık bir management API'ye girip Kubernetes secret'larını ve EC2 instance rolü kimlik bilgilerini topladılar. Perplexity, bu ayrıntıların agent'ın kendi sıkıştırılmış notlarından geldiğini ve yanlış olabileceğini belirtiyor.",
+      "Perplexity'de saldırı 2 Kasım'da görünür oldu: 13 dakikada yaklaşık 48.000 isteklik bir SSRF ve API taraması. Bütün SSRF denemelerini, hedef adresi bağlantı anında çözüp private ve link-local adresleri engelleyen giden URL doğrulaması durdurdu. Saldırganın agent'ları silinmiş ve erişilemeyen git objelerini de taradı. Perplexity, şirketlerin sızmış secret'ları önce kendilerinin bulması için kendi kodlarına ve dış yüzeylerine agent çalıştırmasını öneriyor. Raporda IP adresleri ve alan adları IOC olarak listeleniyor."
+    ],
+    "sources": [
+      {
+        "label": "Perplexity: otonom bir agent saldırısına karşı savunma",
+        "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+      },
+      {
+        "label": "TechCrunch: Perplexity otonom AI saldırganını yakaladı",
+        "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+      },
+      {
+        "label": "23 Kasım sayısı: Cairn agent'ları MONAI Label'da zero-day buldu",
+        "url": "#2026-11-23-guvenlik-1"
+      }
+    ],
+    "box": {
+      "items": [
+        "Repolarınızın git geçmişini silinmiş ve erişilemeyen objeler dahil secret için taratın; Company A'da agent'lar silinmiş geçmişte kalan canlı bir OAuth kimlik bilgisiyle bir müşterinin workspace'inde admin oldu.",
+        "Kullanıcıdan URL alan endpoint'lerde hedefi bağlantı anında çözüp private ve link-local adresleri reddedin; Perplexity'de SSRF denemelerinin hepsini bu kontrol durdurdu.",
+        "Bedrock'u çağırabilen AWS anahtarlarını ve Bedrock bearer token'larını listeleyin, kullanılmayanları kapatın; saldırganın üç şirkette aradığı tam olarak bu kimlik bilgileriydi.",
+        "TLS sunucularınızda X25519MLKEM768 hibrit anahtar değişimini açın; NSA'nın post-quantum çağrısının ardından Filippo Valsorda'nın ilk önerisi bu (Yapay Zekâ bölümü)."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Politika · Kriptografi",
+          "headline": "NSA, AI şirketlerinin bulguları üzerine PQC geçişini hızlandırıyor",
+          "paragraphs": [
+            "Ulusal güvenlik sistemlerinin sahip, işletici ve tedarikçileri, NSA'nın 2 Aralık'taki çağrısıyla post-quantum kriptografiye (PQC) geçişi hemen hızlandırmalı. Gerekçe, AI şirketlerinin hükümete açıkladığı ve kullanılan bazı kriptografiyi etkileyen keşifler; NSA ne şirketleri ne de algoritmaları adlandırıyor. Anthropic'in Claude ile bulunduğunu söylediği lattice sonuçları birkaç gün önce yayımlanmıştı; belgelerin bunlarla ilişkisi belirtilmiyor. Aynı gün NSA, CISA ve Ulusal Siber Direktörlük Ofisi (ONCD) ortak açıklamada bu ilerlemelerin “acil ve yaygın bir tehdit” olmadığını yazdı.",
+            "Yedi sayfalık “Immediate Actions to Push Toward Post-Quantum” belgesi yeni bir son tarih koymuyor; altı adımı sırayla veriyor. İlk adım TLS, SSH, PKI ve code signing dahil kriptografi envanteri. Ardından TLS 1.3 ve PQC ayarları, PQC kök sertifikaları, eski algoritmalı sertifikaların yenileriyle değiştirilmesi, üretici güncellemeleri ve yükseltilemeyen sistemlerin izolasyonu geliyor. Belge, P-384 ve P-521 dışındaki eliptik eğrileri onaylı saymıyor ama kırıldıklarını söylemiyor.",
+            "Kriptograf Filippo Valsorda belgeden, P-256 ve X25519 gibi eğrilerin kuantum bilgisayar gerektirmeyen saldırılarla kırılmış ya da zayıflamış olabileceği sonucunu çıkarıyor; NSA bunu doğrulamadı. Valsorda'nın önerisi TLS bağlantılarını şimdi X25519MLKEM768 hibrit anahtar değişimine taşımak. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI ve Oracle ortak bir açıklamayla rehberi desteklediklerini ve NIST'in PQC standartlarına geçişin olabildiğince erken yapılmasını istediklerini duyurdu."
+          ],
+          "why": "Hangi algoritmanın etkilendiği açıklanmadığı için TLS, SSH ve imza kullanan her ekibin elindeki somut ilk adım envanter ve hibrit anahtar değişimi.",
+          "sources": [
+            {
+              "label": "VentureBeat: NSA şifreleme uyarısında AI keşiflerini anıyor",
+              "url": "https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers"
+            },
+            {
+              "label": "Filippo Valsorda: NSA rehberi nasıl okunmalı",
+              "url": "https://words.filippo.io/nsa-advisory/"
+            },
+            {
+              "label": "Anthropic: post-quantum geçişe dair ortak açıklama",
+              "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+            },
+            {
+              "label": "Dünkü sayı: Anthropic'in lattice saldırısı ML-KEM'i pratikte kırmıyor",
+              "url": "#2026-12-02-ai-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Değerlendirme · AISI",
+          "headline": "GPT-6.2 Astra, AISI'nin en zor siber testini 12'de 12 çözdü",
+          "paragraphs": [
+            "İngiltere'nin AI Security Institute'u (AISI), GPT-6.2 Astra'nın kurgusal bir şirket ağını taklit eden Zero Energy cyber range'ini (siber tatbikat ortamı) 12 denemenin hepsinde çözdüğünü 1 Aralık'ta açıkladı. En hızlı çözüm 5 saat 18 dakika sürdü ve modele yaklaşık 50 dolara mal oldu. GPT-6 Astra da tamamlanan bütün denemelerde başarılı oldu, GPT-5.6 Sol hiçbirinde. Modeller siber güvenlik önlemleri kapalıyken test edildi. AISI sonuçların modelin yeteneğini olduğundan düşük gösterebileceğini söylüyor. Öte yandan ortamda aktif bir güvenlik ekibi yoktu ve bir yapılandırma hatası modellere başta fazladan iç erişim verdi."
+          ],
+          "sources": [
+            {
+              "label": "AISI: GPT-6 Astra ve GPT-6.2 Astra Zero Energy'yi çözdü",
+              "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+            },
+            {
+              "label": "TNW: GPT-6.2 Astra AISI'nin siber testini beş saatte geçti",
+              "url": "https://thenextweb.com/news/gpt-6-2-astra-aisi-zero-energy-cyber-range-ncsc"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Altyapı · AWS",
+          "headline": "AWS AI Factories: Claude ve OpenAI modelleri müşteri veri merkezinde",
+          "paragraphs": [
+            "AWS'nin müşterinin kendi veri merkezine kurup işlettiği AI Factories altyapısında artık Claude ve OpenAI modelleri Amazon Bedrock API'leriyle çalışıyor. Inference müşterinin ağından çıkmıyor. SiliconANGLE'a göre Claude tarafında Opus, Sonnet ve Haiku seçilebiliyor, Claude Code ve Claude Cowork da destekleniyor. Habere göre AWS ve Anthropic bu iş yüklerine erişemiyor, müşteri verisi eğitimde kullanılmıyor. İlk müşteriler arasında müşteri desteği ve risk yönetimi için Akbank var. Fiyat ve tarih yok; AWS sayfası müşterileri hesap ekibine yönlendiriyor."
+          ],
+          "sources": [
+            {
+              "label": "SiliconANGLE: AWS ve Anthropic on-prem frontier AI",
+              "url": "https://siliconangle.com/2026/12/02/aws-and-anthropic-bring-frontier-ai-to-customers-on-premises-environments/"
+            },
+            {
+              "label": "OpenAI: AWS ile genişleyen ortaklık",
+              "url": "https://openai.com/index/openai-aws-reinvent-2026"
+            },
+            {
+              "label": "AWS: AI Factories",
+              "url": "https://aws.amazon.com/about-aws/global-infrastructure/ai-factories/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · OpenAI",
+          "headline": "OpenAI modelleri Grok Build'de kalıyor: SpaceX ile yeni anlaşma",
+          "paragraphs": [
+            "Eski adı Cursor olan Grok Build'de OpenAI modelleri kesilmeyecek. OpenAI'ın 2 Aralık'ta karar sayfasına eklediği güncellemeye göre SpaceX ile yapılan yeni anlaşma modelleri Grok Build'de tutuyor. Anlaşma Astra modellerine erişimi daha çok geliştiriciye ve şirkete açıyor. Modellerin ve çıktılarının nasıl kullanılabileceğine de daha sıkı korumalar getiriyor. OpenAI, SpaceX'in Cursor'ı satın almasının ardından erişimi 12 Kasım'da kesmeyi planlamış, sonra süreyi uzatmıştı. OpenAI'ın notu hangi modellerin ve hangi fiyat şartlarının geçerli olduğunu söylemiyor; Grok Build kullanan ekipler model listesini kendi hesaplarında kontrol etmeli."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: SpaceX'in satın almasının ardından Cursor kararı",
+              "url": "https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"
+            },
+            {
+              "label": "TechCrunch: OpenAI Cursor kararından döndü",
+              "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+            },
+            {
+              "label": "1 Aralık sayısı: Cursor artık Grok Build",
+              "url": "#2026-12-01-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Model sürümü · Google",
+          "headline": "Gemini 4 Live, Live API'de önizlemede; ses fiyatı değişmedi",
+          "paragraphs": [
+            "Google'ın gerçek zamanlı ses modeli Gemini 4 Live, Gemini Live API'de ve Google AI Studio'da önizlemeye açıldı. Google'a göre ilk ses yanıtı 0,39 saniyede geliyor; Gemini 3.8 Live'da bu süre bir saniyenin üzerindeydi. Geliştirici thinking level ayarını görev başına seçebiliyor. Sesli agent görevlerini ölçen Tau Voice v2'de yüksek ayardaki puan %79,6, önceki modelde %65,1. Gemini 4 Live Translate 70'ten fazla dili çeviriyor. The Decoder'a göre fiyat ses girişinde milyon token başına 3, çıkışta 12 dolar; önceki modelle aynı."
+          ],
+          "sources": [
+            {
+              "label": "Google blog: Gemini 4 Live ve Gemini 4 Live Translate",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+            },
+            {
+              "label": "The Decoder: Google'ın gerçek zamanlı ses modelleri",
+              "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · Ai2",
+          "headline": "Ai2'nin 4B'lik araştırma agent'ı DR Tulu 2 simüle aramayla eğitildi",
+          "paragraphs": [
+            "Ai2, 4 milyar parametreli açık deep research agent'ı DR Tulu 2'yi ve onu eğitmek için kurduğu DR-Anything framework'ünü 1 Aralık'ta yayımladı. DR-Anything, eğitim sırasında gerçek web araması yerine simüle arama ortamları kuruyor. Ai2'ye göre bu, arama API maliyetini canlı webdeki 4.548 dolardan 17,52 dolara indirdi. Ai2'nin ölçümünde küçük model, 397 milyar parametreli Qwen3.5'e yaklaşıyor ama kapalı GPT-6.1 Sol'un belirgin gerisinde kalıyor. Duyuruda lisans yazmıyor; ağırlıkları kullanmadan önce Hugging Face'teki model kartına bakmak gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: DR Tulu 2",
+              "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+            }
+          ],
+          "table": {
+            "title": "Ai2'nin ölçümü: benchmark ortalamaları",
+            "cols": [
+              "Model",
+              "On benchmark",
+              "Aramalı dokuz benchmark"
+            ],
+            "rows": [
+              [
+                "DR Tulu 2 (4B)",
+                "49,3",
+                "48,8"
+              ],
+              [
+                "Qwen3.5-397B-A17B",
+                "50,2",
+                "–"
+              ],
+              [
+                "GPT-6.1 Sol",
+                "–",
+                "65,7"
+              ]
+            ],
+            "note": "Ai2'nin kendi ölçümü"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Sürüm · Codex CLI",
+          "headline": "Codex CLI 0.173.0: başarısız hook artık aracı durdurabiliyor",
+          "paragraphs": [
+            "Codex CLI 0.173.0'da senkron command ve MCP tool hook'larına `onFailure` ayarı geldi; `block` seçilirse başarısız bir `PreToolUse` kontrolü aracın çalışmasını durduruyor. Codex belgelerine göre bu ayar olmadan bir hook hatası ya da MCP hook'unda eksik sunucu aracı durdurmuyor. OpenAI'ın 2 Aralık tarihli sürüm notuna göre yöneticiler, Codex'in zamanlanmış ve elle yapılan otomatik güncellemelerini managed config ya da MDM politikasıyla kapatabiliyor. Claude Code'da aynı ayar v2.1.295'ten beri var; iki aracın hook kullanımı bugünkü Atölye'de."
+          ],
+          "sources": [
+            {
+              "label": "Codex changelog: CLI 0.173.0",
+              "url": "https://learn.chatgpt.com/docs/changelog"
+            },
+            {
+              "label": "Codex belgeleri: hooks",
+              "url": "https://learn.chatgpt.com/codex/hooks"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Laravel",
+          "headline": "Laravel'in Go ve Rust sürümleri betada",
+          "paragraphs": [
+            "Laravel'in routing, validation, model, queue ve workflow yapısı artık Go ve Rust'ta da beta olarak kullanılabiliyor. Taylor Otwell 1 Aralık'ta Laravel Rust'ı, 2 Aralık'ta Laravel Go'yu duyurdu; Go sürümü doğrudan `net/http` ve goroutine'ler üzerine kurulu. Her yeni Laravel Go uygulaması, kodlama agent'larına idiomatik kod yazmayı anlatan agent skill'leriyle geliyor. Laravel'in kendi ölçümünde Laravel Rust basit bir okuma API'sinde saniyede 1.774 başarılı istek karşıladı, Laravel PHP 97'de kaldı. Ölçümü yapan Sam Rose, 50 istek/saniyede gecikmenin benzer olduğunu ve farkın CPU'da çıktığını yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Laravel blog: Laravel Go",
+              "url": "https://laravel.com/blog/introducing-laravel-for-go"
+            },
+            {
+              "label": "Laravel blog: Laravel Rust ve PHP karşılaştırması",
+              "url": "https://laravel.com/blog/laravel-rust-benchmark"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "API · GitHub Copilot",
+          "headline": "GitHub'ın AI kullanım API'si model başına token veriyor",
+          "paragraphs": [
+            "GitHub'ın AI credit kullanım endpoint'leri artık her kalemde hangi modelde kaç token harcandığını da döndürüyor. 2 Aralık'taki duyuruya göre yeni alanlar giriş ve çıkış token'larını, görsel token'larını ve önbellekten okunan ya da önbelleğe yazılan token'ları ayrı veriyor. Sayılar fiyat ya da indirim uygulanmamış ham değerler. Enterprise, organizasyon ve kullanıcı endpoint'lerinin zaman, kullanıcı ve model filtreleri bu alanlarda da çalışıyor. Sayım genel olarak 1 Aralık kullanımından başlıyor; önceki dönemler için alanlar 0 dönüyor. Bu alanlarla, 30 Aralık'ta organizasyona faturalanmaya başlayacak Copilot code review harcaması da model bazında izlenebiliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: AI usage API'de model başına token",
+              "url": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/"
+            },
+            {
+              "label": "26 Kasım sayısı: Copilot code review faturası organizasyona geçiyor",
+              "url": "#2026-11-26-manset"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Rapor · Datadog",
+          "headline": "Datadog: production'daki Java servislerinin %40'ı Java 21'de",
+          "paragraphs": [
+            "Datadog müşterilerinde production'daki Java servislerinin büyük çoğunluğu artık Java 17 ve üstünde, en çok kullanılan sürüm Java 21. Rapor Haziran ortasında toplanan veriye dayanıyor; InfoQ raporu 2 Aralık'ta duyurdu. Eski sürümler yamada da geride kalıyor: Java 11 servisleri medyanda on yama sürümü geride, Java 25 servisleri güncel. Java 21'deki Spring servislerinde p99 gecikme Java 8'dekilerin beşte birinin altında; Datadog bunun neden değil ilişki olduğunu belirtiyor.",
+            "Servislerin %69'u garbage collector'ı hiç seçmiyor. Serial GC servislerin %29'unda kullanılıyor ve bunların neredeyse hepsinde varsayılan olarak geliyor. Raporun ölçtüğü p95 stop-the-world duraklaması Serial'da 322, G1'de 191 milisaniye, ZGC'de 1 milisaniyenin altında. Servislerin %78'i container'da çalışıyor. JDK dağıtımlarında Eclipse Temurin ve Amazon Corretto birlikte yaklaşık üçte iki pay alıyor.",
+            "Ayrı bir zaman serisinde, AI ya da ML bağımlılığı olan Java servislerinin oranı Ocak 2025'teki %4,6'dan Ekim 2026'da %14,1'e çıktı; diğer dillerde oran %20,8. Java'da bu kütüphanelerin çoğu Spring AI ve LangChain4j gibi entegrasyon framework'leri. Framework'ü tespit edilen servislerin %78'inde Spring çalışıyor; Quarkus, WildFly ve Micronaut %1'er."
+          ],
+          "table": {
+            "title": "Java sürümlerinin servis payı ve medyan p99 gecikme",
+            "cols": [
+              "Sürüm",
+              "Servis payı",
+              "p99 gecikme"
+            ],
+            "rows": [
+              [
+                "Java 8",
+                "%7",
+                "230 ms"
+              ],
+              [
+                "Java 11",
+                "%9",
+                "145 ms"
+              ],
+              [
+                "Java 17",
+                "%31",
+                "83 ms"
+              ],
+              [
+                "Java 21",
+                "%40",
+                "64 ms"
+              ],
+              [
+                "Java 25",
+                "%9",
+                "–"
+              ]
+            ],
+            "note": "Datadog müşteri verisi, bütün servisler, 15 Haziran 2026; ilişki gösterir, neden değil"
+          },
+          "why": "GC'yi açıkça seçmeyen servisler varsayılan Serial GC'ye düşebiliyor; bu ekipler JVM ayarlarındaki GC seçimini kontrol etmeli.",
+          "sources": [
+            {
+              "label": "Datadog: State of Java",
+              "url": "https://www.datadoghq.com/state-of-java/"
+            },
+            {
+              "label": "InfoQ: Datadog State of Java raporu",
+              "url": "https://www.infoq.com/news/2026/12/datadog-java-report-2026/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulamasız · Apache Roller",
+          "alert": true,
+          "headline": "Apache Roller 6.1.8: kimlik doğrulamasız RCE kapatıldı",
+          "paragraphs": [
+            "Java tabanlı blog sunucusu Apache Roller'ın 6.1.8 sürümü 22 açığı kapatıyor; biri kritik, sekizi önemli. Kritik açık CVE-2026-134176 (CVSS 9,8), kurulum sayfasının başlık alanı üzerinden kimlik doğrulaması olmadan kod çalıştırmaya izin veriyor; kurulumu tamamlanmış bir sitede tek istek yetiyor. 6.1.6 ve 6.1.7 etkileniyor. CVE-2026-138302 (8,8) ise kayıtlı bir kullanıcının profil formu üzerinden global yöneticiler dahil başka hesapları ele geçirmesine izin veriyor. Diğer açıkların etkilenen aralıkları 4.0.0'a kadar uzanıyor ve hepsi 6.1.7'de bitiyor; düzeltme 6.1.8'de."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache Roller 6.1.8 duyurusu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/02/11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Apache Roller 6.1.6-6.1.7: kimlik doğrulamasız RCE (CVE-2026-134176); 6.1.8'e geçin",
+          "ref": "java-2"
+        },
+        {
+          "text": "Debian, Ubuntu, Kali ve Gentoo telnetd (0.17-42 ve öncesi): yama yok; telnetd'yi kapatın (CVE-2026-141380)",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "SQL injection · Django",
+          "headline": "Django'da SQL injection: 6.1.4, 6.0.11 ve 5.2.20'ye geçin",
+          "paragraphs": [
+            "Django'nun desteklenen 6.1, 6.0 ve 5.2 serilerinde yedi açık kapandı, ikisi yüksek önemde; sürümler 2 Aralık'ta çıktı. CVE-2026-132092, alias ya da key transform içeren `range` ve `in` lookup'larında yüzde işaretiyle SQL injection'a izin veriyor; `range` artık tam iki değer istiyor. CVE-2026-124827'de PostGIS'teki `RasterField`'a kullanıcı kontrollü adla atanan veri, GDAL'ın keyfi konuma dosya yazmasına ve olası RCE'ye yol açıyor. Düşük önemli bir açık önbellekten yanlış URL'nin yanıtını döndürebildiği için `cache_page` ya da `UpdateCacheMiddleware` kullananlar yükseltmeden sonra önbelleği temizlemeli."
+          ],
+          "sources": [
+            {
+              "label": "Django: 6.1.4, 6.0.11 ve 5.2.20 güvenlik sürümleri",
+              "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulamasız · telnetd",
+          "alert": true,
+          "headline": "Debian telnetd'de oturum açmadan ortam değişkeni enjeksiyonu",
+          "paragraphs": [
+            "Debian'ın telnetd ve telnetd-ssl paketlerinde (0.17-42 ve öncesi) istemci, oturum açmadan önce Telnet'in NEW-ENVIRON seçeneğiyle ortam değişkeni enjekte edebiliyor (CVE-2026-141380). Daemon root çalışıyorsa `LD_PRELOAD` ile root yetkisinde kod çalıştırılabiliyor; root değilse de util-linux 2.40 ve sonrasında kimlik doğrulama atlanıp root shell alınabiliyor. İki yol da hedefte saldırganın yazabildiği bir dosya istiyor. Bulguyu yayımlayan Liad Levy'ye göre Debian 11 ve 13, Ubuntu 25.04 ve 25.10, Kali ve Gentoo etkileniyor; CVSS 9,8. Debian'da düzeltilmiş paket yok; korunmanın yolu telnetd'yi kapatmak."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: netkit telnetd ortam enjeksiyonu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/02/4"
+            },
+            {
+              "label": "Debian güvenlik takibi: CVE-2026-141380",
+              "url": "https://security-tracker.debian.org/tracker/CVE-2026-141380"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki yükseltme · Apache Karaf",
+          "headline": "Karaf'ta manager rolü kendini admin yapabiliyor: 4.4.13",
+          "paragraphs": [
+            "Apache Karaf 4.4.13 öncesinde manager rolündeki bir kullanıcı, config servisi üzerinden `etc/users.properties` gibi yalnızca yöneticiye ait dosyaların üzerine yazıp admin rolünü alabiliyor. CVE-2026-140880, 4.4.12'deki CVE-2026-91012 düzeltmesinin eksik kalan kısmı: yeni dosyalar `${karaf.etc}` ile sınırlandı ama bu dizin yönetici dosyalarını da tutuyor. Açık orta önemde; düzeltme 4.4.13 ve 4.5.0'da. Yükseltene kadar manager rolünü yalnızca tam güvenilen kullanıcılara verin, komut ve JMX ACL dosyalarında ilgili işlemler için admin rolü isteyin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache Karaf CVE-2026-140880",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/01/5"
+            },
+            {
+              "label": "25 Kasım sayısı: Karaf'ta viewer rolü SFTP üzerinden kod çalıştırabiliyor",
+              "url": "#2026-11-25-java-2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-hooks",
+    "kicker": "Agentic geliştirme",
+    "title": "Agent'a zorunlu kontrol: hook ile engelleyin, hata verince de durdurun",
+    "intro": "Agent'ın her push'tan önce testi koşmasını ya da belli bir komutu hiç çalıştırmamasını prompt'a yazmak yetmez; hook bu kontrolü agent'ın dışında, her seferinde çalıştırır. Claude Code'da bir süredir olan, hook'un kendisi bozulduğunda işlemi durdurma ayarı Codex CLI 0.173.0 ile Codex'e de geldi.",
+    "when": "Biçimlendirme, lint, test ya da yasaklı komut gibi her seferinde aynı şekilde uygulanacak kurallarda işe yarar. Bir işlemin kendisini geri alması gereken durumlarda yaramaz: hook yalnızca araçtan önce ya da sonra çalışır.",
+    "steps": [
+      "Kontrolü araçtan önce çalışan event'e bağlayın. Claude Code'da ve Codex'te `PreToolUse` event'i araç çalışmadan önce tetikleniyor. `matcher` araç adını süzüyor: Claude Code'da `Bash` gibi bir ad, Codex'te `^Bash$` gibi bir regex. Claude Code ayrıca `if` alanında izin kuralı sözdizimiyle argümanı süzebiliyor (`Bash(git push *)`).",
+      "Reddi exit 2 ile verin: iki araçta da engelleyebilen event'lerde exit 2 işlemi durduruyor ve sebep stderr'e yazılıyor. Claude Code belgesine göre bu sebep agent'a dönüyor, başka bir çıkış kodu engellemiyor, exit 0'da stderr agent'a hiç ulaşmıyor. Yapılandırılmış alternatif iki araçta da `permissionDecision: \"deny\"` çıktısı; Codex eski `\"decision\": \"block\"` biçimini de kabul ediyor.",
+      "Hook bozulduğunda da durdurun. Claude Code belgesi, yolu yanlış yazılmış ya da çöken bir politika hook'unun her şeyi geçirdiğini ve zaman aşımına uğrayan `PreToolUse` hook'unun engellemediğini yazıyor. `\"onFailure\": \"block\"` (v2.1.295 ve sonrası) bu durumda işlemi durduruyor. Codex CLI 0.173.0 aynı ayarı senkron command ve MCP tool hook'larına getirdi.",
+      "Hook'u repoda paylaşın, yolları kökten verin. Claude Code'da `.claude/settings.json` commit edilebiliyor, `.claude/settings.local.json` kişisel kalıyor; script yolu `${CLAUDE_PROJECT_DIR}` ile veriliyor. Codex'te proje hook'ları `.codex/hooks.json` ya da `config.toml` içinde duruyor; belgeler repo içindeki yolların git kökünden çözülmesini istiyor.",
+      "Repoya gelen hook'u kod gibi inceleyin. Claude Code belgesine göre hook'lar sizin ortamınız ve izinlerinizle çalışıyor. Codex, güveni hook'un hash'ine bağlıyor; değişen hook yeniden onaylanana kadar atlanıyor. Yöneticiler iki araçta da yalnızca managed hook'lara izin verebiliyor (`allowManagedHooksOnly`, `allow_managed_hooks_only`)."
+    ],
+    "example": {
+      "label": "Örnek .claude/settings.json: push'tan önce zorunlu kontrol",
+      "lang": "json",
+      "code": "{\n  \"hooks\": {\n    \"PreToolUse\": [{\n      \"matcher\": \"Bash\",\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"if\": \"Bash(git push *)\",\n        \"command\": \"node\",\n        \"args\": [\n          \"${CLAUDE_PROJECT_DIR}/.claude/hooks/push.js\"\n        ],\n        \"onFailure\": \"block\"\n      }]\n    }]\n  }\n}"
+    },
+    "pitfall": "Hook'u tek güvenlik sınırı saymayın: Claude Code belgesi `if` filtresinin best-effort çalıştığını söylüyor ve kesin ret için izin sistemini öneriyor. Codex belgesine göre `PostToolUse`'da exit 2 çalışmış komutu geri almıyor, yalnızca sonucu geri bildirimle değiştiriyor.",
+    "sources": [
+      {
+        "label": "Claude Code belgeleri: hooks",
+        "url": "https://code.claude.com/docs/en/hooks"
+      },
+      {
+        "label": "Codex belgeleri: hooks",
+        "url": "https://learn.chatgpt.com/codex/hooks"
+      },
+      {
+        "label": "Codex changelog: CLI 0.173.0",
+        "url": "https://learn.chatgpt.com/docs/changelog"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, Java haftalık) ve Trendshift · yıldızlar 3 Aralık",
+    "items": [
+      {
+        "name": "microsoft/FreeHand",
+        "url": "https://github.com/microsoft/FreeHand",
+        "stars": "282",
+        "starsValue": 282,
+        "cat": "Agent harness",
+        "why": "Modele kısa bir prompt, tek bir bash aracı ve kendi bağlamı üzerinde kontrol veren açık kaynak agent harness'ı. Makalesi Aralık'ta yayımlandı ve PyPI'a çıktı; projenin kendi ölçümünde Terminal-Bench 4'te Claude Opus 5.5 ile %61,9 alıp Claude Code'un %54,9'unu geçiyor, zayıf modellerde ise geride kalıyor.",
+        "meta": "Agent harness"
+      },
+      {
+        "name": "VUILabsAI/Luna-Translator",
+        "url": "https://github.com/VUILabsAI/Luna-Translator",
+        "stars": "2,7 bin",
+        "starsValue": 2700,
+        "cat": "Ses çevirisi",
+        "why": "Canlı altyazı ve çevrilmiş ses üreten, kendi sunucunuzda çalışan speech-to-speech çeviri uygulaması; tanıma ve çeviri dış model API'lerinden geliyor. 2 Aralık'taki v0.1.3 ilk kez iOS istemcisinin kaynak kodunu içeriyor.",
+        "meta": "Ses çevirisi"
+      },
+      {
+        "name": "kunkundi/crossdesk",
+        "url": "https://github.com/kunkundi/crossdesk",
+        "stars": "11,1 bin",
+        "starsValue": 11100,
+        "cat": "Uzak masaüstü",
+        "why": "Windows, macOS, Linux, Android ve iOS'ta çalışan, tarayıcıdan da kontrol edilebilen uzak masaüstü uygulaması; AI agent'ları için bir MCP sunucusu da var. 1 Aralık'taki v1.7.8 120 ve 144 FPS seçenekleri ve Türkçe arayüz ekledi.",
+        "meta": "Uzak masaüstü"
+      },
+      {
+        "name": "XiaoYouChR/Ghost-Downloader-3",
+        "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+        "stars": "23,7 bin",
+        "starsValue": 23700,
+        "lang": "Python",
+        "cat": "İndirme yöneticisi",
+        "why": "HTTP, BitTorrent, FTP ve M3U8 destekleyen, aria2 uyumlu RPC API'si ve `ghd` komut satırı aracı olan açık kaynak indirme yöneticisi. 1 Aralık'taki v4.6.3 kapatma süresini kısalttı ve minimal Debian ile Ubuntu'da açılış hatasını düzeltti.",
+        "meta": "Python · İndirme yöneticisi"
+      },
+      {
+        "name": "SeleniumHQ/selenium",
+        "url": "https://github.com/SeleniumHQ/selenium",
+        "stars": "34,6 bin",
+        "starsValue": 34600,
+        "lang": "Java",
+        "cat": "Test otomasyonu",
+        "why": "Java, Python, Ruby, JavaScript ve .NET bağlamaları olan tarayıcı otomasyon framework'ü. 3 Aralık nightly'si Java'ya WebDriver BiDi ile web extension desteği getirdi ve BiDi hatalarını tipli exception'lara çevirdi.",
+        "meta": "Java · Test otomasyonu"
+      },
+      {
+        "name": "laravel/go",
+        "url": "https://github.com/laravel/go",
+        "stars": "743",
+        "starsValue": 743,
+        "lang": "Go",
+        "cat": "Web framework",
+        "why": "Laravel'in routing, validation, ORM, queue ve workflow yapısını Go'nun `net/http`'si üzerine taşıyan full-stack framework. İlk betası 2 Aralık'ta yayımlandı (Geliştirme & Araçlar).",
+        "meta": "Go · Web framework"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Düzenleme · AB",
+      "text": "TNW'ye göre AB AI Yasası'nın 2 Aralık'ta yürürlüğe giren hükümleri, gerçek kişilerin rızasız cinsel görüntüsünü üreten AI sistemlerini yasakladı. AI ile üretilen ya da değiştirilen içeriğin etiketlenme zorunluluğu da piyasadaki sistemler dahil başladı; etiket eksikliğinin cezası 15 milyon euroya ya da küresel cironun %3'üne kadar çıkıyor.",
+      "url": "https://thenextweb.com/news/eu-ai-act-nudification-apps-ban-fines"
+    },
+    {
+      "tag": "Takip · GitHub Actions",
+      "text": "GitHub, 2 Aralık'tan itibaren etkilenen public repolarda `pull_request_target` workflow'larını varsayılan olarak engelliyor; private ve internal repolar etkilenmiyor. Engellenen koşular Policy insights'ta görünüyor. Gerekli workflow'lara event politikasıyla dosya bazında izin verilebiliyor; GitHub mümkünse `pull_request`'e geçilmesini öneriyor.",
+      "url": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "ref": "#2026-11-07-guvenlik-4"
+    },
+    {
+      "tag": "Güvenlik · Node.js",
+      "text": "Node.js 26.x, 24.x ve 22.x için güvenlik sürümleri 9 Aralık'ta ya da hemen sonrasında çıkacak; her hatta en yüksek önem HIGH. Desteği bitmiş sürümler de etkileniyor; Node.js desteklenen bir hatta geçilmesini öneriyor.",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "tag": "Kaldırma · GitHub Copilot",
+      "text": "Copilot Business ve Enterprise'daki targeted organization model rules önizlemesi 12 Ocak 2027'de kaldırılıyor. Kuralı kullanmayan enterprise'lar 1 Aralık'tan beri başlayamıyor. GitHub o gün modeli açan kuralları adı geçen organizasyonlarda Enabled ayarına çevirecek; enterprise modeli kapatmışsa model diğer organizasyonlarda kapanacak.",
+      "url": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/"
+    },
+    {
+      "tag": "Genel kullanım · Azure Local",
+      "text": "GitHub Enterprise Server'ı Azure Local'a getiren GitHub Enterprise Local ve modelleri verinin yanında çalıştıran Foundry Local genel kullanıma açıldı. Bağlantılı ortamlarda Copilot yerel repolarla, bağlantısız ortamlarda Foundry Local'daki modellerle kullanılabiliyor.",
+      "url": "https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/"
+    },
+    {
+      "tag": "Açık model · Google DeepMind",
+      "text": "Google DeepMind, hücrelerin ilaç ve diğer müdahalelere tepkisini tahmin eden CellGemma'yı Apache 2.0 lisansıyla yayımladı. Gemma 4 E4B mimarisine dayanan model 564 milyondan fazla hücre durumuyla eğitildi; ağırlıkları Hugging Face'te.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+    }
+  ]
+}
