@@ -42,7 +42,8 @@ html,body{{margin:0;width:1200px;height:630px;background:{renk('paper')};color:{
 .s{{font:400 25px 'IBM Plex Sans Condensed';color:{renk('ink-soft')};margin-top:10px}}
 .row{{display:flex;gap:22px;align-items:center}}
 .n{{font:500 24px 'IBM Plex Mono';color:{renk('accent')};border:2px solid {renk('accent')};border-radius:5px;padding:6px 12px}}
-.d{{font:italic 400 38px 'Newsreader'}}
+.d{{font:600 34px 'IBM Plex Sans Condensed'}}
+.d span{{font-weight:400;color:{renk('ink-soft')}}}
 </style></head><body><div class="c">{ic}</div></body></html>"""
 
 
@@ -55,7 +56,7 @@ def sayi(cur):
     tarih, gun = date_parts(cur)
     no = f"Sayı {int(cur.get('number') or 0):03d}"
     return sayfa(f"{logo('full')}<div class='r'></div><div class='row'><span class='n'>{esc(no)}</span>"
-                 f"<span class='d'>{esc(tarih)}{', ' + esc(gun) if gun else ''}</span></div>"
+                 f"<span class='d'>{esc(tarih)}{' <span>· ' + esc(gun) + '</span>' if gun else ''}</span></div>"
                  f"<div class='s' style='margin-top:18px'>{esc(TAGLINE_B)} · {esc(TAGLINE)}</div>")
 
 
