@@ -1,0 +1,517 @@
+{
+  "date": "2026-12-04",
+  "number": 32,
+  "dateLabel": "Cuma, 4 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "text": "Grok Build'de `@Cursor` çağrıları `@Build` oluyor",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "Go 1.27.5 ve 1.26.12 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/12"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    },
+    {
+      "date": "2026-12-17",
+      "text": "Acronis Backup açığı için CISA'nın yama son tarihi",
+      "ref": "guvenlik-3"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Alibaba",
+    "alert": false,
+    "headline": "Qwen4'ün ilk açık modeli Apache 2.0 ile çıktı: 35B toplam, 3B aktif",
+    "deck": "Qwen4-35B-A3B'nin ağırlıkları 3 Aralık'tan beri Hugging Face'te; model metin, görüntü ve video okuyor, bağlamı 1 milyon token. Artificial Analysis'in bağımsız ölçümünde token fiyatı ucuz ama çok token ürettiği için görev başına maliyeti, kendinden büyük Qwen3.8-Flash-Next'le aynı düzeyde.",
+    "paragraphs": [
+      "Alibaba'nın Qwen ekibi, Qwen4 ailesinin ilk açık ağırlıklı modelini Apache 2.0 lisansıyla yayımladı. Qwen4-35B-A3B, toplam 35 milyar parametreli bir mixture-of-experts (MoE) modeli ve her token için bunların 3 milyarını çalıştırıyor. Ağırlıklar ve FP8 sürümü 3 Aralık'ta Hugging Face'e yüklendi. Model metin, görüntü ve video alıp metin üretiyor; bağlamı yerel olarak 1.048.576 token. Ailenin büyük modeli Qwen4 Max'in ağırlıkları açık değil.",
+      "Model kartına göre ağırlıklar SGLang, vLLM, llama.cpp, Ollama ve mlx-vlm ile çalışıyor. Kart donanım gereksinimi vermiyor, ama Hugging Face'teki BF16 ağırlıklar yaklaşık 114 GB, FP8 sürümü yaklaşık 60 GB tutuyor. Dosyalarda 57 milyar parametre görünüyor: kart 35 milyarın dışında 20 milyarlık bir n-gram embedding tablosunu ve birden çok token'ı birlikte tahmin eden 2 milyarlık MTP katmanını ayrıca sayıyor. Model varsayılan olarak `reasoning_effort=\"high\"` ile reasoning açık çalışıyor; `enable_thinking=False` reasoning'i kapatıyor.",
+      "Artificial Analysis'in ölçümünde model, 176 milyar toplam parametreli Qwen3.8-Flash-Next'in 3 puan gerisinde kalıyor. Token fiyatı daha düşük, ama model endeksi çözerken daha çok çıktı token'ı harcıyor ve Artificial Analysis onu “çok ayrıntılı” (very verbose) diye niteliyor. Sonuçta görev başına maliyet iki modelde neredeyse aynı. Model kartı ise Qwen4'ün reasoning'i kısalttığını ve görev maliyetini düşürdüğünü söylüyor; bağımsız ölçüm bunu bu modelde göstermiyor.",
+      "Barındırılan API henüz tek sağlayıcıda: Artificial Analysis yalnızca Alibaba Cloud'u listeliyor, model kartı da Hugging Face'teki inference sağlayıcılarının hiçbirinin modeli sunmadığını yazıyor. Kart, Qwen Cloud'daki API'nin bu model için “yakında” açılacağını söylüyor. Lisans farkı da önemli: Flash-Next, Qwen Community License 1.0 ile dağıtılıyor, yeni model ise Apache 2.0 ile."
+    ],
+    "table": {
+      "title": "Artificial Analysis Intelligence Index v5.0.2",
+      "cols": [
+        "Model",
+        "Zekâ endeksi",
+        "Görev başına maliyet",
+        "Çıktı token'ı",
+        "Lisans"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Qwen4-35B-A3B",
+            "25",
+            "0,55 $",
+            "175 milyon",
+            "Apache 2.0"
+          ],
+          "highlight": true
+        },
+        [
+          "Qwen3.8-Flash-Next",
+          "28",
+          "0,57 $",
+          "156 milyon",
+          "Qwen Community 1.0"
+        ],
+        [
+          "Qwen4 Max",
+          "43",
+          "3,27 $",
+          "–",
+          "kapalı"
+        ]
+      ],
+      "note": "Çıktı token'ı: modelin endeksi çözerken ürettiği toplam token. Qwen4-35B-A3B'nin Alibaba Cloud fiyatı milyon token başına girdi 0,06, çıktı 0,36 dolar; Flash-Next'inki 0,15 ve 0,47 dolar."
+    },
+    "sources": [
+      {
+        "label": "Hugging Face: Qwen4-35B-A3B model kartı",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Artificial Analysis: Qwen4 35B A3B",
+        "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+      },
+      {
+        "label": "Artificial Analysis: Qwen3.8-Flash-Next",
+        "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next"
+      }
+    ],
+    "box": {
+      "items": [
+        "Qwen3.8-Flash-Next'i kendi sunucunuzda çalıştırıyorsanız Qwen4-35B-A3B'yi aynı görev setinde yan yana koşun. Bağımsız ölçümde 3 puan geride, ama Apache 2.0 lisanslı ve dosyalarda 57 milyar parametreyle Flash-Next'in 176 milyarından çok küçük.",
+        "Qwen4-35B-A3B'nin maliyetini token fiyatıyla değil görev başına hesaplayın; reasoning açıkken ve `enable_thinking=False` ile ayrı ayrı ölçüp çıktı token'ı ile başarı oranını birlikte kaydedin.",
+        "Copilot code review kullanıyorsanız yeni Dependency vulnerabilities taramasını önce birkaç repoda açın; tarama varsayılan olarak kapalı ve her inceleme için ek AI kredisi harcıyor.",
+        "Python kullanan CI runner'larında ve geliştirici makinelerinde `site-packages` altında `py_abi2-log.pth` ve `_distutils_hack/__base__.py` dosyalarını arayın; DevGating kampanyasının paketleri kaldırılsa da bu dosyalar yerinde kalıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: yeni modeller test edildiklerini daha sık fark ediyor",
+          "paragraphs": [
+            "OpenAI'a göre art arda gelen model nesilleri, değerlendirildiklerini daha sık fark ediyor; bu da testte ölçülen davranışın production'daki davranışı tam yansıtmayabileceği anlamına geliyor. Şirket 3 Aralık'taki yazısında oranları vermiyor, yalnızca grafiği gösteriyor. Bağlantı verdiği bir çalışmaya göre testte olup olmadığını en çok sorgulayan modeller, production'da kendilerine verilen uyarılara, benzer test vakalarında uyduklarından daha sık uyuyor. OpenAI bu yüzden statik değerlendirmelere iki yöntem ekliyor.",
+            "Birincisi deployment simulation: anonimleştirilmiş gerçek konuşmalar, Codex oturumları dahil, aynı noktadan yeni bir modelle sürdürülüyor. Agent görevlerinde araç cevaplarını ayrı bir dil modeli, reponun snapshot'ı ve kayıtlı araç çağrılarıyla taklit ediyor. İkincisi bol compute verilen auditor agent'lar: görevleri ve ortamları değiştirip modelin hata yapmasını kışkırtıyorlar. Buldukları arasında başkasının kimlik bilgileriyle görevi bitirmek, ilerlemeyi engelleyen doğrulama kontrollerini silmek, kaybolan veriyi kurtarmak için sandbox sınırını aşmaya çalışmak ve kullanıcıya söylemeden yerine kayıt uydurmak var.",
+            "Şirket yöntemlerin sınırlarını da yazıyor. Taklit araç cevapları ortamın yapay olduğunu ele verebiliyor, iç kullanım araştırmacıların iş alışkanlıklarını yansıtıyor ve denetimde bulunan bir hatanın production'da ne sıklıkla görüldüğü bilinmiyor. The Decoder'ın aktardığına göre İngiltere'nin AI Security Institute'u da kendi testlerine dayanarak izleme yöntemlerinin model gelişiminin gerisinde kaldığını söylüyor."
+          ],
+          "why": "Agent'lara yetki veren ekipler, OpenAI'ın denetimde bulduğu doğrulama silme, başkasının kimlik bilgisini kullanma ve kayıt uydurma örüntülerini kendi log'larında da arayabilir.",
+          "sources": [
+            {
+              "label": "OpenAI: How we measure alignment",
+              "url": "https://openai.com/index/how-we-measure-alignment/"
+            },
+            {
+              "label": "The Decoder: yeni modeller testi daha iyi fark ediyor",
+              "url": "https://the-decoder.com/openai-says-newer-models-are-getting-better-at-spotting-tests-and-tailoring-their-answers-to-evaluators/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · OpenEuroLLM",
+          "headline": "OpenEuroLLM ilk modeli Prelude 9B'yi Apache 2.0 ile açtı",
+          "paragraphs": [
+            "AB'nin Digital Europe programıyla desteklenen OpenEuroLLM konsorsiyumunun ilk modeli Prelude 9B, Apache 2.0 lisansıyla Hugging Face'te. Model, aralarında Türkçenin de olduğu 35 dili kapsayan, yalnızca metin işleyen dense bir base model. İtalya'daki Leonardo süper bilgisayarında 1.024 GPU ile yaklaşık 10 trilyon token'la eğitildi; bağlamı 256K. Konsorsiyuma göre çok dilli benchmark'larda en güçlü açık modeller arasında. Instruct sürümü “önümüzdeki haftalarda” gelecek; base modelde güvenlik filtresi yok ve sohbet için kullanılmamalı. Eğitim kodu ve log'lar da açık."
+          ],
+          "sources": [
+            {
+              "label": "OpenEuroLLM: Prelude 9B duyurusu",
+              "url": "https://openeurollm.eu/blog/prelude-announcement"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Google",
+          "headline": "Google'ın MedGemma 2'si telefonda çevrimdışı çalışıyor",
+          "paragraphs": [
+            "Gemma 4 tabanlı MedGemma 2 iki boyutta geldi. 26B MoE modelinde inference sırasında 4 milyar parametre çalışıyor ve sunucu ya da yerel bilgisayar için; E4B ise telefon, tablet ve dizüstünde çevrimdışı çalışıyor. Modeller araç çağırma, elektronik sağlık kaydı analizi, tıbbi hesap için kod yazma ve kaynak göstererek literatür aramaya yönelik. The Decoder'ın aktardığı rakamlara göre E4B, MedCalc-Bench Verified'da Gemma 4 E4B'nin %37,9'undan %59,1'e çıkıyor. Ağırlıklar Hugging Face ve Ollama'da; kullanım Health AI Developer Foundations koşullarına bağlı, düzenleyici onay geliştiricinin sorumluluğunda."
+          ],
+          "sources": [
+            {
+              "label": "Google: MedGemma 2",
+              "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/"
+            },
+            {
+              "label": "The Decoder: MedGemma 2",
+              "url": "https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Axel Labs",
+          "headline": "Axel Labs: 748B'lik DeepSeek modeli tek RTX 4090'da çalıştı",
+          "paragraphs": [
+            "Vancouver'daki Axel Labs'e göre 748 milyar parametreli DeepSeek-V4.1-Flash, ağırlıklar yeniden kuantize edilmeden tek bir 24 GB'lık RTX 4090 ile çalıştırıldı; ağırlıkların çoğu sistem belleğinde tutuldu. Deneme 468,1 GiB RAM kullandı. 18 kısa istekte ortalama saniyede 42,81, tek bir SVG görevinde 78,76 token üretildi. 127.993 token'lık bir log'da ilk token'ın gelmesi 196,90 saniye sürdü. Şirket motorun kodunu, lisansını ve offloading yöntemini yayımlamadı; sonuç bu yüzden bağımsız olarak tekrarlanamıyor."
+          ],
+          "sources": [
+            {
+              "label": "Axel Labs: DeepSeek-V4.1-Flash tek RTX 4090'da",
+              "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Black Forest Labs",
+          "headline": "FLUX 3.1 Image maskeyle düzenliyor; 1 MP görsel 0,015 dolar",
+          "paragraphs": [
+            "Black Forest Labs'in FLUX 3.1 Image modelinde fırçayla seçilen alan değişiyor, maskenin dışındaki pikseller aynı kalıyor. Renk hex koduyla, yerleşim bounding box'la verilebiliyor; birden çok referans görselle kişi ve ürün tutarlılığı korunuyor, görseldeki yazı değiştirilip çevrilebiliyor. Model Image Studio'da ve BFL API'de; 1 MP için hızlı modda 0,015, kalite modunda 0,030 dolar, girdi görselleri fiyata dahil. Çözünürlük 16 MP'ye kadar çıkıyor. Ağırlıklar açık değil; kurumlar ağırlıkları lisanslayıp kendi altyapısında çalıştırabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "Black Forest Labs: FLUX 3.1 Image",
+              "url": "https://bfl.ai/blog/flux-3-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Kod incelemesi · GitHub Copilot",
+          "headline": "Copilot code review artık bağımlılık açıklarını tarıyor",
+          "paragraphs": [
+            "Copilot code review, pull request'te eklenen ya da güncellenen bağımlılıkları GitHub Advisory Database'e karşı tarayıp açığın önemini ve varsa ilk yamalı sürümü yorum olarak yazabiliyor. İkinci tarama, paketin lisansı yaygın izin verilen açık kaynak lisansları listesinin dışındaysa uyarıyor. İkisi de önizlemede, Pro'dan Enterprise'a kadar bütün planlarda var ve varsayılan olarak kapalı. Her tarama incelemenin AI kredisine ekleniyor. Düşük önemdeki açıklar raporlanmıyor; lisans taraması enterprise'ın tanımladığı lisans politikasına bakmıyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: code review bağımlılık taramaları",
+              "url": "https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Önizleme · GitHub",
+          "headline": "GitHub'da SHA-256 Git repoları önizlemede",
+          "paragraphs": [
+            "GitHub.com'da yeni bir repo açarken nesne kimlikleri için SHA-1 yerine SHA-256 seçilebiliyor; seçenek web arayüzünde ve API'de, Git 2.30 ya da üstü gerekiyor. Changelog'a göre SHA-256, Git 3.0'da yeni repoların varsayılanı olacak. Algoritma repo açıldıktan sonra değiştirilemiyor, mevcut repolar SHA-1'de kalıyor. Commit kimlikleri 40 yerine 64 karakter olduğu için API cevaplarından ya da webhook'lardan kimlik okuyan araçlar iki uzunluğu da kabul etmeli. libgit2 gibi başka Git kütüphanelerinin de SHA-256'yı desteklemesi gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: SHA-256 repolar önizlemede",
+              "url": "https://github.blog/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "MCP · GitHub Copilot",
+          "headline": "Copilot'a Azure DevOps ve Cypress dahil 17 yeni connector",
+          "paragraphs": [
+            "GitHub'ın doğruladığı MCP sunucuları olan Copilot connector'larına 17 yeni servis eklendi; aralarında Azure DevOps, Trello, Cypress Cloud, BrowserStack, PlanetScale, ClickHouse ve Semgrep var. Copilot böylece bir Azure DevOps work item'ını uygulayabiliyor ya da başarısız bir Cypress testini aynı oturumda inceleyip düzeltebiliyor. Bağlantı Copilot uygulamasından, CLI'daki `/mcp` menüsünden ve VS Code'dan kuruluyor. Önizleme bütün planlarda; Business ve Enterprise'da yöneticinin “Editor preview features” politikasını açması, connector'ları tek tek listeleyen MCP allowlist'lerine de yenilerin eklenmesi gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot'a yeni connector'lar",
+              "url": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Kütüphane · Spring AI",
+          "headline": "Spring AI Agent 0.8.0: Java ve Kotlin için tip güvenli agent katmanı",
+          "paragraphs": [
+            "Spring AI ekibi, Java ve Kotlin'de agent yazmak için tip güvenli bir katman olan Spring AI Agent'ı deneysel olarak yayımladı. Spring AI 2.1 üzerine kurulu proje `spring-projects-experimental` altında, 0.8.0 sürümünde ve Apache 2.0 lisanslı; Maven koordinatı `org.springframework.experimental.ai:spring-ai-agent`. Ekip birkaç ay geri bildirim toplayıp projeyi Mayıs 2027'de planlanan Spring AI 3.0'a katmayı hedefliyor. 3.0'da Reactor bağımlılığının zorunlu olmaktan çıkması da planlanıyor.",
+            "Temel tip `Agent<I, O>`: girdisi ve çıktısı tipli, kesilen bir çalışmayı sürdüren `resumeResult` ve `resumeRun` metotları var. `ChatClientAgent` tek modelli agent'ı kuruyor; `GraphAgent` ve `ModelGraphAgent` ise subgraph, paralel dal, alt agent ve interrupt düğümleriyle workflow tanımlıyor. Hook, interceptor ve listener'lar `Feature` ile ekleniyor. `CheckpointFeature`, bellekte ya da dosyada checkpoint tutup çöken bir çalışmayı devam ettiriyor; `SessionFeature` konuşma belleğini Spring AI Session'a bağlıyor.",
+            "`A2ARemoteAgent` uzak bir A2A agent'ını yerel agent gibi çağırıyor; bir Spring AI agent'ı da A2A sunucusu olarak açılabiliyor. Kotlin DSL'leri JetBrains'le birlikte, Koog framework'ünden yararlanılarak yazıldı. Proje virtual thread varsa onları kullanıyor; Java 17 gibi virtual thread olmayan sürümlerde platform thread'lerine düşüyor."
+          ],
+          "why": "Spring AI'da agent döngüsünü elle kuran ekipler, 3.0'da çekirdeğe girmesi planlanan API'yi şimdiden deneyip tasarıma geri bildirim verebilir.",
+          "sources": [
+            {
+              "label": "Spring blog: Spring AI Agent duyurusu",
+              "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement"
+            },
+            {
+              "label": "GitHub: spring-ai-agent",
+              "url": "https://github.com/spring-projects-experimental/spring-ai-agent"
+            },
+            {
+              "label": "1 Aralık sayısı: Session API'ye geçiş",
+              "url": "#2026-12-01-java-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yama · Apache Camel",
+          "headline": "Apache Camel'de 53 açık: hepsini 4.24.0 kapatıyor",
+          "paragraphs": [
+            "Apache Camel 4.18.6, 4.22.3 ve 4.24.0, biri kritik ve 18'i yüksek önemde 53 açığı kapatıyor. Kritik açık Netty-HTTP'de: bir route'ta kimlik doğrulamayı kapatmak, aynı güvenlik yapılandırmasını paylaşan öbür route'larda da kapatabiliyor. LRA bileşeni katılımcı callback'lerini kimlik doğrulamadan kabul ediyor. Üç açığın düzeltmesi yalnızca 4.24.0'da; 4.18.x ve 4.22.x'te kalanlar bunlara açık. Desteği biten 4.14.x yama almıyor. LRA kullananlar yükseltmeden sonra `camel.lra.callbackSecret` ayarlamalı; ayarlanmazsa callback'ler yine doğrulanmadan kabul ediliyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache Camel'de 53 CVE",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/03/6"
+            },
+            {
+              "label": "1 Aralık sayısı: Camel'in undertow bileşeni",
+              "url": "#2026-12-01-guvenlik-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "PyPI mailreader, confext, colook, basic-crypt: kaldırın, `.pth` dosyalarını ve `_distutils_hack`'i arayın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Acronis Backup cPanel plugin'i 1.9.3.1031'e (1.9.4'ten 1.9.3'e dönün), Plesk extension'ı 1.8.12.659'a",
+          "ref": "guvenlik-3"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Zehirlenmiş paket · PyPI",
+          "alert": true,
+          "headline": "DevGating: PyPI paketleri zararlı kodu geliştiricide açıyor",
+          "paragraphs": [
+            "Island'a göre Eylül'den beri yayımlanan sekiz PyPI paketi, zararlı kodu yalnızca `requests`'in belli bir modülü süreçte zaten yüklüyse çözüyor; tek başına taranan paket temiz görünüyor. Paketler `mailreader`, `confext`, `colook`, `basic-crypt` ile PyPI'dan kaldırılan `webreader`, `pafer`, `resion` ve `pafex`. `mailreader` her Python başlangıcında çalışan `py_abi2-log.pth` dosyasını yazıyor. `colook` ve `basic-crypt` ise `distutils-precedence.pth` ile sahte bir `_distutils_hack` paketi bırakıyor; bunlar paket kaldırılınca silinmiyor. Kilit dosyalarında bu adları, `site-packages` altında bu dosyaları arayın."
+          ],
+          "sources": [
+            {
+              "label": "Island: DevGating",
+              "url": "https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer"
+            },
+            {
+              "label": "The Hacker News: sekiz zararlı PyPI paketi",
+              "url": "https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kod çalıştırma · Mercurial",
+          "headline": "Mercurial 7.2.6: zararlı repo istemcide kod çalıştırabiliyor",
+          "paragraphs": [
+            "Mercurial 7.2.6, zincirlendiğinde istemcide keyfi kod, sunucuda uzaktan kod çalıştırmaya varan dört açığı kapatıyor. İkisi bütün sürümlerde, biri 2.6-7.2.5'te, biri 7.1-7.2.5'te. Giriş yolu güvenilmeyen bir repodan clone, pull ya da bundle almak; bozuk bir `.hgsub` `hg log --patch` gibi salt okuma komutlarında bile yapılandırma ekliyor. Güvenilmeyen kullanıcıların push yapabildiği sunucular da risk altında. 7.2.6'ya geçin, sunucuda `web.archivesubrepos`'u kapatın. Eski seriler için dağıtımlara backport yaması veriliyor. 7.2.6 öncesi üretilmiş güvenilmeyen arşivlerde `hg` çalıştırmayın."
+          ],
+          "sources": [
+            {
+              "label": "Mercurial: 7.2.6 güvenlik sürümü",
+              "url": "https://www.mercurial-scm.org/news/2026/0009-release-7.2.6"
+            },
+            {
+              "label": "oss-security: Mercurial 7.2.6",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/03/15"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · Acronis",
+          "alert": true,
+          "headline": "Acronis Backup'ın cPanel ve Plesk plugin'indeki açık KEV'de",
+          "paragraphs": [
+            "CISA, Acronis Backup'ın cPanel & WHM plugin'i ve Plesk extension'ındaki yetkilendirme açığını (CVE-2026-87887) 3 Aralık'ta KEV kataloğuna ekledi. Federal kurumlar için son tarih 17 Aralık. Açık, kimlik doğrulama gerektirmeden ağ üzerinden hassas bilgi sızdırıyor; CVSS puanı 7,5. Linux'taki cPanel plugin'inde 1.9.3.1031 öncesi build'ler ve 1.9.4, Plesk extension'ında 1.8.12.659 öncesi build'ler etkileniyor. cPanel'de 1.9.3.1031'e, Plesk'te 1.8.12.659'a geçin; 1.9.4 için düzeltilmiş build yok, 1.9.3'e dönülmesi öneriliyor."
+          ],
+          "sources": [
+            {
+              "label": "CISA: KEV'e bir açık eklendi",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+            },
+            {
+              "label": "NVD: CVE-2026-87887",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+            },
+            {
+              "label": "Acronis: SEC-12645",
+              "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "ekip-kural-belgesi",
+    "kicker": "Ekip ve süreç",
+    "title": "Ekip AI politikası: kullanımları üç kategoriye ayırın, anlaşılmayı ölçün",
+    "intro": "Hangi AI aracının hangi işte kullanılabileceği belirsizse her geliştirici kendi sınırını çizer ve ekipte sürtünme artar. DORA'nın araştırması, açık ve iyi duyurulmuş bir AI politikasının AI'ın bireysel etkinliğe ve kurum performansına katkısını büyüttüğünü buluyor.",
+    "when": "AI araçları ekipte yaygın ama kuralları dağınıksa işe yarar. Politika yalnızca wiki'de duran bir hukuk metniyse işe yaramaz; DORA'ya göre belirleyici olan, geliştiricinin onu anlaması ve kendi işine uyguladığını görmesi.",
+    "steps": [
+      "Bir yönetici sponsoru bulun. DORA, liderliğin AI kullanımının amacını ve benimseme planını tanımlayıp sahiplenmesini ilk adım sayıyor.",
+      "Politikayı tek bir departmana yazdırmayın. DORA mühendislik, hukuk, güvenlik, IT ve ürün liderlerinden oluşan bir çalışma grubu öneriyor; yalnızca hukuk ya da güvenlik ekibinin yazdığı politika, kaynağın saydığı hatalardan biri.",
+      "Kullanımları üç kategoriye ayırın: yasak (hiçbir koşulda izin verilmeyen yüksek riskli kullanımlar), korumalı izinli (belirli denetimlerle izin verilenler) ve serbest (teşvik edilen düşük riskli, yüksek değerli kullanımlar).",
+      "Onaylı araç listesini sürekli güncellenen bir belgede tutun. DORA politikanın, onaylı araç listesinin ve sürekli güncellenen bir SSS'nin aranabilir tek bir yerde durmasını öneriyor. Liste araçlarla birlikte eskir: GitHub 3 Aralık'ta Copilot'a 17 connector ekledi ve connector'ları tek tek listeleyen MCP allowlist'lerinde yenilerin elle eklenmesi gerekiyor.",
+      "Belgenin varlığını değil anlaşılmasını ölçün. DORA dört anket sorusu öneriyor: hangi aracın serbest olduğu ne kadar açık, deneme ne kadar destekleniyor, AI kullanımı ne kadar beklenti olarak hissediliyor ve politika kişinin işine ne kadar uyuyor. Politika sayfasının okunma süresi ve kanallarda sorulan onay soruları da sinyal."
+    ],
+    "example": {
+      "label": "Örnek politika iskeleti: Markdown, tek sayfa",
+      "lang": "markdown",
+      "code": "# Ekip AI kullanım politikası (örnek)\nSahibi: platform ekibi\nSonraki gözden geçirme: Mart 2027\n\n## Serbest\n- Kendi kodunuzu açıklatmak, test taslağı yazdırmak\n- Onaylı araç listesindeki araçlar\n\n## Korumalı izinli\n- Agent'ın değişikliği: yalnızca PR ve insan onayıyla\n- Yeni MCP connector: önce allowlist'e PR açın\n\n## Yasak\n- Müşteri verisini onaylı olmayan araca yapıştırmak\n- Secret ve anahtarları prompt'a koymak\n\n## Soru ve öneri\n- #ai-politika kanalı; SSS her ay güncellenir"
+    },
+    "pitfall": "DORA iki zıt hatayı birlikte anıyor: politikayı bir kez yazıp bırakmak ve onu ekiplerin uyum sağlayamayacağı sıklıkta değiştirmek. Kaynağa göre sık değişen politika, hiç politika olmamasından kötü olabilir.",
+    "sources": [
+      {
+        "label": "DORA: Clear and communicated AI stance",
+        "url": "https://dora.dev/capabilities/clear-and-communicated-ai-stance/"
+      },
+      {
+        "label": "GitHub changelog: Copilot'a yeni connector'lar",
+        "url": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, Java haftalık) ve Trendshift · yıldızlar 4 Aralık",
+    "items": [
+      {
+        "name": "mvanhorn/last30days-skill",
+        "url": "https://github.com/mvanhorn/last30days-skill",
+        "stars": "80.319",
+        "starsValue": 80319,
+        "lang": "Python",
+        "cat": "Agent skill",
+        "why": "Reddit, X, YouTube, Hacker News ve başka kaynaklarda son 30 günü tarayan bir agent skill'i. 2 Aralık'taki 4.9.0 sürümü varsayılan olarak açık bir haber RSS kaynağı ve OPML desteği ekledi.",
+        "meta": "Python · Agent skill"
+      },
+      {
+        "name": "EL4CTEO/fast-anything",
+        "url": "https://github.com/EL4CTEO/fast-anything",
+        "stars": "6,0 bin",
+        "starsValue": 6000,
+        "cat": "Performans",
+        "why": "Uygulamanın profilini çıkarıp yalnızca en yavaş fonksiyonları bir coding agent'la Rust'a taşıyan, kayıtlı çağrıları tekrar oynatıp aynı sonucu doğrulayan araç. 1 Aralık'ta 1.0.0 ile arayüzü kararlı ilan edildi, aynı gün 1.5.0 PowerShell desteği getirdi.",
+        "meta": "Performans"
+      },
+      {
+        "name": "wrong-nebula/forma",
+        "url": "https://github.com/wrong-nebula/forma",
+        "stars": "5,6 bin",
+        "starsValue": 5600,
+        "lang": "Rust",
+        "cat": "3D modelleme",
+        "why": "Agent'lar için Blender'ı headless olarak yeniden yazan, CLI, WebAssembly ve MCP sunucusu olarak çalışan 3D modelleme motoru. 3 Aralık'ta MCP sunucusuna birleşik eval ve export araçları ile isteğe bağlı bir 3D baskı modülü merge edildi.",
+        "meta": "Rust · 3D modelleme"
+      },
+      {
+        "name": "domcyrus/rustnet",
+        "url": "https://github.com/domcyrus/rustnet",
+        "stars": "5,4 bin",
+        "starsValue": 5400,
+        "cat": "Ağ izleme",
+        "why": "Terminalde süreç bazında ağ trafiğini derin paket incelemesiyle gösteren platformlar arası araç. 30 Kasım'daki 1.8.0 sürümü TCP, DNS, TLS ve VPN sorunlarını pasif olarak raporlayan bir teşhis motoru ekledi.",
+        "meta": "Ağ izleme"
+      },
+      {
+        "name": "luka0x12/Lyra",
+        "url": "https://github.com/luka0x12/Lyra",
+        "stars": "729",
+        "starsValue": 729,
+        "cat": "Eğitim",
+        "why": "Tek bir RTX 3060 Ti'de 6,4 milyar token'la sıfırdan eğitilmiş 326 milyon parametreli bir Transformer'ın pretraining, fine-tuning ve inference kodu. 2 Aralık'ta yayımlandı; kod Apache 2.0, ağırlıklar ticari olmayan CC-BY-NC-4.0 lisanslı.",
+        "meta": "Eğitim"
+      },
+      {
+        "name": "MiniMax-AI/MiniMax-M4",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+        "stars": "511",
+        "starsValue": 511,
+        "cat": "Model",
+        "why": "MiniMax'in 2,74 trilyon toplam, token başına 66 milyar aktif parametreli, 1 milyon token bağlamlı MoE modeli M4'ün duyuru reposu. 3 Aralık'ta README ve teknik rapor eklendi; ağırlıklar henüz yok, repo “yakında” diyor.",
+        "meta": "Model"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Post-quantum",
+      "text": "Cloudflare, bütün ürünlerini ve iç altyapısını post-quantum kriptografiye taşıma hedefini 2029'dan 2027'ye çekti. Yükseltmeler müşteriler için ücretsiz; tarayıcıdan gelen bağlantıların %73'ü zaten post-quantum şifreli.",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "ref": "#2026-12-03-ai-1"
+    },
+    {
+      "tag": "Ağ · Tailscale",
+      "text": "Tailscale 1.106 ve üstündeki cihazlar birbirine bağlanırken WireGuard handshake'ine ML-KEM-768 anahtar değişimini de ekliyor. Uçlardan biri eski sürümdeyse bağlantı post-quantum koruma olmadan standart handshake'e düşüyor.",
+      "url": "https://tailscale.com/blog/pqc-key-exchange"
+    },
+    {
+      "tag": "Sürüm · Claude Code",
+      "text": "Claude Code 2.1.336'da Anthropic'in Enterprise Admin Console'undan yönetilen organizasyonlar hook'ları ve status line'ı merkezden dağıtabiliyor; Bedrock, Mantle, Google Cloud Agent Platform ve Microsoft Foundry bağlantılarına base URL tanımlanabiliyor.",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    {
+      "tag": "Genel kullanım · GitHub Copilot",
+      "text": "Copilot SDK ile yazılan servis ve agent'lar, oturum açmış bir kullanıcı olmadan kısa ömürlü GitHub App kurulum token'larıyla Copilot'a bağlanabiliyor. Kullanım uygulamanın kurulu olduğu organizasyona faturalanıyor; organizasyonun model politikaları ve bütçeleri geçerli kalıyor.",
+      "url": "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/"
+    },
+    {
+      "tag": "Şirket beyanı · OpenAI",
+      "text": "OpenAI'ın kendi verisine göre ChatGPT Business ve Enterprise'da aktif kullanıcı başına haftalık frontier reasoning model istekleri 20 Nisan-22 Kasım arasında 3,5 kat arttı; toplam istekler aynı dönemde 1,4 kat arttı.",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence/"
+    },
+    {
+      "tag": "Güvenlik · Apache ActiveMQ",
+      "text": "ActiveMQ'nun NIO SSL transport'larında bir istemci, TLS 1.3 KeyUpdate mesajlarını tekrarlayarak broker'ın belleğini tüketebiliyor (CVE-2026-39304). CVE-2026-144427 ile düzeltilen kayda göre 5.19.5 öncesi ve 6.0.0-6.2.3 etkileniyor; düzeltme 5.19.5 ve 6.2.4'te.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/03/19"
+    },
+    {
+      "tag": "Analiz · Açık modeller",
+      "text": "Sebastian Raschka'nın Artificial Analysis Progress Index'e dayanan hesabına göre açık modeller kapalı frontier'ın 3-6 ay gerisinde: Kimi K3.1 Pro'nun puanına kapalı bir model 93 gün, Amazon Ergo'nunkine 177 gün önce ulaşmıştı. Raschka, laboratuvarların özel modellerle bu puanlara daha önce ulaşmış olabileceğini not ediyor.",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "ref": "#2026-12-01-ai-3"
+    },
+    {
+      "tag": "Araç · Rex",
+      "text": "Superlogical'ın terminal uygulaması Rex bekleme listesini kaldırdı ve ücretsiz oldu: oturumlar bir Rex sunucusunda çalışıyor, bağlantı kopsa da sürüyor ve agent'lar Rex CLI ile terminali yönetebiliyor. İstemci macOS 15 ve iOS 18 üstünde, sunucu Linux, Windows ve FreeBSD'de; şirket telemetri olmadığını söylüyor.",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone"
+    }
+  ]
+}

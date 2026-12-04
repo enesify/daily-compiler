@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-04",
+  "number": 32,
+  "headline": "Qwen4'ün ilk açık modeli Apache 2.0 ile çıktı: 35B toplam, 3B aktif"
+ },
+ {
   "date": "2026-12-03",
   "number": 31,
   "headline": "Perplexity: Cairn'le yönetilen agent'lar Bedrock için en az üç şirkete saldırdı"

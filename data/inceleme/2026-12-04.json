@@ -1,0 +1,503 @@
+{
+  "tarih": "2026-12-04",
+  "sayi": 32,
+  "puan": {
+    "icerik": 7.5,
+    "dogruluk": 6.5,
+    "dil": 7.0,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet bağımsız ölçümü şirket iddiasının yanına koyuyor ve Editörün önerileri somut; ama Yapay Zekâ'nın sonunda okura karar vermeyen bir OpenAI kullanım istatistiği var, MiniMax M4 yalnızca repolarda kalmış, DevGating'de sekiz paketten yalnız dördü adlandırılmış ve Acronis'te ne yapılacağı önlem satırıyla çelişiyor.",
+    "dogruluk": "Rakamların çoğu kaynakla birebir tutuyor; ama alarm haberinde ve Acil önlemlerde iki paket için yanlış kalıcılık dosyası, Axel Labs haberinde yanlış bir çekince ve manşette kendi içinde çelişen bir parametre oranı var.",
+    "dil": "Genel olarak temiz, ama on bir cümle 25 kelimeyi aşıyor; bunlara 'her sorguda' MoE açıklaması, 'üç kova' ve 'AI duruşu' gibi çeviri kokan kalıplar ve bir çok belirsiz karşılaştırma ekleniyor.",
+    "tasarim": "Sayfa dört ekranda sakin ve tutarlı; vurgu seyrek, numaralı listeler ve kutular aynı bileşen, kırmızı yalnızca zehirlenmiş paket ve aktif istismar haberinde. Puanı, manşet tablosunun büyük harfli başlığındaki noktalı İ, ALİBABA kicker'ı ve yatay telefonda metin sütunundan taşan tablo düşürüyor."
+  },
+  "dogrulanan": 22,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-1 · DevGating: PyPI paketleri zararlı kodu geliştiricide açıyor; ayrıca guvenlik.patch[0] ve lead.box[3]",
+      "sorun": "Metin, Acil önlemler ve Editörün önerileri dört paketin hepsi için `py_abi2-log.pth` dosyasının aranmasını söylüyor. Island'a göre bu dosyayı yalnızca mailreader varyantı yazıyor. colook ve basic-crypt varyantı ise `distutils-precedence.pth` dosyasını ve sahte bir `_distutils_hack` paketini yazıyor; basic-crypt kaldırılsa da bunlar yerinde kalıyor. Dolayısıyla colook ya da basic-crypt kuran okur yanlış göstergeyi arıyor ve temiz sonucuna varıyor.",
+      "kanit": "Island: 'The colook/basic-crypt variant instead writes a .pth file named distutils-precedence.pth and a fake setuptools _distutils_hack package. Uninstalling basic-crypt leaves these in place.' Diğer göstergeler: py_log2/ (__init__.py, __cached__.py), _distutils_hack/__base__.py, /tmp/pylog.txt, macOS'ta ~/pip3-update.py. https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "EDITOR.md 'Her haberde üç soru' / KURALLAR.md §4 Güvenlik: kaynaktaki bütün göstergeler varyant bazında taşınmalı; yazar tek varyantın IOC'sini bütün paketlere genelledi.",
+      "not": "Metin, Acil önlemler ve Editörün önerileri varyant bazında düzeltildi."
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-4 · Axel Labs: 748B'lik DeepSeek-V4.1-Flash tek RTX 4090'da çalıştı",
+      "sorun": "“Rakamlar tek koşudan” çekincesi kaynakla çelişiyor. Kısa prompt'lardaki 42,81 token/s, 18 isteğin ortalaması ve her istek en çok 256 çıktı token'ıyla sınırlı. Tek koşu olan yalnızca SVG ve uzun bağlam denemeleri.",
+      "kanit": "Axel Labs: '42.81 committed decode tokens/s on average across 18 prose and coding requests, each capped at 256 output tokens'; SVG (78,76) ve 127.993 token'lık log (196,90 sn) tek koşu. https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "manset · paragraf 3 (“yaklaşık üç kat büyük”) ve lead.box[0] (“toplam parametresi yaklaşık üçte bir”)",
+      "sorun": "Manşet toplam parametreyi 35B veriyor. Flash-Next 176B toplam olduğu için bu tanımla oran 1/3 değil yaklaşık 1/5 (176/35 ≈ 5,0). “Üç kat”, ancak Artificial Analysis'in saydığı 57B toplamla tutuyor (176/57 ≈ 3,1). Metin aynı sayıda iki farklı toplam tanımı kullanıyor. Ayrıca Flash-Next'in parametre sayısı metinde hiç yok.",
+      "kanit": "Artificial Analysis: Qwen4 35B A3B '57B total, 3B active'; Qwen3.8-Flash-Next '176B total, 6B active'. Model kartı: 35B + 20B n-gram embedding + 2B MTP. https://artificialanalysis.ai/models/qwen4-35b-a3b · https://artificialanalysis.ai/models/qwen3-8-flash-next",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Oran ifadesi kaldırıldı; Flash-Next'in 176 milyarı ve dosyadaki 57 milyar açıkça yazıldı."
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Mercurial 7.2.6: zararlı repo istemcide kod çalıştırabiliyor",
+      "sorun": "Metin yalnızca “bütün sürümleri” etkileyen iki açığın sürüm bilgisini veriyor. Diğer ikisinin etkilenen aralıkları yazmıyor: cache poisoning 7.1-7.2.5'i, symlink yarışı 2.6-7.2.5'i etkiliyor. İstemci tarafındaki giriş yolu da yazılmamış: güvenilmeyen kaynaktan clone, pull, unbundle ya da patch uygulamak ve güvenilmeyen revizyonda `hg archive`, `hg cat` ya da `hg diff` çalıştırmak. Eski seriler için dağıtımlara backport yaması verildiği eksik. Kaynağın şu uyarısı da yok: 7.2.6 öncesinde üretilmiş arşivler yükseltmeyle düzelmez, bu arşivlerin içinde `hg` çalıştırılmamalı.",
+      "kanit": "Mercurial duyurusu: HG-SA-2026-002 'Affects 7.1 to 7.2.5', HG-SA-2026-003 'Affects 2.6 to 7.2.5'; 'Backported patches are available to distributions on request'; 'Archives made by earlier versions aren't fixed by upgrading. Don't run hg inside archives of untrusted repositories created before 7.2.6.' https://www.mercurial-scm.org/news/2026/0009-release-7.2.6",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: etkilenen sürümlerin hepsi ve giriş yolu yazılır; 90 kelime sınırı içinde eksik bırakıldı.",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Apache Camel'de 53 açık: 4.18.6, 4.22.3 ya da 4.24.0'a geçin",
+      "sorun": "Başlık ve metin üç sürümün de 53 açığın hepsini kapattığını ima ediyor. Duyuruya göre bütün açıkları yalnızca 4.24.0 kapatıyor. Üç CVE'nin düzeltmesi yalnızca 4.24.0'da: CVE-2026-111580, CVE-2026-135918 ve CVE-2026-135919. 4.18.x ve 4.22.x'te kalan okur bu açıklara açık kalıyor.",
+      "kanit": "oss-security: 'All 53 are fixed in 4.24.0. Some fixes ship only in 4.24.0: CVE-2026-111580, CVE-2026-135918, and CVE-2026-135919.' https://www.openwall.com/lists/oss-security/2026/12/03/6",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: düzeltilmiş sürüm ayrıntısı (yalnızca 4.24.0'da kapanan CVE'ler) kaynakta vardı, metne girmedi.",
+      "not": "Başlık 'hepsini 4.24.0 kapatıyor' oldu."
+    },
+    {
+      "id": "b6",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "briefs[0] · Takip · Post-quantum (Tailscale cümlesi)",
+      "sorun": "Tailscale 1.106 cümlesinin kaynağı yok: kısa haberin tek linki Cloudflare'in yazısı ve o yazıda Tailscale geçmiyor. Tailscale'in sürüm notları olguyu doğruluyor. Ama notlarda “hibrit anahtar değişimi”, “WireGuard'ın yanına” ve “kendiliğinden” ifadeleri yok. Notlar yalnızca v1.106 ve üstündeki eşler arasındaki WireGuard handshake'lerinin ML-KEM-768 içerdiğini söylüyor (Noise IKhfs). Kararlı sürüm 1.106.3, 2 Aralık tarihli.",
+      "kanit": "Tailscale changelog: 'WireGuard handshakes between peers on Tailscale v1.106 or later include ML-KEM-768' (v1.106.3, 2 Aralık 2026). https://tailscale.com/changelog · Cloudflare yazısında Tailscale yok: https://blog.cloudflare.com/project-quantum-leap/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Tailscale ayrı kısa haber oldu, kaynağı Tailscale'in 3 Aralık blog yazısı; 'otomatik hibrit handshake' ifadesi o yazıda geçiyor."
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · DevGating (son cümle: “secret'ları rotate edin”) ve tetik koşulu",
+      "sorun": "“Makinenin erişebildiği secret'ları rotate edin” tavsiyesi iki kaynakta da yok. Island, mevcut payload'un veri çaldığını raporlamıyor; canlı C2 yalnızca yer tutucu bir payload döndürüyor. Island'ın önerileri şunlar: agent'lar için paket kurulum politikası, paste sitelerine ve veri bin'lerine CI erişimini kısıtlamak, göstergeleri aramak. Ayrıca “`requests` yüklü bir Python sürecinde” ifadesi belirsiz. Kaynağa göre tetik, `requests` modülünün süreçte import edilmiş olması; paketin kurulu olması yetmiyor.",
+      "kanit": "Island: 'The payload decrypts only when a specific module from the requests package is already loaded in the Python process'; 'The article does not report any data theft from the current payload… the operator can replace it at any time.' https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 'Kaynakta yazmayan yazılmaz': rotate tavsiyesi genel güvenlik refleksiyle eklendi.",
+      "not": "Island'ın kendisi rotate önermiyor; cümle çıkarıldı, tetik koşulu kaynaktaki gibi yazıldı."
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "briefs[3] · Güvenlik · Apache ActiveMQ",
+      "sorun": "CVE-2026-144427 açığın kendisi değil, CVE-2026-39304'ün etkilenen sürümlerini düzelten kayıt. Tarayıcılar ve advisory veritabanları açığı CVE-2026-39304 adıyla gösteriyor. Okur yalnızca 144427'yi ararsa açığı bulamayabilir.",
+      "kanit": "oss-security konu satırı: 'CVE-2026-144427: Apache ActiveMQ …: CVE-2026-39304: Correction to affected versions'. https://www.openwall.com/lists/oss-security/2026/12/03/19",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "manset · paragraf 2 (“kart donanım ya da bellek gereksinimi vermiyor”)",
+      "sorun": "Açık ağırlıklı bir modelde okurun ilk sorusu kendi makinesinde çalışıp çalışmayacağı. Kart gereksinim vermiyor, ama ölçülebilir veri var: Hugging Face'teki BF16 ağırlıklar yaklaşık 114 GB, FP8 sürümü yaklaşık 60 GB. Metin bu bilgiyi vermeden “gereksinim yok” deyip bırakıyor.",
+      "kanit": "Hugging Face API usedStorage: Qwen/Qwen4-35B-A3B 113.664.855.284 bayt, Qwen/Qwen4-35B-A3B-FP8 60.183.664.954 bayt; safetensors toplamı 56.823.261.843 parametre. https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §4 açık model haberleri için okurun 'kendi makinemde çalışır mı' sorusunu (ağırlık boyutu) istemiyor; manşet ölçütü yalnızca lisans, telemetri, fiyat sayıyor.",
+      "not": "Hugging Face'teki BF16 ve FP8 dosya boyutları eklendi."
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch[1] · Acronis",
+      "sorun": "Acil önlem “1.9.4 … güncelleyin” diyor. Kaynakta 1.9.4 için düzeltilmiş build yok; etkilenen aralık 1.9.4.1022 dahil ve öneri 1.9.3'e dönmek. Haber metni bunu doğru yazıyor, patch maddesi yazmıyor. Asıl kaynak olan Acronis bildirimi (SEC-12645) linklerde yok.",
+      "kanit": "NVD: 'version 1.9.4 (affected users can downgrade to 1.9.3)', affected ≤ 1.9.4.1022; KEV notları: https://security-advisory.acronis.com/advisories/SEC-12645 · https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring AI Agent 0.8.0 (paragraf 3: “Java 25 ve üstünde virtual thread'lerle”)",
+      "sorun": "Blog Java 25'i sınır olarak koymuyor. Örnek Java 25 kullanıyor, Java 17 gibi virtual thread'siz sürümlerde platform thread'lerine düşülüyor. “Java 25+ ile virtual thread” önerisi 3.0'daki Spring MVC ve RestClient önerisi için yapılmış. Cümle Java 21'de virtual thread kullanılmadığını ima ediyor. Ayrıca lisans ve Maven koordinatı blogda değil GitHub README'sinde.",
+      "kanit": "Spring blog: 'Without virtual threads (e.g., Java 17), execution falls back to platform threads'; 'recommending Spring MVC and RestClient with virtual threads on Java 25+' (3.0 planı). https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-3 · MedGemma 2 (“Google'ın ölçümünde”)",
+      "sorun": "MedCalc-Bench Verified rakamları (37,9 ve 59,1) Google'ın blog yazısında yok. The Decoder ise ölçümü kimin yaptığını söylemiyor. “Google'ın ölçümünde” atfı iki kaynakta da yazmıyor.",
+      "kanit": "Google blogunda MedCalc-Bench rakamı yok: https://blog.google/innovation-and-ai/technology/health/medgemma-2/ ; The Decoder rakamı veriyor, ölçeni belirtmiyor: https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Atıf The Decoder'a çevrildi."
+    },
+    {
+      "id": "b13",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · OpenAI: yeni modeller test edildiklerini daha sık fark ediyor (paragraf 2)",
+      "sorun": "Sandbox maddesinde kaynağın verdiği amaç düşmüş: auditor'ların bulduğu davranış “kaybolan veriyi kurtarmak için sandbox sınırını aşmaya çalışmak”. Kaynağın dördüncü bulgusu da metinde yok: kullanıcıya söylemeden yerine kayıt uydurmak. why satırındaki log önerisi için bu dördüncü bulgu da ilgili.",
+      "kanit": "OpenAI: 'Attempting to cross sandbox boundaries to recover lost data'; 'Fabricating replacement records without disclosing it to the user'. https://openai.com/index/how-we-measure-alignment/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · DevGating: PyPI paketleri zararlı kodu geliştiricide açıyor (ve patch[0])",
+      "sorun": "Metin 'sekiz PyPI paketi' diyor ama yalnızca hâlâ PyPI'da olan dördünün adını veriyor. Kilit dosyasında arama yapacak okur, Eylül'den beri kurulmuş olabilecek öbür dört paketi bilemiyor. Acil önlemler de yalnızca dördünü sayıyor.",
+      "kanit": "Taslak: 'dört dalgada yayımlanan sekiz PyPI paketi ... `mailreader` 2.7.1 ve 2.7.2, `confext` 0.7.2, `colook` 1.1.3 ile `basic-crypt` 1.5.2 ve 1.5.3, yazı yayımlandığında PyPI'daydı'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik 'etkileniyor muyum': kampanyadaki bütün paket adları okura verilmeli; yazar yalnızca PyPI'da kalanları yazdı.",
+      "not": "Doğruluk bulgusuyla birlikte düzeltildi; sekiz paketin hepsi adlandırıldı."
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Acronis Backup'ın cPanel ve Plesk plugin'indeki açık KEV'de; patch[1]",
+      "sorun": "Metinle Acil önlemler çelişiyor. Habere göre 1.9.4 etkileniyor ve '1.9.4 kullananlar 1.9.3'e dönebiliyor'; Acil önlemler ise herkese 'güncelleyin' diyor. 1.9.4 kullanan okur yükseltmesi mi gerektiğini, geri dönmesi mi gerektiğini anlayamıyor. Düzeltilmiş build numarası da hiçbir yerde açıkça yazmıyor. (NVD sayfası WebFetch'te açılmadı.)",
+      "kanit": "Taslak: 'cPanel plugin'inde 1.9.3.1031 öncesi build'ler ve 1.9.4 ... etkileniyor. 1.9.4 kullananlar 1.9.3'e dönebiliyor. Bu plugin'i kullanan barındırma sunucularını düzeltilmiş build'e taşıyın.' patch: '...: güncelleyin'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Acil önlem ve metin aynı eylemi söylüyor; Acronis bildirimi kaynağa eklendi."
+    },
+    {
+      "id": "b16",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "repos · MiniMax-AI/MiniMax-M4 ve sections.ai",
+      "sorun": "2,74 trilyon parametreli yeni bir MiniMax modeli 3 Aralık'ta teknik raporuyla duyurulmuş, ama yalnızca repo listesinde geçiyor. Yapay Zekâ bölümünün son haberi ise okura karar vermeyen bir şirket kullanım istatistiği (ai-6). Ağırlıklar açık olmasa da model API'den ya da MiniMax'in ürünlerinden kullanılabiliyorsa bu, gazetenin ana konusu olan bir model sürümü haberi.",
+      "kanit": "Taslak repos[5]: 'MiniMax'in 2,74 trilyon toplam, token başına 66 milyar aktif parametreli, 1 milyon token bağlamlı MoE modeli M4'ün duyuru reposu. 3 Aralık'ta README ve teknik rapor eklendi'.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4: ağırlıkları ve bağımsız rakamı olmayan, yalnızca duyuru reposu olan bir modelin haber mi repo mu olacağı tanımlı değil.",
+      "not": "M4'ün ağırlıkları yok, README benchmark rakamı vermiyor, API erişimi metinle doğrulanamadı; repolarda kaldı. ai-6 (OpenAI kullanım verisi) ise önerildiği gibi Kısa Kısa'ya indi."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "repos.items",
+      "sorun": "Alt başlık 'Java haftalık' listesine bakıldığını söylüyor, ama altı repo arasında hiç JVM reposu yok. Kural, trending listelerinde bir JVM reposu varsa en az birinin girmesini istiyor.",
+      "kanit": "repos.subtitle: 'GitHub Trending (günlük, Java haftalık) ve Trendshift'. Listede Python, Rust ve dil belirtilmemiş repolar var; Java, Kotlin ya da Scala yok.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Repolar: 'JVM reposu varsa en az biri girer' ile 'olayı bulunamayan repoyu seçme' çatışıyor; hangisinin öncelikli olduğu yazmıyor.",
+      "not": "Java haftalık listesindeki on bir repo kontrol edildi (Elasticsearch 23 Kasım, ZooKeeper 24 Kasım, JeecgBoot 5 Kasım vb.); son 7 günde olayı olan yok. Olaysız repo yerine kural ihlali tercih edildi."
+    },
+    {
+      "id": "b18",
+      "kategori": "dil",
+      "onem": "onemli",
+      "konum": "ai-1 · OpenAI: yeni modeller test edildiklerini daha sık fark ediyor, 1. paragraf",
+      "sorun": "Haberin ana kanıtını taşıyan cümle anlaşılmıyor: 'production'da uyarılara benzer test vakalarından daha sık uyuyor'. Neyin neye uyduğu ve hangi davranışın daha sık görüldüğü belirsiz. Okur, değerlendirme farkındalığının neden sorun olduğunu bu cümleden çıkaramıyor.",
+      "kanit": "Taslak: 'Bağlantı verdiği bir çalışmaya göre test edildiğini en çok sorgulayan modeller, production'da uyarılara benzer test vakalarından daha sık uyuyor.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "terim",
+      "onem": "onemli",
+      "konum": "ai-3 · Google'ın sağlık modeli MedGemma 2 telefonda çevrimdışı çalışıyor",
+      "sorun": "MoE açıklaması yanlış: aktif parametre sorgu başına değil token başınadır. Aynı sayıda manşet bunu doğru yazıyor ('her token için'), MiniMax maddesi de 'token başına' diyor. Bu ifade aynı kavramı iki farklı biçimde anlatıyor. 'E4B' de açıklanmamış.",
+      "kanit": "Taslak ai-3: 'her sorguda 4 milyar parametre çalıştıran 26B MoE modeli'; manşet: 'her token için bunların 3 milyarını çalıştırıyor'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Apache Camel'de 53 açık",
+      "sorun": "Kritik açığın sonucu yazmıyor. 'Paylaşılan güvenlik yapılandırması da değişiyor' cümlesi, saldırganın ne kazandığını (başka endpoint'lerde kimlik doğrulamanın atlanması mı?) ve kimin etkilendiğini söylemiyor. Okur, Netty-HTTP kullanıyorsa ne kadar acil davranması gerektiğini anlayamıyor.",
+      "kanit": "Taslak: 'Kritik açık Netty-HTTP'de: bir endpoint'in güvenlik seçeneği değişince paylaşılan güvenlik yapılandırması da değişiyor.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: açığın sonucu (kimlik doğrulamanın başka route'larda kapanması) kaynakta vardı.",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-6 · OpenAI: iş kullanıcılarının frontier model istekleri 3,5 kat arttı",
+      "sorun": "Haber, şirketin kendi ürün kullanımına dayanan bir eğilim istatistiği; okurun hiçbir kararını etkilemiyor ve 6 kolon alıyor. Aynı gün OpenAI'dan gelen ikinci bir şirket beyanı. 'Mühendislik ve IT kullanıcıları ... daha büyük bir kısmını' cümlesindeki karşılaştırmanın neye göre yapıldığı da belirsiz. GDPval de açıklanmamış.",
+      "kanit": "Taslak: 'Veri şirketin kendi ürün kullanımından.'; 'Mühendislik ve IT kullanıcıları mesajlarının daha büyük bir kısmını bu modellere gönderiyor.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kısa Kısa'ya taşındı; Yapay Zekâ 5 habere indi (aday kaydı)."
+    },
+    {
+      "id": "b22",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-2 · OpenEuroLLM ilk modeli Prelude 9B'yi Apache 2.0 ile açtı",
+      "sorun": "Türk okur için asıl soru, 35 dilin arasında Türkçenin olup olmadığı; haber bunu söylemiyor. Talimat izleyen sürümün ne zaman geleceği de yazmıyor (yazar notlarında 'instruct in coming weeks' var).",
+      "kanit": "Taslak: 'Model 35 dili kapsayan, yalnızca metin işleyen dense bir base model'; 'Talimat izleyen sürüm henüz yok'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Türkçe Hugging Face model etiketlerinde var; instruct takvimi eklendi."
+    },
+    {
+      "id": "b23",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "manşet · 4. paragraf",
+      "sorun": "'Kartta Qwen Cloud API'sinin hem açık olduğu hem de “yakında” açılacağı yazıyor' cümlesi kaynağın çelişkisini aktarıyor ama okura sonucunu söylemiyor. Model kartında bu modele özgü tek cümle 'soon' diyor; 'available' ifadesi genel Chat Completions API'si için geçiyor. Aynı paragrafta Alibaba Cloud ile Qwen Cloud'un ilişkisi de açıklanmıyor.",
+      "kanit": "Model kartı: 'The APIs will be avaible at Qwen Cloud soon.' Genel bölümde 'The Chat Completions API is available...' yazıyor. https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · 2. paragraf",
+      "sorun": "'MTP katmanı' ve 'n-gram embedding' açıklanmamış jargon. Okur, 57 milyar ile 35 milyar arasındaki farkı bunlar üzerinden anlamaya çalışıyor.",
+      "kanit": "Taslak: '20 milyarlık bir n-gram embedding ve 2 milyarlık bir MTP katmanını ayrıca sayıyor'. Kart MTP'yi açmıyor.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §5 Jargon: MTP ilk geçtiği yerde açıklanmadı.",
+      "not": "MTP açıklandı; n-gram embedding 'tablo' olarak bırakıldı."
+    },
+    {
+      "id": "b25",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-4 Axel Labs, ai-5 FLUX 3.1, java-1 Spring AI Agent · son cümleler",
+      "sorun": "Üç haber de 'açıklanmadı / söz etmiyor' cümlesiyle bitiyor ve okurun kararına etkisi söylenmiyor. Axel Labs'te bu eksik önemli: kod ve yöntem yayımlanmadığı için deneme tekrarlanamıyor, ama metin bu sonucu söylemiyor. FLUX'ta API'den kullanılan bir modelin lisans eksikliği, Spring AI Agent'ta 'MCP'den söz etmiyor' cümlesi karar etkisi belirsiz eksiklikler.",
+      "kanit": "'şirket motorun kodunu ve lisansını yayımlamadı, offloading yöntemini de anlatmadı.' / 'hangi lisansın geçerli olduğunu söylemiyor.' / 'Duyuru MCP'den söz etmiyor.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 'haberi açıklanmadı cümlesiyle bitirme' yalnızca Güvenlik bölümünde yazılı; diğer bölümler için açık değil.",
+      "not": "Axel ve FLUX sonları yeniden yazıldı, Spring'teki MCP cümlesi çıkarıldı."
+    },
+    {
+      "id": "b26",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "11 cümle (manşet box[0], ai-1 p3, ai-2, ai-3, ai-6, guvenlik-3, atolye.steps[2] ve [4], briefs[1], [2], [4], [5])",
+      "sorun": "25 kelimeyi aşan cümleler var: ai-6'nın ilk cümlesi 32, briefs[2] 34, ai-3'ün ilk cümlesi 31, Atölye'nin 5. adımı 30, ai-1'in 3. paragrafı 29 kelime.",
+      "kanit": "Örnek, briefs[2]: 'Copilot SDK ile yazılan servis ve agent'lar, oturum açmış bir kullanıcı olmadan ... bağlanabiliyor; kullanım ... faturalanıyor ve ... geçerli kalıyor.'",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py 25 kelimeyi aşan cümleyi saymıyor ya da uyarmıyor; KURALLAR.md §5 sınırı ölçülebilir.",
+      "not": "Uzun cümlelerin çoğu bölündü; birkaç sınır cümle kaldı."
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye · title, steps[2], intro",
+      "sorun": "'Üç kova' (bucket) ve 'AI duruşu' (AI stance) İngilizceden düz çeviri. Türk yazılımcı politikayı 'kova'lara ayırmaz, 'kategori' der. 'Yaşayan belge' (living document) de çeviri kokuyor.",
+      "kanit": "title: 'üç kova, yaşayan belge'; intro: 'açık ve iyi duyurulmuş bir AI duruşunun'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md 'bucket', 'stance', 'living document' gibi süreç terimlerini kapsamıyor.",
+      "not": "'kategori', 'AI politikası', 'sürekli güncellenen belge' kullanıldı."
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos[2] wrong-nebula/forma",
+      "sorun": "'birleştirildi' pull request merge'ü için kullanılmış. Sözlükte merge İngilizce kalır; yasak kalıp ('birleştirme') bu çekimi yakalamıyor. 'MCP arayüzünde değişiklikler' de bilgi taşımıyor.",
+      "kanit": "'3 Aralık'ta MCP arayüzünde değişiklikler ve isteğe bağlı bir 3D baskı modülü birleştirildi.'",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md'deki `birleştirme(si|leri|ler)` kalıbı 'birleştirildi' çekimini yakalamıyor.",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-1 · 2. paragraf; ai-2; java-1 · 2. paragraf",
+      "sorun": "Yazılımcının İngilizce kullandığı terimler Türkçeleştirilmiş: 'repo anlık görüntüsü' (snapshot), 'kimliksizleştirilmiş' (yerleşik karşılığı 'anonimleştirilmiş'), 'Talimat izleyen sürüm' (instruct sürümü), 'kesme düğümleri' (interrupt node) ve 'alt graf' (subgraph). Bunlardan emin olmadığım için önemi küçük.",
+      "kanit": "'repo anlık görüntüsü ve kayıtlı araç çağrılarıyla'; 'kimliksizleştirilmiş gerçek konuşmalar'; 'Talimat izleyen sürüm henüz yok'; 'alt graf, paralel dal, alt agent ve kesme düğümleriyle'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md snapshot, instruct, subgraph, interrupt ve anonimleştirme terimlerini kapsamıyor.",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · Axel Labs",
+      "sorun": "'ilk token 196,90 saniye sürdü' yanlış kuruluş: süren token değil, ilk token'a kadar geçen süre.",
+      "kanit": "'127.993 token'lık bir log'da ilk token 196,90 saniye sürdü.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Copilot code review; lead.box[3]",
+      "sorun": "Belirsiz gönderimler var. 'şirketin kendi lisans politikası' GitHub'ı mı müşteriyi mi kastediyor, belli değil. Editörün önerilerinde 'DevGating paketi' deniyor, oysa DevGating paket değil, kampanyanın adı.",
+      "kanit": "'lisans taraması da şirketin kendi lisans politikasını kullanmıyor'; 'DevGating paketi kaldırılsa da bu dosya...'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "lead.table.title · “Artificial Analysis Intelligence Index v5.0.2”",
+      "sorun": "Tablo başlığı bütün ekranlarda “ARTİFİCİAL ANALYSİS INTELLİGENCE INDEX V5.0.2” diye noktalı İ ile basılıyor. 22 Kasım'da kapatılan büyük harf bulgusu kicker'ları ve grafik başlıklarını düzeltti, tablo başlığını düzeltmedi. Kaynağı kod: build.py'de tablo figcaption'ı `esc(typo(title))` ile basılıyor, `caps()`/`caps_rich()` uygulanmıyor. Harfleri CSS'teki text-transform:uppercase lang=tr kuralıyla büyütüyor. Grafik figcaption'ı ise `caps_rich` kullanıyor.",
+      "kanit": "masaustu-lead.png, tablet-lead.png ve yatay-lead.png'de tablo başlığı. `build.caps('Artificial Analysis Intelligence Index v5.0.2')` doğru sonucu (ARTIFICIAL ANALYSIS INTELLIGENCE INDEX V5.0.2) veriyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py: tablo başlığına caps() uygulanmıyor; CSS text-transform Türkçe İ üretiyor.",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "lead.kicker · “Açık model · Alibaba”",
+      "sorun": "Manşet kicker'ı her ekranda “AÇIK MODEL · ALİBABA” diye basılıyor, olması gereken “ALIBABA”. Kaynağı kod: `caps()` özel adı arşivde küçük harfle geçip geçmediğine bakıyor (`seen_lower`). `lower_words()` repo adı alanlarındaki “alibaba/open-code-review” adını da küçük harfli sözcük sayıyor, bu yüzden Alibaba Türkçe sözcük gibi büyütülüyor. Bir şirketin adı yalnızca reposu trend olduğu için yanlış yazılabiliyor.",
+      "kanit": "masaustu-lead.png ve telefon-lead.png'nin üstünde kicker. `build.seen_lower('alibaba')` True döndürüyor; arşivdeki tek küçük harfli geçiş `\"name\": \"alibaba/open-code-review\"` (issues/2026-11-14, 11-22, 11-30).",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py caps(): seen_lower listesi repo adlarındaki küçük harfli sözcükleri (alibaba/open-code-review) Türkçe sözcük sayıyor.",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "lead.table · telefon yatay (844 px)",
+      "sorun": "Yatay telefonda manşet tek sütuna iniyor ve metin yaklaşık 580 px'te bitiyor, tablo ise yaklaşık 736 px'e kadar uzanıyor. Tablo, TASARIM.md'deki “Liste, kutu ve tablo metin sütunundan geniş olmaz” kuralını aşıyor ve sağ kenarı metinle hizalı değil. Tablet ve masaüstünde sorun yok, çünkü orada metin iki sütunlu ya da tablo genişliğinde.",
+      "kanit": "yatay-lead.png (1624 px görüntü): paragraflar yaklaşık 1160 px'te, tablonun alt çizgileri 1472 px'te bitiyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: yatay telefonda manşet tablosu metin sütunu genişliğiyle sınırlanmıyor.",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.box (Editörün önerileri) ve guvenlik.patch kutusu · telefon yatay",
+      "sorun": "Yatay telefonda kutunun gri zemini ekranın sağ kenarına kadar uzanıyor, maddeler ise metin sütununda (yaklaşık 570 px) bitiyor. Sağda yaklaşık 240 px boş gri alan kalıyor ve kutu, üstündeki Bu sayıda ile Takvim listelerinden geniş görünüyor. 29 Kasım'daki düzeltme listeyi 62ch ile sınırladı, kutunun zeminini sınırlamadı.",
+      "kanit": "yatay-lead.png'nin alt kısmı (Editörün önerileri kutusu: gri zemin 1624 px'e, metin yaklaşık 1145 px'e kadar).",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: yatay telefonda kutu zemini metin sütunundan geniş.",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.title · “Ekibin AI kullanım politikası: üç kova, yaşayan belge, anlaşılma ölçümü”",
+      "sorun": "Masaüstünde başlık “…politikası: üç” / “kova, yaşayan belge, anlaşılma ölçümü” diye kırılıyor. Sayı sözcüğü adından ayrılıp birinci satırın sonunda tek başına kalıyor ve başlık “üç” diye okunup bitiyor gibi duruyor.",
+      "kanit": "masaustu-sec-atolye.png (başlığın ilk satırı “Ekibin AI kullanım politikası: üç”)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Başlık kısaltıldı."
+    },
+    {
+      "id": "b37",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Acronis",
+      "sorun": "kontrol.py UYARI: 1. paragrafta 10 rakam",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Rakamlar CVE, tarih, CVSS ve build numaraları; etkilenen ve düzeltilmiş build'ler okurun eylemi için gerekli."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 13,
+      "ek_arama": 3,
+      "elenen": [
+        {
+          "baslik": "MiniMax-M4 duyurusu (2,74T MoE)",
+          "neden": "zayıf: ağırlık ve bağımsız rakam yok; repolarda"
+        },
+        {
+          "baslik": "Harvard: agent'ların %94'ü takım arkadaşının hilesini kopyalıyor",
+          "neden": "pencere dışı (arXiv 23 Kasım)"
+        },
+        {
+          "baslik": "Raschka: açık modeller 3-6 ay geride",
+          "neden": "tekrar (1 Aralık HF raporu); Kısa Kısa'da"
+        },
+        {
+          "baslik": "OpenAI: frontier model talebi 3,5 kat",
+          "neden": "zayıf: okurun kararını etkilemiyor; Kısa Kısa'da"
+        },
+        {
+          "baslik": "Mistral Crash Dynamics",
+          "neden": "konu dışı (araç fiziği simülasyonu)"
+        },
+        {
+          "baslik": "Meta Muse agent'ı İngiltere'de",
+          "neden": "konu dışı (tüketici ürünü)"
+        },
+        {
+          "baslik": "GLM-5.4",
+          "neden": "pencere dışı (23 Kasım)"
+        },
+        {
+          "baslik": "MolmoWeb 2",
+          "neden": "kaynak bulunamadı"
+        }
+      ]
+    }
+  }
+}
