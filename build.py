@@ -743,7 +743,9 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
     if og_url or canonical:
         og += f'<meta property="og:url" content="{esc(og_url or canonical)}">\n'
     if base:
-        og += (f'<meta property="og:image" content="{esc(base)}assets/og.png">\n'
+        # Sayının kendi kartı varsa o (tools/og.py), yoksa genel kart
+        img = f"assets/og/{cur['date']}.png" if cur and os.path.exists(os.path.join(ROOT, "assets", "og", f"{cur['date']}.png")) else "assets/og.png"
+        og += (f'<meta property="og:image" content="{esc(base)}{img}">\n'
                '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                '<meta name="twitter:card" content="summary_large_image">\n')
     if published:
