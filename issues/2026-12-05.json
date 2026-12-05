@@ -1,0 +1,550 @@
+{
+  "date": "2026-12-05",
+  "number": 33,
+  "dateLabel": "Cumartesi, 5 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "text": "Azure APIM ve PingIDM için CISA'nın son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-07",
+      "text": "Slack ve GitHub'da `@Cursor` yerine `@Build` geçiyor",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "Go 1.27.5 ve 1.26.12 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/12"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Model sürümü · MiniMax",
+    "alert": false,
+    "headline": "MiniMax M4 API'de: milyon çıktı token'ı 3,10 dolar, ağırlıklar henüz yok",
+    "deck": "MiniMax 2,74 trilyon parametreli modeli “açık ağırlıklı” diye tanıtıyor, ama ağırlıklar ve lisans dosyası yayımlanmadı. Artificial Analysis'in bağımsız ölçümünde M4'ün zekâ endeksi açık ağırlıklı Kimi K3.1 Pro ile aynı.",
+    "paragraphs": [
+      "M4'ün milyon çıktı token'ı 3,10, giriş token'ı 0,80 dolar; model 3 Aralık'tan beri MiniMax'in API'sinde. Önbellekten okunan giriş 0,05 dolar ve fiyat 1 milyon token'lık context window boyunca sabit. VentureBeat'e göre yılda 220 ile 2.000 dolar arasındaki M Plan aboneliği, Claude Code, Codex CLI, Cursor ve OpenCode'da kullanılacak API anahtarı da veriyor. Artificial Analysis'e göre modeli şimdilik yalnızca MiniMax sunuyor.",
+      "Şirketin GitHub sayfası M4'ü açık ağırlıklı bir model olarak tanıtıyor, ancak ağırlıklar için yalnızca “yakında” yazıyor. Tarih yok, lisans dosyası da yok. VentureBeat'in tahminine göre MiniMax, M3'teki topluluk lisansını yeniden kullanırsa ticari ürünlerde “Built with MiniMax” atfı zorunlu olacak. Aynı lisansta yıllık geliri 20 milyon doları aşan kuruluşlar ayrı ticari lisans alıyor. Şirket lisansı henüz açıklamadı.",
+      "Artificial Analysis'in bağımsız zekâ endeksinde M4, 99 model arasında 41. sırada; puanı Kimi K3.1 Pro ile aynı, görev başına maliyeti yarısından az. Model uzun yanıt üretiyor: endeks testlerinde 143 milyon çıktı token'ı yazdı, medyan 71,1 milyon. İlk yanıt token'ı 56,5 saniyede geliyor; benzer modellerin medyanı 11,7 saniye.",
+      "Şirketin kendi ölçümleri daha iddialı: MiniMax'e göre M4, 30 değerlendirmenin 27'sinde açık ağırlıklı modeller arasında birinci. Aynı tabloda kodlama testi FrontierCode-AA 2.0'da Claude Opus 5.5 46,9, M4 33,0 puan alıyor. Model bir mixture-of-experts ve token başına 66 milyar parametre çalıştırıyor. Şirket, KV cache'i SSD'ye taşıyan yeni bir attention tasarımıyla modeli Huawei Ascend çiplerinde de verimli çalıştırdığını söylüyor."
+    ],
+    "table": {
+      "title": "Artificial Analysis zekâ endeksi, görev başına maliyet ve süre; API fiyatı",
+      "cols": [
+        "Model",
+        "Zekâ endeksi",
+        "Görev başına ($)",
+        "Görev başına (dk)",
+        "Giriş / çıkış ($/M)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "MiniMax M4",
+            "47",
+            "1,74",
+            "16,9",
+            "0,80 / 3,10"
+          ],
+          "highlight": true
+        },
+        [
+          "Kimi K3.1 Pro",
+          "47",
+          "3,68",
+          "39,1",
+          "2,00 / 10,00"
+        ],
+        [
+          "Amazon Ergo",
+          "38",
+          "1,67",
+          "7,8",
+          "1,00 / 3,00"
+        ]
+      ],
+      "note": "Endeks ve görev değerleri Artificial Analysis (Intelligence Index v5.0.2); fiyatlar VentureBeat'in karşılaştırmasından."
+    },
+    "sources": [
+      {
+        "label": "Artificial Analysis: MiniMax-M4",
+        "url": "https://artificialanalysis.ai/models/minimax-m4"
+      },
+      {
+        "label": "VentureBeat: MiniMax M4 is here",
+        "url": "https://venturebeat.com/technology/minimax-m4-is-here-a-new-frontier-model-optimized-for-non-nvidia-chips-with-open-weights-to-come"
+      },
+      {
+        "label": "GitHub: MiniMax-M4 ve teknik rapor",
+        "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+      }
+    ],
+    "box": {
+      "items": [
+        "M4'ü IDE içi sohbet gibi etkileşimli bir araca bağlamadan önce kendi prompt'larınızla ilk yanıt süresini ölçün; Artificial Analysis'te 56,5 saniye, benzer modellerin medyanı 11,7 saniye.",
+        "Ağırlıkları kendi sunucunuzda çalıştırma planını lisans dosyası yayımlanana kadar kesinleştirmeyin; “Built with MiniMax” atfı ve 20 milyon dolarlık gelir eşiği şimdilik VentureBeat'in tahmini.",
+        "Sitelerinizin sertifika zincirinde ECDSA P-256 anahtarlı bir kök ya da ara sertifika olup olmadığına bugün bakın; Chrome 15 Mart 2027'den sonra bu zincirlerde tam sayfa uyarı gösterecek.",
+        "Yeni bir GitHub App ya da OAuth app kaydedecekseniz uygulamanızın ya da kimlik doğrulama SDK'nızın refresh token akışını 5 Ocak 2027'den önce test edin; o tarihten sonra kaydedilen uygulamalarda user token'lar sekiz saatte dolacak."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic: pretraining loss'a bağlı ortak limit RL ilerlemesini görmez",
+          "paragraphs": [
+            "Anthropic'in baş bilim sorumlusu Jared Kaplan'a göre yalnızca pretraining loss'a bağlanan ortak bir geliştirme limiti, reinforcement learning (RL) ile gelen yetenek artışını görmez. Kaplan bunu 4 Aralık'taki yazısında, OpenAI'ın baş bilimcisi Jakub Pachocki'nin perplexity'ye, yani pretraining loss'a dayalı önerisine yanıt olarak yazdı. Anthropic'in kendi loss eğrisini de yayımladı. Loss her laboratuvarın kendi veri setinde ölçüldüğü için iki şirketin değerleri değil, yalnızca eğilimleri karşılaştırılabiliyor.",
+            "Kaplan'ın ilk örneği OpenAI'ın modelleri. Loss'u en düşük olan GPT-4.5, Anthropic'in iç yetenek endeksi AECI'de o3'ün gerisinde; loss'a dayalı bir limit GPT-4.5'i o3'ten önce durdururdu. Claude 3.5, 3.6 ve 3.7 Sonnet'in loss'u neredeyse aynı, AECI puanları ise 130, 133 ve 140. Kaplan'a göre yalnızca pretraining'i sınırlamak, laboratuvarları RL ile yoğun biçimde optimize edilmiş çok sayıda küçük modele itebilir.",
+            "Kaplan loss'un yanında üç ölçü öneriyor: genel yetenek endeksi, modellerin izlemeyi atlatıp atlatamadığını ölçen iç değerlendirmeler ve AI'ın AI araştırmasını ne kadar hızlandırdığı. Sonuncusunu, sınırlanması gereken belki de en önemli şey sayıyor. Kanıtların ön bulgu niteliğinde ve dolaylı olduğunu, sağlam bir alignment biliminin henüz bulunmadığını da yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Measuring model capabilities for pacing the frontier",
+              "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+            },
+            {
+              "label": "OpenAI: Perplexity and Intelligence",
+              "url": "https://openai.com/index/perplexity-and-intelligence/"
+            },
+            {
+              "label": "23 Kasım sayısı: OpenAI, perplexity'ye dayalı ortak limit önerdi",
+              "url": "#2026-11-23-ai-1"
+            }
+          ],
+          "table": {
+            "title": "OpenAI modellerinde pretraining loss ve Anthropic'in AECI endeksi",
+            "cols": [
+              "Model",
+              "Loss (yaklaşık)",
+              "AECI"
+            ],
+            "rows": [
+              [
+                "GPT-4o",
+                "0,904",
+                "127"
+              ],
+              [
+                "o1",
+                "0,904",
+                "142,5"
+              ],
+              {
+                "cells": [
+                  "o3",
+                  "0,902",
+                  "149"
+                ],
+                "highlight": true
+              },
+              [
+                "GPT-4.5",
+                "0,876",
+                "137"
+              ]
+            ],
+            "note": "Değerler Kaplan'ın yazısındaki grafiklerden yaklaşık; OpenAI modelleri herkese açık ayarlarla ölçüldü."
+          },
+          "why": "Ortak limitin hangi ölçüye bağlanacağı, laboratuvarların yeni modellerini ne zaman ve hangi denetimle çıkarabileceğini belirleyecek."
+        },
+        {
+          "size": 4,
+          "kicker": "Takip · OpenAI",
+          "headline": "Apollo Research, OpenAI'daki denetim erişimini dar buluyor",
+          "paragraphs": [
+            "Apollo Research'ün araştırma başkanı Alex Meinke'ye göre OpenAI, Apollo'nun denetimini tek bir modelin eğitim sürecinin bir bölümüyle sınırlı tutuyor. Apollo, modellerin geliştiricilerine gizlice karşı çalışıp çalışmadığını ölçmek için OpenAI'ın içinde. OpenAI araştırma başkanı Mark Chen bunu yanlış bir nitelendirme sayıyor: Chen'e göre Apollo, şirketin en yüksek compute'lu RL koşusuna, checkpoint'lere, eğitim transcript'lerine ve monitörlere erişti, daha fazlasını da isteyebilir. Pilotta altı kişilik ekip dört ay OpenAI'da çalışıyor; şirket gizli saydığı bilgiyi Apollo'nun nihai raporundan çıkarabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: OpenAI is restricting its independent evaluators",
+              "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/"
+            },
+            {
+              "label": "17 Kasım sayısı: Dört bağımsız ekip OpenAI'ın içinde model denetleyecek",
+              "url": "#2026-11-17-ai-2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "İddia · Matematik",
+          "headline": "OpenAI: iç modeli düz 4 boyutlu Poincaré sanısını çürüttü",
+          "paragraphs": [
+            "OpenAI'a göre adı açıklanmayan bir iç modeli, düz dört boyutlu Poincaré sanısının yanlış olduğunu gösteren egzotik dört-küreler buldu. Sanı, dört boyutlu küreye homotopi denk her düz manifoldun standart küreye difeomorf olup olmadığını soruyor. Altı makale 4 Aralık'ta şirketin matematik reposuna eklendi. Repoya göre model yaklaşık 4.000 açık problemle denendi ve her sonuç için üç saatlik ChatGPT Pro thinking compute harcandı; üst düzey sonuçların yaklaşık %42'si Lean ispat dilinde formalize edildi. Bu sonucun Lean kanıtı yalnızca sanının olumsuzunu kapsıyor. Makaleler ön baskı; repo, formalize edilmemiş sonuçlarda sorun çıkabileceğini yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI math: README",
+              "url": "https://github.com/openai/math"
+            },
+            {
+              "label": "OpenAI math: Exotic four-spheres detected by Khovanov homology",
+              "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026"
+            },
+            {
+              "label": "OpenAI math: sürüm geçmişi",
+              "url": "https://github.com/openai/math/blob/main/history.md"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · Ai2",
+          "headline": "Ai2'nin açık görsel modeli Molmo 3, 3B mesafe tahmin ediyor",
+          "paragraphs": [
+            "Ai2'nin görsel dil modeli Molmo 3, görüntüdeki noktaların derinliğini, iki nokta arasındaki 3B mesafeyi ve farklı kameralarda aynı noktayı tahmin ediyor. Metinle tarif edilen nesnelerin üç boyutlu bounding box'ını da çıkarıyor. 4B ve 8B sürümlerin ağırlıkları, eğitim verisi ve eğitim kodu 3 Aralık'ta açıldı; duyuruda lisans belirtilmediği için ticari kullanım şartı buradan anlaşılmıyor. Ai2'nin ölçümünde 8B model Distance-Eval'de %76,0 alıyor, Gemini 4 Argon %58,3'te kalıyor. Karşılaştırmanın yapıldığı 11 benchmark'ı Ai2 kendisi kurdu; Ai2'ye göre uzun videoda performans biraz düştü."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: Molmo 3",
+              "url": "https://huggingface.co/blog/allenai/molmo3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Politika · Chrome",
+          "headline": "Chrome, P-256 anahtarlı CA'ları 15 Mart 2027'de dışlamayı planlıyor",
+          "paragraphs": [
+            "Sertifika zincirinde ECDSA P-256 anahtarlı bir kök ya da ara sertifika olan siteler, 15 Mart 2027'den sonra Chrome'da tam sayfa uyarıyla açılacak. Chrome Security Team 3 Aralık'ta bu tarihten itibaren P-256 (secp256r1) kullanan CA anahtarlarına güvenmeyi bırakmayı planladığını duyurdu. Etkilenen siteler, P-256 anahtarı kullanmayan bir CA'dan yeni sertifika almalı; Google ideal olarak CNSA 1.0 uyumlu bir CA öneriyor. The Register'a göre bu P-384, RSA-3072 ya da daha güçlü anahtar demek.",
+            "Kural sitenin kendi anahtarını değil, zincirdeki CA anahtarlarını kapsıyor. Let's Encrypt'in sertifika sayfasına göre kökleri RSA 4096 ve P-384, aktif ara sertifikaları P-384 ve RSA 2048 kullanıyor; listede P-256 yok. Google, etkilenen bütün CA'larla görüştüğünü yazıyor. Zinciri Chrome'da sertifika ayrıntılarından ya da SSL Labs testinden kontrol edebilirsiniz.",
+            "Google ayrıca sunucu anahtarlarını P-256'dan taşımayı ve hibrit X25519MLKEM768 anahtar değişimini açmayı öneriyor. Post-quantum kimlik doğrulama için Merkle Tree Certificates desteğini de önümüzdeki yılın başında getirmeyi planlıyor. Mozilla da 3 Aralık'ta P-256'dan uzaklaşacağını açıkladı ama kesin tarih koymadı; tercihi X25519MLKEM768, olmazsa P-384. Google gerekçe olarak belirli bir tehdit adı vermedi, “artan aciliyet” dedi; değişiklik, ABD ajanslarının 1 Aralık'taki post-quantum çağrısının ardından geldi."
+          ],
+          "why": "Sertifikayı hosting sağlayıcısından ya da kurumsal bir CA'dan alan ekipler zinciri bugün kontrol etmezse, siteleri 15 Mart'tan sonra Chrome'da tam sayfa uyarıyla açılabilir.",
+          "sources": [
+            {
+              "label": "Google: Keeping HTTPS connections safe in Chrome",
+              "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+            },
+            {
+              "label": "The Register: Google, Mozilla kicking out P-256",
+              "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707"
+            },
+            {
+              "label": "Let's Encrypt: Chains of trust",
+              "url": "https://letsencrypt.org/certificates/"
+            },
+            {
+              "label": "3 Aralık sayısı: NSA PQC geçişini hızlandırıyor",
+              "url": "#2026-12-03-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Agent · GitHub Copilot",
+          "headline": "Copilot agent'ı VS Code'da oturum açık tarayıcıyı kullanıyor",
+          "paragraphs": [
+            "VS Code'daki Copilot agent'ı, önizlemedeki Browser Use ile varsayılan Chrome ya da Edge tarayıcısını oturum açılmış haliyle kullanabiliyor; örneğin uygulamanın menüsünü deneyip ekran görüntüsü alıyor. Site erişimini kullanıcı onaylıyor, giriş ve hassas adımları kendisi yapıyor. Özellik için Chrome Web Store'daki Copilot tarayıcı extension'ı, Node.js 22 ve `chat.agentHost.browserUse.enabled` ayarı gerekiyor. Agent oturumları deneysel olarak, container yapılandırması yazmadan Dev Container içinde de çalışabiliyor; bunun için Docker gerekiyor. `sudo`, `ssh` ve `git` parola isteğini sohbete getiriyor; yanıt, bağlantı destekliyorsa modele değil programa gidiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot in VS Code, November 2026",
+              "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kod tarama · CodeQL",
+          "headline": "CodeQL 2.27.6, Java4Shell için paketli JDK'yı güncelledi",
+          "paragraphs": [
+            "CodeQL 2.27.6, analizde kullandığı paketli JDK'yı Base64 çözücüsündeki Java4Shell açığı (CVE-2026-114938) nedeniyle Temurin `jdk-25.0.5.1+2`'ye yükseltti. Java extractor bu JDK ile çalışırken HotSpot'un Base64 intrinsic'lerini de kapatıyor. Java ve Kotlin analizi artık Reactor'ın `Mono<T>` tipinden geçen güvenilmeyen veriyi izliyor. SSRF ve URL yönlendirme sorguları, hostname harf dönüşümünden geçse bile allowlist kontrollerini tanıyor. Sürümler github.com'daki code scanning'e kendiliğinden geldi; GHES'e 3.24 ile gelecek, eski GHES sürümlerinde CodeQL elle yükseltilebiliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: CodeQL 2.27.5 ve 2.27.6",
+              "url": "https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/"
+            },
+            {
+              "label": "18 Kasım sayısı: Java4Shell",
+              "url": "#2026-11-18-java-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · Vector API",
+          "headline": "Vector API, JDK 28'e 13. kez incubator olarak girdi: `Float16` geliyor",
+          "paragraphs": [
+            "Vector API, JDK 28'e 13. kez incubator olarak girdi; 1 Aralık'ta aday olan JEP 548 tamamlandı. Bu turdaki tek önemli değişiklik `Vector<Float16>`: lane'leri IEEE 754 binary16 biçiminde 16 bitlik kayan noktalı sayı tutan vektörler. API JDK 16'dan beri incubator'da ve Project Valhalla'nın gerekli preview özellikleri benimsenene kadar orada kalacak, ardından preview'a geçecek. Hedef, vektör hesaplarını x64'te SSE ve AVX, AArch64'te NEON ve SVE komutlarına güvenilir biçimde derlemek."
+          ],
+          "sources": [
+            {
+              "label": "OpenJDK: JEP 548",
+              "url": "https://openjdk.org/jeps/548"
+            },
+            {
+              "label": "1 Aralık sayısı: Vector API JDK 28'e aday",
+              "url": "#2026-12-01-kisa-6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Azure APIM Classic: Service Health'te MZK9-GH0'a bakın, APIM ve Key Vault secret'larını rotate edin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "PingIDM 7.0-8.1.1: 8.1.2, 8.0.3 ya da 7.5.4'e geçin, yapılandırma güncellemesini uygulayın",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "alert": true,
+          "kicker": "Aktif istismar · Azure API Management",
+          "headline": "Azure APIM Classic'te istismar edilen açık: secret'ları rotate edin",
+          "paragraphs": [
+            "Kimlik doğrulaması olmayan bir saldırgan, CVE-2026-139934 (CVSS 9,8) ile Azure API Management'ta secret yönetimi dahil yönetici işlemleri yapabiliyordu. Microsoft istismar tespit etti; CISA açığı 4 Aralık'ta KEV'e ekledi. Classic Developer, Basic, Standard ve Premium etkileniyor, v2 ve Consumption etkilenmiyor. Microsoft platformu 19 Kasım'da düzeltti, ama sızmış kimlik bilgileri geçerli kalıyor. MZK9-GH0 bildirimine bakın; etkilenen instance'larda APIM'deki ve APIM'in kullandığı Key Vault secret'larını rotate edin. 21 ya da 24 Kasım bildiriminden sonra rotate edilenler yeniden gerekmiyor."
+          ],
+          "sources": [
+            {
+              "label": "Microsoft: CVE-2026-139934",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+            },
+            {
+              "label": "CISA KEV kataloğu",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "alert": true,
+          "kicker": "Aktif istismar · PingIDM",
+          "headline": "PingIDM'de istismar edilen iki açık: 8.1.2, 8.0.3 ya da 7.5.4",
+          "paragraphs": [
+            "CISA, Ping Identity'nin kimlik yönetimi ürünü PingIDM'deki iki açığı 4 Aralık'ta KEV'e ekledi. CVE-2026-80325 ile oturum açmış bir kullanıcı, policy object doğrulaması üzerinden IDM sunucusunda keyfi script çalıştırabiliyor. CVE-2026-80326 ile düşük yetkili kullanıcı, managed object kopyalayarak alan düzeyi erişim kontrolünü atlıyor. İlki 7.3, ikincisi 7.0 hattından itibaren 8.1.1'e kadar bütün sürümleri etkiliyor. Düzeltilmiş sürümler 8.1.2, 8.0.3 ve 7.5.4; eski hatlardakiler 7.5.4 ya da üstüne geçmeli ve yapılandırma güncellemesini de uygulamalı."
+          ],
+          "sources": [
+            {
+              "label": "Ping Identity: SECADV202607",
+              "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+            },
+            {
+              "label": "CVE kaydı: CVE-2026-80325",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-80325"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Dosya yazma · Apache Knox",
+          "headline": "Apache Knox 2.1.1: Admin API'den keyfi dosya yazma kapandı",
+          "paragraphs": [
+            "Hadoop cluster'larına REST erişimi sağlayan gateway Apache Knox'ta 3 Aralık'ta altı açık duyuruldu. En ağırı kritik önemdeki CVE-2026-134625. Admin API'ye erişen, kimliği doğrulanmış bir kullanıcı, topology ya da descriptor adına URL-encoded path traversal koyarak Knox sürecinin yazabildiği her dosyayı yazabiliyor; 0.14.0-2.1.0 etkileniyor. CVE-2026-92295 ise geçerli passcode token'ı olan bir kullanıcının başka biri olarak kimlik doğrulamasına izin veriyor (1.6.0-2.1.0). İkisi de 2.1.1 ve 3.0.0'da kapalı; duyurular geçici çözüm vermiyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-134625",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/03/12"
+            },
+            {
+              "label": "oss-security: CVE-2026-92295",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/03/7"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sıkıştırma · XZ Utils",
+          "headline": "XZ Utils 5.8.5, liblzma encoder'ındaki buffer overflow'u kapattı",
+          "paragraphs": [
+            "XZ Utils 5.8.5, liblzma'daki üç hatayı kapatıyor; 5.8.4 ve öncesi etkileniyor, düzeltmeler v5.8, v5.6, v5.4 ve v5.2 branch'lerine de girdi. İki hata sıkıştırma tarafında: çok thread'li encoder `lzma_stream_encoder_mt` farklı bir `block_size` ile yeniden başlatılırsa buffer overflow oluşabiliyor, LZMA2 encoder'ı da veriyi bozabiliyor. Üçüncüsü x86 BCJ filtresinde ve yalnızca 4 GiB'yi aşan tek bir buffer'da tetikleniyor. liblzma'yı kendi uygulamasında sıkıştırma için kullananlar `xz --version` ile sürümü kontrol edip 5.8.5'e geçmeli."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: XZ Utils 5.8.5",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/05/1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-once-plan",
+    "kicker": "Agentic geliştirme",
+    "title": "Önce plan, sonra kod: agent'a planı yazdırıp onaylatın",
+    "intro": "Karmaşık bir işi doğrudan agent'a verdiğinizde yanlış yaklaşımı çoğu zaman kod yazıldıktan sonra görürsünüz. Plan modunda agent önce kod tabanını okur ve bir plan yazar; düzenlemeler siz onaylayana kadar bekler.",
+    "when": "Grok Build belgeleri plan modunu birden çok geçerli yaklaşımı olan özellikler ve çok dosyaya dokunan işler için öneriyor. Kapsamı belirsiz gereksinimler ve önceden görmek istediğiniz mimari kararlar da bu gruba giriyor. Hızlı ve defalarca yaptığınız işlerde doğrudan agent moduna geçmek yeterli.",
+    "steps": [
+      "Plan modunu açın. Claude Code ve Codex'te `Shift+Tab` ya da `/plan`, Grok Build'de `Shift+Tab` (terminal arayüzünde `/plan` da) ile açılıyor. Claude Code belgelerine göre bu modda agent dosyaları okuyor ve keşif için shell komutu çalıştırıyor; izin atlama modunun açık olduğu terminal oturumları dışında, siz planı onaylayana kadar kaynak kodu değiştirmiyor.",
+      "Önce sorulara cevap verin. Grok Build'de agent planı yazmadan önce gereksinimleri anlamak için soru soruyor, ardından kod tabanını araştırıyor. OpenAI'ın Codex rehberi, fikrinizi net anlatamadığınızda Codex'ten sizi sorgulamasını ve varsayımlarınıza itiraz etmesini istemeyi öneriyor.",
+      "Planı onaylamadan düzenleyin. Claude Code'da `Ctrl+G` önerilen planı metin editörünüzde açıyor; onay ekranındaki “No, keep planning” seçeneğiyle agent'a neyin değişmesi gerektiğini söyleyebilirsiniz. Grok Build'in terminal arayüzünde auto ve always-approve modları bile bu onay adımını atlamıyor.",
+      "Planı repoya taşıyın. Grok Build planları varsayılan olarak ev dizininde tutuyor; “Save to workspace” ile çalışma alanına alıp ekiple paylaşabilirsiniz. Claude Code planları `~/.claude/plans/` altında ya da `plansDirectory` ayarındaki dizinde saklıyor. Codex rehberi uzun ve çok adımlı işler için `PLANS.md` gibi bir yürütme planı şablonu tanımlamayı öneriyor.",
+      "Sonuç yanlışsa planı düzeltip baştan çalıştırın. Grok Build belgelerine göre değişiklikleri geri alıp planı iyileştirmek ve yeniden çalıştırmak, yanlış yoldaki agent'ı takip prompt'larıyla düzeltmeye çalışmaktan çoğu zaman daha hızlı."
+    ],
+    "example": {
+      "label": "Örnek prompt: plan modunda ilk mesaj",
+      "lang": "text",
+      "code": "/plan Sipariş servisine kısmi iade akışı ekle.\n\nPlanı yazmadan önce gereksinimlerle ilgili sorularını sor ve varsayımlarıma itiraz et.\n\nPlanda değişecek dosyaları ve açık kalan soruları ayrı başlıklar altında listele.\n\nPlanı onaylamadan hiçbir dosyayı değiştirme."
+    },
+    "pitfall": "Codex rehberi, çok adımlı ve karmaşık işlerde planlamayı atlamayı sık yapılan hatalar arasında sayıyor. Ters yönde de hata var: Grok Build belgelerine göre küçük ve tanıdık işlerde plan moduna gerek yok.",
+    "sources": [
+      {
+        "label": "Grok Build docs: Plan Mode",
+        "url": "https://docs.grok.com/build/agents-window/agent/plan-mode"
+      },
+      {
+        "label": "OpenAI: Codex best practices",
+        "url": "https://learn.chatgpt.com/guides/best-practices"
+      },
+      {
+        "label": "Claude Code docs: Plan mode",
+        "url": "https://code.claude.com/docs/en/permission-modes"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, Java haftalık) ve Trendshift · yıldızlar 5 Aralık",
+    "items": [
+      {
+        "name": "andrewyng/openworker",
+        "url": "https://github.com/andrewyng/openworker",
+        "stars": "20.474",
+        "starsValue": 20474,
+        "lang": "Python",
+        "cat": "Agent uygulaması",
+        "why": "Araştırma, yazı, kod incelemesi ve otomasyon için local-first, MIT lisanslı bir masaüstü AI uygulaması ve kendi agent uygulamanızı kurmak için Harness SDK. 4 Aralık'ta Harness SDK beta.6 ve Harness Builder skill'inin 0.1.0-beta.9 sürümü merge edildi; skill yükleyici artık yapılandırılmış kodlama agent'larını tanıyor.",
+        "meta": "Python · Agent uygulaması"
+      },
+      {
+        "name": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "stars": "31.436",
+        "starsValue": 31436,
+        "lang": "TypeScript",
+        "cat": "Secret yönetimi",
+        "why": "Secret, sertifika, erişim ve AI agent'larını yöneten açık kaynak platform. 4 Aralık'taki v0.167.23 MCP audit log'ları için bir araç, Buildkite entegrasyonu ve secret değişiklikleri için otomatik onay kuralları ekledi; belgelere post-quantum hazırlık sayfası geldi.",
+        "meta": "TypeScript · Secret yönetimi"
+      },
+      {
+        "name": "TauricResearch/TradingAgents",
+        "url": "https://github.com/TauricResearch/TradingAgents",
+        "stars": "125.207",
+        "starsValue": 125207,
+        "lang": "TypeScript",
+        "cat": "Finans araştırması",
+        "why": "Hisse, makro, kantitatif ve risk araştırması yapan agent'ları paralel çalıştıran finans araştırma aracı. 4 Aralık'taki v1.0.2'de varsayılan model Gemini 4 Carbon oldu; Google'ın deprecate ettiği Gemini 4 Argon listeden çıktı.",
+        "meta": "TypeScript · Finans araştırması"
+      },
+      {
+        "name": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "stars": "17.319",
+        "starsValue": 17319,
+        "lang": "TypeScript",
+        "cat": "Generative UI",
+        "why": "Model çıktısından arayüz üreten generative UI için açık standart ve kütüphaneler. 4 Aralık'ta çıkan lang-core 1.2.1 ile şemadaki `type` alanı tip dizisi kabul ediyor; devtools 0.3.2 hata olduğunda Inspect panelini artık kendiliğinden açmıyor.",
+        "meta": "TypeScript · Generative UI"
+      },
+      {
+        "name": "weavon/weavon",
+        "url": "https://github.com/weavon/weavon",
+        "stars": "308",
+        "starsValue": 308,
+        "lang": "Rust",
+        "cat": "Belge dönüştürme",
+        "why": "Pandoc 3.13'ün yerine geçmek üzere Rust'la yazılmış belge dönüştürücü; uyumluluk modunda `pandoc` adıyla çalışıyor. 4 Aralık'ta Show HN'de ön sayfaya çıktı; projenin kendi iddiasına göre Pandoc'un %99,93'ünü 9,3 MB'lık bir binary'de karşılıyor.",
+        "meta": "Rust · Belge dönüştürme"
+      },
+      {
+        "name": "alibaba/spring-ai-alibaba",
+        "url": "https://github.com/alibaba/spring-ai-alibaba",
+        "stars": "11.219",
+        "starsValue": 11219,
+        "lang": "Java",
+        "cat": "Agent framework'ü",
+        "why": "Java geliştiricileri için agent framework'ü. 27 Kasım'daki v2.1.0.0 Spring AI 2.1.0 ve Spring Boot 4.2.0'a geçip ReactAgent'a araç onayı ve tur başına çağrı sınırı ekledi; 29 Kasım'daki v2.1.0.1 izin kuralları ve kalıcı konuşma compaction'ı getirdi.",
+        "meta": "Java · Agent framework'ü"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "İddia · Kriptografi",
+      "text": "The Decoder'ın Financial Times'a dayandırdığı habere göre ABD ajanslarının şifreleme uyarılarını OpenAI ve Anthropic'in yayımlanmamış araştırması tetikledi; iki kaynağa göre RSA-2048 şimdilik etkilenmedi. Aynı habere göre New York Times, NSA'nın iki şirketten kriptografi araştırmasına ara vermesini istediğini yazdı.",
+      "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/",
+      "ref": "#2026-12-03-ai-1"
+    },
+    {
+      "tag": "Sürüm · Codex CLI",
+      "text": "Codex CLI 0.174.0 ile bulut sohbetleri terminalden açılıyor: `codex --cloud` yeni sohbet başlatıyor, `codex resume --cloud` eskisine dönüyor, `--env` ortamı seçiyor. Uzak plugin arşivlerinin imzası artık açılmadan önce doğrulanıyor.",
+      "url": "https://github.com/openai/codex/releases"
+    },
+    {
+      "tag": "Kimlik doğrulama · GitHub",
+      "text": "GitHub'da 5 Ocak 2027'den sonra kaydedilen GitHub App ve OAuth app'ler yalnızca sekiz saatte dolan user token kullanabilecek; uygulama yenisini refresh token ile alıyor. Mevcut uygulamalara o tarihten önce verilmiş token'lar etkilenmiyor.",
+      "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/"
+    },
+    {
+      "tag": "Önizleme · GitHub",
+      "text": "GitHub'ın Code Quality alanına önizlemede bir code coverage görünümü geldi: varsayılan branch'ten yüklenen Cobertura XML raporlarını birleştirip satır coverage'ını ve 30 günlük geçmişi gösteriyor. Yöneticilerin koyabildiği coverage hedefi merge'ü engellemiyor; görünüm Enterprise Cloud ve Team'de var, GHES'te yok.",
+      "url": "https://blog.github.com/changelog/2026-12-04-repository-code-coverage-view-is-now-in-public-preview/"
+    },
+    {
+      "tag": "Güvenlik · Apache Solr",
+      "text": "Solr 6.0.0-9.10.1 ve 10.0.0'da RuleBasedAuthorizationPlugin, hazır tanımlı “read” iznini bazı endpoint'lere yanlış eşliyor; yalnızca read yetkisi olan roller iki endpoint'te yazma işlemine ulaşabiliyor. Etkilenen aralığın dışındaki bir sürüme geçin ya da read iznini küçük ve güvenilir bir gruba verin.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/04/12"
+    },
+    {
+      "tag": "Altyapı · TSMC",
+      "text": "TSMC, Arizona'daki çip kampüsüne 100 milyar dolar daha yatırıyor; şirket toplam yatırımı 265 milyar dolar olarak veriyor. Duyuru 4 Aralık'ta beşinci wafer fabrikasının temel atma töreninde yapıldı.",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "tarih": "2026-12-05",
+  "sayi": 33,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 8.0,
+    "dil": 7.5,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet doğru seçilmiş, okuru durumuna göre uyarıyor ve şirket ölçümünü bağımsız ölçümden ayırıyor; ama Yapay Zekâ 4 haberde kalmış, 8 kolon okurdan eylem beklemeyen bir laboratuvar tartışmasına gitmiş ve AI kodlama aracı haberleri Kısa Kısa'da kalırken Geliştirme bölümünde hiç yok.",
+    "dogruluk": "Manşet, büyük haberler, takvim ve kısa haberlerin rakam ve tarihleri kaynaklarla tutuyor; tek ciddi hata PingIDM'de CVE-2026-80326'nın etkilenen sürüm aralığının daraltılması.",
+    "dil": "Dil genelde temiz ve kısa; ama birkaç belirsiz gönderim ve çeviri kokan cümle var (Apollo'nun itirazı, “şirketin tablosu”, “Sonuncusunu sınırlanması”), birkaç terim de Türkçeleştirilmiş (küme, kodlayıcı, şerit, ikili dosya).",
+    "tasarim": "Sayfa dört ekranda da sakin ve tutarlı. Yeni kusur az: Atölye'deki uzun satır içi komut tireden bölünüyor, bir talimat iki kutuda tekrar ediyor. Açık kod bulgularındaki noktalı İ (XZ UTİLS, PRETRAİNİNG, ARTİFİCİAL) bugün de görünüyor."
+  },
+  "dogrulanan": 22,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-2 · PingIDM'de istismar edilen iki açık (ve patch[1])",
+      "sorun": "Metin 'İkisi de 7.3'ten 8.1'e kadar bütün hatları etkiliyor' diyor; Acil önlemler maddesi de 'PingIDM 7.3-8.1.1' yazıyor. CVE-2026-80326 ise 7.0.0-7.0.4, 7.1.0-7.1.6 ve 7.2.0-7.2.2'yi de etkiliyor. Böylece düzeltmesi listelenmemiş hatlar 7.3 ve 7.4 değil, 7.0-7.4.",
+      "kanit": "CVE-2026-80325 affected: 7.3.0-8.1.1. CVE-2026-80326 affected: 8.1.0-8.1.1, 8.0.0-8.0.2, 7.5.0-7.5.3, 7.4.0-7.4.3, 7.3.0-7.3.3, 7.2.0-7.2.2, 7.1.0-7.1.6, 7.0.0-7.0.4; https://cveawg.mitre.org/api/cve/CVE-2026-80326 (Ping advisory sayfası boş döndü)",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "EDITOR.md 'Her haberde üç soru' 2. soru: iki CVE'nin etkilenen aralıkları ayrı ayrı taşınmadı, birinin aralığı ikisine genellendi.",
+      "not": "Metin ve Acil önlemler maddesi CVE başına aralıkla düzeltildi (7.0-8.1.1)."
+    },
+    {
+      "id": "b2",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Apache Knox 2.1.1",
+      "sorun": "CVE-2026-92295'in etkilenen sürüm aralığı metinde yok; yalnızca CVE-2026-134625'in aralığı (0.14.0-2.1.0) veriliyor. Ayrıca 'geçici çözüm yok' kesin bir ifade; duyurular yalnızca geçici çözüm listelemiyor.",
+      "kanit": "CVE-2026-92295: 'This issue affects Apache Knox from 1.6.0 through 2.1.0' (JWT federation provider); https://www.openwall.com/lists/oss-security/2026/12/03/7 . İki duyuruda da workaround bölümü yok.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: her açığın etkilenen sürümü yazılır; ikinci açığın aralığı atlandı ve kaynakta olmayan kesin bir yargı eklendi.",
+      "not": "Aralık eklendi; 'duyurular geçici çözüm vermiyor' oldu."
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "java-1 · CodeQL 2.27.6",
+      "sorun": "Reactor `Mono<T>` izleme ve SSRF/URL yönlendirme allowlist iyileştirmesi '2.27.5 ile' gelmiş gibi yazılmış; kaynak bu iki değişikliği belirli bir sürüme bağlamıyor. Kaynağa göre 2.27.5'in öne çıkanları Rust deserialization ve MCP girdisi izleme.",
+      "kanit": "Changelog: '2.27.5 brings detection for unsafe deserialization in Rust...'; Mono ve SSRF maddeleri sürüm belirtilmeden listeleniyor; https://blog.github.com/changelog/2026-12-04-codeql-2-27-5-6-improves-precision-and-updates-bundled-jdk/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 'Kaynakta yazmayan yazılmaz': changelog'daki madde sürüme bağlanmadan listelenmişti, yazar sürüm atadı.",
+      "not": "Sürüm atfı kaldırıldı."
+    },
+    {
+      "id": "b4",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.intro ve steps[0]",
+      "sorun": "'Siz onaylamadan kaynak koda dokunmaz' Claude Code için kaynaktaki istisnayı atlıyor. Ayrıca Grok Build'de `/plan` yalnızca terminal arayüzünde var, ama adım üç araçta da `Shift+Tab` ya da `/plan` diyor.",
+      "kanit": "Claude Code: 'Except in interactive terminal sessions with bypass permissions available, edits stay blocked until you approve the plan.' (https://code.claude.com/docs/en/permission-modes); Grok Build: 'In the Terminal UI, you can also use the /plan command' (https://docs.grok.com/build/agents-window/agent/plan-mode)",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md §2: araca özgü istisna ve arayüz farkı adımda genellenmişti.",
+      "not": "İstisna ve Grok Build'de /plan'ın yalnızca terminal arayüzünde olduğu yazıldı."
+    },
+    {
+      "id": "b5",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "ai-3 · OpenAI: iç modeli düz 4 boyutlu Poincaré sanısını çürüttü",
+      "sorun": "Haberin iki ayrıntısı listelenen üç kaynakta yok, yalnızca reponun README'sinde var: sonuçların 'adı açıklanmayan iç model'le üretildiği ve 'formalize edilmemiş sonuçlarda sorun çıkabileceği'. Ön baskı sayfası ve history.md bir model adı vermiyor.",
+      "kanit": "README: 'produced by an unnamed internal OpenAI model'; 'Some of the unformalized results could have issues.' (https://github.com/openai/math). history.md'deki 4 Aralık girdisi model ya da üretim yöntemi belirtmiyor.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Asıl kaynak: olgunun geçtiği README kaynak listesine eklenmemişti.",
+      "not": "README kaynaklara eklendi."
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · Azure APIM Classic (ve patch[0], lead.box[3])",
+      "sorun": "Microsoft'a göre ilk ya da ikinci Service Health bildiriminden (21 ve 24 Kasım) sonra rotate edilen secret'ların yeniden rotate edilmesi gerekmiyor. Erken davranan okur için bu pratik bir bilgi ve metinde yok. Microsoft ayrıca bu secret'ların erişim verdiği sistemlerde beklenmeyen etkinliği incelemeyi de öneriyor.",
+      "kanit": "MSRC FAQ: 'Credentials and secrets rotated after the first or second Azure Service Health notifications (Tracking ID: MZK9-GH0) do not need to be rotated again.' 'Investigate any unexpected activity...' (MSRC API, CVE-2026-139934)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "java-2 · Vector API, JDK 28'de 13. kez incubator",
+      "sorun": "Metin JEP 548'in JDK 28'e 'hedeflendiğini' söylüyor; JEP sayfasında durum artık 'Completed' (Release 28), yani JDK 28'e entegre edilmiş.",
+      "kanit": "JEP 548: 'Status Completed, Release 28', Updated 2026/12/03; https://openjdk.org/jeps/548",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2: JEP durumu kaynakta 'Completed' iken eski 'hedeflendi' ifadesi kullanıldı.",
+      "not": "'JDK 28'e girdi' oldu."
+    },
+    {
+      "id": "b8",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · Anthropic: pretraining loss'a bağlı ortak limit RL ilerlemesini görmez (paragraf 2 ve tablo)",
+      "sorun": "Eşit muamele: OpenAI modelleri tabloda loss ve AECI rakamlarıyla veriliyor, Claude Sonnet sürümleri ise rakamsız, yalnızca “AECI puanı her sürümde yükseldi” diye geçiyor. Anthropic'in kendi modelleri kendi iç endeksinde rakamsız, olumlu bir yargıyla anılıyor.",
+      "kanit": "Tabloda GPT-4o, o1, o3 ve GPT-4.5 için loss ve AECI var. Metinde “Claude 3.5, 3.6 ve 3.7 Sonnet'te de loss neredeyse sabitken AECI puanı her sürümde yükseldi” yazıyor. Yazarın notlarında rakamlar duruyor: AECI 130/133/140.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Eşit muamele: karşılaştırmada her modele aynı rakam verilir; Claude modelleri rakamsız yargıyla geçti.",
+      "not": "Claude Sonnet AECI puanları (130, 133, 140) metne eklendi."
+    },
+    {
+      "id": "b9",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "gelistirme bölümü; kisa-3 (Copilot VS Code Browser Use), kisa-2 (Codex CLI 0.174.0)",
+      "sorun": "Geliştirme & Araçlar'da AI kodlama aracı ya da agent harness haberi yok. Bölümde bir TLS/PKI politikası ve bir GitHub token değişikliği var. Gazetenin birinci önceliği olan iki AI aracı haberi ise Kısa Kısa'ya düşmüş. Copilot'ta agent'ın oturum açılmış tarayıcıyı kullanması ve agent oturumlarının Dev Container içinde çalışması, okurun iş akışı ve güvenlik kararını doğrudan etkiliyor.",
+      "kanit": "KURALLAR 4: Geliştirme & Araçlar “AI kodlama araçları, agent harness'ları, CLI'lar…” ve “bu alandaki haberler Takvim'e ya da Kısa Kısa'ya dağıtılıp bölüm boş bırakılmaz”. Okur editörü listesi de soruyor: “bu alandan … Kısa Kısa'ya düşmüş bir haber bölümün kendisine taşınmalı mı?”",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Geliştirme & Araçlar: AI aracı haberi varken bölümün AI dışı haberlerle doldurulup doldurulamayacağı açık değil.",
+      "not": "Copilot VS Code haberi bölüme taşındı; GitHub token haberi Kısa Kısa'ya indi."
+    },
+    {
+      "id": "b10",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai bölümü (4 haber); ai-1 big",
+      "sorun": "Yapay Zekâ 6'nın altında, 4 haberde kalmış. Bölümün 8 kolonluk büyük haberi de okurdan eylem beklemeyen bir görüş yazısı: Anthropic'in OpenAI'ın önerisine yanıtı. Okurun işine dokunan bir AI haberi bölümde büyük yer almıyor. `aday` kaydı henüz yok, bu yüzden azlığın haber kıtlığından mı geldiği görülemiyor.",
+      "kanit": "kontrol.py: “UYARI ai: 4 haber var (6-8 beklenir)”. KURALLAR 4, Yer dağılımı: “8 kolonluk büyük haberler okuyucunun işine en çok dokunan haberlere gider”. data/inceleme/2026-12-05.json henüz yok.",
+      "durum": "birakildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §4 Yer dağılımı: AI bölümünde eylem gerektiren büyük haber yoksa 8 kolonun neye gideceği tanımlı değil.",
+      "not": "Pencere içinde başka güçlü AI adayı yoktu; aday kaydı dolduruldu. Kaplan yazısı politika tartışmasının yeni gelişmesi olarak büyük kaldı."
+    },
+    {
+      "id": "b11",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-3 · OpenAI: iç modeli düz 4 boyutlu Poincaré sanısını çürüttü",
+      "sorun": "Haber Yapay Zekâ bölümünde, ama metnin neredeyse tamamı matematik. AI tarafı tek kelimeyle (“iç modeli”) geçiyor: sonucu modelin nasıl ürettiği, ne kadar insan katkısı olduğu, bağımsız bir matematikçinin doğrulayıp doğrulamadığı yok. Bu haliyle bölüm kuralına göre (ana konusu AI olmayan matematik haberi) Kısa Kısa'ya ait.",
+      "kanit": "KURALLAR 4: “Kriptografi, matematik ve donanım haberleri ancak ana konusu bir AI modeli ya da sistemiyse girer.” Yazarın notlarında AI tarafı var: problem başına 3 saat ChatGPT Pro thinking compute, yaklaşık 4000 problem, 736 makale, bağımsız doğrulama yok.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Yapay Zekâ: matematik haberi ancak ana konusu AI ise girer; AI tarafı metne yeterince taşınmadı.",
+      "not": "Model, compute, problem sayısı ve formalize oranı eklendi."
+    },
+    {
+      "id": "b12",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-4 · XZ Utils 5.8.5, liblzma kodlayıcısındaki buffer overflow'u kapattı",
+      "sorun": "Okur “etkileniyor muyum” sorusunun cevabını alamıyor. Hataların hepsi sıkıştırma (encoder) tarafında mı, güvenilmeyen bir .xz dosyasını açmak risk taşıyor mu, metin bunu söylemiyor. Ne yapılacağı da yok (dağıtım paketini güncelleme, sürümü kontrol etme). Haber, karara etkisi söylenmeyen “CVE değil, GitHub advisory numarası verildi” cümlesiyle bitiyor.",
+      "kanit": "KURALLAR 4, Güvenlik: “etkilenen ve yaması olmayan sürümler, giriş yolu ya da önkoşul, nasıl kontrol edileceği … düzeltilmiş sürüm”. Okur editörü listesi de soruyor: “haber böyle bir cümleyle mi bitiyor?”",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: giriş yolu ve kontrol adımı yazılır, haber 'açıklanmadı' türü cümleyle bitmez.",
+      "not": "Hangi hataların sıkıştırma tarafında olduğu ve kontrol adımı eklendi; son cümle çıkarıldı."
+    },
+    {
+      "id": "b13",
+      "kategori": "dil",
+      "onem": "onemli",
+      "konum": "ai-2 · Apollo Research, OpenAI'daki denetim erişimini dar buluyor (ilk cümle)",
+      "sorun": "Haberin ana olgusu, yani Apollo'nun itirazı, düz çeviri yüzünden anlaşılmıyor. “değerlendirmenin bütün kapsamını tek bir modelin eğitiminin bir parçası olarak yorumluyor” cümlesinden erişimin daraltıldığı çıkmıyor. Okur şikâyetin ne olduğunu ancak başlıktan tahmin edebiliyor.",
+      "kanit": "Taslak cümlesi: “şirket, değerlendirmenin bütün kapsamını tek bir modelin eğitiminin bir parçası olarak yorumluyor”. Yazarın notundaki alıntı: “interpreted the full scope of our assessment to be one part of one model's training”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · why",
+      "sorun": "why satırı okur için bir sonuç söylemiyor, Kaplan'ın argümanını tekrar ediyor. Aynı fikir 2. paragrafın son cümlesinde zaten var (“küçük modellere itebilir”). “denetim onu kapsar” da metinde geçmeyen bir genelleme.",
+      "kanit": "KURALLAR 6: why “bu okuyucu için sonuç… şirket açıklamasının tekrarı olmaz; somut sonuç yoksa yazma.”",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §6 why: okur için sonuç olmalı; argüman tekrar edildi.",
+      "not": "why yeniden yazıldı."
+    },
+    {
+      "id": "b15",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraf 3 ve 4",
+      "sorun": "Belirsiz gönderim: 3. paragraf “Bağımsız ölçüm şirketin tablosundan daha ölçülü” diye açılıyor, ama şirketin tablosu ancak 4. paragrafta anlatılıyor. 4. paragraftaki “açık ağırlıklı modeller arasında birinci” ifadesi de çekincesiz kalıyor; deck ağırlıkların yayımlanmadığını söylüyor.",
+      "kanit": "Paragraf 3'ün ilk cümlesi; paragraf 4: “MiniMax'in kendi ölçümlerine göre M4, 30 değerlendirmenin 27'sinde açık ağırlıklı modeller arasında birinci.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraf 1 ve 2",
+      "sorun": "Çeviri kokan cümle ve özne karışıklığı. “Artificial Analysis modeli şimdilik tek sağlayıcı olarak MiniMax'in sunduğunu gösteriyor.” Bir de “VentureBeat, MiniMax M3'teki topluluk lisansını yeniden kullanırsa…”: lisansı yeniden kullanacak olan VentureBeat'miş gibi okunuyor.",
+      "kanit": "Paragraf 1'in son cümlesi; paragraf 2'nin üçüncü cümlesi.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraf 3",
+      "sorun": "Yanlış ek: “Sonuncusunu sınırlanması belki de en önemli şey sayıyor.” Çeviri kokan ifade: “ön ve dolaylı” (preliminary and circumstantial).",
+      "kanit": "Paragraf 3'ün 2. ve 3. cümleleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-1 · başlık, metin, why, iç atıf etiketi",
+      "sorun": "Aynı kavram iki terimle yazılmış: başlıkta ve why'da “ortak limit”, metinde “ortak bir geliştirme sınırı” ve “loss'a dayalı bir sınır”, iç atıf etiketinde “ortak sınır”. Bir terim karışıklığı daha var: OpenAI kaynağı ve iç atıf “perplexity” diyor, metin “pretraining loss” diyor, ikisinin ilişkisi açıklanmıyor.",
+      "kanit": "KURALLAR 5: “Bir kavrama sayı boyunca tek terim.” İç atıf etiketi: “OpenAI, perplexity'ye dayalı ortak sınır önerdi”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §5 Terim: aynı kavram sayı boyunca tek terim; 'limit' ile 'sınır' karıştı.",
+      "not": "'ortak limit' olarak birleştirildi; perplexity ile loss ilişkisi açıklandı."
+    },
+    {
+      "id": "b19",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 · paragraf",
+      "sorun": "Alanın terimi yanlış, jargon açıklanmamış, gönderim belirsiz. “dört boyutlu küreye homotopik her düz manifold” ifadesinde doğru terim “homotopi denk”. Sanı da “standart küre olup olmadığını” değil, “standart küreye difeomorf olup olmadığını” sorar. Khovanov homolojisi, nonabelian monopol ve Lean açıklanmadan geçiyor. Cümle “Şirketin…” diye açılıyor, şirketin adı ise cümlenin sonunda geliyor. “Lean kanıtı … hedefliyor” ifadesinden kanıtın doğrulanıp doğrulanmadığı anlaşılmıyor.",
+      "kanit": "Paragrafın 1., 3. ve 5. cümleleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Terimler düzeltildi (homotopi denk, difeomorf); Khovanov/monopol ayrıntısı çıkarıldı, Lean kısaca açıklandı."
+    },
+    {
+      "id": "b20",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-4 · Molmo 3",
+      "sorun": "“duyuruda lisans belirtilmemiş” cümlesi okurun kararını etkiliyor (açık ağırlıklı bir modeli kullanmak lisansa bağlı), ama sonucu söylenmiyor. “Uzun videoda performans biraz düştü” cümlesinde de neye göre düştüğü belirsiz. İlk iki cümle birlikte uzun ve sıralamalı.",
+      "kanit": "KURALLAR 4: kararı etkileyen eksiklik sonucuyla birlikte söylenir. Paragrafın 2. ve son cümleleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · PingIDM",
+      "sorun": "“7.3 ve 7.4 hatları için düzeltme listelenmemiş” cümlesi sonucu söylemiyor. Bu hatlardaki okurun ne yapacağı (7.5.4 ya da üstüne geçmek) açıkça yazmıyor.",
+      "kanit": "KURALLAR 4: “Kaynakta olmayan bir bilgiyi yalnızca … sonucuyla birlikte söyle.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Chrome P-256 (başlık, paragraf 3, why)",
+      "sorun": "Başlık kesin kipte (“güvenmeyi bırakıyor”), metin ise Google'ın bunu “planladığını” söylüyor. why satırındaki “Chrome kullanıcıları ulaşamayabilir” de metindeki “tam sayfa uyarı” olgusunu aşıyor. Ayrıca okurun “neden?” sorusu Kısa Kısa'daki FT iddiasıyla (kisa-1) ve 3 Aralık'taki NSA haberiyle ilgili, ama Chrome haberi bunlara bağlanmıyor.",
+      "kanit": "Paragraf 1: “güvenmeyi bırakmayı planladığını duyurdu”. why: “sitelerine 15 Mart'ta Chrome kullanıcıları ulaşamayabilir”. Paragraf 3: “belirli bir tehdit adı vermedi”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Başlık 'planlıyor' oldu, why tam sayfa uyarıya göre yazıldı, NSA haberine iç atıf eklendi."
+    },
+    {
+      "id": "b23",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[3] ve guvenlik patch[0]",
+      "sorun": "Editörün önerilerinin dördüncü maddesi, Acil önlemler'in ilk maddesini ve guvenlik-1'in son cümlesini neredeyse aynen tekrar ediyor. Aynı uyarı sayıda üç kez geçiyor. Kutunun dört maddesinden ikisi de manşet dışındaki haberlere ayrılmış.",
+      "kanit": "Kutu: “Service Health'teki MZK9-GH0 bildirimini açın; … secret'ları rotate edin.” Patch: “Service Health'te MZK9-GH0'a bakın, APIM ve Key Vault secret'larını rotate edin.”",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §6 Editörün önerileri: maddenin Acil önlemler'i tekrar etmemesi gerektiği yazmıyor.",
+      "not": "Madde GitHub token önerisiyle değiştirildi."
+    },
+    {
+      "id": "b24",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "java-2 · Vector API, JDK 28'de 13. kez incubator",
+      "sorun": "1 Aralık'taki kısa haberin (aday, `Float16`) tek yeni olgusu JEP'in hedeflenmesi. Metnin geri kalanı arka plan. Haber Takip niteliğinde ama kicker bunu söylemiyor, “JEP 1 Aralık'ta adaydı.” cümlesiyle de zayıf bitiyor.",
+      "kanit": "1 Aralık kisa-6: “Vector API, JEP 548 ile JDK 28'de 13. kez incubator olarak gelmeye aday; bu tur `Vector<Float16>` desteği ekliyor.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · “Hadoop kümelerine”; guvenlik-4 · “kodlayıcı”; java-2 · “şeritleri”",
+      "sorun": "Yazılımcının İngilizce kullandığı terimler Türkçeleştirilmiş. TERIMLER'e göre cluster İngilizce kalır. encoder ve lane (Vector API) de ekipte İngilizce söyleniyor.",
+      "kanit": "TERIMLER, İngilizce kalır: “cluster (altyapıda)”. Taslakta: “liblzma kodlayıcısındaki”, “LZMA2 kodlayıcısı”, “şeritleri IEEE 754 binary16 biçiminde”.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md 'İngilizce kalır': cluster var ama 'küme' kalıbı yasak çeviriler tablosunda yok; encoder ve lane sözlükte yok.",
+      "not": "cluster, encoder, lane yazıldı."
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · openworker, weavon, openui, Infisical, spring-ai-alibaba",
+      "sorun": "Repo metinlerinde çevrilmiş terimler var: “yerel öncelikli” (local-first), “birleştirildi” (merge edildi), “güvenli Rust” (safe Rust), “ikili dosya” (binary), “denetim logu” (audit log), “kalıcı konuşma sıkıştırması” (compaction). openui'de aynı kavram iki terimle geçiyor: kategori “Üretken arayüz”, metin “generative UI”.",
+      "kanit": "TERIMLER: merge İngilizce kalır; ölçüt yazılımcının kullandığı kelime. Ayrıca KURALLAR 5: tek kavram, tek terim.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md: merge İngilizce kalır ama 'birleştirildi' kalıbı yalnızca 'birleştirme' biçimlerini yakalıyor; local-first, binary, audit log sözlükte yok.",
+      "not": "Repo metinleri düzeltildi."
+    },
+    {
+      "id": "b27",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "repos · TauricResearch/TradingAgents, weavon/weavon, andrewyng/openworker",
+      "sorun": "TradingAgents'ın `lang` alanı TypeScript. Proje bilinen haliyle bir Python reposu; kaynakta TypeScript görüldüğünden emin olun. Kategori “Agent framework'ü”, metin ise “finans araştırma aracı” diyor. weavon'da “Pandoc'un %99,93'ünü” ifadesi neyin %99,93'ü olduğunu söylemiyor (test seti mi?). openworker'ın “neden şimdi”si beta sürümlerin merge edilmesi; bu zayıf ve rutine yakın bir olay.",
+      "kanit": "KURALLAR 4, Repolar: `lang` yalnızca kaynakta açıkça görüldüyse; “neden şimdi” rutin build etiketi değildir.",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "TradingAgents GitHub Trending'de TypeScript olarak listeleniyor (kaynak). Kategori 'Finans araştırması' yapıldı. openworker'ın SDK beta sürümü yeni sürüm sayıldı."
+    },
+    {
+      "id": "b28",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "kisa-4 (code coverage), kisa-5 (Solr), calendar[0]",
+      "sorun": "kisa-4: “Konan hedef merge'ü engellemiyor” ifadesinde hangi hedef olduğu belirsiz. Aynı kısada hem “code coverage” hem “satır kapsamı” geçiyor. kisa-5: “öntanımlı” deniyor, sayının geri kalanında “varsayılan” kullanılıyor; “iki durumda” da belirsiz kalıyor. Takvim: APIM için indirilecek bir yama yok, eylem secret rotation; “yama son tarihi” yanıltıcı.",
+      "kanit": "kisa-4, kisa-5 metinleri. guvenlik-1: “Microsoft platformu 19 Kasım'da düzeltti”. Takvim: “Azure APIM ve PingIDM için CISA'nın yama son tarihi”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · when, steps[4], araç tarafsızlığı",
+      "sorun": "`when` cümlesi 29 kelime, dört öğeli bir sıralama. Son adımın son cümlesi (“karar vermenin … en zor kısmı olduğunu hatırlatıyor”) uygulamaya bir şey katmıyor. Yazı üç aracı anıyor; GitHub Copilot'taki plan karşılığı tek cümleyle bile geçmiyor.",
+      "kanit": "ATOLYE 3: “öteki yaygın araçlarda karşılığı varsa tek cümleyle an”. ATOLYE 4: kısa cümle, dolgu yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "when bölündü, son cümle çıkarıldı; Copilot karşılığı için güncel birincil kaynak doğrulanmadığı için eklenmedi."
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Apache Knox (ikinci cümle); java-1 · CodeQL",
+      "sorun": "Knox'un ikinci cümlesi yaklaşık 26 kelime ve üç İngilizce nesne adı taşıyor. CodeQL'de “HotSpot'un Base64 intrinsic'lerini de kapatıyor” cümlesi açıklanmamış jargon: okur bunun neden yapıldığını ve kendisini etkileyip etkilemediğini anlamıyor.",
+      "kanit": "KURALLAR 5: 25 kelimeyi aşan cümleyi böl; yaygın olmayan terimi ilk geçtiği yerde açıkla.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "atolye.steps[0] · “Plan modunu açın.”: `claude --permission-mode plan`",
+      "sorun": "Satır içi komut kendi içinden bölünüyor. Telefon dikeyde satır “claude -” ile bitiyor, alt satır “-permission-mode plan” ile başlıyor; yatay telefonda “claude --” / “permission-mode plan” oluyor. Okur, satır sonundaki tek “-” işaretini ayrı bir flag sanabilir. Komutu bu görüntüden kopyalayan ya da elle yazan okur yanlış komut çalıştırır. TASARIM.md'ye göre kod satır sonunda bölünmez. Komut uzun olduğu için `nb` sınıfı almıyor; ekran.py yalnızca kısa kodu ölçtüğünden bunu yakalamadı.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-atolye.png (01. adım, 3.–4. satır); /tmp/dc/ekran/yatay-sec-atolye.png (01. adım, 3.–4. satır). HTML'de: <code>claude --permission-mode plan</code>, `nb` sınıfı yok.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css / build.py: uzun satır içi kod `nb` almıyor ve tireden bölünüyor; ekran.py yalnızca kısa kodu ölçüyor.",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.box.items[3] · Editörün önerileri 04 (Azure APIM Classic) ve guvenlik.patch[0]",
+      "sorun": "Aynı talimat iki kutuda neredeyse aynı sözlerle duruyor: “Service Health'te MZK9-GH0'a bakın, APIM ve Key Vault secret'larını rotate edin”. Biri Editörün önerileri 04, öteki Acil önlemler 01; guvenlik-1'in son cümlesi de aynı talimatı veriyor. Telefonda okur aynı talimatı iki kutuda üst üste görüyor. TASARIM.md'ye göre aynı bilgi iki yerde verilmez, kutular da seyrek tutulmalı.",
+      "kanit": "/tmp/dc/ekran/telefon-lead.png (Editörün önerileri 04); /tmp/dc/ekran/telefon-sec-guvenlik.png (Acil önlemler 01)",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §6: kutu maddesinin Acil önlemler'i tekrar etmemesi kuralı yok (okur bulgusuyla aynı).",
+      "not": "Okur bulgusuyla birleşik; madde değiştirildi."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 11,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "MiniMax M4 kapalı API ile çıktı",
+          "neden": "manşet oldu"
+        },
+        {
+          "baslik": "FT/NYT: NSA uyarılarını OpenAI ve Anthropic araştırması tetikledi",
+          "neden": "tek ve ikincil kaynak; İddia olarak Kısa Kısa'ya"
+        },
+        {
+          "baslik": "Hugging Face sonbahar açık kaynak raporu",
+          "neden": "pencere dışı (30 Kasım)"
+        },
+        {
+          "baslik": "IEEE Spectrum: Claude eski jailbreak'lere hâlâ açık",
+          "neden": "zayıf: rakamsız görüş yazısı"
+        },
+        {
+          "baslik": "Mistral Crash Dynamics",
+          "neden": "kaynak tarihsiz, konu dışı (araç fizik simülasyonu)"
+        },
+        {
+          "baslik": "DeepMind Antigravity Scientific Literature eklentisi",
+          "neden": "pencere dışı (1 Aralık)"
+        },
+        {
+          "baslik": "Meta, etiketsiz AI içeriğini Instagram önerilerinden çıkarıyor",
+          "neden": "konu dışı: tüketici ürünü"
+        },
+        {
+          "baslik": "OpenAI'ın yıllık geliri 50 milyar dolar (WSJ)",
+          "neden": "zayıf: okura karar sağlamıyor"
+        },
+        {
+          "baslik": "AB ve sekiz şirketin endüstriyel AI projeleri",
+          "neden": "pencere dışı (2 Aralık)"
+        },
+        {
+          "baslik": "OpenAI matris çarpımı makalesi (New Scientist)",
+          "neden": "kaynak açılamadı"
+        }
+      ]
+    }
+  }
+}

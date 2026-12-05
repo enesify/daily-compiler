@@ -1,361 +1,388 @@
 {
- "updated": "2026-12-02",
- "eksik_onaylandi": "2026-12-02",
- "sources": {
-  "aa": {
-   "name": "Artificial Analysis",
-   "url": "https://artificialanalysis.ai/leaderboards/models",
-   "note": "Intelligence Index v5.0.2"
+  "updated": "2026-12-05",
+  "eksik_onaylandi": "2026-12-05",
+  "sources": {
+    "aa": {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Intelligence Index v5.0.2"
+    },
+    "cursor": {
+      "name": "CursorBench",
+      "url": "https://cursor.com/evals",
+      "note": "CursorBench 4.1"
+    }
   },
-  "cursor": {
-   "name": "CursorBench",
-   "url": "https://cursor.com/evals",
-   "note": "CursorBench 4.1"
-  }
- },
- "metrics": {
-  "zeka": {
-   "ad": "Zekâ endeksi",
-   "sekme": "Zekâ",
-   "detay": "Zekâ endeksi",
-   "bicim": "puan",
-   "iyi": "yuksek",
-   "kaynak": "aa"
+  "metrics": {
+    "zeka": {
+      "ad": "Zekâ endeksi",
+      "sekme": "Zekâ",
+      "detay": "Zekâ endeksi",
+      "bicim": "puan",
+      "iyi": "yuksek",
+      "kaynak": "aa"
+    },
+    "kodlama": {
+      "ad": "Kodlama başarısı",
+      "sekme": "Kodlama",
+      "detay": "Kodlama başarısı",
+      "bicim": "yuzde",
+      "iyi": "yuksek",
+      "kaynak": "cursor"
+    },
+    "maliyet": {
+      "ad": "Görev başına maliyet",
+      "sekme": "Maliyet",
+      "detay": "Maliyet",
+      "bicim": "usd",
+      "iyi": "dusuk",
+      "kaynak": "aa"
+    },
+    "sure": {
+      "ad": "Görev başına süre",
+      "sekme": "Süre",
+      "detay": "Süre",
+      "bicim": "dk",
+      "iyi": "dusuk",
+      "kaynak": "aa"
+    },
+    "kod_maliyet": {
+      "ad": "Kodlama görevi maliyeti",
+      "detay": "Kodlama maliyeti",
+      "bicim": "usd",
+      "iyi": "dusuk",
+      "kaynak": "cursor"
+    }
   },
-  "kodlama": {
-   "ad": "Kodlama başarısı",
-   "sekme": "Kodlama",
-   "detay": "Kodlama başarısı",
-   "bicim": "yuzde",
-   "iyi": "yuksek",
-   "kaynak": "cursor"
-  },
-  "maliyet": {
-   "ad": "Görev başına maliyet",
-   "sekme": "Maliyet",
-   "detay": "Maliyet",
-   "bicim": "usd",
-   "iyi": "dusuk",
-   "kaynak": "aa"
-  },
-  "sure": {
-   "ad": "Görev başına süre",
-   "sekme": "Süre",
-   "detay": "Süre",
-   "bicim": "dk",
-   "iyi": "dusuk",
-   "kaynak": "aa"
-  },
-  "kod_maliyet": {
-   "ad": "Kodlama görevi maliyeti",
-   "detay": "Kodlama maliyeti",
-   "bicim": "usd",
-   "iyi": "dusuk",
-   "kaynak": "cursor"
-  }
- },
- "sekmeler": [
-  "zeka",
-  "kodlama",
-  "maliyet",
-  "sure"
- ],
- "ilk": 20,
- "models": [
-  {
-   "ad": "Claude Fable 5.2",
-   "kisa": "Fable 5.2",
-   "saglayici": "Anthropic",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 65,
-   "maliyet": 26.54,
-   "sure": 41.7,
-   "kodlama": 61.3,
-   "kod_maliyet": 48.11
-  },
-  {
-   "ad": "GPT-6.2 Astra",
-   "kisa": "GPT-6.2 Astra",
-   "saglayici": "OpenAI",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 62,
-   "maliyet": 4.0,
-   "sure": 17.2,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Gemini 4 Neon",
-   "kisa": "Gemini 4 Neon",
-   "saglayici": "Google",
-   "ayar": "xhigh",
-   "acik": false,
-   "zeka": 62,
-   "maliyet": 6.44,
-   "sure": 22.8,
-   "kodlama": 65.4,
-   "kod_maliyet": 10.67
-  },
-  {
-   "ad": "Gemini 4 Carbon",
-   "kisa": "Gemini 4 Carbon",
-   "saglayici": "Google",
-   "ayar": "high",
-   "acik": false,
-   "zeka": 60,
-   "maliyet": 7.76,
-   "sure": 34.3,
-   "kodlama": 61.5,
-   "kod_maliyet": 8.52
-  },
-  {
-   "ad": "Claude Opus 5.5",
-   "kisa": "Opus 5.5",
-   "saglayici": "Anthropic",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 59,
-   "maliyet": 10.04,
-   "sure": 25.1,
-   "kodlama": 58.1,
-   "kod_maliyet": 11.88
-  },
-  {
-   "ad": "GPT-6.2 Sol",
-   "kisa": "GPT-6.2 Sol",
-   "saglayici": "OpenAI",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 57,
-   "maliyet": 1.01,
-   "sure": 10.3,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Claude Sonnet 5.5",
-   "kisa": "Sonnet 5.5",
-   "saglayici": "Anthropic",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 55,
-   "maliyet": 10.02,
-   "sure": 31.4,
-   "kodlama": 54.4,
-   "kod_maliyet": 8.63
-  },
-  {
-   "ad": "Gemini 4 Hydrogen",
-   "kisa": "Gemini 4 Hydrogen",
-   "saglayici": "Google",
-   "ayar": "xhigh",
-   "acik": false,
-   "zeka": 54,
-   "maliyet": 3.16,
-   "sure": 15.7,
-   "kodlama": 61.4,
-   "kod_maliyet": 8.09
-  },
-  {
-   "ad": "GPT-6.1 Terra",
-   "kisa": "GPT-6.1 Terra",
-   "saglayici": "OpenAI",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 51,
-   "maliyet": 0.96,
-   "sure": 15.3,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Gemini 4 Argon",
-   "kisa": "Gemini 4 Argon",
-   "saglayici": "Google",
-   "ayar": "high",
-   "acik": false,
-   "zeka": 51,
-   "maliyet": 7.06,
-   "sure": 24.6,
-   "kodlama": 56.5,
-   "kod_maliyet": 9.14
-  },
-  {
-   "ad": "Muse Wonder Full",
-   "kisa": "Muse Wonder Full",
-   "saglayici": "Meta",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 50,
-   "maliyet": null,
-   "sure": null,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Kimi K3.1 Pro",
-   "kisa": "Kimi K3.1 Pro",
-   "saglayici": "Kimi",
-   "ayar": "",
-   "acik": true,
-   "zeka": 47,
-   "maliyet": 3.68,
-   "sure": 35.0,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Muse Wonder",
-   "kisa": "Muse Wonder",
-   "saglayici": "Meta",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 44,
-   "maliyet": 6.95,
-   "sure": 19.3,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Qwen4 Max",
-   "kisa": "Qwen4 Max",
-   "saglayici": "Alibaba",
-   "ayar": "",
-   "acik": false,
-   "zeka": 43,
-   "maliyet": 3.27,
-   "sure": 20.2,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Step 5",
-   "kisa": "Step 5",
-   "saglayici": "StepFun",
-   "ayar": "",
-   "acik": false,
-   "zeka": 40,
-   "maliyet": 2.53,
-   "sure": 8.3,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Amazon Ergo",
-   "kisa": "Ergo",
-   "saglayici": "Amazon",
-   "ayar": "",
-   "acik": true,
-   "zeka": 38,
-   "maliyet": 1.67,
-   "sure": 14.3,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Claude Haiku 5.5",
-   "kisa": "Haiku 5.5",
-   "saglayici": "Anthropic",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 37,
-   "maliyet": 0.41,
-   "sure": 15.0,
-   "kodlama": 48.4,
-   "kod_maliyet": 1.14
-  },
-  {
-   "ad": "Muse Ember",
-   "kisa": "Muse Ember",
-   "saglayici": "Meta",
-   "ayar": "max",
-   "acik": false,
-   "zeka": 36,
-   "maliyet": 0.14,
-   "sure": 4.1,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "Grok 4.7",
-   "kisa": "Grok 4.7",
-   "saglayici": "SpaceXAI",
-   "ayar": "xhigh",
-   "acik": false,
-   "zeka": 35,
-   "maliyet": 7.77,
-   "sure": 21.5,
-   "kodlama": 48.6,
-   "kod_maliyet": 10.19
-  },
-  {
-   "ad": "Tencent Hy4",
-   "kisa": "Tencent Hy4",
-   "saglayici": "Tencent",
-   "ayar": "",
-   "acik": true,
-   "zeka": 35,
-   "maliyet": 1.03,
-   "sure": 12.9,
-   "kodlama": null,
-   "kod_maliyet": null
-  },
-  {
-   "ad": "DeepSeek V4.1 Flash 1017",
-   "kisa": "DeepSeek V4.1 Flash",
-   "saglayici": "DeepSeek",
-   "ayar": "max",
-   "acik": true,
-   "zeka": 32,
-   "maliyet": 0.6,
-   "sure": 13.9,
-   "kodlama": null,
-   "kod_maliyet": null,
-   "yalniz": [
+  "sekmeler": [
+    "zeka",
+    "kodlama",
     "maliyet",
     "sure"
-   ]
-  },
-  {
-   "ad": "Grok 4.6",
-   "kisa": "Grok 4.6",
-   "saglayici": "SpaceXAI",
-   "ayar": "xhigh",
-   "acik": false,
-   "zeka": null,
-   "maliyet": null,
-   "sure": null,
-   "kodlama": 44.3,
-   "kod_maliyet": 5.26,
-   "yalniz": "kodlama"
-  },
-  {
-   "ad": "Muse Spark 1.3",
-   "kisa": "Muse Spark 1.3",
-   "saglayici": "Meta",
-   "ayar": "max",
-   "acik": false,
-   "zeka": null,
-   "maliyet": null,
-   "sure": null,
-   "kodlama": 41.9,
-   "kod_maliyet": 2.89,
-   "yalniz": "kodlama"
-  },
-  {
-   "ad": "GPT-5.6 Sol",
-   "kisa": "GPT-5.6 Sol",
-   "saglayici": "OpenAI",
-   "ayar": "max",
-   "acik": false,
-   "zeka": null,
-   "maliyet": null,
-   "sure": null,
-   "kodlama": 40.9,
-   "kod_maliyet": 7.6,
-   "yalniz": "kodlama"
-  }
- ]
+  ],
+  "ilk": 20,
+  "models": [
+    {
+      "ad": "Claude Fable 5.2",
+      "kisa": "Fable 5.2",
+      "saglayici": "Anthropic",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 65,
+      "maliyet": 26.54,
+      "sure": 41.9,
+      "kodlama": 61.3,
+      "kod_maliyet": 48.11
+    },
+    {
+      "ad": "GPT-6.2 Astra",
+      "kisa": "GPT-6.2 Astra",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 62,
+      "maliyet": 4.0,
+      "sure": 18.5,
+      "kodlama": 65.2,
+      "kod_maliyet": 8.12
+    },
+    {
+      "ad": "Gemini 4 Neon",
+      "kisa": "Gemini 4 Neon",
+      "saglayici": "Google",
+      "ayar": "xhigh",
+      "acik": false,
+      "zeka": 62,
+      "maliyet": 6.44,
+      "sure": 27.5,
+      "kodlama": 65.4,
+      "kod_maliyet": 10.67
+    },
+    {
+      "ad": "Gemini 4 Carbon",
+      "kisa": "Gemini 4 Carbon",
+      "saglayici": "Google",
+      "ayar": "high",
+      "acik": false,
+      "zeka": 60,
+      "maliyet": 7.76,
+      "sure": 40.1,
+      "kodlama": 61.5,
+      "kod_maliyet": 8.52
+    },
+    {
+      "ad": "Claude Opus 5.5",
+      "kisa": "Opus 5.5",
+      "saglayici": "Anthropic",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 59,
+      "maliyet": 10.04,
+      "sure": 25.5,
+      "kodlama": 58.1,
+      "kod_maliyet": 11.88
+    },
+    {
+      "ad": "GPT-6.2 Sol",
+      "kisa": "GPT-6.2 Sol",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 57,
+      "maliyet": 1.01,
+      "sure": 12.7,
+      "kodlama": 57.3,
+      "kod_maliyet": 1.67
+    },
+    {
+      "ad": "Claude Sonnet 5.5",
+      "kisa": "Sonnet 5.5",
+      "saglayici": "Anthropic",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 55,
+      "maliyet": 10.02,
+      "sure": 32.1,
+      "kodlama": 54.4,
+      "kod_maliyet": 8.63
+    },
+    {
+      "ad": "Gemini 4 Hydrogen",
+      "kisa": "Gemini 4 Hydrogen",
+      "saglayici": "Google",
+      "ayar": "xhigh",
+      "acik": false,
+      "zeka": 54,
+      "maliyet": 3.16,
+      "sure": 15.3,
+      "kodlama": 61.4,
+      "kod_maliyet": 8.09
+    },
+    {
+      "ad": "GPT-6.1 Terra",
+      "kisa": "GPT-6.1 Terra",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 51,
+      "maliyet": 0.96,
+      "sure": 20.3,
+      "kodlama": 54.6,
+      "kod_maliyet": 1.56
+    },
+    {
+      "ad": "Gemini 4 Argon",
+      "kisa": "Gemini 4 Argon",
+      "saglayici": "Google",
+      "ayar": "high",
+      "acik": false,
+      "zeka": 51,
+      "maliyet": 7.06,
+      "sure": 24.9,
+      "kodlama": 56.5,
+      "kod_maliyet": 9.14
+    },
+    {
+      "ad": "Muse Wonder Full",
+      "kisa": "Muse Wonder Full",
+      "saglayici": "Meta",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 50,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "MiniMax-M4",
+      "kisa": "MiniMax M4",
+      "saglayici": "MiniMax",
+      "ayar": "",
+      "acik": false,
+      "zeka": 47,
+      "maliyet": 1.74,
+      "sure": 16.9,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Kimi K3.1 Pro",
+      "kisa": "Kimi K3.1 Pro",
+      "saglayici": "Kimi",
+      "ayar": "",
+      "acik": true,
+      "zeka": 47,
+      "maliyet": 3.68,
+      "sure": 39.1,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Muse Wonder",
+      "kisa": "Muse Wonder",
+      "saglayici": "Meta",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 44,
+      "maliyet": 6.95,
+      "sure": 17.2,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Qwen4 Max",
+      "kisa": "Qwen4 Max",
+      "saglayici": "Alibaba",
+      "ayar": "",
+      "acik": false,
+      "zeka": 43,
+      "maliyet": 3.27,
+      "sure": 19.2,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "GLM-5.4",
+      "kisa": "GLM-5.4",
+      "saglayici": "Z AI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 42,
+      "maliyet": 5.08,
+      "sure": 14.9,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Step 5",
+      "kisa": "Step 5",
+      "saglayici": "StepFun",
+      "ayar": "",
+      "acik": false,
+      "zeka": 40,
+      "maliyet": 1.48,
+      "sure": 7.8,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Amazon Ergo",
+      "kisa": "Ergo",
+      "saglayici": "Amazon",
+      "ayar": "",
+      "acik": true,
+      "zeka": 38,
+      "maliyet": 1.67,
+      "sure": 7.8,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Claude Haiku 5.5",
+      "kisa": "Haiku 5.5",
+      "saglayici": "Anthropic",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 37,
+      "maliyet": 0.41,
+      "sure": 15.5,
+      "kodlama": 48.4,
+      "kod_maliyet": 1.14
+    },
+    {
+      "ad": "Muse Ember",
+      "kisa": "Muse Ember",
+      "saglayici": "Meta",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 36,
+      "maliyet": 0.14,
+      "sure": 4.4,
+      "kodlama": null,
+      "kod_maliyet": null
+    },
+    {
+      "ad": "Grok 4.7",
+      "kisa": "Grok 4.7",
+      "saglayici": "SpaceXAI",
+      "ayar": "xhigh",
+      "acik": false,
+      "zeka": 35,
+      "maliyet": 7.77,
+      "sure": 21.2,
+      "kodlama": 48.6,
+      "kod_maliyet": 10.19,
+      "yalniz": [
+        "maliyet",
+        "sure",
+        "kodlama"
+      ]
+    },
+    {
+      "ad": "GPT-6.1 Sol",
+      "kisa": "GPT-6.1 Sol",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 45.2,
+      "kod_maliyet": 1.13,
+      "yalniz": "kodlama"
+    },
+    {
+      "ad": "Grok 4.6",
+      "kisa": "Grok 4.6",
+      "saglayici": "SpaceXAI",
+      "ayar": "xhigh",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 44.3,
+      "kod_maliyet": 5.26,
+      "yalniz": "kodlama"
+    },
+    {
+      "ad": "Muse Spark 1.3",
+      "kisa": "Muse Spark 1.3",
+      "saglayici": "Meta",
+      "ayar": "max",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 41.9,
+      "kod_maliyet": 2.89,
+      "yalniz": "kodlama"
+    },
+    {
+      "ad": "GPT-5.6 Sol",
+      "kisa": "GPT-5.6 Sol",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 40.9,
+      "kod_maliyet": 7.6,
+      "yalniz": "kodlama"
+    },
+    {
+      "ad": "GPT-6 Luna",
+      "kisa": "GPT-6 Luna",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 32.8,
+      "kod_maliyet": 0.15,
+      "yalniz": "kodlama"
+    }
+  ]
 }
