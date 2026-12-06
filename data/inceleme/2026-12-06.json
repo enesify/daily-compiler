@@ -1,0 +1,639 @@
+{
+  "tarih": "2026-12-06",
+  "sayi": 34,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 7.5,
+    "dil": 7.0,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Manşet eylem veriyor ve Alibaba/TeamCity haberleri okurun işine dokunuyor, ama Editörün önerilerinde metinde olmayan bir olgu var, Java'da haber varken Okuma yazısı duruyor ve Yapay Zekâ dört haberle zayıf kalıyor (ikisi okura uzak).",
+    "dogruluk": "Açtığım kaynaklarda rakam, tarih ve takvim girdilerinin hepsi tuttu; puanı düşüren, Acquia haberinde kaynakta olan müşteri eylemlerinin eksik kalması, manşette önceki sayıya iç linkin olmaması ve iki sayı arasında NSA çağrısının tarihinin tutmaması.",
+    "dil": "Genelde kısa ve açık; 25 kelimeyi aşan birkaç cümle, aynı kavram için iki terim (agent/ajan, PQC/kuantuma dayanıklı, iş akışı/workflow), açıklanmamış jargon (P = BQP, skill score, LIBERO, int08h) ve belirsiz gönderimler var.",
+    "tasarim": "Dört ekranda taşma, üst üste binme ya da kırık bileşen yok. Sayfa sakin ve tutarlı. Puanı düşüren iki şey var: Java tablosunda anlamı belirsiz “–” hücreleri ve uzun ayar adlarının, tek satıra sığabilecekleri ekranlarda bile ortasından bölünmesi."
+  },
+  "dogrulanan": 18,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Acquia ihlali: ortamdaki kimlik bilgilerini yenileyin",
+      "sorun": "Haber müşteriden beklenen eylemlerin bir kısmını veriyor. Acquia'nın eylem listesinde ve SecurityWeek'te yazan şu eylemler metinde yok: Acquia'nın paylaştığı zararlı IP adreslerini kendi sistemlerinizde, CDN/WAF'ta engellemek; ağ trafiği loglarına 16 Kasım'dan itibaren bakmak; 9 Mayıs 2025'ten önce oluşturulan Cloud API token'larını yenilemek; Acquia'ya yüklenmiş kendi SSL/TLS sertifikalarını değiştirmek; SSH anahtarlarını rotate etmek; SAML'de yeni anahtar üretip eskisini yeniden kullanmamak. Ayrıca kimlik bilgilerini devre dışı bırakmanın yetmediği, silinip yeniden üretilmeleri gerektiği yazmıyor.",
+      "kanit": "Acquia: 'Block malicious IP addresses ... Review logs from 16 November 2026', 'Replace Cloud API tokens created before 9 May 2025', 'Replace self-managed SSL/TLS certificates', 'Rotate SSH keys', 'Disabling is not enough.' https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident ; SecurityWeek: 'SAML private keys ... generate a new key and certificate: do not reuse the old key', 'Block the IP addresses Acquia tied to the malicious activity'. https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4 Güvenlik: kaynaktaki eylemlerin hepsi yazılmalı; uzunluk sınırı (60-90 kelime) yüzünden yazar eylemleri kısalttı, sınır ile eksiksizlik çatışması açık değil",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "manset · 4. paragraf, “Chrome da P-256 anahtarlı CA'ları Mart'ta dışlamayı planlıyor”",
+      "sorun": "Chrome'un P-256 kararı dünkü sayıda ayrı bir haberdi (#2026-12-05-gelistirme-1), ama manşette bu habere iç link yok. Manşet kaynaklarından Chrome'un planını yalnızca int08h derlemesi anıyor. Kesin tarih 15 Mart 2027; metinde yalnızca 'Mart' yazıyor.",
+      "kanit": "previous_headlines.txt: '#2026-12-05-gelistirme-1 | Chrome, P-256 anahtarlı CA'ları 15 Mart 2027'de dışlamayı planlıyor'. int08h: 'Chrome plans to distrust P-256 CA keys on March 15, 2027.' https://www.int08h.com/post/how-cooked-are-your-keys/ . Let's Encrypt sayfası Chrome'dan söz etmiyor.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6 İç atıf: önceki sayıdaki olguyu tekrar eden cümlede iç link zorunlu; tekrar eden olgunun cümle içinde gizlendiği durum için kontrol yok",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "manset · 2. paragraf, “NSA 2 Aralık'taki PQC çağrısında”",
+      "sorun": "Bugünkü sayı ABD'nin PQC çağrısının tarihini 2 Aralık veriyor; dünkü sayının Chrome haberi aynı çağrının tarihini '1 Aralık' yazmıştı. İki sayıdan biri yanlış. Anthropic açıklaması 2 Aralık diyor.",
+      "kanit": "Anthropic: hükümet bulgulara 'in its December 2 announcement' atıf yaptı (NSA basın açıklamasına link). https://www.anthropic.com/news/joint-statement-cryptography . 2026-12-05 gelistirme-1: '...ABD ajanslarının 1 Aralık'taki post-quantum çağrısının ardından geldi.'",
+      "durum": "duzeltme-listesinde",
+      "kok": "yok",
+      "kural": "",
+      "not": "Dünkü sayıdaki 1 Aralık tarihi NSA'nın 2 Aralık duyurusuyla çelişiyor; corrections'a eklendi."
+    },
+    {
+      "id": "b4",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · Alibaba Cloud CLI'ı agent'lara yerel bilgi isteyen yanıtlar döndürdü, 1. paragraf",
+      "sorun": "Metin, geliştiricinin 'yanıtların Alibaba sunucularından geldiğini doğruladığını' kesin dille yazıyor. The Hacker News bu doğrulamaya iki çekince koyuyor: kontroller tek kişinin makinesinden yapıldı ve geçerli bir sertifika yalnızca yanıtın sağlayıcının sistemlerinden geldiğini gösteriyor. Alibaba'nın kendi açıklaması sonucu zaten destekliyor, ama kaynağın çekincesi metne geçmemiş. Ayrıca 3.3.4'ün birkaç sürüm geride olduğu (son sürüm 3.5.4, 19 Kasım) ve 3.5.4'ün notlarında böyle bir şey olmadığı yazmıyor.",
+      "kanit": "THN: 'Partly ... these checks point to the service itself rather than a tampered tool, but ... they come from one person's machine'; 'version 3.3.4, several releases behind the newest version, 3.5.4, released November 19'. https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2 Çekince: kaynağın kendi çekincesi habere yazılır",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[2] · “Rob Joyce'un önerdiği gibi”",
+      "sorun": "Firmware imzalarından başlama önerisi Joyce'un kendi önerisi değil. Joyce bunu NSA'nın tavsiyesi olarak aktarıyor. Maddenin ilk yarısı (kod ve bağımlılıklardaki algoritmaların envanteri) kaynaklarda yazmıyor.",
+      "kanit": "SecurityWeek: Joyce 'relays the NSA's guidance to prioritize firmware signatures and hardware roots of trust because upgrading them can require replacing equipment'. https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6 Editörün önerileri: metinde olmayan olgu yazılmaz; atıf kaynaktaki kişiye doğru yapılmalı",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · TeamCity'de istismar edilen açık",
+      "sorun": "Kaynakta yazan iki ayrıntı metinde yok. Birincisi, değiştirilen artifact'ler onları kullanan downstream build'lerde kod çalıştırmaya yol açabiliyor; bu, etkinin build secret'larından geniş olduğunu gösteriyor. İkincisi, saldırganlar build agent ID'lerini tahmin etmeye çalıştı ve bu istismarın ön koşulu. watchTowr'ın internete açık ve credential taşıyan sunuculara öncelik verme önerisi de eksik.",
+      "kanit": "SecurityWeek: 'By modifying build artifacts, the attacker could achieve code execution in downstream builds'; 'attackers tried to guess build agent ID numbers, which is a prerequisite'. https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4 Güvenlik: etki ve önkoşul yazılmalı",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · kaynak 'JetBrains: CVE-2026-136858 duyurusu'",
+      "sorun": "JetBrains duyurusu iki denemede de açılmadı (HTTP 403). Haberdeki sürüm, plugin, IOC ve `/app/agents` bilgileri SecurityWeek üzerinden doğrulandı.",
+      "kanit": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/ : 403 Forbidden (2 deneme)",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Link SecurityWeek'in verdiği resmi JetBrains adresi; bot koruması nedeniyle 403. Bilgiler SecurityWeek'ten doğrulandı."
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "repos · anthropics/formal-math, why",
+      "sorun": "README klasördeki dört makaleyi 'lattice problemleri ve lattice tabanlı kriptografi' üzerine diye tanımlıyor; metin dördünü de 'lattice kriptografisi makalesi' diyor. 30 Kasım tarihi README'de yok, ikincil haberlerde var.",
+      "kanit": "formal-math/lattices README: 'four papers on lattice problems and lattice-based cryptography'; tarih yok. https://github.com/anthropics/formal-math/tree/main/lattices",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Claude Code 2.1.337, son cümle",
+      "sorun": "Skill'leri arka planda çalıştırma seçeneği üçüncü taraf sağlayıcılarda yok; metin bu sınırı yazmıyor.",
+      "kanit": "Sürüm notu: 'Added \"Run in background\" for a running skill in Desktop, cloud and Remote Control sessions, except on third-party providers'. https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "briefs[1] · DoorDash",
+      "sorun": "Metin 'banka bilgisi yok' diyor; kaynak ise tam banka hesap numaralarına erişilmediğini yazıyor. Bu daha dar bir ifade.",
+      "kanit": "DoorDash: 'Full bank account numbers, payment card details, and passwords' erişilmedi. https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "lead.box.items[2] · Editörün önerileri 3. madde",
+      "sorun": "Madde metinde olmayan yeni bir olgu getiriyor: “Rob Joyce'un önerdiği gibi değiştirmesi en uzun süren firmware imzalarından başlayın.” Manşet metninde Joyce yalnızca RSA'nın kırılmadığını, ECC'nin sağlam olduğunu ve bunun stratejik bir uyarı olduğunu söylüyor; firmware önceliği hiç geçmiyor.",
+      "kanit": "lead.paragraphs[2]: “Joyce'a göre bu bir taktik acil durum değil, stratejik uyarı.” Firmware imzası tavsiyesi metinde yok.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6 Editörün önerileri: metinde olmayan olgu yazılmaz",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.java · java-2 · Spring Vault `ManagedSecret` (Okuma)",
+      "sorun": "Java & Spring'de pencere içinde bir haber (java-1, JDK 28 Rampdown Phase One) varken bir “Okuma” yazısı konmuş. KURALLAR 4: “Haber varken okuma yazısı koyma.”",
+      "kanit": "java-1 kicker'ı “Takip · JDK 28”, kaynağı 5 Aralık tarihli Inside Java Newscast; java-2 kicker'ı “Okuma · Spring Vault”.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 Java & Spring: pencere içinde yayımlanmış bir resmi blog yazısının önceki sürümdeki özelliği anlattığı durumda haber mi okuma mı olduğu belirsiz",
+      "not": "Kicker Kütüphane · Spring Vault yapıldı, ilk cümle ne değiştiğiyle açılıyor."
+    },
+    {
+      "id": "b13",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "lead · Anthropic ve OpenAI PQC geçişi",
+      "sorun": "Manşetin ana konusu kriptografi ve güvenlik (kicker “Şirket beyanı · Kriptografi”). AI bağı yalnızca zayıflıkları yayımlanmamış modellerin bulması; 3. ve 4. paragraflar tümüyle kriptografi ekosistemi (RSA/ECC, OpenSSH, Let's Encrypt, Chrome). KURALLAR 4'e göre güvenlik haberi ancak ana konusu bir AI aracı ya da AI destekli geliştirme pratiğiyse manşete çıkıyor. Bu haber manşette güvenlik temalı sayılırsa, bölüm dışındaki güvenlik sınırı da aşılıyor (ai-1 Alibaba + DoorDash ve Vast.ai kısaları zaten 1 haber + 2 kısa).",
+      "kanit": "KURALLAR 4, Manşet: “Güvenlik haberleri manşete çıkmaz. İstisna: ana konusu bir AI aracı ya da AI destekli geliştirme pratiği olan güvenlik haberi.” Yapay Zekâ bölümü: “Kriptografi … haberleri ancak ana konusu bir AI modeli ya da sistemiyse girer.”",
+      "durum": "reddedildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 Manşet: AI modellerinin bulduğu kriptografi zayıflıkları gibi AI kaynaklı güvenlik/kriptografi haberleri için istisnanın kapsamı belirsiz",
+      "not": "Haberin öznesi AI şirketlerinin modelleri ve model önlemleri; ilk iki paragrafta AI tarafı (model testleri, model önlemleri) güçlendirildi. Önceki manşet güvenlik temalı değildi."
+    },
+    {
+      "id": "b14",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.ai · Yapay Zekâ & LLM (4 haber)",
+      "sorun": "Bölümde 4 haber var (6'nın altında). Bunlardan ikisi okurun bir kararını etkilemiyor: Chronos-3 (zaman serisi tahmini) ve Multiverse Ash (robot modeli sıkıştırma). Kısa Kısa'daki Datasette Agent ve Gemini distillation iddiası daha yakın konular. Yazarın ek aramaları ve elediği adaylar (`aday` alanı) taslak aşamasında görünmüyor.",
+      "kanit": "sections[0].articles: ai-1 Alibaba, ai-2 Chronos-3, ai-3 METR raporu, ai-4 Ash. KURALLAR 4: 6 haber çıkmazsa en az 3 ek arama yapılır ve gün `aday` alanında belgelenir.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Hafta sonu penceresinde ek aramalarla 4'ten fazla uygun aday bulunamadı; aday alanı bulgu kaydında. Ash tabloya alındı."
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-4 · Multiverse, robot modeli π0.5'i sıkıştırdı",
+      "sorun": "Tek paragrafta üç modelin karşılaştırmalı rakamları birikmiş: parametre (1,51 / 1,46 / 3,62 milyar), RoboLab başarısı (%41,8 / %30,6) ve H200 gecikmesi (30,2 / 17,1 ms). Okur yargıya ulaşmak için rakamları kendisi eşleştirmek zorunda kalıyor.",
+      "kanit": "KURALLAR 5 “Rakam seç”: aynı ölçütte birkaç modelin rakamları birikiyorsa tabloya taşınır, metinde tek cümlelik yargı kalır. ALTIN: “Karşılaştırmalı rakamlar tablodadır, metinde yargı kalır.”",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 5 Rakam seç: birikmiş karşılaştırmalı rakamlar tabloya",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "java-1 · JDK 28 Rampdown Phase One (paragraf ve tablo)",
+      "sorun": "Paragraf tablodaki bütün JEP'leri ve durumlarını tek tek sayıyor; aynı bilgi iki kez veriliyor. “Vector API … JDK 28'deki 13. turu” cümlesi de dünkü java-2'nin başlığının tekrarı. Tabloda ZGC ve AOT satırlarının durumu “–”; okur bunun “bilinmiyor” mu yoksa “doğrudan kalıcı” mı demek olduğunu anlayamıyor.",
+      "kanit": "Paragraf: “PEM API ve Structured Concurrency kalıcı … Value Classes, Strict Field Initialization ve Lazy Constants preview, JSON API ile Vector API ise incubator”. Tablo aynı listeyi veriyor. Dünkü #2026-12-05-java-2: “Vector API, JDK 28'e 13. kez incubator olarak girdi”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 5 Rakam seç ve 6 Tablo: tablodaki değerler metinde tek tek sayılmaz",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[3] · Chrome P-256 cümlesi",
+      "sorun": "“Chrome da P-256 anahtarlı CA'ları Mart'ta dışlamayı planlıyor” dünkü gelistirme-1'in olgusu. İç atıf yok ve yıl belirsiz (Mart 2027).",
+      "kanit": "#2026-12-05-gelistirme-1: “Chrome, P-256 anahtarlı CA'ları 15 Mart 2027'de dışlamayı planlıyor”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6 İç atıf",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[3] · varsayılan değişiklikleri",
+      "sorun": "OpenSSH (Ed25519 → ECDSA P-384), Let's Encrypt (ECDSA 384, RSA 3072, MTC hedefi Şubat 2027) ve Chrome (P-256 CA, Mart 2027) değişiklikleri tek paragrafta sıralanıyor. Öneriler kutusu bunlara dayandığı için okur için en kullanışlı bilgi bu, ama taranması zor.",
+      "kanit": "ALTIN, 18 Kasım: “fiyatlar ve dört ölçüm tabloya taşındı; paragraf … yargı der, rakamları saymaz.”",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Manşette zaten Rob Joyce yorumu ve dört dış kaynak var; tablo yerine paragraf kısa tutuldu."
+    },
+    {
+      "id": "b19",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "lead.sources · OpenSSH commit'i",
+      "sorun": "Öneriler kutusunun ilk maddesi OpenSSH upstream'deki varsayılan değişikliğine dayanıyor, ama kaynak listesinde OpenSSH commit'ine ya da duyurusuna link yok. Okur değişikliği doğrulayamıyor.",
+      "kanit": "lead.sources: Anthropic, SecurityWeek, int08h, Let's Encrypt, iç atıf.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "4 kaynak sınırı; OpenSSH değişikliğini int08h derlemesi kaynaklıyor."
+    },
+    {
+      "id": "b20",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "briefs[2] · İddia · Vast.ai",
+      "sorun": "Kısa haber, kimin etkilendiğini ve ne yapılacağını söylemiyor. Benzer adlı paketlerin adları ya da kontrol yöntemi yok; okur kendini nasıl koruyacağını bilmiyor. İlk cümle 28 kelime. “P4” açıklanmamış.",
+      "kanit": "KURALLAR 4, Güvenlik: “Kısa Kısa'da kimin etkilendiği ve ne yapılacağı tek cümleyle.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Cümle bölündü, P4 açıklandı; kaynakta kullanıcıya eylem önerisi yok."
+    },
+    {
+      "id": "b21",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "briefs[1] · Güvenlik · DoorDash",
+      "sorun": "Kısa haber tüketici odaklı. Önerilen eylemler (parola, oltalama, passkey) DoorDash kullanıcılarına yönelik, okurun yazılımcı olarak yapacağı bir şey yok. Ayrıca bölüm dışındaki iki güvenlik kısası hakkının birini kullanıyor.",
+      "kanit": "KURALLAR 4, Kısa Kısa: “Tüketici ürünü, magazin ve dolgu haberi koyma.”",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "AI destekli saldırının ilk büyük tüketici örneği; kısa haber sayısı 6'nın altına düşmesin diye tutuldu."
+    },
+    {
+      "id": "b22",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Yalanlama · OpenAI",
+      "sorun": "Kanıtsız bir sosyal medya iddiasının yalanlanması; okurdan eylem beklemiyor ve manşetle aynı konuda. “P = BQP” açıklanmamış jargon.",
+      "kanit": "KURALLAR 4, Kısa Kısa: dolgu haberi konmaz. KURALLAR 5, Jargon: yaygın olmayan kısaltma ilk geçtiği yerde açıklanır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "P = BQP açıklandı."
+    },
+    {
+      "id": "b23",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[5] · “kuantuma dayanıklı kriptografi” / lead · “post-quantum kriptografi (PQC)”",
+      "sorun": "Aynı kavram sayı içinde iki terimle yazılmış: manşette “post-quantum kriptografi (PQC)”, kısa haberde “kuantuma dayanıklı kriptografi”.",
+      "kanit": "KURALLAR 5, Terim: bir kavrama sayı boyunca tek terim.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: post-quantum (PQC) İngilizce kalır listesinde yok",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[4] · Datasette · “Ajan”",
+      "sorun": "Sayının her yerinde “agent” kullanılırken bu kısada “Ajan, Datasette Charts'taki grafiklere…” yazılmış.",
+      "kanit": "TERIMLER: bir kavram sayı boyunca tek terimle yazılır.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: agent İngilizce kalır listesinde, ajan yasak çeviriler tablosunda yok",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye.steps[5] · “İş akışını ikinci bir modele yeniden ürettirin” … “workflow'lar”",
+      "sorun": "Aynı adımda hem “iş akışı” hem “workflow” geçiyor. Sözlük “workflow” diyor. “İş akışını” biçimi `tools/kontrol.py` kalıbına (iş akış(ı|ları|…)\\b) da büyük İ yüzünden ve “ını” eki yüzünden takılmıyor.",
+      "kanit": "TERIMLER, yasak çeviriler: `\\biş akış(ı|ları|larının|larını|larında)\\b` → workflow.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md yasak çeviri kalıbı `iş akış(ı|...)` büyük İ ile başlayan ve -ını ekli biçimi yakalamıyor",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye.pitfall · “sıfır veri saklama (ZDR)”",
+      "sorun": "Politika ve özellik adı Zero Data Retention çevrilmiş. Yazılımcı bunu “ZDR” ya da “zero data retention” diye yazar.",
+      "kanit": "TERIMLER: şirket, ürün, özellik, plan ve ayar adları kaynaktaki gibi yazılır, çevrilmez.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: Zero Data Retention gibi politika adlarının çevrilmemesi genel kuralda var ama örnek yok",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-2 · Chronos-3 · “metin kodlayıcısı”, “skill score”, “Çeviriyi”",
+      "sorun": "“Metin kodlayıcısı” yazılımcının “text encoder” dediği şey. “Skill score” açıklanmamış. Son cümlede “Çeviriyi Opus 5.5 yaptığında” neyin çevirisi olduğu belirsiz: LLM'in bağlamı sözlüğe çevirmesi mi?",
+      "kanit": "“bir LLM bağlamı kısıtlı bir sözlüğe çeviriyor, metin kodlayıcısı da bunu modele prefix token'ları olarak veriyor … Çeviriyi Opus 5.5 yaptığında skill score … 2-3 puan düşük”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "text encoder yazıldı; skill score kaynaktaki ölçünün adı."
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-2 · “rotate edilen”, “rotate ediyor”, “rotasyon”",
+      "sorun": "Aynı kavram aynı yazıda hem “rotate” hem “rotasyon” diye yazılmış.",
+      "kanit": "TERIMLER: rotate (secret) İngilizce kalır; bir kavram tek terimle yazılır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[1] · DoorDash · “oltalama”",
+      "sorun": "Türk yazılımcı Slack'te çoğunlukla “phishing” yazar; “oltalama” resmi metinlerde yerleşik ama ekipte az kullanılıyor. Emin değilim.",
+      "kanit": "TERIMLER ölçütü: ekibin PR yorumunda ya da Slack'te kullandığı kelime.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "TERIMLER.md: phishing/oltalama kararı yok",
+      "not": "DoorDash kısasında phishing yazıldı."
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Copilot agent oturumları Dev Container'da",
+      "sorun": "İlk cümle yaklaşık 28 kelime. Başlık “Dev Container'da çalışabiliyor” diyor, metin ise “container yapılandırması olmadan yalıtılmış bir Linux workspace'inde” diyor; okur ikisini bağdaştıramıyor. “Bağlantı destekliyorsa yanıt modele değil yalnızca isteyen programa gidiyor” cümlesinde “bağlantı” neyi kastediyor, belirsiz.",
+      "kanit": "gelistirme-2.paragraphs[0].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Acquia, son cümle; guvenlik-3 · FBI, ilk cümle",
+      "sorun": "Acquia'nın son cümlesi dört eylemi tek cümlede topluyor (30 kelime). FBI haberinin ilk cümlesi yaklaşık 27 kelime. Acquia'da “saldırının 19 Kasım'da başladığı düşünülüyor” cümlesi de bunu kimin düşündüğünü söylemiyor.",
+      "kanit": "KURALLAR 5: 25 kelimeyi aşan cümle bölünür.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · Alibaba Cloud CLI, ilk cümle",
+      "sorun": "“agent'ların sorgularına … agent'tan makinenin ve kendi talimatlarının ayrıntılarını” cümlesinde agent iki kez geçiyor, “kendi” de belirsiz (agent'ın mı, CLI'ın mı). Cümle ikinci okumada anlaşılıyor.",
+      "kanit": "ai-1.paragraphs[0][0].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[1] ve [2] · yorum ve jargon",
+      "sorun": "“Böylece Financial Times'a dayanan dünkü iddia iki şirketçe doğrulanmış oldu” cümlesi yazarın vardığı sonucu haber cümlesi gibi veriyor; şirketler yalnızca NSA'nın bulgularına atıf yaptığını söylüyor. “int08h” okura tanıtılmamış. “NBC'nin kaynağı” kaynak listesinde yok. “Anthropic'in son lattice makaleleri” açıklanmamış.",
+      "kanit": "lead.paragraphs[1]: “şirketlere göre NSA 2 Aralık'taki PQC çağrısında bu bulgulara atıf yaptı.” Paragraph[2]: “int08h'deki derlemeye göre …; NBC'nin kaynağı Curve25519'u da saydı.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "FT iddiası cümlesi çıkarıldı, int08h tanıtıldı."
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[3] · Let's Encrypt MTC cümlesi",
+      "sorun": "“hedefi Şubat 2027 başı, ama kesin bir takvim vermiyor” cümlesi kendi içinde çelişkili okunuyor: hem hedef tarih var hem takvim yok.",
+      "kanit": "lead.paragraphs[3].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · LIBERO, RoboLab; guvenlik-1 · watchTowr; briefs[0] · “önlemlerinden”",
+      "sorun": "Benchmark adları LIBERO ve RoboLab ile güvenlik şirketi watchTowr açıklanmamış. Distillation kısasındaki “Anthropic ve OpenAI'ın önlemlerinden sonra” ifadesi hangi önlemler olduğunu söylemiyor.",
+      "kanit": "KURALLAR 5, Jargon.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos · llama.cpp, unsloth, Strata, omlx",
+      "sorun": "Yedi reponun dördü yerel inference ve Qwen4 desteği üzerine; ikinci cümleleri birbirine benziyor. llama.cpp'nin “neden şimdi”si rutin build etiketlerine (b13004, b13005, b13018) dayanıyor.",
+      "kanit": "KURALLAR 4, Repolar: “Neden şimdi” trending sırası ve rutin build etiketi değildir.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Qwen4'ün yerel çalıştırılması haftanın trending gündemi; listede başka olaylı repo bulunamadı."
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "java-1 · tablo “JDK 28'deki başlıca JEP'ler ve durumları”, ZGC iyileştirmeleri ve AOT kod derlemesi satırları",
+      "sorun": "Başlığı “durumları” olan tabloda iki satırın Durum hücresinde yalnızca “–” var. Okur, bu iki özelliğin durumunun bilinmediğini ya da eksik olduğunu sanıyor. TASARIM: tabloda eksik değer gösterilmez. Bu satırlar aslında preview ya da incubator olmayan, doğrudan gelen özellikler.",
+      "kanit": "masaustu-sec-java.png, tablet-sec-java.png, yatay-sec-java.png: “545, 546 · ZGC iyileştirmeleri · –” ve “544 · AOT kod derlemesi · –”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kaynakta durumu olmayan satırlar tablodan çıkarıldı."
+    },
+    {
+      "id": "b38",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "gelistirme-1 `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1`; gelistirme-2 `chat.agentHost.devContainer.environments.enabled`",
+      "sorun": "Uzun satır içi kod, kendi satırına sığabileceği ekranlarda da ortasından bölünüyor. Ayar adı tablet, yatay telefon ve masaüstünde “chat.agentHost.devContainer.” / “environments.enabled” diye ikiye ayrılıyor. Ortam değişkeni masaüstünde “..._ACTIONS_” / “ERROR=1” diye bölünüyor. Tablette aynı değişken tek satıra sığıyor. Okur kopyalanacak adı iki parça görüyor. TASARIM: kod satır sonunda bölünmez.",
+      "kanit": "tablet-sec-gelistirme.png, yatay-sec-gelistirme.png, masaustu-sec-gelistirme.png. Neden: build.py code_html() 32 karakteri aşan kodda her . _ / : = işaretinden sonra <wbr> koyuyor. Tarayıcı da kodu, satırın kalan boşluğuna sığdırmak için ilk kırılma noktasından bölüyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py code_html(): 32 karakteri aşan koda her işaretten sonra <wbr> konuyor; kod sığacağı ekranda da bölünüyor",
+      "not": ""
+    },
+    {
+      "id": "b39",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · tablo notu “Kaynak: Inside Java Newscast #118”",
+      "sorun": "Tablonun altındaki not, birkaç satır aşağıdaki haber kaynak satırının ilk bağlantısını aynen tekrarlıyor (“Kaynaklar: Inside Java Newscast #118: Everything Great in JDK 28”). Aynı bilgi iki yerde veriliyor ve tablo ile kaynak satırı arasında iki gri satır üst üste duruyor.",
+      "kanit": "masaustu-sec-java.png, tablet-sec-java.png, yatay-sec-java.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Yalanlama · OpenAI, “OpenAI P = BQP ispatını”",
+      "sorun": "Formül satır sonunda bölünüyor: satır “OpenAI P” ile bitiyor, alt satır “= BQP” ile başlıyor. Okur “P”yi tek başına bir harf sanıyor.",
+      "kanit": "telefon-sec-kisa.png, masaustu-sec-kisa.png",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/ekran.py BÖLÜNEN denetimi düz metindeki kısa formülleri (P = BQP) ve tireli adları yakalamıyor",
+      "not": ""
+    },
+    {
+      "id": "b41",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "briefs[2] · İddia · Vast.ai, “oss-security'ye”",
+      "sorun": "Telefonda posta listesinin adı tireden bölünüyor: satır “oss-” ile bitiyor, alt satır “security'ye” ile başlıyor. Ad, satır sonu tirelemesi gibi okunuyor.",
+      "kanit": "telefon-sec-kisa.png",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/ekran.py BÖLÜNEN denetimi tireli adları yakalamıyor",
+      "not": ""
+    },
+    {
+      "id": "b42",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "ai-4 · Multiverse, “8 GB'lık Jetson Orin Nano Super”",
+      "sorun": "Tablette sayı ile birimi ayrı satırlara düşüyor: bir satır “orijinal, 8” ile bitiyor, alt satır “GB'lık” ile başlıyor.",
+      "kanit": "tablet-sec-ai.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b43",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · başlık “JDK 28 Rampdown Phase One'da: PEM API ve Structured Concurrency kalıcı”",
+      "sorun": "Masaüstünde dengeli kırılma (text-wrap: balance) başlığı “… PEM” / “API ve Structured Concurrency kalıcı” diye bölüyor ve özellik adı ikiye ayrılıyor. 555 px'lik sütunun yarısı boş kalıyor.",
+      "kanit": "masaustu-sec-java.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b44",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "repos · anthropics/formal-math yıldız sayısı “★ 2 bin”",
+      "sorun": "Diğer repolarda yıldız sayısı ondalıklı (81,3 bin, 52,1 bin, 24,5 bin), 2.042 yıldız ise “2 bin” diye basılıyor. Aynı sütundaki sayının hassasiyeti farklı ve küçük repo olduğundan da yuvarlak görünüyor.",
+      "kanit": "masaustu-sec-repolar.png, telefon-sec-repolar.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py yıldız biçimi: 10 binin altındaki değer “2 bin” diye yuvarlanıyor",
+      "not": ""
+    },
+    {
+      "id": "b45",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "ai-1 · ilk paragraf",
+      "sorun": "ekran.py: “Sorunu V2” satır sonunda bölündü (telefon, sonra masaüstü)",
+      "kanit": "tools/ekran.py çıktısı",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/ekran.py yakaladı; kural doğru çalıştı, yazar cümleyi değiştirdi",
+      "not": ""
+    },
+    {
+      "id": "b46",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "lead.sources",
+      "sorun": "kontrol.py: manşette 5-6 kaynak linki (iç atıflar dahil)",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 2 ve 6: iç atıfların 4 kaynak sınırına sayılıp sayılmadığı açık değil; kontrol.py sayıyor, büyük haber kuralı saymıyor",
+      "not": "Let's Encrypt linki ve FT iç atfı çıkarıldı."
+    },
+    {
+      "id": "b47",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "sections.ai",
+      "sorun": "kontrol.py: Yapay Zekâ bölümünde 4 haber (6-8 beklenir)",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pazar sayısı; aday alanına bakın."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 13,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "Anthropic-OpenAI ortak kriptografi açıklaması",
+          "neden": "manşete alındı"
+        },
+        {
+          "baslik": "AISI Zero Energy: GPT-6.2 Astra 12'de 12",
+          "neden": "tekrar (3 Aralık ai-2)"
+        },
+        {
+          "baslik": "Anthropic ön eğitim loss eğrisini yayımladı",
+          "neden": "tekrar (5 Aralık ai-1)"
+        },
+        {
+          "baslik": "Çinli geliştiriciler Gemini 4'ü distillation ile kopyalıyor",
+          "neden": "tek ve ikincil kaynak; Kısa Kısa'ya İddia olarak"
+        },
+        {
+          "baslik": "Amazon Ergo açık ağırlıklı model",
+          "neden": "pencere dışı ve tekrar (2 Aralık manşet)"
+        },
+        {
+          "baslik": "Salesforce SOV-Omni-1-Mini",
+          "neden": "pencere dışı (3 Aralık)"
+        },
+        {
+          "baslik": "Anthropic Terraform provider beta",
+          "neden": "pencere dışı (3 Aralık)"
+        },
+        {
+          "baslik": "Silent instruction overrides makalesi",
+          "neden": "pencere dışı (2 Aralık)"
+        },
+        {
+          "baslik": "Microsoft FreeHand agent harness",
+          "neden": "tekrar (repo olarak son 7 günde)"
+        },
+        {
+          "baslik": "MI6 başkanının AI uyarısı",
+          "neden": "konu dışı (genel siyasi konuşma)"
+        },
+        {
+          "baslik": "Shkreli P=BQP iddiasının yalanlanması",
+          "neden": "zayıf; Kısa Kısa'ya"
+        },
+        {
+          "baslik": "Datasette Agent önizlemesi",
+          "neden": "zayıf; Kısa Kısa'ya"
+        }
+      ]
+    }
+  }
+}

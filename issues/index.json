@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-06",
+  "number": 34,
+  "headline": "Anthropic ve OpenAI, kendi PQC geçişlerini 2027'nin ilk yarısına çekti"
+ },
+ {
   "date": "2026-12-05",
   "number": 33,
   "headline": "MiniMax M4 API'de: milyon çıktı token'ı 3,10 dolar, ağırlıklar henüz yok"

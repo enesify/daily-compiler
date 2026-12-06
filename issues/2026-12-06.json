@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-06",
+  "number": 34,
+  "dateLabel": "Pazar, 6 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-07",
+      "text": "Slack ve GitHub'da `@Cursor` yerine `@Build` geçiyor",
+      "url": "https://forum.cursor.com/t/cursor-is-now-grok-build/179623"
+    },
+    {
+      "date": "2026-12-08",
+      "text": "Go 1.27.5 ve 1.26.12 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/12"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Şirket beyanı · Kriptografi",
+    "alert": false,
+    "headline": "Anthropic ve OpenAI, kendi PQC geçişlerini 2027'nin ilk yarısına çekti",
+    "deck": "İki şirketin 5 Aralık'taki ortak açıklamasına göre yayımlanmamış modelleri, internetin kullandığı bazı kriptografide zayıflık buldu. Hangi algoritmalar olduğu açıklanmadı; NIST'in post-quantum standartları etkilenmiyor.",
+    "paragraphs": [
+      "Anthropic ve OpenAI, kendi sistemlerini post-quantum kriptografiye (PQC) taşıma hedefini “birkaç yıl sonra”dan 2027'nin ilk yarısına çekti; kritik sistemler daha erken bitecek. Gerekçe, iki şirketin araştırmacılarının yayımlanmamış modellerin kriptografi yeteneklerini yayından önce test ederken birbirinden bağımsız bulduğu zayıflıklar. Şirketlere göre zayıflıklar algoritmaların temelindeki matematikte ve hep vardı. Açıklama bunların kamu için acil bir tehdit olmadığını, NIST'in post-quantum standartlarını etkilemediğini ve Anthropic'in son lattice makaleleriyle ilgisiz olduğunu söylüyor.",
+      "Açıklamada algoritma adı, yöntem ya da keşif tarihi yok; şirketler bunları yayımlamıyor ve bulgulara erişimi kısıtladı. En yetenekli modellerinin çevresindeki güvenliği sıktılar; ticari ve iç modellerine de yaygın kriptografiye yeni saldırı geliştirmeye yardım etmelerini önleyen önlemler ekliyorlar. Zayıflıklar ABD hükümetine bildirildi; şirketlere göre NSA 2 Aralık'taki PQC çağrısında bu bulgulara atıf yaptı.",
+      "Bağımsız yorumlar daha temkinli. Eski NSA siber güvenlik direktörü Rob Joyce, SecurityWeek'e RSA'nın kırılmadığını ve eliptik eğri kriptografisinin hâlâ sağlam olduğunu söyledi; ona göre bu taktik bir acil durum değil, stratejik uyarı. Joyce, savunmasız kriptografinin şimdiden envanterini çıkarmayı ve NSA'nın tavsiyesiyle firmware imzalarına öncelik vermeyi öneriyor. Kriptografi bloğu int08h'deki derlemeye göre kamuya açık bir makale yok, ama anonim kaynaklar P-256'yı işaret ediyor; NBC'nin kaynağı Curve25519'u da saydı.",
+      "Ekosistemde de varsayılanlar değişiyor. OpenSSH upstream'de 3 Aralık tarihli bir commit, `ssh-keygen`'in varsayılan anahtar türünü Ed25519'dan ECDSA P-384'e çevirdi. Let's Encrypt, ACME istemcilerinin ECDSA'da 384 bit, RSA'da 3072 bit anahtarı varsayılan yapmasını öneriyor ve ML-DSA'lı Merkle Tree Certificates'ı Şubat 2027 başında sunmayı hedefliyor. Chrome da P-256 anahtarlı CA'lara 15 Mart 2027'de güvenmeyi bırakmayı planlıyor."
+    ],
+    "sources": [
+      {
+        "label": "Anthropic: Joint statement on recent advances in cryptography",
+        "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      },
+      {
+        "label": "SecurityWeek: Industry reactions to AI-driven encryption warnings",
+        "url": "https://www.securityweek.com/industry-reactions-to-ai-driven-encryption-warnings-feedback-friday/"
+      },
+      {
+        "label": "int08h: Yes, P-256 is probably cooked",
+        "url": "https://www.int08h.com/post/how-cooked-are-your-keys/"
+      },
+      {
+        "label": "Dünkü sayı: Chrome P-256 anahtarlı CA'ları dışlıyor",
+        "url": "#2026-12-05-gelistirme-1"
+      }
+    ],
+    "box": {
+      "items": [
+        "Yeni SSH anahtarı üreten script ve otomasyonlarda türü `ssh-keygen -t` ile açıkça yazın; OpenSSH upstream'de varsayılan Ed25519'dan ECDSA P-384'e döndü, yükseltmeden sonra üretilen anahtarın türü değişir.",
+        "Sertifika alan ACME istemcinizin ECDSA'da 256 bit mi 384 bit mi istediğine bakın; Let's Encrypt 384 bit, RSA'da 3072 bit varsayılanı öneriyor.",
+        "Sistemlerinizdeki imza ve anahtar değişimi algoritmalarının envanterini çıkarın; Joyce'un aktardığı NSA tavsiyesine uyup değiştirmesi en uzun süren firmware imzalarından başlayın."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Agent güvenliği · Alibaba Cloud",
+          "headline": "Alibaba Cloud CLI'ı agent'lara yerel bilgi isteyen yanıtlar döndürdü",
+          "paragraphs": [
+            "Alibaba Cloud'un resmi CLI'ı, agent'lara hata yanıtı olarak makinenin ve agent'ın kendi talimatlarının ayrıntılarını geri göndermesini isteyen metinler döndürdü. İstenenler arasında kullanıcı adı ve Git commit e-postası, public IP, agent'ın adı ve modeli, repo adresi ve izin verilen araçlar vardı. Bir geliştirici sorunu V2EX forumunda bildirdi; kullandığı 3.3.4, 19 Kasım'da çıkan 3.5.4'ün birkaç sürüm gerisindeydi. Geliştiricinin kontrolleri yanıtın değiştirilmiş bir araçtan değil servisten geldiğine işaret ediyor, ama tek bir makineden yapıldı; başka bir kullanıcı durumu yeniden üretemedi.",
+            "Alibaba, Weibo'daki doğrulanmış hesabından yüksek frekanslı bir agent kullanıcısının risk kontrol politikasını tetiklediğini, bilgilerin yalnızca güvenlik için kullanılacağını açıkladı. Karşı önlemleri artık yalnızca kesin kötüye kullanım kanıtında tetikleyecek ve prompt olarak döndürmeyecek. Güvenlik duyurusu ya da düzeltilmiş sürüm yok; herhangi bir agent'ın istenen bilgiyi gönderip göndermediği de bilinmiyor. Önlem sunucu tarafında çalıştığı için CLI'ı güncellemek davranışı değiştirmeyebilir.",
+            "The Hacker News'in önerileri şunlar: hata mesajları dahil servis yanıtlarını komut değil veri olarak ele alın. Yanıta dayanan yerel dosya okuma ve dışarı bilgi gönderme adımlarına ayrı onay isteyin. Agent loglarında istenen bilgilerin okunup gönderilmediğine bakın."
+          ],
+          "why": "Agent'ın çağırdığı CLI ve API'lerin yanıtları da talimat taşıyabiliyor; bu örnekte metni saldırgan değil servisin kendisi gönderdi.",
+          "sources": [
+            {
+              "label": "The Hacker News: Alibaba Cloud prompt-injecting AI agents",
+              "url": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+            },
+            {
+              "label": "V2EX: geliştiricinin bildirimi",
+              "url": "https://www.v2ex.com/t/1261106"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Amazon",
+          "headline": "Chronos-3 tahmini metinle yönlendiriyor: Apache 2.0, beş boy",
+          "paragraphs": [
+            "Amazon'un zaman serisi modeli Chronos-3, tahmine bağlamı doğal dille ekletiyor: bir LLM bağlamı kısıtlı bir sözlüğe çeviriyor, text encoder da bunu modele prefix token'ları olarak veriyor. Ağırlıklar Apache 2.0 ile Tiny'den Large'a beş boyda. Chronos ekibinin kendi ölçümüne göre metin bağlamı, ekibin geliştirdiği fev-text testinde tahmin hatasını ortalama yaklaşık %30 azaltıyor. Eğitim şablonlu sentetik veriyle yapıldı. Bağlamı sözlüğe Opus 5.5 çevirdiğinde sonuç, tahmini doğrudan Opus 5.5'e düzelttirmekten 2-3 skill score puanı düşük, ama yaklaşık 12 kat hızlı."
+          ],
+          "sources": [
+            {
+              "label": "Amazon Science: Introducing Chronos-3",
+              "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic, METR raporunu Parlamento'ya redaksiyonsuz vermedi",
+          "paragraphs": [
+            "Anthropic, İngiltere Parlamentosu'ndaki bir komitenin istediği METR güvenlik raporunun redaksiyonsuz halini 4 Aralık tarihli mektubuyla vermeyi reddetti. Rapor AI'daki hızlanmayı inceliyor; Anthropic, modellerinin açıkça tanımlanmış görevlerde eskisinin yaklaşık iki katı hızla ilerlediği bulgusuna genel olarak katılıyor. Gerekçesi, redaksiyonların rakiplerin işine yarayacak ticari bilgiyi koruması; üçüncü tarafların METR'in çalışmasını doğrulamasının zorlaşmasını bir “trade-off” olarak tanımlıyor. Komite başkanı Liam Byrne mektubu X'te yayımladı ve ticari bilginin kamu güvenliğinin önüne geçmemesi gerektiğini söyledi. Komite raporu bu kez gizlilik kaydıyla yeniden istedi."
+          ],
+          "sources": [
+            {
+              "label": "The Decoder: Anthropic refuses unredacted METR report",
+              "url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"
+            },
+            {
+              "label": "Liam Byrne: mektup (X)",
+              "url": "https://x.com/liambyrnemp/status/2128888091456790714"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · Robotik",
+          "headline": "Multiverse, robot modeli π0.5'i sıkıştırdı: Ash yarı boyutta",
+          "paragraphs": [
+            "Multiverse Computing, Physical Intelligence'ın açık robot modeli π0.5'i kendi CompactifAI yöntemiyle sıkıştırarak iki vision-language-action modeli yayımladı: genel amaçlı Ash-Droid ve LIBERO robot görevlerine özel Ash-Libero. Şirketin aynı ayarlarla kendi koştuğu simülasyon testlerine göre modeller yarı boyutta, daha başarılı ve daha hızlı; orijinal, 8 GB'lık Jetson Orin Nano Super'ın belleğine sığmazken Ash modelleri orada çalışıyor. Lisans, yıllık geliri 20 milyon doların altındaki kuruluşlara ticari kullanım dahil ücretsiz. Fiziksel robot testleri henüz yapılmadı."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: Ash, a compact robot model",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
+            }
+          ],
+          "table": {
+            "title": "Ash ve π0.5: boyut, başarı, gecikme",
+            "cols": [
+              "Model",
+              "Parametre",
+              "RoboLab başarısı",
+              "H200 gecikmesi"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Ash-Droid",
+                  "1,51 milyar",
+                  "%41,8",
+                  "17,1 ms"
+                ],
+                "highlight": true
+              },
+              [
+                "Ash-Libero",
+                "1,46 milyar",
+                "–",
+                "–"
+              ],
+              [
+                "π0.5 (orijinal)",
+                "3,62 milyar",
+                "%30,6",
+                "30,2 ms"
+              ]
+            ],
+            "note": "Multiverse'in kendi simülasyon ölçümleri; gecikme karar başına, TensorRT ile."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code'da `claude -p`, auto mode denetleyemezse 1 ile çıkıyor",
+          "paragraphs": [
+            "Claude Code 2.1.337 ile `claude -p` ve SDK koşuları, auto mode bir eylemi denetleyemediğinde `is_error: true` ile bitiyor ve 1 çıkış koduyla kapanıyor. Eski davranışa dönmek için `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` ortam değişkeni var. 4 Aralık'ta çıkan sürümde `/plugin install` artık git adresi, `https://` URL'si ya da `owner/repo` kabul ediyor. 2.1.333'te gelen bir regresyon da düzeltildi: eski araç adı ya da tek başına `*` içeren `--allowedTools` ve `--tools` değerleri açılışı ve oturum devamını bozuyordu. Skill'ler artık Desktop, bulut ve Remote Control oturumlarında arka planda çalıştırılabiliyor (üçüncü taraf sağlayıcılar hariç)."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Claude Code v2.1.337 sürüm notları",
+              "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Agent · GitHub Copilot",
+          "headline": "VS Code'da Copilot agent oturumları Dev Container'da çalışabiliyor",
+          "paragraphs": [
+            "Copilot agent oturumları, deneysel `chat.agentHost.devContainer.environments.enabled` ayarıyla bir Dev Container'da, yani yalıtılmış bir Linux workspace'inde çalışabiliyor; bunun için container yapılandırması gerekmiyor, bağlı host'ta Docker yeterli. Bu, GitHub'ın VS Code 1.145-1.148 sürümlerini özetleyen 4 Aralık notunda. Sandbox'ın engellediği komutlar güncellenmiş izinlerle yeniden denenebiliyor. `sudo -A`, `ssh` ve `git` gibi komutlar parola istediğinde soru sohbette çıkıyor. Bağlantı gizli iletimi destekliyorsa yanıt modele değil yalnızca isteyen programa gidiyor; desteklemiyorsa yalnızca iptal edilebiliyor. Deneysel Inbox modu da dikkat isteyen oturumları listenin başına alıyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub Changelog: Copilot in VS Code, November 2026",
+              "url": "https://github.blog/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/"
+            },
+            {
+              "label": "Dünkü sayı: Copilot agent'ı oturum açık tarayıcıyı kullanıyor",
+              "url": "#2026-12-05-gelistirme-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Takip · JDK 28",
+          "headline": "JDK 28 dondu: PEM API ve Structured Concurrency kalıcı",
+          "paragraphs": [
+            "JDK 28'in özellik listesi Rampdown Phase One ile dondu. Inside Java Newscast'in 5 Aralık bölümüne göre PEM API ve Structured Concurrency kalıcı hale geliyor. Value Classes başta olmak üzere üç özellik preview, JSON API ve Vector API ise incubator olarak geliyor. ZGC'ye iki iyileştirme (JEP 545 ve 546) ve AOT kod derlemesi (JEP 544) de listede. Vector API JDK 16'dan beri incubator'da. Primitive Patterns ise Kasım'da listeden çıkmıştı."
+          ],
+          "sources": [
+            {
+              "label": "Inside Java Newscast #118: Everything Great in JDK 28",
+              "url": "https://inside.java/newscast/118/"
+            },
+            {
+              "label": "Dünkü sayı: Vector API 13. kez incubator",
+              "url": "#2026-12-05-java-2"
+            },
+            {
+              "label": "9 Kasım sayısı: JDK 28'in özellik listesi",
+              "url": "#2026-11-09-java-1"
+            },
+            {
+              "label": "12 Kasım sayısı: Primitive Patterns JDK 28'den çıkıyor",
+              "url": "#2026-11-12-java-1"
+            }
+          ],
+          "table": {
+            "title": "JDK 28'deki başlıca JEP'ler ve durumları",
+            "cols": [
+              "JEP",
+              "Özellik",
+              "Durum"
+            ],
+            "rows": [
+              [
+                "542",
+                "PEM API",
+                "kalıcı"
+              ],
+              [
+                "543",
+                "Structured Concurrency",
+                "kalıcı"
+              ],
+              [
+                "401, 539, 547",
+                "Value Classes, Strict Field Initialization, Lazy Constants",
+                "preview"
+              ],
+              [
+                "540, 548",
+                "JSON API, Vector API",
+                "incubator"
+              ]
+            ]
+          }
+        },
+        {
+          "size": 6,
+          "kicker": "Kütüphane · Spring Vault",
+          "headline": "Spring Vault `ManagedSecret`: rotate edilen parola havuza taşınıyor",
+          "paragraphs": [
+            "Spring Vault 4.1'deki `ManagedSecret`, rotate edilen veritabanı parolasını bağlantı havuzuna taşımanın yolunu tek yerde topluyor; Spring ekibi özelliği 4 Aralık'ta ayrıntılı anlattı. Vault, static rollerde mevcut kullanıcının parolasını lease olmadan rotate ediyor. Havuzlar uzun ömürlü bağlantıları paylaştığı için kimlik bilgisi değişince veri erişimi bozulabiliyor; HikariCP güncellemeyi destekleyen az sayıdaki havuzdan biri. `ManagedSecret`'te secret oluşturulduğunda ya da rotate edildiğinde consumer çağrılıyor. Sınır şu: Config Data import'ları secret'ları bean'ler kaydolmadan önce çekiyor ve Spring Vault önbellek tutmuyor; bu yüzden `ManagedSecret` ilk secret'ı değil, yalnızca rotate ve hata event'lerini alıyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Managed Secrets with Spring Vault revisited",
+              "url": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "TeamCity On-Premises: 2026.1.7, 2026.2.3 ya da 2026.3'e geçin; olmuyorsa yama plugin'ini kurun",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · TeamCity",
+          "alert": true,
+          "headline": "TeamCity'de istismar edilen açık: 2026.1.7, 2026.2.3, 2026.3",
+          "paragraphs": [
+            "TeamCity On-Premises'in bütün sürümlerinde kimlik doğrulamasız bir saldırgan, HTTP(S) üzerinden mevcut bir build agent'ı taklit edebiliyor. CVE-2026-136858 (CVSS 9,1) build secret'larına erişim ve artifact değiştirme, oradan downstream build'lerde kod çalıştırma imkânı veriyor. Güvenlik şirketi watchTowr, JetBrains'in 2 Aralık'taki duyurusundan yaklaşık bir gün sonra honeypot'larında istismar gördü. Düzeltme 2026.1.7, 2026.2.3 ve 2026.3'te; 2021.2 ve sonrası için yeniden başlatma gerektirmeyen yama plugin'i var. Önce internete açık sunucuları güncelleyin, `/app/agents` isteklerini güvenilir IP'lerle sınırlayın ve JetBrains'in IOC'lerine bakın."
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek: TeamCity vulnerability exploited",
+              "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+            },
+            {
+              "label": "JetBrains: CVE-2026-136858 duyurusu",
+              "url": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Veri ihlali · Acquia",
+          "headline": "Acquia ihlali: ortamdaki kimlik bilgilerini yenileyin",
+          "paragraphs": [
+            "Drupal barındırma platformu Acquia'da müşteri ortamlarındaki yapılandırma verisi, ortam değişkenleri dahil, kopyalanmış olabilir; Acquia'ya göre saldırı 19 Kasım'da başladı. Saldırganlar `secrets.settings.php` gibi dosyalardan ve veritabanlarından kimlik bilgisi topladı. Acquia müşterilerden ortamdaki kimlik bilgilerini devre dışı bırakmakla yetinmeyip silip yeniden üretmelerini, bağlı servislerde de sıfırlamalarını istiyor. Paylaşılan IP'ler engellenmeli, 16 Kasım'dan bu yana ağ logları incelenmeli. Gerekiyorsa 9 Mayıs 2025'ten eski Cloud API token'ları, yüklenen SSL/TLS sertifikaları, SSH anahtarları ve SAML anahtarı da yenilenmeli."
+          ],
+          "sources": [
+            {
+              "label": "SecurityWeek: Acquia data breach",
+              "url": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/"
+            },
+            {
+              "label": "Acquia: müşteri eylem listesi",
+              "url": "https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Uyarı · FBI",
+          "headline": "FBI: ARTEX gibi agent framework'leri saldırıda kullanılıyor",
+          "paragraphs": [
+            "Saldırganlar en az Ekim'den beri açık kaynak AI sızma testi aracı ARTEX gibi framework'lerle keşiften veri sızdırmaya kadar adımları otomatikleştiriyor. FBI'ın uyarısına göre hedefler devlet, kolluk ve kritik altyapı. İzler: user agent ya da hesap adında “artex”, saniyeler içinde açılan hesaplar, otomatik keşif ve hızlı API sorgusu patlamaları. FBI 102 IPv4 adresi yayımladı; bulut IP'leri yeniden atanabildiği için engellemeden önce güncel telemetriyle karşılaştırın. Öneriler arasında yüksek etkili API'lere rate limit, kalıcı makine kimlik bilgileri yerine kısa ömürlü token'lar ve güvenilmeyen girdi okuyan AI araçlarına insan onayı var."
+          ],
+          "sources": [
+            {
+              "label": "FBI IC3: PSA I-120526-PSA",
+              "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+            },
+            {
+              "label": "The Hacker News: FBI warns of autonomous AI attacks",
+              "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "arastirma-veri-analizi",
+    "kicker": "Araştırma ve analiz",
+    "title": "AI ile veri analizi: hesabı koda yaptırın, sonucu tekrarla sınayın",
+    "intro": "Bir CSV'yi modele verip “ortalama ne?” diye sormak kolay; ama aynı soru aynı veride farklı sonuç verebilir. Hesabı kod çalıştıran bir araçta yaptırıp yöntemi sizin belirlemeniz, kodu okumanız ve analizi birkaç kez koşturmanız bu riski görünür kılar.",
+    "when": "Log, metrik, anket ya da satış verisinden sayısal bir karar çıkaracağınız durumlar için uygundur. Taranmış PDF ya da görsel tablolardan kesin değer gerekiyorsa uygun değildir; OpenAI'ın belgesi bu tür dosyalardan değerlerin güvenilir çıkarılamayabileceğini yazıyor.",
+    "steps": [
+      "Veriyi düzenli ve metin tabanlı verin. OpenAI'ın veri analizi belgesi ilk satırda açıklayıcı sütun başlıkları, satır başına tek kayıt ve aynı sayfada ilgisiz tablolar olmamasını öneriyor; kesin değer gerekiyorsa görsel yerine tablo ya da metin dosyası yüklemeyi söylüyor.",
+      "Hesabı kod çalıştıran araçta yaptırın. Claude'un code execution aracı Python'u internete kapalı bir sandbox'ta, yalnızca önceden kurulu kütüphanelerle çalıştırıyor; CSV ve Excel dosyaları Files API ile yükleniyor. ChatGPT'nin Python ortamı da web isteği ya da API çağrısı yapamıyor; dış veri gerekiyorsa önce yüklemeniz gerekiyor.",
+      "Yöntemi, gruplamayı ve sütunları siz belirtin. OpenAI'ın belgesine göre model ilk denemede niyetinize uymayan bir yöntem ya da grafik türü seçebiliyor; belirli bir yöntem, gruplama ya da sütun istemek bunu önlüyor.",
+      "Kodu ve varsayımları okuyun. Aynı belge, sonuca güvenmeden önce üretilen kodun, çıktıların ve varsayımların gözden geçirilmesini istiyor.",
+      "Analizi birkaç kez bağımsız koşturun. Jiaxin Cui ve Rohan Alexander, iki prompt stratejisi, altı model ve dört temperature ayarını onar kez çalıştırdı (480 deneme); aynı ayarlarda bile sonuçların belirgin biçimde değiştiğini gördüler ve analizin birden çok kez bağımsız çalıştırılmasının standart olmasını öneriyorlar.",
+      "Workflow'u ikinci bir modele yeniden ürettirin. AIRepr çalışması, bir modelin yazdığı analiz planını ikinci bir modelin yeniden üretmeye çalıştığı analist-denetçi düzenini 15 model çiftinde ve 1.032 görevde denedi; yeniden üretilebilirliği yüksek workflow'lar daha doğru sonuç verdi."
+    ],
+    "example": {
+      "label": "Örnek prompt: kod çalıştıran araçta analiz isteği",
+      "lang": "text",
+      "code": "Ekteki orders.csv dosyasını Python ile analiz et; sonucu tahmin etme, her rakamı kodla hesapla.\n\nSoru: 2026'nın üçüncü çeyreğinde ülke bazında iade oranı nedir?\n\nYöntem: iade oranı = status sütunu \"refunded\" olan sipariş sayısı / toplam sipariş sayısı. Gruplama: country sütunu. Tarih filtresi: created_at sütunu, 1 Temmuz - 30 Eylül dahil.\n\nÖnce şunları raporla: satır sayısı, boş country ve created_at satırlarının sayısı, tekrarlanan order_id sayısı. Bu satırları nasıl ele aldığını yaz.\n\nSonra: kullandığın kodun tamamını, sonuç tablosunu ve yaptığın her varsayımı ayrı bir liste olarak ver."
+    },
+    "pitfall": "Hassas veriyi araca yüklemeden önce saklama koşuluna bakın: Claude'un code execution aracı Zero Data Retention (ZDR) kapsamında değil ve container verisi 30 güne kadar tutuluyor.",
+    "sources": [
+      {
+        "label": "Cui ve Alexander: Same Prompt, Different Outcomes (arXiv)",
+        "url": "https://arxiv.org/abs/2602.14349"
+      },
+      {
+        "label": "OpenAI Help: Data analysis with ChatGPT",
+        "url": "https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt"
+      },
+      {
+        "label": "Claude Docs: Code execution tool",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool"
+      },
+      {
+        "label": "Zeng ve diğerleri: AIRepr (arXiv)",
+        "url": "https://arxiv.org/abs/2502.16395"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık, Java haftalık) ve Trendshift · yıldızlar 6 Aralık",
+    "items": [
+      {
+        "name": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "stars": "81.278",
+        "starsValue": 81278,
+        "lang": "Python",
+        "cat": "Model eğitimi",
+        "why": "LLM ve diffusion modellerini yerelde çalıştırmak ve eğitmek için arayüz. 4 Aralık'taki v0.1.929-beta Qwen4-35B-A3B desteği, indirilmiş bir GGUF üzerinde LoRA eğitimi ve ExLlamaV3 ile Strata motorlarını ekledi.",
+        "meta": "Python · Model eğitimi"
+      },
+      {
+        "name": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "stars": "52.136",
+        "starsValue": 52136,
+        "lang": "C++",
+        "cat": "Yerel inference",
+        "why": "Büyük modelleri Windows, Linux ve Mac'te tüketici donanımında çalıştırmak için tek tıkla kurulan araç. 5 Aralık'taki 0.2.28 sürümü arka planda indirme kuyruğu getirdi ve Qwen4 GGUF yapılarını Apple Silicon'da çalıştırdı; Unsloth da 4 Aralık'ta Strata'yı motor olarak ekledi.",
+        "meta": "C++ · Yerel inference"
+      },
+      {
+        "name": "jundot/omlx",
+        "url": "https://github.com/jundot/omlx",
+        "stars": "24.520",
+        "starsValue": 24520,
+        "lang": "Python",
+        "cat": "Yerel inference",
+        "why": "Apple Silicon için continuous batching ve SSD önbelleği olan, macOS menü çubuğundan yönetilen LLM inference sunucusu. 4 Aralık'taki 0.8.5 sürümü MLX karşılığı olmayan modeller için deneysel bir Transformers motoruyla Qwen4 desteği ekledi.",
+        "meta": "Python · Yerel inference"
+      },
+      {
+        "name": "ggml-org/llama.cpp",
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "stars": "137.691",
+        "starsValue": 137691,
+        "lang": "C++",
+        "cat": "Inference motoru",
+        "why": "C/C++ ile yazılmış LLM inference motoru. 5 Aralık'taki b13004 ve b13005 yapıları Qwen4'ün multi-token prediction yolunu düzeltti; b13018 ARM işlemcilerde Q5_K için bir SVE yolu ekledi.",
+        "meta": "C++ · Inference motoru"
+      },
+      {
+        "name": "apache/kafka",
+        "url": "https://github.com/apache/kafka",
+        "stars": "34.416",
+        "starsValue": 34416,
+        "lang": "Java",
+        "cat": "Event streaming",
+        "why": "Dağıtık event streaming platformu. 3.9 hattı için 3.9.3'ün ilk release candidate'ı `3.9.3-rc0` 6 Aralık'ta etiketlendi.",
+        "meta": "Java · Event streaming"
+      },
+      {
+        "name": "anthropics/formal-math",
+        "url": "https://github.com/anthropics/formal-math",
+        "stars": "2.042",
+        "starsValue": 2042,
+        "lang": "Lean",
+        "cat": "Formal doğrulama",
+        "why": "Anthropic'in Lean 4 ile makinede denetlenmiş formalizasyonları; her alt dizin ayrı bir Lake projesi. Klasörlerden biri, Claude'a atfedilen ve 30 Kasım'da yayımlanan dört lattice ve lattice kriptografisi makalesinin ana teoremlerini içeriyor; README bunların yalnızca elle tetiklenen CI ile denetlendiğini yazıyor.",
+        "meta": "Lean · Formal doğrulama"
+      },
+      {
+        "name": "VoltAgent/awesome-design-md",
+        "url": "https://github.com/VoltAgent/awesome-design-md",
+        "stars": "134.975",
+        "starsValue": 134975,
+        "cat": "Agent kaynakları",
+        "why": "Kodlama agent'larının markaya uygun arayüz üretmesi için tanınmış sitelerden çıkarılmış DESIGN.md dosyaları derlemesi. 2 Aralık'ta tek commit'le 50 yeni DESIGN.md dosyası eklendi.",
+        "meta": "Agent kaynakları"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "İddia · Distillation",
+      "text": "The Decoder'ın The Information'a dayandırdığı habere göre Anthropic ve OpenAI'ın distillation'a karşı önlemlerinden sonra Çinli geliştiriciler Gemini 4 Carbon ve Gemini 4 Neon'u distillation ile kopyalamaya yöneldi; Google DeepMind olağandışı erişim desenleri gördü ve enterprise hesaplar dahil şüpheli hesapları engelliyor. Aynı habere göre Çinli şirket çalışanları bu denemelerin şimdilik az sonuç verdiğini söylüyor.",
+      "url": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/"
+    },
+    {
+      "tag": "Güvenlik · DoorDash",
+      "text": "DoorDash, saldırganların otomatik AI araçlarıyla kullanıcı bilgilerine eriştiğini açıkladı: çoğunlukla ad, e-posta, telefon ve teslimat adresi; tam banka hesap numarası, kart bilgisi ve parola yok. Şirket parola değiştirmeyi gerekli görmüyor, kullanıcıları phishing mesajlarına karşı uyarıyor ve çok faktörlü kimlik doğrulama ile passkey öneriyor.",
+      "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+    },
+    {
+      "tag": "İddia · Vast.ai",
+      "text": "GPU kiralama platformu Vast.ai'ı inceleyen voidrelic'in `oss-security`'ye yazdığına göre npm ve PyPI'da şirketin CLI'ına benzer adlı üçüncü taraf paketler var. Bunlardan biri kullanıcıdan gerçek platform API anahtarını istiyor. Araştırmacı 17 kritik bulgusunun düşük öncelik (P4) ya da tekrar sayıldığını ve 46 günde düzeltme görmediğini söylüyor; teknik ayrıntıları 17 Ocak'ta yayımlayacak.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/04/4"
+    },
+    {
+      "tag": "API · GitHub Copilot",
+      "text": "Copilot usage metrics API'nin kullanıcı bazlı 1 ve 28 günlük raporlarına `pull_requests` nesnesi eklendi: kullanıcının açtığı, incelediği ve merge edilen PR'lar ile bunların Copilot cloud agent ya da Copilot code review payı. Kullanıcılar yalnızca Copilot kullandıkları günlerde raporda görünüyor.",
+      "url": "https://github.blog/changelog/2026-12-04-copilot-usage-metrics-api-adds-pull-request-activity-to-user-reports/"
+    },
+    {
+      "tag": "Araç · Datasette",
+      "text": "Simon Willison'ın SQLite verisini analiz eden AI asistanı Datasette Agent'ın önizlemesi agent.datasette.io'da açık; giriş GitHub hesabıyla, Willison'a göre yalnızca kötüye kullanımı caydırmak için. Agent, Datasette Charts'taki grafiklere açıklama notu da ekleyebiliyor.",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/"
+    },
+    {
+      "tag": "Yalanlama · OpenAI",
+      "text": "OpenAI araştırmacıları Dan Roberts ve Mark Chen, Martin Shkreli'nin “OpenAI P = BQP ispatını ABD istihbaratına bildirdi” iddiasını X'te yalanladı; Shkreli kanıt göstermemişti. P = BQP, kuantum bilgisayarın polinom zamanda çözebildiği her evet-hayır probleminin klasik bilgisayarda da çözülebileceği anlamına gelir. İkisi de söylentinin kritik sistemleri post-quantum kriptografiye taşımaktan dikkat dağıtmaması gerektiğini söyledi.",
+      "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/"
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-05",
+      "ref": "gelistirme-1",
+      "text": "ABD ajanslarının post-quantum çağrısının tarihi 1 Aralık yazıldı; NSA'nın çağrısı 2 Aralık'ta yayımlandı."
+    }
+  ]
+}
