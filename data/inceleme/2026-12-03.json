@@ -589,7 +589,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py with_int() hedefin sayfadaki konumuna bakmadan her zaman aşağı ok basıyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py with_int: hedef haber Acil önlemler'den önceyse ok yukarıyı gösterir (.xi.xu)"
     },
     {
       "id": "b49",
@@ -613,7 +614,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py ref_label(): 'önceki sayı' etiketi satır sonunda bölünebiliyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py ref_label: 16 karaktere kadar etiket (↩ önceki sayı) tek parça"
     },
     {
       "id": "b51",
@@ -637,7 +639,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: birimli sayısal tablo hücreleri sola yaslanıyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py NUMERIC: birimli sayılar (230 ms, 175 milyon) sayısal sütun, sağa yaslı"
     },
     {
       "id": "b53",

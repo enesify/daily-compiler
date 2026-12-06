@@ -132,6 +132,16 @@ def check_table(where, t):
 RAKAM = re.compile(r"(?<![\w.])[−-]?%?\d+(?:[.,]\d+)*%?(?![\w.])")
 
 
+def check_sentences(where, text):
+    """KURALLAR §5 Kısa cümle: 25 kelimeyi aşan cümle ve birden fazla noktalı virgül (haber, kısa, kutu ve Atölye adımları)."""
+    for s in sentences(text or ""):
+        n = words(s)
+        if n > 25:
+            W(f"{where}: {n} kelimelik cümle: “{s[:70]}…”")
+        if s.count(";") > 1:
+            W(f"{where}: cümlede birden fazla noktalı virgül: “{s[:70]}…”")
+
+
 def check_prose(where, paras, big):
     for i, p in enumerate(paras or []):
         t = re.sub(r"CVE-\S+|\b(19|20)\d\d\b", "", re.sub(r"`[^`]*`", "", p))
@@ -142,12 +152,7 @@ def check_prose(where, paras, big):
     first = (sentences(text) or [""])[0]
     if re.search(rf"\b\d{{1,2}} ({MONTHS})", " ".join(first.split()[:6])):
         W(f"{where}: ilk cümle tarihli duyuru kalıbıyla açılıyor: “{first[:70]}…”")
-    for s in sentences(text):
-        n = words(s)
-        if n > 32:
-            W(f"{where}: {n} kelimelik cümle: “{s[:70]}…”")
-        if s.count(";") > 1:
-            W(f"{where}: cümlede birden fazla noktalı virgül: “{s[:70]}…”")
+    check_sentences(where, text)
     if big:
         for i, p in enumerate(paras or []):
             if words(p) > 80:
@@ -280,6 +285,8 @@ def main():
     if L.get("why"):
         W("manşette why yazılmaz; Editörün önerileri kutusu var")
     box = L.get("box") or {}
+    for i, t in enumerate(box.get("items") or []):
+        check_sentences(f"box[{i}]", t if isinstance(t, str) else (t or {}).get("text"))
     if not 3 <= len(box.get("items") or []) <= 4:
         W(f"Editörün önerileri kutusunda {len(box.get('items') or [])} madde var (3-4 beklenir)")
     check_prose("manşet", L.get("paragraphs"), True)
@@ -433,6 +440,8 @@ def main():
         if st and not 3 <= len(st) <= 6:
             E(f"{w}: {len(st)} adım (3-6 olmalı)")
         n = sum(words(x) for x in [A.get("intro"), A.get("when"), A.get("pitfall")] + list(st))
+        for k, t in [("intro", A.get("intro")), ("when", A.get("when")), ("pitfall", A.get("pitfall"))] + [(f"steps[{i}]", x) for i, x in enumerate(st)]:
+            check_sentences(f"{w}.{k}", t if isinstance(t, str) else "")
         if not 250 <= n <= 550:
             (E if n > 550 else W)(f"{w}: {n} kelime (250-550; örnek blok sayılmaz)")
         ex = A.get("example")
@@ -599,6 +608,7 @@ def main():
     if not 6 <= len(briefs) <= 10:
         E(f"Kısa Kısa {len(briefs)} haber (6-10 olmalı)")
     for i, b in enumerate(briefs):
+        check_sentences(f"briefs[{i}]", b.get("text"))
         if not b.get("tag") or not b.get("text"):
             E(f"briefs[{i}]: tag ya da text eksik")
         u = b.get("url") or ""

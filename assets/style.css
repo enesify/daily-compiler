@@ -149,7 +149,7 @@ a.fig .l::after{content:" ↓";color:var(--accent)}
 .cal .fig .l{color:var(--ink);font-size:13px}
 /* Dış ve iç bağlantı okları: emoji olarak çizilmesin diye karakter değil çizgi ikon (tema düğmesiyle aynı dil) */
 :root{--i-ext:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l7-7M6 4.5h5.5V10'/%3E%3C/svg%3E");--i-rt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3.5 3 6.5l3 3M3.5 6.5H10a3 3 0 0 1 0 6H8'/%3E%3C/svg%3E");--i-go:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8h10M9 4l4 4-4 4'/%3E%3C/svg%3E");--i-dn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3v10M4 9l4 4 4-4'/%3E%3C/svg%3E")}
-.xi,a.fig.ext .l::after,.cal-list a.ext .l::after,.cal-list a.int .l::after{display:inline-block;width:.7em;height:.7em;background:currentColor;-webkit-mask:var(--i-ext) center/contain no-repeat;mask:var(--i-ext) center/contain no-repeat;vertical-align:.02em}
+.xi,a.fig.ext .l::after{display:inline-block;width:.7em;height:.7em;background:currentColor;-webkit-mask:var(--i-ext) center/contain no-repeat;mask:var(--i-ext) center/contain no-repeat;vertical-align:.02em}
 a.fig.ext .l::after{content:"";margin-left:.3em}
 
 .lead{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:36px;padding:28px 0 12px}
@@ -194,10 +194,12 @@ figure.chart{margin:10px 0 2px;padding:10px 0 2px;border-top:1px solid var(--rul
 .cal-list .cd b{display:block;font-family:var(--f-display);font-size:15.5px;font-weight:600;line-height:1.25;font-variant-numeric:lining-nums}
 .cal-list .cd .w{display:block;font-family:var(--f-label);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:1px}
 .cal-list .l{font-family:var(--f-display);font-size:15.5px;font-weight:500;line-height:1.3}
-.cal-list a.int .l::after,.cal-list a.ext .l::after{content:"";margin-left:.3em;background:var(--accent)}
-.cal-list a.int .l::after{-webkit-mask-image:var(--i-dn);mask-image:var(--i-dn)}
+.cal-list .l .xi{margin-left:.3em;background:var(--accent)}
 .nw,code.nb{white-space:nowrap}
+.nc{text-transform:none}
+code.lg{display:inline-block;max-width:100%}
 .xi.xd{-webkit-mask-image:var(--i-dn);mask-image:var(--i-dn)}
+.xi.xu{-webkit-mask-image:var(--i-dn);mask-image:var(--i-dn);transform:rotate(180deg)}
 .xi.xg{-webkit-mask-image:var(--i-go);mask-image:var(--i-go);width:.72em;height:.72em;margin-left:.3em}
 .xi.xr{-webkit-mask-image:var(--i-rt);mask-image:var(--i-rt);width:.72em;height:.72em;margin-right:.3em}
 @media (hover:hover){.cal-list a:hover .l{color:var(--accent)}}
@@ -631,8 +633,8 @@ details.src-more[open]>summary{display:none}
 
 /* Okunur satır uzunluğu: metin hiçbir ekranda ~80 karakteri geçmez (yatay telefon ve tablet dahil) */
 main p:not(.src):not(.stat):not(.sec-h>p),main li,.lead p.deck{max-width:62ch}
-/* Tek sütunda kaynak satırı ve repo kartı da metin sütunundan geniş olmaz */
-@media (max-width:900px){.repo{max-width:62ch}main .src{max-width:47em}}  /* .src küçük etiket yazısında: 47em ≈ metnin 62ch genişliği */
+/* Tek sütunda kaynak satırı, repo kartı ve tablo da metin sütunundan geniş olmaz */
+@media (max-width:900px){.repo,figure.tbl{max-width:62ch}main .src{max-width:47em}}  /* .src küçük etiket yazısında: 47em ≈ metnin 62ch genişliği */
 
 /* Atölye: adım numaraları kod yazısıyla, küçük çerçeveli istasyonlar; adımları ince bir hat bağlar */
 .at-steps{gap:0}

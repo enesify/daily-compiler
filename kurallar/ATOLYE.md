@@ -6,7 +6,7 @@ Bu dosya yazar ve editör için bağlayıcıdır; `KURALLAR.md`'deki kaynak ve d
 
 ## 1. Konu seçimi
 
-1. **Haberle bağ önce gelir.** Günün haberlerinde okuyucunun hemen kullanabileceği bir özellik ya da yöntem varsa (yeni bir agent özelliği, yeni bir bağlam dosyası desteği, bir ekibin yayımladığı iş akışı), konu odur. O zaman `konu` alanı bankadaki en yakın konunun kimliği ya da `"haber"` olur; haber ise iç atıf verilir.
+1. **Haberle bağ önce gelir.** Günün haberlerinde okuyucunun hemen kullanabileceği bir özellik ya da yöntem varsa (yeni bir agent özelliği, yeni bir bağlam dosyası desteği, bir ekibin yayımladığı workflow), konu odur. O zaman `konu` alanı bankadaki en yakın konunun kimliği ya da `"haber"` olur; haber ise iç atıf verilir.
 2. Yoksa **konu bankasından** seç (3. bölüm). `python3 tools/ozet.py` son 45 günde işlenen konuları ve kategori dağılımını gösterir. Son 45 günde işlenen konu tekrar seçilmez; son 7 sayıda en az işlenen kategoriden seçmeyi tercih et.
 3. Haftada en az bir yazı kodlama dışı olur (araştırma ve analiz, ya da ekip süreçleri).
 4. Konu dar ve somut olmalı: “Testlerde AI” değil, “Mevcut bir servise agent ile karakterizasyon testi yazdırmak”.
@@ -108,7 +108,7 @@ Kimlik `kategori-konu` biçimindedir; `atolye.konu` alanına yazılır. Bu liste
 - `mimari-yapilandirilmis-cikti`: LLM'den yapılandırılmış çıktı (JSON şema, tip güvenliği)
 - `mimari-eval`: LLM özelliği için değerlendirme (eval) seti kurmak
 - `mimari-rag`: RAG'de parçalama, arama ve kaynak gösterme kararları
-- `mimari-agent-mimarisi`: Kendi agent'ını kurarken iş akışı mı, agent mı: karar ölçütleri
+- `mimari-agent-mimarisi`: Kendi agent'ını kurarken workflow mu, agent mı: karar ölçütleri
 - `mimari-modulerlik`: Kod tabanını agent'lar için daha anlaşılır yapmak (modül sınırları)
 - `mimari-guvenilirlik`: LLM çağrılarında zaman aşımı, yeniden deneme ve yedek model
 

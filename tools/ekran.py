@@ -11,7 +11,7 @@ Kullanım:
     telefon  hata yok            ya da
     telefon  TAŞMA 24px: pre.code (sec-atolye) · JS: ... · KESİK: .nm "..."
 Görüntülere bakmak incelemenin işidir; bu betik yalnızca ölçülebilir olanı bulur: yatay taşma, taşan öğe, JavaScript hatası,
-kırık iç bağlantı, yüklenemeyen dosya, satır başına 95 karakteri aşan metin (UZUN SATIR), satır sonunda bölünen ya da sarmalayıcısı betikle silinen kısa kod ya da kimlik (BÖLÜNEN), sayfa sonunda yanlış etkin
+kırık iç bağlantı, yüklenemeyen dosya, satır başına 95 karakteri aşan metin (UZUN SATIR), satır sonunda bölünen ya da sarmalayıcısı betikle silinen kısa kod ya da kimlik, sığacağı satırda bölünen uzun kod (BÖLÜNEN), sayfa sonunda yanlış etkin
 sekme (SEKME), son sayıda kadranın “Sonraki” adımı (KADRAN) ve telefonda katlama (KATLAMA: gizlenen kısım 4 satırdan kısa,
 “Devamı” düğmesi “Neden önemli”/tablo/grafikten önce, düğme metni açmıyor). Telefonda katlamanın özeti ayrıca bir bilgi satırıdır.
 """
@@ -55,8 +55,15 @@ BOLUNEN = r"""async () => {
   const out = [...document.querySelectorAll('main code.nb, main .nw')]
     .filter(e => e.offsetParent && satir(e) > 1)
     .map(e => '“' + e.textContent.trim().slice(0, 40) + '” (' + ((e.closest('section[id]') || {}).id || '') + ')');
-  // Düz metinde sürümlü adlar: “Opus 5.5”, “Gemini 4 Neon”, “JDK 28”
-  const re = /\b[A-Z][\w-]*[ \u00a0][A-Z]?\d+(?:[.,]\d+)*(?:[ \u00a0][A-Z][a-z]{2,9}\b)?/g;
+  // Uzun kod (code.lg) yalnızca satıra hiç sığmıyorsa bölünebilir: sığacağı ekranda bölünmüşse hatadır
+  for (const e of document.querySelectorAll('main code.lg')) {
+    if (!e.offsetParent || satir(e) < 2) continue;
+    const k = e.cloneNode(true); k.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;max-width:none';
+    e.parentElement.appendChild(k); const g = k.getBoundingClientRect().width; k.remove();
+    if (g <= e.parentElement.clientWidth) out.push('“' + e.textContent.trim().slice(0, 40) + '” (' + ((e.closest('section[id]') || {}).id || '') + ')');
+  }
+  // Düz metinde sürümlü adlar (“Opus 5.5”, “Gemini 4 Neon”, “JDK 28”) ve büyük harfli kısa adlar (“ML-KEM-768”)
+  const re = /\b[A-Z][\w-]*[ \u00a0][A-Z]?\d+(?:[.,]\d+)*(?:[ \u00a0][A-Z][a-z]{2,9}\b)?|(?<![\w-])[A-Z]{2,5}(?:-[A-Z]{2,5})+(?:-\d+)?(?![\w-])/g;
   const w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode()) && out.length < 8;) {
     if (!n.parentElement.offsetParent || n.parentElement.closest('pre, code, script, style')) continue;

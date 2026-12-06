@@ -397,7 +397,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py: tablo başlığına caps() uygulanmıyor; CSS text-transform Türkçe İ üretiyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py tablo başlığı caps_rich ile basılıyor (ARTIFICIAL)"
     },
     {
       "id": "b33",
@@ -409,7 +410,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py caps(): seen_lower listesi repo adlarındaki küçük harfli sözcükleri (alibaba/open-code-review) Türkçe sözcük sayıyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py lower_words repo adı alanlarını saymıyor (ALIBABA)"
     },
     {
       "id": "b34",
@@ -421,7 +423,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: yatay telefonda manşet tablosu metin sütunu genişliğiyle sınırlanmıyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · style.css: 900 px altında tablo da 62ch ile metin sütununa sınırlı"
     },
     {
       "id": "b35",

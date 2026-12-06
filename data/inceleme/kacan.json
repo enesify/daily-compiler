@@ -306,6 +306,69 @@
       "sorun": "Sayfadaki okuma süresi kontrol.py'den farklı; sayfa Atölye'yi saymıyordu",
       "neden": "olcum-yok",
       "cozum": "build.py reading_words Atölye'yi sayıyor; kontrol.py aynı fonksiyonu kullanıyor"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "2026-12-06",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Tablo başlığında Yunan harfi büyütülüyor: model adı π0.5, Π0.5 diye basılıyor",
+      "neden": "olcum-yok",
+      "cozum": "build.py caps() ve caps_rich Yunan harflerini korur (span.nc, text-transform yok)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "2026-12-06",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Editörün önerileri kutusu masaüstünde 3 maddede üç dar sütuna (yaklaşık 190 px) giriyor; 4 maddede iki sütun",
+      "neden": "kural-yok",
+      "cozum": "Öneri: masaüstünde en çok iki sütun (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "2026-12-04",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Kısa Kısa'daki '↩ önceki sayı' bağlantısı bir önceki değil daha eski sayıya gidiyor; tarih yalnızca title'da",
+      "neden": "kural-yok",
+      "cozum": "Öneri: Kısa Kısa iç atıfı tarihi yazsın (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Arşivdeki sayıların Benchmark bandı build sırasında güncel modeller.json ile basılıyor; eski sayı kendi tarihinden sonraki modelleri gösteriyor",
+      "neden": "kapsam-disi",
+      "cozum": "Öneri: tarihli anlık görüntü ya da 'Güncel sıralama' başlığı (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Hakkında'nın açıklaması etiketlerin anlamını vaat ediyor, sayfada etiket açıklaması yok",
+      "neden": "kapsam-disi",
+      "cozum": "Öneri: kısa 'Etiketler' bölümü ya da açıklamanın düzeltilmesi (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "2026-12-05",
+      "bulan": "haftalik",
+      "kategori": "terim",
+      "sorun": "Son yedi sayıda tablo dışı 12 terim bulgusu: giriş/çıkış token, izin atlama modu, genel sürüm, kilit dosyası, alt string, AI credit, monitör",
+      "neden": "kural-yok",
+      "cozum": "TERIMLER: 7 yeni yasak kalıp; lockfile, substring, binding İngilizce, girdi/çıktı token ve AI kredisi Türkçe listede"
+    },
+    {
+      "tarih": "2026-12-06",
+      "sayi": "2026-12-01",
+      "bulan": "haftalik",
+      "kategori": "terim",
+      "sorun": "Yasak 'eklenti' ve 'iş akışı' kalıpları ekli biçimleri (eklentisine, iş akışının) kaçırıyordu",
+      "neden": "olcum-yok",
+      "cozum": "TERIMLER: kalıplar \\beklenti\\w* ve \\biş akış\\w* olarak genişledi"
     }
   ]
 }

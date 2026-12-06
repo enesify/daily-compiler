@@ -469,7 +469,8 @@
    "durum": "oneri",
    "kok": "kod",
    "kural": "build.py Takvim metninin son sözcüğünü okla bağlamıyor; ekran.py bu durumu ölçmüyor",
-   "not": ""
+   "not": "",
+   "kapandi": "2026-12-06 · build.py tail_icon: Takvim oku son sözcükle span.nw içinde; ekran.py .nw ölçümüyle denetleniyor"
   },
   {
    "id": "b39",
@@ -481,7 +482,8 @@
    "durum": "oneri",
    "kok": "kod",
    "kural": "build.py keep_ids() ML-KEM gibi harf-harf kimlikleri bağlamıyor; ekran.py BÖLÜNEN kontrolü de tanımıyor",
-   "not": ""
+   "not": "",
+   "kapandi": "2026-12-06 · build.py keep_ids: ML-KEM, ML-KEM-768 gibi büyük harfli tireli adlar bölünmez; ekran.py da ölçüyor"
   },
   {
    "id": "b40",

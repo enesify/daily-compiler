@@ -385,7 +385,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css / build.py: uzun satır içi kod `nb` almıyor ve tireden bölünüyor; ekran.py yalnızca kısa kodu ölçüyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py code_html: boşluklu komut yalnızca boşluktan bölünür; uzun kod (code.lg) inline-block"
     },
     {
       "id": "b32",

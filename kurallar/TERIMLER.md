@@ -8,11 +8,11 @@ Türkçe ek İngilizce terime kesme işaretiyle gelir: secret'lar, branch'te, en
 
 ## İngilizce kalır
 
-secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat, recipe (eğitim), compute, prefill, baseline, bounding box, parser, parse, instance (bulut), string, tag manager, cookie banner, issue (GitHub), allowlist, blocklist, mirror, seed (yatırım turu), CMEK, rotate (secret), non-deterministic, production (prod; “production ortamı”), time horizon (METR'in ölçüsü; ilk geçtiği yerde kısaca açıklanır).
+secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat, recipe (eğitim), compute, prefill, baseline, bounding box, parser, parse, instance (bulut), string, tag manager, cookie banner, issue (GitHub), allowlist, blocklist, mirror, seed (yatırım turu), CMEK, rotate (secret), non-deterministic, production (prod; “production ortamı”), time horizon (METR'in ölçüsü; ilk geçtiği yerde kısaca açıklanır), lockfile, substring, binding (dil binding'i), agent, race condition, gateway, serialization, deserialization, human-in-the-loop, best-effort, snapshot, post-quantum (PQC), KV cache, attention, Zero Data Retention (ZDR).
 
 ## Türkçesi yerleşik, Türkçe yazılır
 
-açık (vulnerability), yama, istismar, aktif istismar, uzaktan kod çalıştırma, kimlik doğrulama, yetki, arka kapı, tedarik zinciri, bellek sızıntısı, bellek (agent belleği dahil), önbellek, bağımlılık, sürüm, güncelleme, yükseltme, ortam değişkeni, alt sorgu, sorgu, sunucu, istemci, dosya, dizin, depolama, veri merkezi, yapılandırma, kök neden analizi, sınıflandırıcı, çerez (cookie; “cookie banner” hariç), genel kullanıma açılmak (GA; metinde kısaltma yazılmaz), değerlendirme, parametre, ağırlıklar (model), eğitim (model), bağlam, araç, oturum, izin, kural, araç çağrısı (tool call).
+açık (vulnerability), yama, istismar, aktif istismar, uzaktan kod çalıştırma, kimlik doğrulama, yetki, arka kapı, tedarik zinciri, bellek sızıntısı, bellek (agent belleği dahil), önbellek, bağımlılık, sürüm, güncelleme, yükseltme, ortam değişkeni, alt sorgu, sorgu, sunucu, istemci, dosya, dizin, depolama, veri merkezi, yapılandırma, kök neden analizi, sınıflandırıcı, çerez (cookie; “cookie banner” hariç), genel kullanıma açılmak (GA; metinde kısaltma yazılmaz), değerlendirme, parametre, ağırlıklar (model), eğitim (model), bağlam, araç, oturum, izin, kural, araç çağrısı (tool call), girdi ve çıktı token'ı (input/output; fiyatta da “girdi / çıktı”), AI kredisi (GitHub AI Credits).
 
 ## Yasak çeviriler
 
@@ -25,7 +25,7 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\bolay ad(ı|ları)\b` | event adı |
 | `\bdal(da|dan|ı|ın|lar|larda|lara|ları|ında|larında)\b` | branch |
 | `\bbirleştirme(si|leri|ler)\b` | merge (pull request için) |
-| `\biş akış(ı|ları|larının|larını|larında)\b` | workflow |
+| `\biş akış\w*` | workflow |
 | `\buç nokta(sı|lar|ları|sının)?\b` | endpoint |
 | `\barka uç(u|lar)?\b` | backend |
 | `\bkontrol düzlem(i|ini)\b` | control plane |
@@ -59,7 +59,7 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\bön eğitim\w*` | pretraining |
 | `\bbeceri(ler|leri|si)?\b` | skill |
 | `\bkayıt defter\w*` | registry |
-| `\beklenti(si|ye|ler|leri|nin)?\b` | plugin ya da extension |
+| `\beklenti\w*` | plugin ya da extension |
 | `\bkod golf\w*` | code golf |
 | `\bön kimlik\w*` | kimlik doğrulamasız (pre-auth) |
 | `\börnekl(iyor|eyip|eyen|enen|enir)\w*` | nesnesini oluşturmak (instantiate) |
@@ -104,3 +104,20 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\b[Gg]enel erişim\w*` | genel kullanıma açıldı |
 | `\bGA\b` | genel kullanıma açıldı |
 | `\b[Cc]ookie(?! banner)\w*` | çerez |
+| `\b[Gg]iriş (ve çıkış )?token\w*|\b[Gg]iriş / çıkış\b` | girdi token'ı, girdi / çıktı |
+| `\bizin atlama\w*` | bypass permissions modu (ayar adı çevrilmez) |
+| `\bgenel sürüm\w*` | genel kullanıma açılma |
+| `\b[Kk]ilit dosya\w*` | lockfile |
+| `\balt string\w*` | substring |
+| `\bAI credit\w*` | AI kredisi |
+| `\bmonitör(ler|lere|leri)\b` | monitor'ler (izleme sistemleri) |
+| `\byarış durum\w*` | race condition |
+| `\bserileştir\w*` | serialization |
+| `\bağ geçid\w*` | gateway |
+| `\bsıfır veri saklama\w*` | Zero Data Retention (ZDR) |
+| `\bdüşünme seviye\w*` | reasoning seviyesi (ürünün ayar adıysa kaynaktaki gibi: thinking level) |
+| `\binsan(ın)? döngü\w*` | human-in-the-loop |
+| `\ben iyi çaba\w*` | best-effort |
+| `\banlık görüntü\w*` | snapshot |
+| `\bkuantuma dayanıklı\w*` | post-quantum |
+| `\b[Aa]jan(lar\w*)?\b` | agent |

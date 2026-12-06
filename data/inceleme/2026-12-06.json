@@ -469,7 +469,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py code_html(): 32 karakteri aşan koda her işaretten sonra <wbr> konuyor; kod sığacağı ekranda da bölünüyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · style.css code.lg inline-block: uzun kod sığacağı satıra bütün geçer; ekran.py sığacağı satırda bölünen uzun kodu BÖLÜNEN sayıyor"
     },
     {
       "id": "b39",
@@ -541,7 +542,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py yıldız biçimi: 10 binin altındaki değer “2 bin” diye yuvarlanıyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-06 · build.py stars_label: bütün değerler tek ondalıklı (2,0 bin)"
     },
     {
       "id": "b45",

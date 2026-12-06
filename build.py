@@ -101,8 +101,11 @@ def code_html(p):
     tek parça kalır (okur `-XX:-UseBASE64Intrinsics` bayrağını eksik kopyalamasın); uzun kod dar ekranda taşmasın diye bölünebilir."""
     if len(p) <= 32 and (not re.search(r"\s", p) or len(p) <= 28):
         return f'<code class="nb">{esc(p)}</code>'
-    # Uzun kod dar ekranda bölünmek zorunda: harfin ortasından değil, . _ / : = sonrasından bölünsün
-    return "<code>" + re.sub(r"([._/:=])(?=\w)", r"\1<wbr>", esc(p)) + "</code>"
+    # Uzun kod (class="lg") satırın kalanına sığmıyorsa bütün olarak alt satıra geçer; yalnızca bir satırdan da uzunsa
+    # bölünür. Boşluklu komut boşluktan (“claude” | “--permission-mode”), tek parça ad . _ / : = sonrasından bölünür.
+    def part(w):
+        return (re.sub(r"([._/:=])(?=\w)", r"\1<wbr>", esc(w)) if len(w) > 32 else f'<span class="nw">{esc(w)}</span>')
+    return '<code class="lg">' + "".join(x if x.isspace() else part(x) for x in re.split(r"(\s+)", p) if x) + "</code>"
 
 
 def repo_name(n):
@@ -113,6 +116,8 @@ def repo_name(n):
 def ref_label(label):
     """İç atıf: ↩ simgesi ilk sözcükle birlikte kalsın, satır sonunda tek başına kalmasın."""
     t = esc(plain(label)).split(" ", 1)
+    if len(plain(label)) <= 16:   # “↩ önceki sayı”: kısa etiket satır sonunda ikiye ayrılmasın
+        return f'<span class="nw"><i class="xi xr" aria-hidden="true"></i>{esc(plain(label))}</span>'
     return f'<span class="nw"><i class="xi xr" aria-hidden="true"></i>{t[0]}</span>' + (" " + keep_ids(t[1]) if len(t) > 1 else "")
 
 
@@ -121,6 +126,8 @@ def keep_ids(h):
     tireden sonra rakam gelen model ve ürün adları (“GPT-” | “6.2”, “Ling-3.2-” | “air”). Türkçe eki de birlikte tutulur."""
     ek = r"(?:’[a-zçğıöşü]+)?"
     h = re.sub(r"\b((?:CVE-\d{4}-\d{4,}|GHSA(?:-[0-9a-z]{4}){3})" + ek + ")", r'<span class="nw">\1</span>', h)
+    # Büyük harfli kısa adlar (ML-KEM, ML-KEM-768, SLH-DSA): “ML-” | “KEM” diye bölünmesin
+    h = re.sub(r"(?<![\w&#\-])([A-Z]{2,5}(?:-[A-Z]{2,5})+(?:-\d+)?" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
     # Boşlukla ayrılan sürüm: ad ile numara bir arada (“Opus 5.5”, “Kimi K3”, “JDK 28”)
     h = re.sub(r"(?<![\w&#])([A-Z][\w\-]*) ([A-Z]?\d+(?:[.,]\d+)*" + ek + r")(?![\w\-])",
                lambda m: (f'<span class="nw">{m.group(1)} {m.group(2)}</span>' if "-" in m.group(1)
@@ -189,7 +196,8 @@ def lower_words():
                 txt = open(f, encoding="utf-8").read()
             except OSError:
                 continue
-            txt = re.sub(r"`[^`]*`|https?://\S+|\"[a-z_]+\":", " ", txt)
+            # Repo adları (alibaba/open-code-review) Türkçe ya da cins ad sayılmaz: Alibaba yine ALIBABA yazılır
+            txt = re.sub(r"`[^`]*`|https?://\S+|\"name\":\s*\"[^\"]*\"|\"[a-z_]+\":", " ", txt)
             _LOWER.update(re.findall(r"(?<![\w`./@-])([a-zçğıöşü][\wçğıöşüâîû]*)", txt))
         _LOWER = sorted(_LOWER)
     return _LOWER
@@ -207,7 +215,10 @@ def seen_lower(w):
 def caps(s):
     """Büyük harfe çevirir. Büyük harfle başlayan, Türkçeye özgü harf taşımayan ve arşivde hiç küçük harfle geçmeyen
     sözcük özel ad sayılır (Mitel, Ladybird) ve noktasız I ile yazılır; Türkçe özel adlar TR_PROPER'dadır."""
-    toks = re.split(r"(\s+|[&·/()–—,:;+\-])", zeka(str(s or "")))
+    # Yunan harfleri (π0.5) büyütülmez: başka harf ve başka ad olur; dönüşüm boyunca özel alandaki karakterlere saklanır
+    greek = {}
+    s = re.sub(r"[\u0370-\u03ff]", lambda m: greek.setdefault(m.group(0), chr(0xE000 + len(greek))), zeka(str(s or "")))
+    toks = re.split(r"(\s+|[&·/()–—,:;+\-])", s)
     out = []
     for t in toks:
         if not t or t.isspace() or not re.search(r"\w", t):
@@ -220,13 +231,18 @@ def caps(s):
             out.append(base.upper() + tr_upper(t[len(base):]))
         else:
             out.append(word_up(t))
-    return "".join(out)
+    out = "".join(out)
+    for g, k in greek.items():
+        out = out.replace(k, g)
+    return out
 
 
 def caps_rich(text):
     """Büyük harfe çevrilecek alanlar: kod parçaları korunur."""
     parts = re.split(r"`([^`]+)`", str(text or ""))
-    return "".join(code_html(p) if i % 2 else keep_ids(esc(caps(_text(p, i)))) for i, p in enumerate(parts) if p)
+    # CSS text-transform da Yunan harfini büyütmesin (π0.5 → Π0.5): span.nc içinde kalır
+    return "".join(code_html(p) if i % 2 else re.sub(r"[\u0370-\u03ff]+", r'<span class="nc">\g<0></span>', keep_ids(esc(caps(_text(p, i)))))
+                   for i, p in enumerate(parts) if p)
 
 
 # ---------------------------------------------------------------- veri
@@ -398,7 +414,8 @@ def sources(ctx, lst):
     return f'<p class="src">{pre}{" · ".join(exts + refs)}</p>'
 
 
-NUMERIC = re.compile(r"^[\s−\-–+~≈<>%$€£×x*]*\d[\d\s.,%×x/:$€£kKMBmb+−\-–]*$")
+NUMERIC = re.compile(r"^[\s−\-–+~≈<>%$€£×x*]*\d[\d\s.,%×x/:$€£kKMBmb+−\-–]*"
+                     r"(?:\s?(?:ms|µs|ns|sn|dk|sa|saat|gün|GB|MB|TB|KB|GiB|MiB|bin|milyon|milyar|puan))?$")   # “230 ms” de sayıdır
 
 
 def table(t):
@@ -421,7 +438,7 @@ def table(t):
     tb = "".join(f'<tr{HLCLS if hl else ""}>' + "".join(
         (f'<th scope="row">{rich(c)}</th>' if j == 0 else f'<td{NCLS if num[j] else ""}>{rich(c)}</td>')
         for j, c in enumerate(cells)) + "</tr>" for cells, hl in rows)
-    cap = f'<figcaption>{esc(typo(t.get("title") or ""))}</figcaption>' if t.get("title") else ""
+    cap = f'<figcaption>{caps_rich(t.get("title"))}</figcaption>' if t.get("title") else ""
     note = f'<p class="cnote">{esc(typo(t["note"]))}</p>' if t.get("note") else ""
     return f'<figure class="tbl" style="--c:{len(cols)}">{cap}<div class="tbl-w"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>{note}</figure>'
 
@@ -821,10 +838,11 @@ def render_issue(ctx, cur):
         for it, d in cal:
             delta = (d - d_of(cur["date"])).days
             when = "Bugün" if delta == 0 else "Yarın" if delta == 1 else DAYS[d.weekday()]
-            inner = (f'<span class="cd"><b>{d.day} {esc(MONTHS_LONG[d.month - 1])}</b><span class="w">{esc(when)}</span></span>'
-                     f'<span class="l">{rich(it.get("text"))}</span>')
             ref = str(it.get("ref") or "").lstrip("#")
             ref = ref[2:] if ref.startswith("a-") else ref
+            ico = ("xi xd" if ref in targets else "xi" if str(it.get("url") or "").startswith("https://") else "")
+            inner = (f'<span class="cd"><b>{d.day} {esc(MONTHS_LONG[d.month - 1])}</b><span class="w">{esc(when)}</span></span>'
+                     f'<span class="l">{tail_icon(it.get("text"), ico)}</span>')
             if ref in targets:
                 rows.append(f'<li><a class="int" href="#a-{esc(ref)}">{inner}</a></li>')
             elif str(it.get("url") or "").startswith("https://"):
@@ -874,12 +892,14 @@ def render_issue(ctx, cur):
             + box + f'<div class="lead-side">{toc(secs)}{cal_in}{lc("lc-side")}</div></section>')
 
 
+    above = {"manset"}   # sayfada bu bölümden önce gelen haberler: Acil önlemler oku yukarıyı gösterir
     for s in secs:
         sid = s.get("id") or "bolum"
         arts = section_articles(ctx, s)
         # Bölüm spotu basılmaz: bölümün haber başlıklarını tekrar ediyordu
         out.append(f'<section class="sec" id="sec-{esc(sid)}"><div class="sec-h"><h2>{esc(typo(s.get("title")))}</h2></div>'
-                   f'{patch_list(s)}<div class="grid">{arts}</div></section>')
+                   f'{patch_list(s, above)}<div class="grid">{arts}</div></section>')
+        above.update(art_id(s, i, a) for i, a in enumerate(s.get("articles") or []))
 
 
     out.append(atolye(ctx, cur.get("atolye")))
@@ -941,30 +961,40 @@ def with_ext(text, url):
 
 
 def stars_label(r):
-    """Yıldız sayısı listede tek biçimde: 1.000 ve üstü “205,4 bin”, altı tam sayı. Kaynaktaki kesin değer starsValue'da kalır."""
+    """Yıldız sayısı listede tek biçimde: 1.000 ve üstü “205,4 bin” (tek ondalık), altı tam sayı. Kaynaktaki kesin değer starsValue'da kalır."""
     v = r.get("starsValue")
     if not isinstance(v, (int, float)):
         return str(r.get("stars"))
     if v < 1000:
         return str(int(v))
-    return f"{v / 1000:.1f}".replace(".", ",").replace(",0", "") + " bin"
+    return f"{v / 1000:.1f}".replace(".", ",") + " bin"   # 2.042 → “2,0 bin”: sütundaki bütün değerler aynı hassasiyette
 
 
-def with_int(text, ref):
-    """Metin + bu sayıdaki habere iç bağlantı oku (↓); son kelime ile ok bir arada."""
+def tail_icon(text, ico):
+    """Satırın tamamı bağlantıyken (Takvim) sondaki ok: son sözcükle birlikte tutulur, tek başına alt satıra düşmez."""
+    text = str(text or "")
+    if not ico:
+        return rich(text)
+    i = text.rstrip().rfind(" ")
+    head, last = (text[:i + 1], text[i + 1:].rstrip()) if i >= 0 and text[:i].count("`") % 2 == 0 else ("", text)
+    return f'{rich(head)}<span class="nw">{rich(last)}<i class="{ico}" aria-hidden="true"></i></span>'
+
+
+def with_int(text, ref, up=False):
+    """Metin + bu sayıdaki habere iç bağlantı oku (hedef aşağıdaysa ↓, yukarıdaysa ↑); son kelime ile ok bir arada."""
     text, ref = str(text or ""), str(ref).lstrip("#").removeprefix("a-")
-    ok = f'<a href="#a-{esc(ref)}" aria-label="Haber"><i class="xi xd" aria-hidden="true"></i></a>'
+    ok = f'<a href="#a-{esc(ref)}" aria-label="Haber"><i class="xi {"xu" if up else "xd"}" aria-hidden="true"></i></a>'
     i = text.rstrip().rfind(" ")
     head, last = (text[:i + 1], text[i + 1:].rstrip()) if i >= 0 and text[i + 1:].count("`") % 2 == 0 else ("", text)
     return f'{rich(head)}<span class="nw">{rich(last)}\u00a0{ok}</span>'
 
 
-def patch_list(s):
+def patch_list(s, above=()):
     """Güvenlik bölümünün başında “Acil önlemler”: 1-3 madde [{text, ref? | url?}]; ref bu sayıdaki habere bağlar."""
     items = [m for m in s.get("patch") or [] if m.get("text")][:3]
     if not items:
         return ""
-    lis = "".join(f'<li><span>{with_int(m["text"], m["ref"]) if m.get("ref") else with_ext(m["text"], m.get("url"))}</span></li>' for m in items)
+    lis = "".join(f'<li><span>{with_int(m["text"], m["ref"], str(m["ref"]).lstrip("#").removeprefix("a-") in above) if m.get("ref") else with_ext(m["text"], m.get("url"))}</span></li>' for m in items)
     return f'<aside class="patch" aria-label="Acil önlemler"><span class="kicker alert">{esc(caps("Acil önlemler"))}</span><ol>{lis}</ol></aside>'
 
 
