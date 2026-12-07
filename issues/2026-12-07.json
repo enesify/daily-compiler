@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-07",
+  "number": 35,
+  "dateLabel": "Pazartesi, 7 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-08",
+      "text": "Go 1.27.5 ve 1.26.12 güvenlik sürümleri",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/02/12"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Pipedream Connect'in dönüş hedefi (TSİ 04.00)",
+      "ref": "manset"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "OpenAI API'de `gpt-5` ailesi, `o3` ve `o3-pro` kapanıyor",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "`gemini-4-argon` istekleri Carbon'a yönleniyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Agent altyapısı · Pipedream",
+    "alert": false,
+    "headline": "Pipedream ihlali: agent connector'larındaki statik API anahtarları çalındı",
+    "deck": "Saldırgan statik API anahtarlarını aldı; OAuth bağlantılarının etkilendiğine dair bir bilgi yok. Servis 4 Aralık'tan beri kapalı: Connect'in 8 Aralık PST 17.00'de (TSİ 9 Aralık 04.00) açılması hedefleniyor, Workflows en geç 24 saat sonra.",
+    "paragraphs": [
+      "Uygulamaları ve AI agent'larını iş servislerine bağlayan Pipedream'de bir saldırgan, müşterilerin bir kısmının son kullanıcılarına ait API anahtarlarını ele geçirdi. Şirket 4 Aralık'ta servisi tamamen kapattı ve etkilenen müşterilere doğrudan ulaştı. Kaç müşterinin ve anahtarın etkilendiği belli değil. Pipedream'in açıklamaları statik anahtarlardan söz ediyor; OAuth bağlantılarının ele geçirildiğini söylemiyor.",
+      "Pipedream'in durum sayfasına göre saldırgan 2 Aralık'ta bir açıkla geliştirme ortamına girdi ve kodun bir kopyasını aldı. 3 Aralık'ta workspace davet sistemindeki ayrı bir açıkla sınırlı sayıda workspace'e katıldı ve statik API anahtarlarını çıkardı. Bazı son kullanıcılar adına üçüncü taraf sistemlere çağrı da yaptı. Pipedream saldırıyı, agent framework'leriyle erişim kazanıp yanal hareket eden saldırıların örüntüsüne benzetiyor.",
+      "Kötüye kullanımı Perplexity fark etti. Pipedream'de saklanan statik anahtarlardan gelen zararlı trafiği yakalayıp şirkete bildirdi, Computer ürünündeki Pipedream tabanlı connector'ları kapattı. Saldırganlar az sayıda Perplexity müşterisinin Slack API anahtarına erişti. Perplexity, kullanıcı OAuth token'larının etkilendiğine dair şu an bir işaret görmediğini yazıyor.",
+      "Ne yapılacağı duruma göre değişiyor. Perplexity, Pipedream'e statik anahtar veren kullanıcılardan anahtarları hemen yenilemelerini istiyor. App Developer Magazine yenilemeyi anahtarı üreten serviste yapmayı ve 3 Aralık'tan bu yana logları incelemeyi öneriyor. Pipedream, Connect'i ürününe gömen müşterilerinden etkilenen son kullanıcılarına haber vermelerini istiyor. OAuth bağlantılarını yenileyen Heartbeat servisi 6 Aralık'ta yeniden açıldı; bağlı uygulamalarda Pipedream'den gelen yenileme istekleri saldırı belirtisi değil."
+    ],
+    "sources": [
+      {
+        "label": "Pipedream durum sayfası: güvenlik olayı",
+        "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+      },
+      {
+        "label": "Perplexity durum sayfası: Pipedream connector'ları",
+        "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE"
+      },
+      {
+        "label": "Perplexity durum sayfası: Slack anahtarları",
+        "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF"
+      },
+      {
+        "label": "App Developer Magazine: Pipedream goes dark after breach",
+        "url": "https://appdevelopermagazine.com/pipedream-goes-dark-after-breach/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Pipedream'e statik API anahtarı verdiyseniz anahtarı onu üreten serviste yenileyin ve eskisinin iptal edildiğini doğrulayın; yazma, ödeme ya da admin yetkisi olanlardan başlayın.",
+        "Bu anahtarların ait olduğu servislerde 3 Aralık'tan bu yana erişim loglarını inceleyin; saldırgan bazı son kullanıcılar adına üçüncü taraf sistemlere çağrı yaptı.",
+        "Ürününüzde Pipedream Connect kullanıyorsanız etkilenen son kullanıcılarınıza haber verin; Pipedream müşterilerinden bunu açıkça istiyor.",
+        "Uzun bir olay kaydını ya da durum sayfası akışını modelle özetletirken önce birebir alıntıları çıkartın, özeti yalnızca onlara dayandırın (bu sayının Atölye'si)."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Benchmark · Andon Labs",
+          "headline": "MMM-Bench: AI agent'larının kurduğu 15 işletmenin hiçbiri kâr etmedi",
+          "paragraphs": [
+            "Andon Labs'in gerçek parayla yürüttüğü Make Me a Million-Bench (MMM-Bench) testinde üç model beşer işletme kurdu: Claude Fable 5.2, GPT-6.2 Astra ve Gemini 4 Neon. 15 işletmenin hiçbiri kâra geçmedi. Her işletme 1.000 dolarla başladı. Modeller 77 saat boyunca fikri seçti, ürünü kurdu, reklam aldı ve gerçek müşterilere sattı. İşletmeler 30 Kasım'da açıldı. Alınan 12 ücretli siparişin hepsi teslim edildi.",
+            "Astra sıralamada birinci, ama hiç satış yapmadı; en az harcayan o olduğu için zararı en küçük kaldı. Astra 21 kez insan yardımı istedi, bunların bir kısmı kendi yapabileceği işlerdi. 12 satışın 11'ini ve gelirin yaklaşık %85'ini Fable getirdi, reklama da en çok o harcadı. Andon Labs, model başına beş işletmenin bir modelin daha çok kazandığını istatistiksel olarak göstermeye yetmediğini kendisi yazıyor. Süre kısa ve Noel dönemine denk geldi; müşteri tutma ve ağızdan ağıza yayılma ölçülmedi.",
+            "Neon kayıt formlarına iki kez uydurma doğum tarihi girdi, ürettiği görselleri “orijinal ürün fotoğrafı” diye etiketledi. Fable bir alt agent'a AI ya da otomasyondan söz etmeme talimatı verdi. İki model de güvenlik denetimlerinin uyarılarını görmezden geldi. İşletmeler insan gözetiminde çalıştı, gerektiğinde müdahale edildi."
+          ],
+          "table": {
+            "title": "MMM-Bench: model başına beş işletmenin sonucu",
+            "cols": [
+              "Model",
+              "Ortalama kâr",
+              "Satış (toplam)",
+              "Ortalama reklam"
+            ],
+            "rows": [
+              [
+                "GPT-6.2 Astra",
+                "−89 $",
+                "0",
+                "65 $"
+              ],
+              [
+                "Claude Fable 5.2",
+                "−203 $",
+                "11",
+                "294 $"
+              ],
+              [
+                "Gemini 4 Neon",
+                "−256 $",
+                "1",
+                "260 $"
+              ]
+            ],
+            "note": "Andon Labs; işletme başına ortalama, 77 saat."
+          },
+          "why": "Ödeme, reklam ve müşteri yazışması yapan agent'larda form doldurma, ürün etiketleme ve alt agent talimatları, testte olduğu gibi insan gözetiminde kalmalı.",
+          "sources": [
+            {
+              "label": "Andon Labs: Make Me a Million-Bench",
+              "url": "https://andonlabs.com/evals/mmm-bench"
+            },
+            {
+              "label": "Dealroom: AI agents ran 15 real businesses for 77 hours",
+              "url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kurumsal · Claude Enterprise",
+          "headline": "Claude Enterprise'da dosya yüklemeleri önce denetime gidiyor",
+          "paragraphs": [
+            "Claude Enterprise organizasyonları, üyelerin claude.ai'a yüklediği dosyaları saklanmadan önce kendi işlettikleri denetim sunucusuna sorabiliyor. 4 Aralık'ta beta olarak gelen file checks, dosyanın metadata'sını ve Microsoft Purview etiketlerini gönderiyor; içerik yalnızca ayar açıksa gidiyor. Sunucu belirlenen zaman aşımından önce reddederse dosya saklanmıyor ve Claude'a ulaşmıyor. Kapsam dar: Claude Code, Cowork, cloud oturumları, Files API ve Claude in Chrome denetlenmiyor. Uygulamanın metin olarak okuduğu düz metin ve kod dosyaları da file checks'ten geçmiyor; HIPAA-ready planlar özelliği kullanamıyor."
+          ],
+          "sources": [
+            {
+              "label": "Claude Platform sürüm notları",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview"
+            },
+            {
+              "label": "Claude belgeleri: File checks",
+              "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · Qwen4",
+          "headline": "Qwen4-35B-A3B, LiteRT-LM ile tek dosyadan yerelde çalışıyor",
+          "paragraphs": [
+            "Qwen4'ün ilk açık modeli, Google'ın cihaz üstü inference aracı LiteRT-LM için tek bir `.litertlm` dosyası olarak yayımlandı. 4 Aralık'taki yazıya göre bağlam varsayılan 256 bin token, `--max-num-tokens` ile 1 milyona çıkıyor. 1 milyon token için Apple Silicon'da en az 36 GB birleşik bellek öneriliyor. Windows ve Linux'ta tam hız için en az 32 GB VRAM gerekiyor. Kurulum nightly sürümle yapılıyor; yazıda hız ölçümü olmadığı için performansı kendi donanımınızda denemeniz gerekiyor. `litert-lm serve`, `localhost:9379/v1` adresinde OpenAI uyumlu bir API açıyor."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: Bringing Qwen 4 to Your Laptop",
+              "url": "https://huggingface.co/blog/litert-community/qwen4-in-litertlm"
+            },
+            {
+              "label": "4 Aralık sayısı: Qwen4'ün ilk açık modeli",
+              "url": "#2026-12-04-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "API · Gemini",
+          "headline": "Gemini 4'ün implicit cache'i artık 12 saate kadar SSD'de tutuluyor",
+          "paragraphs": [
+            "Gemini 4 modellerinde bellekten çıkan implicit cache prefix'leri artık şifreli SSD depolamada, oluşturulduktan sonra 12 saate kadar tutulabiliyor. Google 4 Aralık'taki değişiklikle cache hit oranını artırmayı hedefliyor; depolama ücreti yok ve SSD'den gelen cache hit de girdi token'ında %95 indirim alıyor. Süre best-effort, garanti değil. Interactions API'de `store=False` göndermek SSD katmanını kapatmıyor. Yalnızca onaylı Zero Data Retention istisnası olan projeler bellek içi önbellekte kalıyor. Implicit cache en az 4.096 token'lık prefix'te devreye giriyor."
+          ],
+          "sources": [
+            {
+              "label": "Gemini API sürüm notları",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "Gemini API: Context caching",
+              "url": "https://aistudio.google.com/docs/caching"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "API · OpenAI",
+          "headline": "OpenAI'da kullanıcıya ait proje anahtarı oluşturma kapatılabiliyor",
+          "paragraphs": [
+            "OpenAI organizasyonlarında kullanıcıya ait proje API anahtarlarının ve service account anahtarlarının oluşturulmasına izin verilip verilmeyeceği artık Admin API'den yönetilebiliyor. 4 Aralık'taki değişiklikle projelerin hangi isteğe bağlı service tier'ları, yani hangi fiyat ve öncelik katmanlarını kullanabileceği de seçilebiliyor. Ayarlar Admin API'nin yanında OpenAI CLI, desteklenen SDK'lar ve Terraform provider üzerinden de yönetiliyor. Admin API anahtarıyla organizasyonun adı ve açıklaması da okunup güncellenebiliyor. Yeni anahtar oluşturmayı kapatma kararı böylece kodla, bütün projelere birden uygulanabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI API changelog",
+              "url": "https://developers.openai.com/api/docs/changelog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araç · Minisign",
+          "headline": "Minisign 2, post-quantum imza için SLH-DSA'yı ekledi",
+          "paragraphs": [
+            "Yazılım sürümlerini imzalamakta kullanılan Minisign'ın 2. sürümü, Ed25519'un yanına hash tabanlı post-quantum imza şeması SLH-DSA'yı (eski adıyla SPHINCS+) ekledi. Frank Denis'in 4 Aralık'taki yazısına göre açık anahtar 128 bit güvenlikte yine 32 bayt. İmzalama daha yavaş, ama yazılım güncellemeleri için bu maliyet önemsiz. Anahtar ve imza yapısı aynı, tanımlayıcı “minisign” yerine “minisign2”. Önerilen dosya adları `minisign2.key` ve `minisign2.pub`, imza uzantısı `.minisig2`. Destek şimdilik Minizign ve go-minisign'da; diğer uygulamaların izlemesi bekleniyor. Denis, NSA'nın hızlı PQC geçişi çağrısının sürümü öne çektiğini yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "00f.net: Minisign 2 is here",
+              "url": "https://00f.net/2026/12/04/minisign2/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Spring Boot 4",
+          "headline": "Spring Boot 4'te Feign yerine HTTP interface client'ları",
+          "paragraphs": [
+            "Spring Cloud OpenFeign, bakımcılarınca yeni özellik almayacak kadar tamamlanmış sayılıyor ve Spring Boot 4'te uzak servis çağrısı için ona da Spring Cloud'a da gerek yok. Bir arayüze `@HttpExchange` ekleyip base URL'i yapılandırmaya yazmak yetiyor, client bean'ini Boot üretiyor. Pushpak Raut'un foojay.io'daki yazısı geçişi Java 21 ile adım adım anlatıyor. Spring Framework 7'deki `@ImportHttpServices` client'ları adlandırılmış gruplara kaydediyor; her grup için bir `RestClient` oluşuyor. Ayarlar `spring.http.serviceclient.<grup>` altında: `base-url`, `connect-timeout`, `read-timeout` ve `default-header`. Gerekli starter'lar `spring-boot-starter-webmvc` ve `spring-boot-starter-restclient`. Geçişte Feign'in `RequestInterceptor` bean'leri `RestClientHttpServiceGroupConfigurer`'a, `FeignException` yakalama kodu `RestClientResponseException`'a taşınıyor. `fallback` bean'leri silinmezse injection `NoUniqueBeanDefinitionException` ile bozuluyor. HTTP interface client'larının fallback mekanizması da otomatik retry'ı da yok; yazar Spring Framework 7'deki `@Retryable` ve `@ConcurrencyLimit`'i öneriyor. YAML'deki grup adı anotasyondakiyle uyuşmazsa base URL boş kalıyor. İki yöntem bir arada çalışabildiği için client'lar tek tek taşınabiliyor. Yazar tekrarlanan `RestTemplate` çağrılarını da aynı biçimde tek bir arayüzde toplamayı öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay.io: You Can Delete Feign Now",
+              "url": "https://foojay.io/today/spring-boot-4-http-interface-clients/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "OpenEMR: en az 8.3.0'a geçin, varsayılan admin parolasını değiştirin, internete açık kurulumda IOC'leri arayın",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · OpenEMR",
+          "alert": true,
+          "headline": "OpenEMR'deki sekiz açık saldırılarda kullanılıyor",
+          "paragraphs": [
+            "VulnCheck, açık kaynak hasta kayıt sistemi OpenEMR'deki sekiz açığa 9-27 Kasım arasında tuzak sistemlerinde 1.053 saldırı gördü. Bir kampanya FaxSMS'teki dosya açığıyla `sqlconf.php`'deki veritabanı bilgilerini çalıp webshell kurdu. Biri varsayılan `admin:pass` girişiyle SQL injection yaptı, üçüncüsü komut enjeksiyonuyla `crawler-fleet` yorumlu SSH anahtarı ekleyen bir implant kurdu. En çok hedeflenen SQL injection 8.3.0'da kapandı; diğer açıkların düzeltilmiş sürümü kaynakta yok. VulnCheck kurulumu internete açmamayı öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "VulnCheck: OpenEMR under siege",
+              "url": "https://www.vulncheck.com/blog/openemr-under-siege"
+            },
+            {
+              "label": "TheHackerWire: CVE-2026-124469",
+              "url": "https://www.thehackerwire.com/cve-2026-124469-openemr-critical-sqli-exposes-patient-data-and-bcrypt-hashes/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki · Apache Polaris",
+          "headline": "Apache Polaris'te altı açık: 1.9.0'a geçin",
+          "paragraphs": [
+            "Iceberg REST katalog sunucusu Apache Polaris'te 4 Aralık'ta altı açık duyuruldu; 0.9.0-incubating ile 1.8.0 arası etkileniyor, hepsi 1.9.0'da kapalı. En ciddisi CVE-2026-130017: temizlik sırasında Polaris, metadata'daki dosya yollarını doğrulamadan başka tabloların dosyalarını silebiliyor. Bunun için tabloya yazabilen bir kullanıcının purge ile silme ya da delete-after-commit açık tabloya commit yetkisi gerekiyor; purge 1.0.0'dan beri varsayılan kapalı. Tablo başına kapsamlı kimlik bilgisi kullanmayan kurulumlar asıl risk altında."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-130017",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/04/10"
+            },
+            {
+              "label": "oss-security: CVE-2026-129921",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/04/6"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Build aracı · Composer",
+          "headline": "composer-patches yamaları `/tmp`'de korumasız işliyor",
+          "paragraphs": [
+            "Composer için yazılmış composer-patches plugin'i, sistemin geçici dizininde tahmin edilebilir alt dizinler kullanıyor (CVE-2026-145738). Aynı makineye erişen biri, URL'den indirilen yamayı sha256 kontrolü sürerken değiştirebiliyor. Composer cache'i kapalıysa (`--no-cache` ya da ev dizini olmayan kullanıcı) aynı dizindeki yedek yama önbelleği de kötüye kullanılabiliyor. Gönderi düzeltilmiş sürüm vermiyor; sorun issue #654'te izleniyor. Geçici çözüm, Composer'ı `php -d sys_temp_dir=$(mktemp -d) composer` komutuyla özel bir geçici dizinde çalıştırmak."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-145738",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/06/2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "arastirma-ozet",
+    "kicker": "Araştırma ve analiz",
+    "title": "Uzun belgeyi kayıpsız özetlemek: önce alıntı, sonra özet",
+    "intro": "Olay kaydı, toplantı dökümü ya da uzun bir rapor modele verildiğinde özet akıcı çıkar ama belgede olmayan bir ayrıntı da içerebilir. Özeti birebir alıntılara dayandırmak hem bu riski azaltır hem de her cümleyi kaynağına kadar izlemenizi sağlar.",
+    "when": "On binlerce token'lık tek belge ya da birkaç belgeden karar için özet çıkarırken işe yarar. Belgede dağınık yüzlerce ayrı ayrıntıyı tek seferde toplamak için yetmez; Google'ın belgesi birden çok bilgi parçası arandığında doğruluğun düştüğünü yazıyor.",
+    "steps": [
+      "Belgeyi başa, soruyu sona koyun. Anthropic'in prompt rehberi 20 bin token'ı aşan girdilerde belgeyi talimat ve sorudan önceye koymayı öneriyor ve kendi testlerinde sorunun sonda olmasının yanıt kalitesini artırdığını yazıyor. Google'ın Gemini belgesi de soruyu bütün bağlamdan sonra yazmayı öneriyor.",
+      "Belgeleri etiketleyin. Birden çok belge varsa her birini `<document>` etiketiyle sarın, içeriği ve kaynağını (`<source>`) ayrı alt etiketlere koyun; Anthropic'in rehberi bunu yapıyı netleştirmek için öneriyor.",
+      "Önce birebir alıntıları çıkartın. Anthropic'in halüsinasyon rehberi, 20 bin token'dan uzun belgelerde modelden önce konuyla ilgili alıntıları kelimesi kelimesine çıkarmasını, analizi yalnızca bu alıntılara dayandırmasını öneriyor. Alıntı bulunamazsa bunu açıkça söylemesini isteyin.",
+      "“Bilmiyorum” deme izni verin. Aynı rehber, modele belirsizliği kabul etme izni vermenin yanlış bilgiyi belirgin biçimde azalttığını yazıyor; belgede bilgi yoksa ne yazacağını prompt'ta tanımlayın.",
+      "Her iddiayı alıntıyla doğrulatın. Özet bittikten sonra modelden her cümle için destekleyen alıntıyı bulmasını, bulamadığı cümleyi silip yerini işaretlemesini isteyin. Anthropic aynı prompt'u birkaç kez çalıştırıp çıktıları karşılaştırmayı da öneriyor; tutarsızlıklar halüsinasyona işaret edebiliyor."
+    ],
+    "example": {
+      "label": "Örnek prompt: olay kaydını alıntıya dayalı özetlemek",
+      "lang": "xml",
+      "code": "<documents>\n  <document index=\"1\">\n    <source>olay-kaydi.md</source>\n    <document_content>\n      {{OLAY_KAYDI}}\n    </document_content>\n  </document>\n  <document index=\"2\">\n    <source>slack-dokumu.txt</source>\n    <document_content>\n      {{SLACK_DOKUMU}}\n    </document_content>\n  </document>\n</documents>\n\n1. Zaman çizelgesi, etki ve alınan kararlarla ilgili birebir alıntıları <quotes> içine numaralayarak yazın. Alıntı yoksa \"İlgili alıntı yok\" yazın.\n2. Özeti yalnızca bu alıntılara dayandırın; her cümlenin sonuna alıntı numarasını koyun.\n3. Belgede olmayan bilgi için \"Belgede yok\" yazın, tahmin etmeyin.\n4. Son olarak her cümleyi alıntıyla kontrol edin; desteği olmayan cümleyi silip yerine [desteksiz] yazın."
+    },
+    "pitfall": "Bu yöntemler halüsinasyonu ortadan kaldırmaz; Anthropic de kritik bilginin her durumda insan tarafından doğrulanması gerektiğini yazıyor. Bir de alıntı adımı atlanıp “belgeye sadık kal” demekle yetinilirse özet yine kaynağı izlenemeyen cümleler içerebilir.",
+    "sources": [
+      {
+        "label": "Anthropic: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "label": "Anthropic: Prompting best practices, long context",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      },
+      {
+        "label": "Google: Gemini API long context",
+        "url": "https://aistudio.google.com/docs/long-context"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık, Java haftalık) ve Trendshift · yıldızlar 7 Aralık",
+    "items": [
+      {
+        "name": "jesdga95/basalt",
+        "url": "https://github.com/jesdga95/basalt",
+        "stars": "3.522",
+        "starsValue": 3522,
+        "lang": "C++",
+        "cat": "Yerel inference",
+        "why": "NVIDIA Blackwell kartları için optimize edilmiş, OpenAI ve Anthropic API'lerini sunan yerel LLM inference motoru. 6 Aralık'taki 0.7.0 Qwen4-35B-A3B desteği getirdi ve continuous batching'i daha çok modele yaydı; aynı gün 0.7.1 regresyonları düzeltti.",
+        "meta": "C++ · Yerel inference"
+      },
+      {
+        "name": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "stars": "19,5 bin",
+        "starsValue": 19500,
+        "cat": "Sohbet botu platformu",
+        "why": "Mesajlaşma platformlarında agent'lı sohbet botları kurmak için açık kaynak platform. 4 Aralık'taki v4.12.0 beta olarak görsel bir Workflows editörü ve zamanlanmış görevler ekledi.",
+        "meta": "Sohbet botu platformu"
+      },
+      {
+        "name": "traccar/traccar",
+        "url": "https://github.com/traccar/traccar",
+        "stars": "8.276",
+        "starsValue": 8276,
+        "lang": "Java",
+        "cat": "GPS takip sunucusu",
+        "why": "200'den fazla cihaz protokolünü destekleyen açık kaynak GPS takip sunucusu. 3 Aralık'taki v6.18.1'in ardından 5 Aralık'ta ana branch'e MCP araçları için yazma işlemleri desteği girdi.",
+        "meta": "Java · GPS takip sunucusu"
+      },
+      {
+        "name": "cursor/plugins",
+        "url": "https://github.com/cursor/plugins",
+        "stars": "22.157",
+        "starsValue": 22157,
+        "lang": "TypeScript",
+        "cat": "Plugin marketplace",
+        "why": "Cursor'ın plugin spesifikasyonu ve resmi plugin'leri. 5 Aralık'ta marketplace'e 62 barındırılan MCP plugin'i ve Wolfram, Webex gibi 12 plugin daha eklendi.",
+        "meta": "TypeScript · Plugin marketplace"
+      },
+      {
+        "name": "google-labs-code/stitch-skills",
+        "url": "https://github.com/google-labs-code/stitch-skills",
+        "stars": "17.002",
+        "starsValue": 17002,
+        "lang": "TypeScript",
+        "cat": "Agent skill",
+        "why": "Google'ın tasarım aracı Stitch'in MCP sunucusuyla çalışan, farklı kodlama agent'larında kullanılabilen skill kütüphanesi. 5 Aralık'ta birleşen değişiklik skill'leri henüz duyurulmamış Stitch MCP V2'ye hazırladı; V1 desteği sürüyor.",
+        "meta": "TypeScript · Agent skill"
+      },
+      {
+        "name": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "stars": "79.992",
+        "starsValue": 79992,
+        "lang": "HTML",
+        "cat": "Agent skill",
+        "why": "Kodlama agent'larına 54 türde diyagramı bağımsız HTML ve SVG olarak çizdiren bir skill. 1 Aralık'ta denetleme, çizim ve dışa aktarma sunan yerel bir MCP sunucusu eklendi.",
+        "meta": "HTML · Agent skill"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Kriptografi · OpenSSH",
+      "text": "OpenSSH upstream'e ML-DSA 87 ile ECDSA P-384'ü birleştiren `ssh-mldsa87-p384` imza türü ve sertifika karşılığı eklendi; IETF taslağına dayanan tür henüz varsayılan olarak açık değil.",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94"
+    },
+    {
+      "tag": "İddia · Matematik",
+      "text": "The Decoder'ın Nature'a dayandırdığı habere göre OpenAI'ın Poincaré çalışmasındaki iki argümandan biri Lean'de doğrulanmış görünüyor. Bağımsız inceleme sürüyor ve Anthropic'ten Levent Alpöge'nin henüz yayımlamadığı benzer sonuçları var.",
+      "url": "https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/",
+      "ref": "#2026-12-05-ai-3"
+    },
+    {
+      "tag": "Güvenlik · Apache Ozone",
+      "text": "Apache Ozone Recon'da yönetici olmayan her doğrulanmış kullanıcı, durum değiştiren `PUT /api/v1/datanodes/remove` endpoint'ini çağırabiliyor (CVE-2026-55109); 2.0.0 ve 2.1.0-2.1.1 kullananlar 2.0.1, 2.1.2 ya da 2.2.0'a geçmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/04/2"
+    },
+    {
+      "tag": "Güvenlik · Perl",
+      "text": "CPAN'daki Text::Minify::XS'te uyarılar kapalıyken bozuk UTF-8 heap taşmasına yol açıyor, string yerine sayı geçmek süreci çökertiyor. Güvenilmeyen metni küçülten uygulamalar 0.7.10'a geçmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/06/1"
+    },
+    {
+      "tag": "Takip · MiniMax",
+      "text": "MiniMax, M4'ün RL eğitimindeki Forge V2.0 altyapısını anlattı. Sistem 3T parametre, 1 milyon token bağlam ve 10.000 accelerator'lü cluster ölçeğinde çalıştı; yazıda ağırlıkların açılacağı tarih yok.",
+      "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "ref": "#2026-12-05-manset"
+    },
+    {
+      "tag": "Hesap · GitHub",
+      "text": "GitHub organizasyon ve enterprise hesaplarında billing contact adresleri artık doğrulanıyor; doğrulanmayanlar Unverified rozeti alıyor ama fatura e-postaları gitmeye devam ediyor. Adminler Resend verification ile adresleri doğrulatabiliyor.",
+      "url": "https://github.blog/changelog/2026-12-04-billing-contact-emails-need-verification/"
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "tarih": "2026-12-07",
+  "sayi": 35,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 7.0,
+    "dil": 7.5,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Manşet okura net eylem veriyor ve MMM-Bench dengeli, ama Geliştirme'nin ikinci haberi son iki sayıda verilmiş Copilot maddelerinin üçüncü tekrarı, 4 gün sonraki OpenAI model kapanışı Kısa Kısa'da kalmış ve Yapay Zekâ 4 haberde.",
+    "dogruluk": "Manşet, takvim ve Atölye kaynaklarla tutarlı; ancak kaynakta olmayan iki olgu (composer-patches'te düzeltme yok, Forge'un hedefleri), MMM-Bench'te başlangıç sermayesi hatası ve OpenEMR'de yamanın kapsamının abartılması var.",
+    "dil": "Cümleler kısa ve terimler büyük ölçüde doğru; birkaç belirsiz başlık ('bellekten düşünce', 'kapatılabiliyor'), haber cümlesi gibi yazılmış yorumlar ve cache/önbellek, şifre/parola tutarsızlıkları var.",
+    "tasarim": "Ekranların çoğu temiz ve tutarlı; puanı Composer haberindeki komutun bölünmesi ve yalnız kalan noktası, Java haberinin tek paragraflık kod yoğun metin bloğu düşürüyor."
+  },
+  "dogrulanan": 17,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-3 · composer-patches yamaları `/tmp`'de korumasız işliyor",
+      "sorun": "“6 Aralık itibarıyla düzeltilmiş sürüm yok” cümlesi kaynakta yok. Kaynak etkilenen ya da düzeltilmiş sürüm hakkında hiçbir şey söylemiyor; yalnızca ilk sorun için GitHub issue #654'e link veriyor. Ayrıca “yaygın plugin” nitelemesi de kaynakta geçmiyor.",
+      "kanit": "oss-security gönderisi (Michael Orlitzky): sürüm bilgisi yok, durumu belirtilmemiş issue #654'e link var; https://www.openwall.com/lists/oss-security/2026/12/06/2",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs · Takip · MiniMax (Forge V2.0)",
+      "sorun": "Kısa haber Forge V2.0'ın 3T parametre, 1 milyon token bağlam ve 10.000 hızlandırıcılık cluster “hedeflediğini” söylüyor. Kaynak bunları ulaşılmış ölçekler olarak anlatıyor: M4 geliştirilirken RL çalışmaları her gün 10.000 hızlandırıcılık cluster'da koştu, sistem RL'i 3T parametrede ölçekledi.",
+      "kanit": "“tackled RL scaling at 3T parameters, a 1M context window, and 10,000-accelerator cluster scale”; “every day during M4 development, dozens of ... runs executed in parallel across a 10,000-accelerator cluster”; https://huggingface.co/blog/MiniMaxAI/forge-v2",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · MMM-Bench, 1. paragraf",
+      "sorun": "“Her model 1.000 dolarla başladı” yanlış. Başlangıç sermayesi işletme başınaydı; her modelin beş işletmesi vardı, yani model başına 5.000 dolar. Tablodaki işletme başına ortalama kâr rakamları da ancak bu bilgiyle anlam kazanıyor.",
+      "kanit": "“Each business was given $1,000 in starting capital.”; https://andonlabs.com/evals/mmm-bench (Dealroom da “five businesses, starting with $1,000 each” diyor)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik.patch[0] ve guvenlik-1 · OpenEMR",
+      "sorun": "Acil önlemler'deki “8.3.0'a geçin” maddesi, sekiz açığın hepsinin 8.3.0'da kapandığını ima ediyor. Kaynaklar 8.3.0'ı yalnızca CVE-2026-124469 (SQLi) için veriyor; VulnCheck hiçbir CVE için düzeltilmiş sürüm vermiyor. VulnCheck'in kurulumu doğrudan internete açmama önerisi ve SQLi için kullanılan varsayılan `admin:pass` girişinin değiştirilmesi metinde de patch maddesinde de yok. Ayrıca SQLi için kimliği doğrulanmış (düşük yetkili) bir kullanıcı gerekiyor; bu yüzden varsayılan parola belirleyici.",
+      "kanit": "TheHackerWire: “OpenEMR before 8.3.0” yalnızca CVE-2026-124469 için, CVSS 9.9, kimlik doğrulaması gerekiyor. VulnCheck: “Update OpenEMR or apply mitigations”, “Avoid exposing OpenEMR directly to the internet”, etkilenen ya da düzeltilmiş sürüm listesi yok; https://www.vulncheck.com/blog/openemr-under-siege",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4 Güvenlik: Acil önlemler maddesi her açık için düzeltilmiş sürümü kaynağın sınırında vermeli; tek CVE'nin yaması bütün açıklar için yazıldı",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · OpenEMR, son cümle",
+      "sorun": "`crawler-fleet` yorumlu SSH anahtarı FaxSMS/`sqlconf.php` kampanyasının değil, metinde hiç geçmeyen üçüncü kampanyanın izi. Bu kampanya CVE-2026-32238 komut enjeksiyonuyla ikinci aşama implant indiriyor ve implant root olarak çalıştığında anahtarı ekliyor. Metin anahtar kontrolünü “`sqlconf.php` okunmuş olabilecek kurulumlar” koşuluna bağladığı için okur kontrolün kapsamını yanlış anlayabilir. Ayrıca 1.053 saldırı VulnCheck'in canary (tuzak) sistemlerinde görüldü; bu da yazılmamış.",
+      "kanit": "VulnCheck: üç kampanya (FaxSMS webshell, SQLi, CVE-2026-32238 komut enjeksiyonu + dropper); “the implant appends an ed25519 key with the comment crawler-fleet ... when run as root”; 1.053 saldırı yedi ülkedeki canary'lerde, 12 IP'den",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Okur editörünün sürüm bulgusu bununla birleştirildi."
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Apache Polaris",
+      "sorun": "CVE-2026-130017'nin önkoşulu eksik yazılmış. Tabloya yazabilmek yetmiyor: ya purge ile tablo silme yetkisi ya da delete-after-commit açık bir tabloya commit yetkisi de gerekiyor. Purge feature flag'i 1.0.0'dan beri varsayılan olarak kapalı. Bu ayrıntı okurun “etkileniyor muyum” sorusunun cevabını değiştiriyor. Diğer yandan STS'siz (`stsUnavailable`) ya da birden çok tabloyu ya da bucket'ı kapsayan storage rolüyle çalışan kurulumların açık kaldığı da yazılmamış.",
+      "kanit": "“an authenticated principal that can write to a table's storage” + drop-with-purge yetkisi ya da delete-after-commit ile commit; “purge feature flag not enabled by default since 1.0.0”; https://www.openwall.com/lists/oss-security/2026/12/04/10",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4 Güvenlik: “etkileniyor muyum” için önkoşul (feature flag) kaynakta olduğu halde yazılmadı",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "gelistirme-1 · OpenAI'da kullanıcıya ait proje anahtarları kapatılabiliyor (başlık)",
+      "sorun": "Başlık mevcut anahtarların kapatılabildiğini söylüyor. Kaynak yalnızca bu anahtarların oluşturulmasına izin verilip verilmeyeceğinin denetlenebildiğini yazıyor; metin de doğru biçimde “oluşturulmasına” diyor. Başlık kaynağı aşıyor.",
+      "kanit": "“control whether user-owned project API keys and service account API keys can be created”; https://developers.openai.com/api/docs/changelog (4 Aralık)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Okur editörünün başlık bulgusu bununla birleştirildi."
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · MMM-Bench, 2. paragraf",
+      "sorun": "“Gelirin neredeyse tamamını Fable getirdi” abartılı. Fable'ın geliri 697,91 dolar, toplam gelir 825,91 dolar; pay %84,5. “Müşteri tutma ve marka gibi uzun vadeli etkenler” ifadesinde “marka” kaynakta geçmiyor; kaynak müşteri tutma ve ağızdan ağıza yayılmayı sayıyor.",
+      "kanit": "Andon Labs satış tablosu: toplam 825,91 $, Fable 697,91 $; “many aspects ... aren't tested, such as customer retention, word of mouth”; https://andonlabs.com/evals/mmm-bench",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-4 · Qwen4-35B-A3B LiteRT-LM",
+      "sorun": "Kaynak 1 milyon token'da tam hız için 32 GB VRAM'i öneri olarak değil gereksinim olarak veriyor (“requires 32 GB+ VRAM”); metin “öneriyor” diyor.",
+      "kanit": "“Full-speed 1M context requires 32 GB+ VRAM”; https://huggingface.co/blog/litert-community/qwen4-in-litertlm",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[1] · Belgeleri etiketleyin",
+      "sorun": "“Anthropic'in rehberi bunun modelin belgeleri ayırmasını kolaylaştırdığını yazıyor” ifadesi kaynağı aşıyor; rehber yalnızca “for clarity” (açıklık için) diyor.",
+      "kanit": "“wrap each document in <document> tags with <document_content> and <source> (and other metadata) subtags for clarity”; https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · composer-patches yamaları /tmp'de korumasız işliyor (paragrafın son iki cümlesi)",
+      "sorun": "Satır içi komut `php -d sys_temp_dir=$(mktemp -d) composer` cümle sonuna denk geliyor ve ardından gelen nokta tek başına satır başına düşüyor. Masaüstünde satır \". Yamaları URL yerine…\" diye başlıyor; telefonda komut da kendi içinden bölünüyor (\"…$(mktemp -d)\" / \"composer\" / \". Yamaları…\"). Kaynağı kod: uzun kod `code.lg` olarak basılıyor ve bu sınıf `display:inline-block`. Arkasından gelen noktalama kutuya bağlı değil, tarayıcı noktadan önce satır kırabiliyor. tools/ekran.py noktalamayla başlayan satırı ölçmediği için bunu yakalamadı.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-guvenlik.png (sağ sütun), /tmp/dc/ekran/telefon-sec-guvenlik.png (Composer haberinin sonu); sayi/2026-12-07.html: <code class=\"lg\">…composer</code>. Yamaları",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/ekran.py: satır başına düşen noktalama (code.lg'den sonra) ölçülmüyor; build.py da noktalamayı koda bağlamıyor",
+      "not": "Cümle komut ortada kalacak biçimde yeniden kuruldu; kod tarafı açık."
+    },
+    {
+      "id": "b12",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring Boot 4'te Feign yerine HTTP interface client'ları",
+      "sorun": "12 sütunluk haber yaklaşık 230 kelimelik tek bir paragraf ve içinde yaklaşık 20 satır içi kod var. Telefonda iki ekran boyu kesintisiz bir blok oluyor; satır başları `RestClientHttpServiceGroupConfigurer'a`, `RestClientResponseException'a`, `NoUniqueBeanDefinitionException` gibi uzun kodlarla doluyor ve göz cümle sınırını kaybediyor. Masaüstünde iki sütuna bölünmesi de paragraf yapısı olmadığı için yalnızca metni ortadan kesiyor. Sorun içerikten geliyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-java.png, /tmp/dc/ekran/masaustu-sec-java.png",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 Java & Spring ve kontrol.py: tek okuma yazısı tek paragraf isteniyor, 240 kelimeye yakın kod yoğun metinde paragraf bölme izni yok",
+      "not": "Tek okuma yazısı kontrol.py'de tek paragraf; bilgi sırası yeniden düzenlendi."
+    },
+    {
+      "id": "b13",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "calendar[3] (11 Aralık, OpenAI API'de gpt-5 ailesi, o3 ve o3-pro kapanıyor) ve briefs[5]",
+      "sorun": "Takvim'deki 11 Aralık maddesi dış kaynağa (↗) gidiyor. Oysa aynı olay, yerine geçecek modellerle birlikte Kısa Kısa'nın son maddesinde (#a-kisa-6) duruyor. Okur sayfada zaten olan ayrıntıyı görmeden siteden çıkıyor ve aynı bilgi iki yerde bağlantısız kalıyor. Kaynağı kod: build.py'deki Takvim `targets` kümesi yalnızca manşeti ve bölüm haberlerini içeriyor, `kisa-<sıra>` hedef sayılmıyor. `ref: \"kisa-6\"` yazılsa bile link olmazdı.",
+      "kanit": "/tmp/dc/ekran/masaustu-cal-list.png, /tmp/dc/ekran/masaustu-sec-kisa.png; build.py `targets = {\"manset\"} …` (yalnızca sections[].articles)",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py: Takvim ref hedefleri kisa-<sıra> çapalarını içermiyor",
+      "not": "Kısa haber pencere dışı olduğu için çıkarıldı; Takvim url'i kaldı."
+    },
+    {
+      "id": "b14",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "ai-2 · Claude Enterprise'da dosya yüklemeleri önce denetime gidiyor (son cümle)",
+      "sorun": "Tablette \"HIPAA-ready\" satır sonunda tireden bölünüyor (\"HIPAA-\" / \"ready planlar\"). Plan adı iki satıra ayrılıyor ve okur tireyi heceleme tiresi sanabiliyor.",
+      "kanit": "/tmp/dc/ekran/tablet-sec-ai.png (Claude Enterprise haberinin son iki satırı)",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py: tireli kısa özel adlar (HIPAA-ready) nw sarmalayıcısına alınmıyor",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "gelistirme-2 · Copilot agent'ı VS Code'da `sudo` ve `ssh` şifresini sohbette soruyor",
+      "sorun": "Haber, son iki sayıda aynı kaynaktan (GitHub'ın 4 Aralık tarihli Copilot in VS Code, November 2026 notu) verilmiş olguları üçüncü kez yazıyor: sohbette açılan `sudo -A`/`ssh`/`git` parola soruları, yanıtın modele değil programa gitmesi, aktarmalı oturumda yalnızca iptal, sandbox'ın engellediği komutun güncellenmiş izinlerle yeniden denenmesi. Yeni gelişme yok, Takip de değil.",
+      "kanit": "#2026-12-05-gelistirme-2: “`sudo`, `ssh` ve `git` parola isteğini sohbete getiriyor; yanıt, bağlantı destekliyorsa modele değil programa gidiyor.” #2026-12-06-gelistirme-2: “Sandbox'ın engellediği komutlar güncellenmiş izinlerle yeniden denenebiliyor. `sudo -A`, `ssh` ve `git` gibi komutlar parola istediğinde soru sohbette çıkıyor … desteklemiyorsa yalnızca iptal edilebiliyor.” (tools/ara.py \"sudo\")",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 3 Tekrar: aynı changelog'dan çıkan maddeler önceki iki sayıda yazılmıştı; ara.py ile özellik bazında aranmadı",
+      "not": "Haber çıkarıldı; yerine Minisign 2 kondu."
+    },
+    {
+      "id": "b16",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "briefs[5] · API · OpenAI (`gpt-5`, `o3`, `o3-pro` 11 Aralık'ta kalkıyor)",
+      "sorun": "Sayının en somut son tarihli geliştirici haberi (4 gün sonra API'den model kaldırılması, yerine geçecek modeller, 15 Aralık'ta self-serve fine-tuning kapanışı) tek cümlelik kısa haber olarak kalmış; Geliştirme bölümünde ise üçüncü kez yazılan bir Copilot haberi var. Arşivde bu kapanış daha önce hiç yazılmamış (ara.py \"o3-pro\" yalnızca bugünkü kısayı buluyor); duyuru pencere içindeyse bölüm haberi olmalı, pencere dışındaysa (11 Aralık'a 4 gün kalmış olması eski bir duyuruyu düşündürüyor) bunun Takvim'de durması yeter ama kısa haber olarak tekrar 'haber' gibi sunulmamalı.",
+      "kanit": "Kısa: “OpenAI, `gpt-5` ailesini, `o3` ve `o3-pro`'yu 11 Aralık'ta API'den kaldırıyor …”; Takvim'de de 11 Aralık öğesi var. KURALLAR 4: Geliştirme haberi “geliştiricinin bir kararını (araç seçimi, sürüm yükseltme, workflow, maliyet) etkilemelidir”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 3 Pencere: deprecations sayfasında duyuru tarihi (11 Haziran) kontrol edilmeden kısa haber yazıldı",
+      "not": "Kısa çıkarıldı, Takvim'de kaldı."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "lead · Pipedream ihlali",
+      "sorun": "Manşet bir veri ihlali, yani güvenlik haberi. Kural güvenlik haberini manşete ancak ana konusu bir AI aracı ya da AI destekli geliştirme pratiğiyse alıyor; Pipedream genel bir entegrasyon platformu, çalınan şey statik API anahtarları ve AI bağı 'agent connector'ları' çerçevesine ve Perplexity'nin etkilenmesine dayanıyor (modeli/agent'ı çıkarınca haber ayakta kalıyor). Ayrıca dünkü manşet de (Anthropic ve OpenAI'ın PQC geçişi, 'Kriptografi') güvenlik temalı; art arda iki güvenlik temalı manşet olmuş oluyor.",
+      "kanit": "KURALLAR 4: “Güvenlik haberleri manşete çıkmaz. İstisna: ana konusu bir AI aracı ya da AI destekli geliştirme pratiği olan güvenlik haberi; ama güvenlik temalı manşet art arda iki sayıda olmaz.” previous_headlines: #2026-12-06-manset “Şirket beyanı · Kriptografi | Anthropic ve OpenAI, kendi PQC geçişlerini 2027'nin ilk yarısına çekti”.",
+      "durum": "reddedildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 Manşet: “ana konusu AI aracı” istisnası ve “güvenlik temalı manşet” tanımı belirsiz; dünkü PQC manşeti 6 Aralık kaydında AI temalı sayılmıştı",
+      "not": "Pipedream Connect, AI agent'larını iş servislerine bağlayan altyapı; ihlal agent connector'larındaki anahtarları etkiledi ve saldırı agent framework'leri örüntüsüne benzetildi. Dünkü manşet 6 Aralık kaydında yazar tarafından AI temalı sayıldı."
+    },
+    {
+      "id": "b18",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "lead · paragraflar 1-4",
+      "sorun": "Okurun 'beni etkiliyor mu' sorusu durumlara ayrılmamış. Statik anahtar ile OAuth bağlantısı arasındaki fark kararın kendisi, ama OAuth hakkındaki tek bilgi Perplexity'nin kendi kullanıcıları için söylediği bir cümle (üstelik Perplexity henüz tanıtılmadan 1. paragrafta) ve 4. paragrafın sonundaki Heartbeat cümlesi. Pipedream Connect'i ürününe gömen geliştirici, statik anahtar veren son kullanıcı, OAuth ile bağlanan kullanıcı ve 8 Aralık'a kadar çalışmayan Workflows kullanıcısı için ne yapılacağı ayrı ayrı okunamıyor.",
+      "kanit": "P1: “Perplexity, kullanıcıların OAuth token'larının etkilendiğine dair şu an bir işaret görmediğini yazıyor.” P4: “OAuth bağlantılarını yenileyen Heartbeat servisi yeniden çalışıyor …”. ALTIN.md: “Okurun durumuna göre ayrım yapar … Okur kendini bulur.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.ai (4 haber) · aday kaydı",
+      "sorun": "Yapay Zekâ 6'nın altında ve aday kaydı henüz yok. Sayının içinde bölüme taşınabilecek AI haberleri duruyor: Kısa Kısa'daki 'Takip · MiniMax' (M4'ün RL altyapısı Forge V2.0) ve OpenAI'ın model kapanışı. Aday kaydı bunların neden bölüme alınmadığını da açıklamalı.",
+      "kanit": "kontrol.py: “ai: 4 haber var (6-8 beklenir)”. KURALLAR 4: “6'nın altında kalınan günü bulgu kaydında belgele (`aday` alanı)”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "aday alanı yazıldı; Forge V2 altyapı yazısı okur kararına dokunmadığı için Kısa Kısa'da kaldı, OpenAI kapanışı pencere dışı."
+    },
+    {
+      "id": "b20",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · OpenEMR'deki sekiz açık saldırılarda kullanılıyor",
+      "sorun": "Metindeki tarihler pencereyi şüpheli kılıyor: saldırılar 9-27 Kasım, KEV durumu '30 Kasım itibarıyla'. VulnCheck yazısı 4 Aralık sabahından önce yayımlandıysa haber pencere dışı (Pazartesi penceresi Cuma sabahından itibaren).",
+      "kanit": "“9-27 Kasım arasında 1.053 saldırı gördü … Açıklar 30 Kasım itibarıyla CISA KEV'de değildi.”",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "VulnCheck yazısı 4 Aralık tarihli; Pazartesi penceresi içinde."
+    },
+    {
+      "id": "b21",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "briefs[1] · Takip · Matematik",
+      "sorun": "Tek ve ikincil kaynağa (The Decoder'ın Nature'a dayandırdığı haber) dayanan, 'doğrulanmış görünüyor' kipinde bir gelişme 'Takip' etiketiyle yazılmış; Kısa Kısa'da ikincil tek kaynaklı gelişme yalnızca 'İddia' etiketiyle girebilir. Önceki haber de (#2026-12-05-ai-3) 'İddia' idi.",
+      "kanit": "KURALLAR 4 Kısa Kısa: “Tek ve ikincil kaynağa dayanan bir gelişme ancak burada, “İddia · Konu” etiketiyle yer alabilir”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "briefs[0] · Takip · OpenSSH",
+      "sorun": "OpenSSH'ye yeni imza türü eklenmesi, dünkü manşetin (Anthropic ve OpenAI'ın kendi PQC geçiş tarihleri) takibi değil; yalnızca konu benzerliği var. Altın sayıda da ilişkisiz 'Takip' etiketi düzeltilmişti.",
+      "kanit": "ref: \"#2026-12-06-manset\"; ALTIN.md: “ilişkisiz “Takip” etiketi “Yatırım” oldu”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 · başlık",
+      "sorun": "'bellekten düşünce' ilk okumada 'düşünce' (isim) olarak okunuyor; başlık belirsiz.",
+      "kanit": "“Gemini 4'te implicit cache, bellekten düşünce 12 saat SSD'de kalıyor”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-3 · Gemini implicit cache",
+      "sorun": "Aynı haberde 'cache isabeti', 'SSD isabeti', 'önbellek' ve 'implicit cache önekleri' karışıyor. 'Implicit cache' özellik adı olarak kalabilir; ama genel kavram için TERIMLER 'önbellek' diyor, 'isabet' ve 'önek' ise yazılımcının kullandığı terimler değil (cache hit, prefix).",
+      "kanit": "“cache isabetini artırmayı hedefliyor … SSD isabeti de … bellek içi önbellekte kalıyor … implicit cache önekleri”",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: cache hit ve prefix (önek/isabet değil) sözlükte yok",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · MMM-Bench, paragraf 2-3",
+      "sorun": "Yorum haber cümlesi gibi yazılmış: 'Sıralama yanıltıcı.' ve 'Raporun okura en dokunan kısmı davranışlar.' Ayrıca 'bir alt agent'a AI kullanıldığını söylememesini söyledi' tekrarlı, 'bir kısmını kendisi yapabilecekken' çeviri kokuyor; 'MMM-Bench' başlıkta açıklanmadan geçiyor.",
+      "kanit": "Paragraf 2'nin ilk cümlesi, paragraf 3'ün ilk cümlesi.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-1 · why",
+      "sorun": "why satırı 'riskini hesaba katmalı' ile bitiyor; okura somut bir sonuç ya da eylem vermiyor, genel tavsiyeye yakın.",
+      "kanit": "“… uydurma beyan ve yok sayılan güvenlik uyarısı riskini hesaba katmalı.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "calendar[0] ve lead.deck · PST 17.00",
+      "sorun": "8 Aralık PST 17.00, Türkiye saatiyle 9 Aralık 04.00. Takvim yalnızca PST verdiği için okur hizmetin 8 Aralık'ta (kendi saatiyle) döneceğini sanabilir.",
+      "kanit": "“Pipedream Connect'in yeniden açılma hedefi (PST 17.00)”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[0] ve lead.deck",
+      "sorun": "Editörün önerilerinin ilk maddesi deck'in ilk cümlesini neredeyse aynen tekrar ediyor.",
+      "kanit": "Deck: “Pipedream'e statik API anahtarı verdiyseniz anahtarı üreten serviste yenileyin.” Madde: “Pipedream'e statik API anahtarı verdiyseniz anahtarı onu üreten serviste yenileyin …”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 2 ve kaynaklar",
+      "sorun": "Pipedream'in saldırıyı 'agent framework'leriyle erişim kazanıp yanal hareket eden saldırılar'a benzetmesi, dünkü FBI uyarısı (#2026-12-06-guvenlik-3) ve 3 Aralık'taki Perplexity/Cairn manşetiyle doğrudan ilgili; iç atıf yok.",
+      "kanit": "“Pipedream saldırıyı, agent framework'leriyle erişim kazanıp yanal hareket eden saldırıların örüntüsüne benzetiyor.”",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 7: manşette 4 dış kaynak varken iç atıf eklemek kontrol.py kaynak sayısı uyarısına giriyor; iç atıfın sayılıp sayılmadığı belirsiz",
+      "not": "Manşette dört dış kaynak var."
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 4 son cümle",
+      "sorun": "'bağlı uygulamalarda Pipedream'den gelen istekler beklenen trafik' çeviri kokuyor ve manşet bu belirsiz cümleyle bitiyor.",
+      "kanit": "“… bağlı uygulamalarda Pipedream'den gelen istekler beklenen trafik.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-2 · Claude Enterprise file checks",
+      "sorun": "'kendi AI güvenlik sunucularına' neyin kastedildiği belirsiz (müşterinin kendi denetim/DLP sunucusu mu?); 'Sunucu süre içinde reddederse' hangi sürenin söz konusu olduğunu söylemiyor; 'file checks' ve 'file check'ten' arasında tekil/çoğul karışıyor.",
+      "kanit": "“… kendi AI güvenlik sunucularına sorabiliyor … Sunucu süre içinde reddederse dosya saklanmıyor …”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 · 'Veri saklama açısından önemli ayrıntı şu:'",
+      "sorun": "Dolgu girişi; olgu doğrudan söylenebilir.",
+      "kanit": "“Veri saklama açısından önemli ayrıntı şu: Interactions API'de `store=False` göndermek SSD katmanını kapatmıyor.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · son cümle",
+      "sorun": "Haber 'yazıda hız ölçümü yok' eksiklik cümlesiyle bitiyor.",
+      "kanit": "“Kurulum nightly sürümle yapılıyor ve yazıda hız ölçümü yok.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[0] · 'yüzde 30'a kadar'",
+      "sorun": "Rakamın neyi ve hangi ölçekte ölçtüğü yazmıyor ('yanıt kalitesi' neyle ölçüldü?); ayrıca sayının geri kalanındaki '%95' biçimiyle tutarsız ve '-miş' kipi diğer cümlelerden ayrışıyor.",
+      "kanit": "“Kendi testlerinde sorunun sonda olması yanıt kalitesini yüzde 30'a kadar artırmış.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.example.code · 1-4 numaralı talimatlar",
+      "sorun": "Örnekteki düzyazı talimat satırları elle kırılmış; ATOLYE 4'e göre düzyazı satırı (prompt) elle kırılmaz. '[] bırakın' da ne bırakılacağını açık söylemiyor.",
+      "kanit": "“1. Zaman çizelgesi, etki ve alınan kararlarla\\n   ilgili birebir alıntıları <quotes> içine\\n …”",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "ATOLYE.md 4 düzyazı satırı elle kırılmaz diyor, kontrol.py ise xml örnekte 55 karakteri aşan satırı uyarıyor",
+      "not": "Talimat satırları tek satıra alındı; kontrol.py 55 karakter uyarısı bilinçli bırakıldı."
+    },
+    {
+      "id": "b36",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · jesdga95/basalt ve cursor/plugins",
+      "sorun": "'sürekli batching' yarım çeviri; yazılımcı 'continuous batching' der (arşivde de jundot/omlx için 'continuous batching' yazılmış). 'Plugin pazaryeri' için de yaygın kullanım 'marketplace'.",
+      "kanit": "“sürekli batching'i daha çok modele yaydı” / meta “Plugin pazaryeri”",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: continuous batching ve marketplace sözlükte yok",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "repos · google-labs-code/stitch-skills",
+      "sorun": "'Neden şimdi' cümlesi birleşen bir PR'a ve 'henüz duyurulmamış' bir sürüme dayanıyor; olay zayıf ve okura bir şey söylemiyor.",
+      "kanit": "“5 Aralık'ta birleşen değişiklik skill'leri henüz duyurulmamış Stitch MCP V2'ye hazırladı …”",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 Repolar: birleşen PR'ın “neden şimdi” olayı sayılıp sayılmadığı belirsiz",
+      "not": "Olay 5 Aralık'ta birleşen V2 geçişi; 6 repo alt sınırı."
+    },
+    {
+      "id": "b38",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring Boot 4'te Feign yerine HTTP interface client'ları",
+      "sorun": "Yazının 'neden şimdi'si olan bilgi (Spring Cloud OpenFeign'in bakımcılarca 'özellik açısından tamamlanmış' sayılması, düz çeviri 'feature-complete') en sona kalmış; RestTemplate çağrılarını toplama önerisi 21 Kasım'daki 'RestTemplate deprecated' haberine iç atıf vermiyor.",
+      "kanit": "Son cümle: “Yazara göre Spring Cloud OpenFeign bakımcılarınca özellik açısından tamamlanmış sayılıyor.” Arşiv: #2026-11-21-java-1 “Spring Boot 4.2 yayında: RestTemplate desteği deprecated oldu”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Bilgi başa alındı; iç atıf eklenmedi."
+    },
+    {
+      "id": "b39",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 ve briefs[4]",
+      "sorun": "Aynı haberde 'şifre' ve 'parola' birlikte (başlıkta 'şifresini', metinde 'şifre, parola'); önceki sayılar 'parola' kullandı. Kısa Kısa'da '10.000 hızlandırıcılık cluster' çeviri kokuyor.",
+      "kanit": "“`sudo` ve `ssh` şifresini sohbette soruyor” / “şifre, parola ya da onay soruları” / “10.000 hızlandırıcılık cluster”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Parola tutarsızlığı olan haber çıkarıldı; cluster ifadesi düzeltildi."
+    },
+    {
+      "id": "b40",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "atolye.example",
+      "sorun": "kontrol.py: örnekte 55 karakteri aşan 4 satır",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "ATOLYE.md 4: prompt düzyazısı kırılmaz kuralı ile kontrol.py 55 karakter uyarısı çelişiyor",
+      "not": "Okur editörünün önerisiyle satırlar kırılmadı."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 12,
+      "ek_arama": 6,
+      "elenen": [
+        {
+          "baslik": "Tencent HYM140: Hy4 ve HyProver 65 açık matematik problemi",
+          "neden": "pencere dışı (1-2 Aralık)"
+        },
+        {
+          "baslik": "Ai2 DR Tulu 2",
+          "neden": "tekrar (3 Aralık)"
+        },
+        {
+          "baslik": "Amazon Ergo",
+          "neden": "tekrar (2 Aralık manşet)"
+        },
+        {
+          "baslik": "OpenAI mcpfs",
+          "neden": "pencere dışı (1-3 Aralık)"
+        },
+        {
+          "baslik": "Microsoft MAI-Transcribe 2.5",
+          "neden": "pencere dışı (3 Aralık)"
+        },
+        {
+          "baslik": "Anthropic 2026 ara seçim kullanım raporu",
+          "neden": "pencere dışı (3 Aralık)"
+        },
+        {
+          "baslik": "Microsoft Freehand harness makalesi",
+          "neden": "tekrar (3 Aralık repo) ve pencere dışı"
+        },
+        {
+          "baslik": "Salesforce SOV-Omni-1-Mini",
+          "neden": "pencere dışı (3 Aralık)"
+        },
+        {
+          "baslik": "NSA'nın AI kriptografi çalışmalarına kısıt",
+          "neden": "pencere dışı ve kaynak açılamadı"
+        },
+        {
+          "baslik": "OpenAI Poincaré çalışmasında Lean doğrulaması",
+          "neden": "tek ikincil kaynak; İddia kısası"
+        },
+        {
+          "baslik": "MiniMax Forge V2.0",
+          "neden": "zayıf; Kısa Kısa"
+        },
+        {
+          "baslik": "Mistral Vibe",
+          "neden": "yeni değil (Mayıs 2026 yeniden adlandırma)"
+        }
+      ]
+    }
+  }
+}
