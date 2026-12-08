@@ -457,7 +457,6 @@ footer .ft-nav{margin:0}
 .corr-i+.corr-i{border-top:1px dotted var(--rule)}
 .corr-h{display:block;width:fit-content;font-family:var(--f-label);font-size:12.5px;line-height:1.4;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;margin-bottom:4px}
 .corr-i p{font-size:15.5px;line-height:1.5}
-@media (min-width:901px){.patch ol{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px}.patch ol:not(:has(>li:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Benchmark: benchmark.html ve sayı içindeki bant. Liste assets/modeller.js ile canlanır; sabit hali build.py üretir. */
 .mdl-page{padding:28px 0 8px}
@@ -555,9 +554,7 @@ details.src-more[open]>summary{display:none}
   .lead>#a-manset{grid-area:m}
   .lead>aside.box{grid-area:b;align-self:start}
   .lead>.lead-side{grid-area:s}
-  .lead>aside.box ol{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:26px;max-width:none}
   /* Dört madde 2 × 2, iki madde 2 sütun: tek kalan madde olmasın */
-  .lead>aside.box ol:has(>li:nth-child(4):last-child),.lead>aside.box ol:not(:has(>li:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .lead>#a-manset{order:1}.lead .toc{order:2}.lead .cal-list{order:3}.lead>aside.box{order:4}.lead .lc-side{order:5}
@@ -660,3 +657,6 @@ aside.box ol>li::before{content:counter(not,decimal-leading-zero);justify-self:s
 .at-steps li{break-inside:avoid}
 /* Telefonda katlı haberde tablo, Devamı ile birlikte açılır (kesik metinle düğme arasına girmesin) */
 @media (max-width:560px){.clamp .lc-tbl,.clamp>figure.tbl,.clamp .body>figure.tbl{display:none}}
+/* İki kutu (Editörün önerileri, Acil önlemler) tek sütun ve aynı en büyük genişlikte: metin sütunu (62ch) + iç boşluk */
+aside.box,.patch{max-width:37em;box-sizing:border-box}
+aside.box ol,.patch ol{max-width:none}

@@ -350,9 +350,27 @@ def models_rows(D, k, limit=None, short=False):
     return "".join(out)
 
 
-def models_band(ctx):
+def band_data(ctx, cur):
+    """Sayının bandı o günün verisiyle basılır: data/bant/<tarih>.json. En son sayının kopyası her build'de
+    güncel veriyle yenilenir; sonraki sayı çıkınca donar. Kopyası olmayan (benchmark'tan önceki) sayıda bant yoktur."""
+    if not ctx.models or not cur:
+        return None
+    p = os.path.join(ROOT, "data", "bant", f"{cur['date']}.json")
+    if ctx.issues and cur["date"] == ctx.issues[0]["date"]:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        yeni = json.dumps(ctx.models, ensure_ascii=False, indent=1) + "\n"
+        if not os.path.exists(p) or open(p, encoding="utf-8").read() != yeni:
+            open(p, "w", encoding="utf-8").write(yeni)
+        return ctx.models
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def models_band(ctx, cur=None):
     """Her sayının sonunda duran bant: ilk sekmenin ölçütüne göre ilk beş model. Yorum yok."""
-    D = ctx.models
+    D = band_data(ctx, cur)
     if not D:
         return ""
     k = D["sekmeler"][0]
@@ -389,6 +407,12 @@ def ref_link(ctx, label, url):
     date, anchor = m.group(1), m.group(2)
     h = ctx.href(issue_path(date)) + (f"#a-{anchor}" if anchor else "")
     return f'<a class="ref" href="{esc(h)}" title="{esc(short_date(date))} sayısındaki habere git">{ref_label(label)}</a>'
+
+
+def ref_date_label(url):
+    """Kısa Kısa'daki iç atıf etiketi hedef sayının tarihini söyler (“1 Ara sayısı”); her zaman bir önceki sayıya gitmez."""
+    m = re.match(r"^#?(\d{4})-(\d{2})-(\d{2})", url or "")
+    return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} sayısı" if m else "önceki sayı"
 
 
 def ext_link(label, url):
@@ -815,7 +839,7 @@ def render_issue(ctx, cur):
         nav_items.append(("repolar", "GitHub Repoları"))
     if cur.get("briefs"):
         nav_items.append(("kisa", "Kısa Kısa"))
-    if ctx.models:
+    if band_data(ctx, cur):
         nav_items.append(("benchmark", "Benchmark"))
     out = [dial(ctx, cur)]
     out.append('<main id="issue">')
@@ -872,7 +896,7 @@ def render_issue(ctx, cur):
         if L.get("box"):
             B = L["box"]
             box = (f'<aside class="box"><span class="kicker">{caps_rich("Editörün önerileri")}</span>'
-                   '<ol>' + "".join(f"<li><span>{rich(t)}</span></li>" for t in B.get("items") or []) + "</ol>"
+                   '<ol>' + "".join(f"<li><span>{with_int(t['text'], t['ref']) if isinstance(t, dict) and t.get('ref') else rich(t.get('text') if isinstance(t, dict) else t)}</span></li>" for t in B.get("items") or []) + "</ol>"
                    + "</aside>")
         # Manşet grafiği dar ekranda metnin altında, geniş ekranda sağ sütunda durur: iki kopya basılır, biri CSS ile gizlenir
         # Tablo ise metinden gönderme yapıldığı için her ekranda metnin altında tek kopya durur
@@ -924,13 +948,13 @@ def render_issue(ctx, cur):
             u = b.get("url") or ""
             head = f'<p id="a-kisa-{i + 1}"><b>{caps_rich(prov_split(b.get("tag"))[1])}{prov_split(b.get("tag"))[0]}</b>'
             if u.startswith("#"):
-                ps.append(f'{head}{rich(b.get("text"))} {ref_link(ctx, "önceki sayı", u)}</p>')
+                ps.append(f'{head}{rich(b.get("text"))} {ref_link(ctx, ref_date_label(u), u)}</p>')
             else:
                 # Takip kısası: dış kaynak metinde, önceki habere iç atıf ref ile
-                ref = f' {ref_link(ctx, "önceki sayı", b["ref"])}' if b.get("ref") else ""
+                ref = f' {ref_link(ctx, ref_date_label(b["ref"]), b["ref"])}' if b.get("ref") else ""
                 ps.append(f'{head}{with_ext(b.get("text"), u)}{ref}</p>')
         out.append(f'<section class="sec" id="sec-kisa"><div class="sec-h"><h2>Kısa Kısa</h2></div><div class="briefs">{"".join(ps)}</div></section>')
-    out.append(models_band(ctx))
+    out.append(models_band(ctx, cur))
     out.append(corrections_block(ctx, cur))
     out.append(end_nav(ctx, cur))
     out.append("</main>")
@@ -1185,7 +1209,7 @@ def main():
     write("404.html", page(c404, f"Sayfa bulunamadı · {SITE_NAME}", "Bu adreste bir sayfa yok", render_404(c404)))
     write("arsiv.html", page(ctx, f"Arşiv · {SITE_NAME}", "Tüm sayılar", render_archive(ctx),
                              base + "arsiv.html" if base else None, base=base))
-    write("hakkinda.html", page(ctx, f"Hakkında · {SITE_NAME}", "The Daily Compiler nasıl hazırlanıyor, etiketler ne anlama geliyor",
+    write("hakkinda.html", page(ctx, f"Hakkında · {SITE_NAME}", "The Daily Compiler nasıl hazırlanıyor: kaynaklar, seçim ve üç editörlü inceleme",
                                 render_about(ctx), base + "hakkinda.html" if base else None, base=base))
     if models:
         write("benchmark.html", page(ctx, f"Benchmark · {SITE_NAME}", "Yapay zekâ modelleri: bağımsız ölçümlerle zekâ, kodlama, maliyet ve süre sıralaması",

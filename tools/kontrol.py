@@ -287,6 +287,26 @@ def main():
     box = L.get("box") or {}
     for i, t in enumerate(box.get("items") or []):
         check_sentences(f"box[{i}]", t if isinstance(t, str) else (t or {}).get("text"))
+    # Kutudaki ad, rakam ve kod metinde geçmeli (Editörün önerileri metinde olmayan olgu getirmez)
+    if YENI_KUTU := (d.get("date") or "") >= "2026-12-07":
+        def duz(x):
+            return " ".join(v for _, v in strings(x))
+        ana = duz({k: L.get(k) for k in ("kicker", "headline", "deck", "paragraphs", "table", "chart")})
+        arts = {f"{s.get('id')}-{j + 1}": a for s in (d.get("sections") or []) for j, a in enumerate(s.get("articles") or [])}
+        for i, t in enumerate(box.get("items") or []):
+            metin = t.get("text") if isinstance(t, dict) else t
+            hedef = ana + " " + duz(arts.get(str((t.get("ref") if isinstance(t, dict) else "") or "").lstrip("#"), {}))
+            ham = re.sub(r"[’']\w+", "", hedef)
+            bul = set(re.findall(r"`([^`]+)`", metin or ""))
+            temiz = re.sub(r"`[^`]+`", " ", metin or "")
+            bul |= {x for x in re.findall(r"\d+(?:[.,]\d+)*", temiz) if len(x) > 1 or x != "1"}
+            bul |= {x for x in re.findall(r"(?<=[\w,;:] )([A-ZÇĞİÖŞÜ][\w\-.]*\w)", re.sub(r"[’']\w+", "", temiz))}
+            # Yaygın kısaltmalar (CI, API, SDK) ve bölüm adları olgu değildir; kodda ilk sözcük yeter
+            bul = {x for x in bul if not re.fullmatch(r"[A-Z]{2,4}", x)
+                   and x not in ("Atölye", "Yapay", "Zekâ", "Güvenlik", "Java", "Spring", "Geliştirme", "Kısa", "Takvim")}
+            eksik = sorted(x for x in bul if x not in hedef and x not in ham and x.split()[0] not in hedef)
+            if eksik:
+                W(f"box[{i}]: metinde geçmeyen ad/rakam/kod: {', '.join(eksik)} (olgu manşette ya da ref verilen haberde olmalı)")
     if not 3 <= len(box.get("items") or []) <= 4:
         W(f"Editörün önerileri kutusunda {len(box.get('items') or [])} madde var (3-4 beklenir)")
     check_prose("manşet", L.get("paragraphs"), True)

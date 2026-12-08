@@ -175,7 +175,7 @@ def main():
     pr = []
     for d in last:
         for x in ((d.get("lead") or {}).get("box") or {}).get("items") or []:
-            pr.append(f"  {d['date']}: {x[:140]}")
+            pr.append(f"  {d['date']}: {(x.get('text') if isinstance(x, dict) else x)[:140]}")
     if pr:
         p("SON SAYILARIN PRATİK ÇIKARIM MADDELERİ (tekrar edilmez):")
         lines.extend(pr)
