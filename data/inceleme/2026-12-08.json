@@ -1,0 +1,643 @@
+{
+  "tarih": "2026-12-08",
+  "sayi": 36,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 7.5,
+    "dil": 7.0,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Güvenlik ve Geliştirme bölümleri okura eylem veriyor. Ama Yapay Zekâ bölümünde yalnızca 2 haber var. Manşet de Türk okura asıl olarak “size göre değil” diyen bir konuşma tanıma modeli; eylem gerektiren Grok Build ayarı ikinci planda kalmış.",
+    "dogruluk": "Manşet, güvenlik haberleri ve Atölye rakamları kaynakla büyük ölçüde örtüşüyor; ama bir kısada kaynağın söylemediği bir kural, manşette yönü ters okunmuş bir Decoder cümlesi, yanlış bir tarih ve iki güvenlik metninde eksik sürüm bilgisi var.",
+    "dil": "Cümleler genelde kısa ve terimler büyük ölçüde sözlüğe uygun. Yine de birkaç düz çeviri var (kod karıştırılan konuşma, uzantı başlığı, sarkan sembolik bağlantı, bağlantı izleme/conntrack ikiliği). Grok Build'in Team Follow-ups cümlesi ve tek parça 230 kelimelik Java yazısı okunurluğu düşürüyor.",
+    "tasarim": "Sayfa temiz ve tutarlı: iki tablo, tek Acil önlemler maddesi, Takip kısalarında iç atıf var; ama Java haberi tek blok metin, sürüm bilgisi yan yana iki haberde iki farklı bileşenle veriliyor, Atölye başlığındaki sayı adım sayısını tutmuyor. Açık kod bulgusu b14'ün (tireli adın satır sonunda bölünmesi) bugün yeni örnekleri var: CS-FLEURS (telefon ve masaüstü manşet), Whisper large-v3-turbo (yatay manşet), p7zip-project (telefon Kısa Kısa), oss-security (tablet guvenlik-2); bunlar ayrıca bulgu yazılmadı."
+  },
+  "dogrulanan": 22,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[1] · Takip · Matematik (Clay)",
+      "sorun": "“Ödül kurallarına göre biçimsel doğrulama yetmiyor” kaynakta yazmıyor. Clay, kuralların biçimsel doğrulamanın çok daha az gelişmiş olduğu bir dönemde yazıldığını ve temel ilkelerinin (doğruluk ile anlamaya dayanan geniş kabul) geçerli kaldığını söylüyor; biçimsel doğrulamanın yetmediğini söylemiyor. Ayrıca “tarihi önemde” değil “enormous historic significance”.",
+      "kanit": "“the efficacy of formal proof verification were far less developed … principles concern both correctness and the broad acceptance that flows from understanding”; “The unhurried nature of the evaluation process remains valuable.” https://www.claymath.org/news/millennium-prize-problems-update/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Hugging Face, altı harness için Inkling 2 Mini adapter'larını açtı",
+      "sorun": "“Yöntem 22 Kasım'da anlatılmıştı” yanlış: Hugging Face'in yöntemi anlatan yazısı (“Introducing harness adapters”) 20 Kasım tarihli. 22 Kasım, bizim sayımızın tarihi.",
+      "kanit": "Blog, önceki yazıya 20 Kasım 2026 tarihiyle bağlantı veriyor. https://huggingface.co/blog/harness-adapters-for-all",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "lead · paragraf 2 ve box[1]",
+      "sorun": "“The Decoder, en yakın rakiplerin birkaç puan geride olduğunu yazıyor” ve kutudaki “rakipler birkaç puan geride”, kaynağın tersini ima ediyor. The Decoder, önde gelen modellerin aralarında “yalnızca birkaç puan” fark kaldığını yazıyor, yani farkın küçüldüğünü söylüyor. Tablodaki en yakın rakip Nemotron 3.5 Transcribe'ın farkı 0,94 puan (5,33 − 4,39), birkaç puan değil.",
+      "kanit": "The Decoder: leading models are now separated by “just a few percentage points”; Nemotron 3.5 Transcribe 5,33%, Transcribe 2 4,39%. https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Okur editörünün manşet bulgusuyla aynı sorun; birlikte düzeltildi."
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · TeamViewer · table",
+      "sorun": "Düzeltilmiş sürümler tablosu eksik: 13.2'nin Linux (13.2.154025) ve macOS (13.2.154024) sürümleri, geliştiricileri doğrudan ilgilendiren Android TeamViewerSDK 15.84.316 (Maven) ve Assist AR sürümleri yok. 15.64 kolu yalnızca Windows 7/8 için; iOS Host ve 13.2'den eski sürümler için bültende düzeltme listelenmiyor. 14.7 ve 13.2 Full Client yalnızca ürün içi güncellemeyle geliyor.",
+      "kanit": "Bülten: v13.2 Linux 13.2.154025, macOS 13.2.154024; Android TeamViewerSDK 15.84.316 (via Maven feed); Assist AR Android 15.84.322, iOS 15.84.425. https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "briefs[3] · Güvenlik · p7zip",
+      "sorun": "“güncel `7zip` paketine geçin” Ubuntu'da yetmiyor: 22.04'ün `7zip` paketi (21.07) iki CVE'den (DMG, VHD), 24.04'ün `7zip` paketi (23.01) DMG CVE'sinden hâlâ etkileniyor; 24.04'te `p7zip` bu pakete geçiş paketi. Yalnızca Ubuntu 25.10 ve sonrası etkilenmiyor. Kaynaktaki geçici çözüm (`-t<type>` ile biçimi zorlamak) da yazılmamış.",
+      "kanit": "“7zip 22.04 (21.07): CVE-2026-139948, -139949; 7zip 24.04 (23.01): CVE-2026-139948 … Ubuntu 25.10 and later: not affected”; workaround `-t<type>`. https://www.openwall.com/lists/oss-security/2026/12/07/1",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-1 · paragraf 3 (Qwen4-35B-A3B)",
+      "sorun": "Kaynağın çekincesi eksik yansımış. %35-59'luk azalma altı adapter'ın dördünde ve medyan çıktı token'ında ölçülmüş. Kaynak doğruluğun çoğunlukla biraz düştüğünü de söylüyor; metin yalnızca “belirsizlik geniş” diyor.",
+      "kanit": "“Four adapters cut median output tokens by 35–59% on tasks both versions solved. Accuracy was often slightly lower, with wide uncertainty.” https://huggingface.co/blog/harness-adapters-for-all",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · JDK 28'de ZGC heap'i kendisi boyutlandırabiliyor",
+      "sorun": "Flag açılınca varsayılan azami heap neredeyse bütün fiziksel belleğe çıkıyor. InfoQ'nun buna bağlı pratik uyarısı yazılmamış: Kubernetes'te bu daha yüksek tavana güvenmeden önce bellek limitleri test edilmeli. Container okurunun kararını doğrudan etkiliyor.",
+      "kanit": "InfoQ “advises testing memory limits before relying on a larger ceiling in Kubernetes.” https://www.infoq.com/news/2026/12/jep-546-jdk-28/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "etiket",
+      "onem": "kucuk",
+      "konum": "guvenlik-4 · kicker “Kimlik doğrulama · Linux çekirdeği”",
+      "sorun": "Açık bir kimlik doğrulama açığı değil, stateful firewall atlatma. Kaynak kimlik doğrulama gerekmediğini söylüyor; kicker okura tersini düşündürebilir.",
+      "kanit": "Orca: Netfilter IPv6 conntrack (nf_conntrack_reasm.c), firewall bypass, “Authentication: None required.” https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "kurallar/KURALLAR.md §4 Güvenlik, kimlik doğrulama gerektirmeyen ama kırmızı olmayan açığa “Kimlik doğrulama · Ürün” kicker'ını zorunlu kılıyor; iki editör bunun açığı kimlik doğrulama hatası gibi gösterdiğini buldu, kalıp açık türünü söyleyecek biçimde değişmeli.",
+      "not": "Kural gereği kicker korundu."
+    },
+    {
+      "id": "b9",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Araç · Arayüz (LLM UI Smells)",
+      "sorun": "“Simon Willison'ın paylaştığı” ve “agent'a yapıştırılıp denetim yaptırmak için yazılmış” bilgileri tek kaynak olan gist'te yok; ikisi de Willison'ın 7 Aralık yazısından geliyor (yazarın sözünü aktarıyor). Gist kendi başına insanlara yönelik bir tasarım rehberi gibi yazılmış.",
+      "kanit": "Willison: “The Gist is designed to be pasted into an agent to have it run an audit pass.” https://simonwillison.net/ ; gist: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 4 (Model Vault)",
+      "sorun": "“satış ekibiyle anlaşılan Model Vault” ayrıntısı açılan kaynaklarda yok. Blog, Model Vault'u yalnızca production için ayrılmış, yönetilen inference diye tanımlıyor.",
+      "kanit": "Cohere blog: “Model Vault: dedicated managed inference for production workloads.” https://cohere.com/blog/transcribe-2",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "ai-2 · Yerel kopyayı test edecek agent, canlı hex.pm'e saldırdı",
+      "sorun": "Gleam kullanıcıları için durum yazılmamış: yeni tasarımla bir Gleam sürümü henüz çıkmadı. Değiştirilen eski imza anahtarı da Gleam'i ve eski Hex/rebar3 sürümlerini imzalamaya devam ediyor.",
+      "kanit": "“The old key still signs the registry for Gleam and older Hex and rebar3 versions … Gleam: no release with the new design yet.” https://hex.pm/blog/security-incident-follow-up",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Linux'ta yetkisiz yerel kullanıcı başkasının TCP portunu çalabiliyor",
+      "sorun": "“Yan etkisi olmayan genel bir geçici çözüm yok” doğru, ama kaynağın yan etkili seçenekleri yazılmamış: yetkisiz port bağlamayı kısıtlamak ya da her servisin bağlayabileceği portları sınırlamak.",
+      "kanit": "“restricting unprivileged port binding or limiting which ports each service may bind … may affect existing services.” https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[4] · top-p ve top-k",
+      "sorun": "“ortalama 1,16 puan artırdı”: makale “1.16%” diyor ve bunun yüzde puan mı, göreli değişim mi olduğunu belirtmiyor.",
+      "kanit": "Spracklen ve diğerleri, decoding strategies bölümü: hallucination rates increased by 1.16% on average across four models. https://arxiv.org/html/2406.10279",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "manset · paragraf 2, tablo ve Editörün önerileri madde 2 (“rakipler birkaç puan geride”)",
+      "sorun": "Metin ve öneri “rakipler birkaç puan geride” diyor. Ama tablodaki en yakın rakip Nemotron 3.5'in WER'i %5,33, Transcribe 2'ninki %4,39; fark 1 puanın altında. Üstelik Nemotron değeri The Decoder'dan, öteki değerler Cohere'den. The Decoder iki rakamın farklı ölçüm ya da zamandan gelebileceğini, bağdaştırılmadığını not ediyor. Paragraf 2 ayrıca “karşılaştırmaların hepsi Cohere'in ölçümleri” diyor; oysa tablo notu Nemotron değerinin The Decoder'dan geldiğini yazıyor.",
+      "kanit": "The Decoder: Nemotron “took the top spot among open models on the English leaderboard” %5,33 ile. Yazıda Transcribe 2'nin %4,39'uyla bağdaştırma yok. “a few percentage points” ifadesi önde giden modeller hakkında genel bir cümle, rakiplerin Transcribe 2'nin gerisinde kaldığını söylemiyor. https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "briefs[1] · Takip · Matematik (Riemann)",
+      "sorun": "Kısa haber “Riemann hipotezi ispatı” diyor. 22 Kasım haberinin bağlandığı 26 Kasım repo maddesi ise aynı çalışmayı “Genelleştirilmiş Riemann Hipotezi ispatı” diye anıyor. Arşivle bugünkü kısa haber çelişiyor. Kısa haber ayrıca okura Takip'in bağlamını vermiyor: ispat Claude destekliydi ve Lean'de biçimsel doğrulandı.",
+      "kanit": "Clay sayfası “a proof of the Riemann Hypothesis had been found and formally verified” diyor; genelleştirilmiş sürümden söz etmiyor. Arşiv: #2026-11-26 repo lsernau/grh-lean “Genelleştirilmiş Riemann Hipotezi ispatı”. https://www.claymath.org/news/millennium-prize-problems-update/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Bağlam (Claude destekli, Lean'de doğrulanmış) eklendi. Arşivde 21 Kasım manşeti GRH, 22 Kasım haberi Riemann hipotezi diyor; Clay Riemann hipotezi yazdığı için bugünkü metin ona uyuyor. Önceki sayılardan hangisinin yanlış olduğu doğrulanamadığı için düzeltme listesine alınmadı."
+    },
+    {
+      "id": "b16",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.ai (2 haber)",
+      "sorun": "Yapay Zekâ bölümünde 6-8 yerine 2 haber var. Bunlardan biri (Hex) asıl olarak bir güvenlik olayı. Notlarda geçen adaylar haber olarak yazılmamış: NSA'nın AI destekli kripto araştırmasına kısıt düşünmesi (Reuters/Axios, The Decoder). Bir model sürümü olan Haiku 5.5'in Bedrock/Vertex/Foundry'ye gelmesi de yalnızca Claude Code haberinde bir yan cümle. Bulgu kaydının `aday` alanını göremedim; elenen adayların gerekçesi orada olmalı.",
+      "kanit": "tools/kontrol.py: “ai: 2 haber var (6-8 beklenir)”; /tmp/dc/notlar.md NSA/Reuters notu",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pencere içinde başka güçlü AI adayı bulunamadı; dolgu konmadı, elenen adaylar `aday` alanında. NSA kısıtı haberi doğrulanabilir bir birincil kaynakla bulunamadı (Reuters'ın kendi haberine ulaşılamadı; temel iddia 5 Aralık'ta kısa haber olarak işlendi)."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "lead · Cohere Transcribe 2 (manşet seçimi)",
+      "sorun": "Manşetin başlığı, ilk cümlesi ve ilk önerisi Türk okura “bu model sizin için seçenek değil” diyor. Manşet kuralı “en çok eylem gerektiren” gelişmeyi istiyor. Grok Build haberinde ise Enterprise dışı ekiplerde varsayılan ayar, bir üyenin kişisel token'larını ekip arkadaşlarının yönlendirdiği agent'a açık bırakıyor (why satırı bunu söylüyor). Bu, AI kodlama aracı kullanan geniş bir kitleye bugün yapılacak bir iş veriyor. HF harness adapter'ları da agent maliyeti açısından okura daha yakın. Konuşma tanıma okur kitlesinin bir kısmını ilgilendiriyor.",
+      "kanit": "lead.paragraphs[0] ilk cümle; lead.box.items[0]; gelistirme-1 why",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Grok Build değişikliğinin tek kaynağı ürünün changelog'u ve belgesi; KURALLAR §2 manşet olacak ürün duyurusu için bağımsız kaynakta şart arıyor ve bulunamadı. Manşet Cohere'de kaldı, başlık tek olguya indirildi, öneriler eyleme çevrildi."
+    },
+    {
+      "id": "b18",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "briefs[4] · Altyapı · Nvidia",
+      "sorun": "Kısa haber, TechCrunch'ın CBS News'e dayandırdığı tek ve ikincil kaynaklı bir iddia, ama etiketi “İddia” değil. Konu bir rekabet kurumunun gizli onay şartları. Ana konusu AI, yazılım geliştirme ya da güvenlik değil; kural böyle bir iddiayı Kısa Kısa'ya almıyor. Okurun bir kararını da etkilemiyor. Kaynağın AI laboratuvarlarıyla kurduğu bağ da metne girmemiş.",
+      "kanit": "briefs[4].text “TechCrunch'ın CBS News'e dayandırdığı habere göre…”; KURALLAR §4 Kısa Kısa",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kısa haber çıkarıldı."
+    },
+    {
+      "id": "b19",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[0]",
+      "sorun": "İlk öneri (“mevcut modelinizde kalın; Türkçe yok”) başlıkta ve ilk paragrafta iki kez söylenmiş olguyu tekrarlıyor. Okura yeni bir eylem vermiyor.",
+      "kanit": "headline “Türkçe yok”; paragraphs[0] ilk cümle ve dil listesi",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.headline",
+      "sorun": "Başlıkta dört ayrı olgu var: açık ağırlık, iki boy, lisans, Türkçe yok. Kural başlığın tek ana olguyu söylemesini istiyor.",
+      "kanit": "“Cohere Transcribe 2 açık ağırlıklı: 2B ve 450M, Apache 2.0, Türkçe yok”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 2 (“kod karıştırılan konuşma (CS-FLEURS)”)",
+      "sorun": "“Code-switching” düz çevrilmiş. Yazılımcı okur “kod” sözcüğünü kaynak kod sanabilir.",
+      "kanit": "“kod karıştırılan konuşmada (CS-FLEURS)”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 2 (“Şirketin kendi tablosunda bile …”)",
+      "sorun": "“bile” habere yorum katıyor.",
+      "kanit": "“Şirketin kendi tablosunda bile … MAI-Transcribe-2'si önde.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead · paragraf 4 (Model Vault)",
+      "sorun": "Model Vault açıklanmadan geçiyor; okur ne olduğunu ve ücretli olup olmadığını anlamıyor.",
+      "kanit": "“Production için satış ekibiyle anlaşılan Model Vault var.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraf 1 ilk cümle",
+      "sorun": "Haber “Hugging Face … 7 Aralık'ta yayımladı” kalıbıyla açılıyor. Kural bu kalıbı yasaklıyor; Şirket beyanında kaynak ilk cümlede anılsa da sonuç önce gelmeli. Sonuç (adapter'la görevlerin %70,8'i, base model %56,2) ancak ikinci paragrafta geliyor.",
+      "kanit": "“Hugging Face, açık model Inkling 2 Mini'nin … altı LoRA adapter'ını 7 Aralık'ta yayımladı.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraf 1 ve 3 (TRL, LFM3-1.7B, “iki sürümün de”)",
+      "sorun": "TRL ve LFM3-1.7B açıklanmamış. “İki sürümün de çözdüğü görevlerde” ifadesinde hangi iki sürümün kastedildiği belirsiz (adapter'lı ve base model mi?).",
+      "kanit": "“TRL'deki eğitim recipe'leri”; “küçük bir LFM3-1.7B Pi adapter'ı”; “iki sürümün de çözdüğü görevlerde”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-2 · Hex (“`binary_to_term` ile çözülmesinden”)",
+      "sorun": "Deserialization sözlükte İngilizce kalan terimler arasında; metin “çözülmesi” diyor.",
+      "kanit": "TERIMLER.md: deserialization İngilizce kalır",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "kurallar/TERIMLER.md yasak çeviriler tablosunda deserialization için “çözülmesi/çözme” kalıbı yok; tools/kontrol.py yakalayamadı.",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · paragraf 3 (Team Follow-ups cümlesi)",
+      "sorun": "Haberin okura eylem veren cümlesi çeviri kokuyor ve zor çözülüyor (“Enterprise ekiplerde varsayılan, yalnızca … izin veren seçenek; diğer ekiplerde varsayılan, …”). Okurun ne yapacağı da açıkça söylenmiyor.",
+      "kanit": "gelistirme-1.paragraphs[2] ikinci cümle",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · başlık",
+      "sorun": "Başlık güvenli olan değişikliği öne çıkarıyor: ekip agent'larına kişisel secret'lar yüklenmiyor. Okurun harekete geçmesi gereken bölüm, Enterprise dışında varsayılan Team Follow-ups ayarı; o başlıkta yok, why satırında kalmış.",
+      "kanit": "headline ve why",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · tek paragraf",
+      "sorun": "Yaklaşık 230 kelime tek paragrafta. İlk cümledeki olgu, CPU'ya bakarak heap'i boyutlandırma, dördüncü cümlede yeniden söyleniyor. Önceki iç atıf yalnızca 24 Kasım'a; JEP 546'nın JDK 28 listesinde geçtiği 6 Aralık sayısına atıf yok.",
+      "kanit": "“ZGC'nin heap boyutunu GC'nin CPU kullanımına bakarak kendisi ayarlaması…” / “ZGC, GC'nin CPU kullanımını izleyip heap'i … büyütüp küçültüyor”; #2026-12-06-java-1",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-4 · IPv6 conntrack (“bağlantı izleme kodu”, “uzantı başlığı zinciri”)",
+      "sorun": "Aynı kavram başlıkta “conntrack”, metinde “bağlantı izleme” olarak geçiyor. “Uzantı başlığı” da düz çeviri; header sözlükte İngilizce kalan terimler arasında (protokol başlığı dahil).",
+      "kanit": "headline “IPv6 conntrack”; metin “IPv6 bağlantı izleme kodundaki”, “IPv6 uzantı başlığı zinciriyle”",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "kurallar/TERIMLER.md'de header İngilizce kalır ama “uzantı başlığı” kalıbı yasak tabloda yok.",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 ve guvenlik-4 · ilk cümleler",
+      "sorun": "İki haber aynı kalıpla açılıyor (“Linux çekirdeğinin …”); kural bunu yasaklıyor. guvenlik-3'te altı düzeltilmiş sürüm tek cümlede sıralanmış. Hemen yanındaki guvenlik-4 aynı bilgiyi tabloyla veriyor; aynı bileşen iki farklı biçimde görünüyor.",
+      "kanit": "guvenlik-3 “Düzeltme 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8 ve 7.4-rc4'te.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Açılış kalıbı değiştirildi; sürümler tabloya taşınmadı, çünkü sayıda üç tablo/grafik sınırı dolu. Tutarlılık için iki çekirdek haberinde de sürümler düzyazıda."
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · “Kurban servis durmuyor ya da yeniden başlamıyor.”",
+      "sorun": "Ek eksik (“kurban servis” yerine “kurban servisi”). Cümlenin sonucu da söylenmiyor; anlatmak istediği muhtemelen kurban servisin bir şey fark etmemesi.",
+      "kanit": "guvenlik-3.paragraphs[0]",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · zip4j (“sarkan bir sembolik bağlantı”, “Yazar”)",
+      "sorun": "“Sarkan sembolik bağlantı” dangling symlink'in düz çevirisi. “Yazar” da belirsiz: kütüphanenin yazarı mı, gönderinin yazarı mı?",
+      "kanit": "“sarkan bir sembolik bağlantı üzerinden”; “Yazar aylardır bakımcıya ulaşamadığını söylüyor”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.title ve steps",
+      "sorun": "Başlık “üç kontrol” vaat ediyor, ama beş adım var. Adım 1 (“Riskin boyutunu bilin”) bir eylem değil, arka plan bilgisi. Adım 3'teki model karşılaştırması (GPT-4 Turbo, GPT-3.5, CodeLlama) 2024 modellerine ait; okur bugünkü modelleri için bundan bir sonuç çıkaramaz ve bunun eski modeller olduğu söylenmiyor.",
+      "kanit": "title “… üç kontrol”; steps[0] “Riskin boyutunu bilin.”; steps[2]",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Başlık adım sayısına bağlı olmayacak biçimde değişti, 2024 modelleri belirtildi; risk adımı korundu."
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[0] · Takip · Pipedream",
+      "sorun": "“Workflows'un ardından 24 saat içinde gelmesi bekleniyor” belirsiz: Workflows mı Connect'ten 24 saat sonra geliyor, Connect mi Workflows'tan sonra?",
+      "kanit": "briefs[0].text",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Araç · Arayüz (LLM UI Smells)",
+      "sorun": "Kısa haber “lisansı belirtilmemiş” diye bitiyor. Agent'a yapıştırılacak bir denetim listesi için bu eksiklik okurun kararını etkilemiyor; kural haberin böyle bir cümleyle bitmesini istemiyor.",
+      "kanit": "“…; lisansı belirtilmemiş.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · archify ve orca",
+      "sorun": "archify'daki “planarized yerleşim” açıklanmamış jargon. orca'daki “bot filosu” sayının geri kalanındaki “agent” terimiyle tutarsız; kaynakta “agent” geçiyorsa terim değişmiş olur (emin değilim).",
+      "kanit": "archify why “planarized yerleşim”; orca why “bot filosu”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "planarized açıklandı; orca'da kaynak “fleet of bots” dediği için “bot filosu” kaldı."
+    },
+    {
+      "id": "b38",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "java-1 · JDK 28'de ZGC heap'i kendisi boyutlandırabiliyor; flag kapalı geliyor",
+      "sorun": "Haberin bütün metni 152 kelimelik tek paragraf. Telefonda katlamadan önce yaklaşık 28 satırlık kesintisiz bir blok oluyor. Masaüstünde iki sütuna bölünürken cümlenin ortasından kırılıyor (“Düşük” / “değer daha seyrek toplama”). Sayının diğer haberlerinde paragraflar 45–80 kelime.",
+      "kanit": "telefon-sec-java.png, masaustu-sec-java.png; issues/2026-12-08.json java[0].paragraphs tek öğe (152 kelime)",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "tools/kontrol.py 12 kolonluk okuma yazısını küçük haber sayıp tek paragraf istiyor; KURALLAR §4 140-240 kelime ve iki sütun diyor, TASARIM tek bloğu sorun sayıyor. 12'lik yazının paragraf sayısı tanımlanmalı.",
+      "not": "İki paragrafa bölündü; kontrol.py UYARI veriyor."
+    },
+    {
+      "id": "b39",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 (TCP portu) ve guvenlik-4 (IPv6 conntrack) · düzeltilmiş sürümler",
+      "sorun": "Yan yana duran iki çekirdek haberinde aynı türde bilgi iki farklı bileşenle veriliyor. guvenlik-4'te düzeltilmiş sürümler “Düzeltilmiş çekirdek sürümleri” tablosunda, guvenlik-3'te ise düzyazıda sayılıyor (“Düzeltme 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8 ve 7.4-rc4'te”). Ayrıca iki haberin sürüm numaraları birbirine çok yakın (6.1.193 ve 6.1.194 gibi), bu yüzden okur hangi listenin hangi açığa ait olduğunu karıştırabiliyor.",
+      "kanit": "masaustu-sec-guvenlik.png, tablet-sec-guvenlik.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "İki çekirdek haberinde de sürümler düzyazıda (tablo sınırı dolu)."
+    },
+    {
+      "id": "b40",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table · İngilizce kelime hata oranı ve hız",
+      "sorun": "highlight: true bütün Transcribe 2 satırını kalın basıyor; hız sütununda kalın 4.310, Nano'nun 8.120'sinin (yaklaşık iki kat hızlı) üstünde ‘en iyi’ gibi okunuyor. Vurgu, ölçümün kazananını değil öne çıkan modeli işaretliyor; hız sütununda yanıltıcı.",
+      "kanit": "masaustu-lead.png, tablet-lead.png, yatay-lead.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b41",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.title · “uydurma paket adlarına karşı üç kontrol”",
+      "sorun": "Başlık “üç kontrol” diyor, altında 01–05 numaralı beş adım var (ilki “Riskin boyutunu bilin”, sonuncusu temperature ayarı). Telefonda katlama düğmesi de “Devamı · 3 adım ve örnek” yazdığı için okur ‘üç’ün hangi üç adım olduğunu çıkaramıyor. TASARIM.md: gerçekte olmayan bir sayı yazılmaz.",
+      "kanit": "telefon-sec-atolye.png, masaustu-sec-atolye.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b42",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-4 · kicker “Kimlik doğrulama · Linux çekirdeği”",
+      "sorun": "“KİMLİK DOĞRULAMA” etiketi açığın bir kimlik doğrulama hatası olduğunu düşündürüyor. Haber ise kimlik doğrulama gerektirmeyen bir firewall atlatması. Aynı bölümde guvenlik-1'in kicker'ı “Kimlik doğrulamasız” ve iki etiket yalnızca bir ekle ayrılıyor; göz atan okur ikisini karıştırıyor.",
+      "kanit": "telefon-sec-guvenlik.png, masaustu-sec-guvenlik.png",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "Doğruluk bulgusuyla aynı: KURALLAR §4 Güvenlik kicker kalıbı.",
+      "not": "Kural gereği korundu."
+    },
+    {
+      "id": "b43",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "guvenlik-4.table (Düzeltilmiş çekirdek sürümleri) · build.py table()",
+      "sorun": "Aynı bileşen iki yerde farklı görünüyor. TeamViewer tablosunda Sürüm sütunu sağa yaslı, çekirdek tablosunda sola yaslı. Nedeni, “7.4-rc1” hücresinin NUMERIC kalıbına uymaması: bir hücre uymayınca bütün sütun sayısal sayılmıyor.",
+      "kanit": "masaustu-sec-guvenlik.png; sayi/2026-12-08.html: ilk tabloda <td class=\"n\">, ikincide sınıfsız <td>",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py table(): NUMERIC kalıbı “7.4-rc1” gibi sürüm eklerini kabul etmediği için sütun hizası tutarsızlaşıyor.",
+      "not": "Bugünkü sayıda tablo kaldırıldığı için görünmüyor."
+    },
+    {
+      "id": "b44",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "repos.items[5] · MiniMax-AI/MFlashKV",
+      "sorun": "Diğer beş reponun alt satırı “DİL · KATEGORİ” (ör. “RUST · YEREL INFERENCE”). Bu repoda yalnızca “DEPOLAMA” yazıyor ve aynı listede bir öğe eksik görünüyor.",
+      "kanit": "telefon-sec-repolar.png, masaustu-sec-repolar.png; JSON'da lang alanı yok",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Repo sayfasında dil bölümü boş; dil uydurulmadı."
+    },
+    {
+      "id": "b45",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "tools/kontrol.py",
+      "sorun": "kontrol.py UYARI: guvenlik-4 paragrafında 15 rakam",
+      "kanit": "python3 tools/kontrol.py issues/2026-12-08.json",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Düzeltilmiş sürümler kaynakta yazdığı için metinde; sayıda tablo/grafik sınırı (3) dolu."
+    },
+    {
+      "id": "b46",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "tools/kontrol.py",
+      "sorun": "kontrol.py UYARI: java-1 iki paragraf",
+      "kanit": "python3 tools/kontrol.py issues/2026-12-08.json",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Tasarım editörünün bulgusu üzerine bölündü."
+    },
+    {
+      "id": "b47",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "tools/kontrol.py",
+      "sorun": "kontrol.py UYARI: ai bölümünde 2 haber",
+      "kanit": "python3 tools/kontrol.py issues/2026-12-08.json",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "aday alanında belgelendi."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 14,
+      "ek_arama": 7,
+      "elenen": [
+        {
+          "baslik": "Cohere Transcribe 2",
+          "neden": "manşete alındı"
+        },
+        {
+          "baslik": "NSA'nın AI destekli kripto araştırmasına kısıt düşünmesi (Reuters, Axios)",
+          "neden": "kaynak doğrulanamadı; birincil Reuters haberine ulaşılamadı, temel iddia 5 Aralık'ta işlendi"
+        },
+        {
+          "baslik": "Amodei: bir yatırımcı SB 1047 için tehdit etti",
+          "neden": "zayıf; X gönderisi dışında kaynak yok, 2024 olayı, okurdan eylem beklemiyor"
+        },
+        {
+          "baslik": "Nvidia'nın Mellanox alımındaki gizli şartlar",
+          "neden": "konu dışı; ana konu AI değil, Kısa Kısa'dan da çıkarıldı"
+        },
+        {
+          "baslik": "RMIT Sans AI yazı tipi",
+          "neden": "kaynak tarihsiz"
+        },
+        {
+          "baslik": "Challenger: AI gerekçeli işten çıkarmalar",
+          "neden": "pencere dışı (rapor 3 Aralık civarı)"
+        },
+        {
+          "baslik": "Clay Enstitüsü'nün Riemann açıklaması",
+          "neden": "pencere dışı (4 Aralık); Takip olarak Kısa Kısa'ya alındı"
+        },
+        {
+          "baslik": "Alpöge'nin abc ve Vojta iddiaları",
+          "neden": "kaynak doğrulanamadı (X gönderisi açılmadı)"
+        },
+        {
+          "baslik": "ARC Prize 2026 sonuçları",
+          "neden": "pencere dışı (4 Aralık)"
+        },
+        {
+          "baslik": "OpenEuroLLM Prelude 9B",
+          "neden": "pencere dışı (4 Aralık)"
+        },
+        {
+          "baslik": "DeepMind Antigravity bilimsel literatür skill'leri",
+          "neden": "pencere dışı (1 Aralık)"
+        },
+        {
+          "baslik": "Pangram CEO'su AI dedektörünün yanılabileceğini söyledi",
+          "neden": "zayıf"
+        },
+        {
+          "baslik": "OpenRouter'da GPT-4 endpoint'inin GPT-4.1 mini'ye gitmesi",
+          "neden": "kaynak açılmadı (Bluesky gönderisi)"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-08",
+  "number": 36,
+  "headline": "Cohere Transcribe 2 Apache 2.0 ile açık; 14 dil arasında Türkçe yok"
+ },
+ {
   "date": "2026-12-07",
   "number": 35,
   "headline": "Pipedream ihlali: agent connector'larındaki statik API anahtarları çalındı"

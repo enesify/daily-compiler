@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-08",
+  "number": 36,
+  "dateLabel": "Salı, 8 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-09",
+      "text": "Pipedream Connect'in dönüş hedefi (TSİ 04.00)",
+      "url": "https://status.pipedream.com/"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "Anything'in uygulama editörü kapanıyor",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+    },
+    {
+      "date": "2026-12-11",
+      "text": "OpenAI API'de `gpt-5` ailesi, `o3` ve `o3-pro` kapanıyor",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Cohere",
+    "alert": false,
+    "headline": "Cohere Transcribe 2 Apache 2.0 ile açık; 14 dil arasında Türkçe yok",
+    "deck": "Cohere'in konuşma tanıma modelinin 2 milyar ve 450 milyon parametreli iki boyu var; kelime düzeyinde zaman damgası ve otomatik dil algılama ekleniyor. Ağırlıklar Hugging Face'te, API'de rate limit'li ücretsiz deneme anahtarı var; duyuruda fiyat yok.",
+    "paragraphs": [
+      "Türkçe konuşma kaydı işleyen ekipler için Cohere Transcribe 2 şimdilik bir seçenek değil: model 14 dili destekliyor ve Türkçe aralarında yok. Cohere, 2 milyar parametreli Transcribe 2'yi ve 450 milyon parametreli Transcribe 2 Nano'yu 7 Aralık'ta Apache 2.0 lisansıyla yayımladı. Diller İngilizce, Fransızca, Almanca, İtalyanca, İspanyolca, Portekizce, Yunanca, Felemenkçe, Lehçe, Çince, Japonca, Korece, Vietnamca ve Arapça.",
+      "Cohere'e göre Transcribe 2, Hugging Face'in Open ASR Leaderboard'unda açık modeller arasında hem İngilizce hem çok dilli kategoride birinci. The Decoder'a göre önde gelen modeller arasındaki fark birkaç puana indi; önceki lider Nemotron 3.5 Transcribe yaklaşık 1 puan geride. Transcribe 2 ve Nano'nun bütün rakamları Cohere'in kendi ölçümleri. Şirketin tablosunda iki dilin karıştırıldığı konuşmada (code-switching, CS-FLEURS) Microsoft'un MAI-Transcribe-2'si önde.",
+      "Yeni sürüm kelime düzeyinde zaman damgası, otomatik dil algılama ve birebir ya da temizlenmiş metin modu getiriyor. Model kartına göre konuşmacı ayrımı (diarization), özel kelime listesi ve yerleşik streaming yok. vLLM, ses aktivitesine göre bölünmüş WebSocket akışını destekliyor. 35 saniyeden uzun ses sessiz yerlerden bölünüp birleştiriliyor. Dil algılama 4 saniyeden kısa kliplerde daha az güvenilir ve algılanan dili döndürmüyor.",
+      "API'de model adları `cohere-transcribe-2.0` ve `cohere-transcribe-2.0-nano`, endpoint `/v2/audio/transcriptions`. Production için ayrılmış, yönetilen inference hizmeti Model Vault var. Model kartına göre Hugging Face'te çalıştırmak için `transformers`'ı GitHub'daki main branch'ten kurmak gerekiyor; model kodu henüz bir sürümde değil. Cohere'in hız ölçümünde iki model de Whisper large-v3-turbo'dan hızlı; zaman damgası açıldığında hız Transcribe 2'de %8, Nano'da %20 düşüyor."
+    ],
+    "table": {
+      "title": "İngilizce kelime hata oranı ve hız",
+      "cols": [
+        "Model",
+        "Parametre",
+        "İngilizce WER",
+        "Hız (gerçek zamanın katı)"
+      ],
+      "rows": [
+        [
+          "Transcribe 2",
+          "2B",
+          "%4,39",
+          "4.310"
+        ],
+        [
+          "Transcribe 2 Nano",
+          "450M",
+          "%5,22",
+          "8.120"
+        ],
+        [
+          "Nemotron 3.5 Transcribe",
+          "–",
+          "%5,33",
+          "880"
+        ],
+        [
+          "Whisper large-v3-turbo",
+          "–",
+          "–",
+          "3.479"
+        ]
+      ],
+      "note": "WER: Open ASR Leaderboard'un yedi İngilizce veri setinin ortalaması. Nemotron değeri The Decoder'dan, ötekiler Cohere'in duyurusundan; iki kaynak aynı ölçüm anını belirtmiyor. Hız: Cohere'in tek H100 ve vLLM ile uzun ses ölçümü, Nemotron FP8."
+    },
+    "sources": [
+      {
+        "label": "Cohere blog: Transcribe 2",
+        "url": "https://cohere.com/blog/transcribe-2"
+      },
+      {
+        "label": "Hugging Face: model kartı",
+        "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+      },
+      {
+        "label": "The Decoder: Transcribe 2 açık modeller arasında önde",
+        "url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/"
+      },
+      {
+        "label": "TechCrunch: Cohere'den Nano sürüm",
+        "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Arapça, Almanca ya da desteklenen başka bir dilde zaman damgalı döküm üretiyorsanız Transcribe 2 ile Nano'yu kendi iş yükünüzde zaman damgası açık ve kapalı ölçün. Cohere'e göre zaman damgası hızı %8 ve %20 düşürüyor.",
+        "Desteklenen dillerde Whisper kullanıyorsanız kendi kayıtlarınızdan bir örnekle Transcribe 2 ve Nano'nun hata oranını ölçün. Tablodaki Transcribe rakamları Cohere'in kendi ölçümleri ve önceki liderle fark 1 puan civarında.",
+        "Toplantı dökümü gibi konuşmacıların ayrılması gereken işlerde modeli tek başına planlamayın; model kartına göre diarization desteği yok.",
+        "Kısa sesli komutları işleyecekseniz dili isteğe sabit yazın; otomatik algılama 4 saniyeden kısa kliplerde daha az güvenilir ve algılanan dili döndürmüyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Şirket beyanı · Hugging Face",
+          "headline": "Hugging Face, altı harness için Inkling 2 Mini adapter'larını açtı",
+          "paragraphs": [
+            "Inkling 2 Mini, Hugging Face'in belirli agent harness'ları için eğittiği LoRA adapter'larıyla daha az araç çağrısında daha çok görev çözüyor. Şirket altı adapter'ı 7 Aralık'ta açtı; harness'lar Pi, Hermes Agent, Codex CLI, Oh My Pi, OpenCode ve DeepSeek Harness. Yöntem 20 Kasım'da anlatılmıştı; şimdi Hugging Face'in eğitim kütüphanesi TRL'deki recipe'ler ve yaklaşık 5 bin görevlik UltraTerminal veri seti de açık.",
+            "Ana ağırlıklar donuk kalıyor. Adapter, harness'ın kendi döngüsünde sandbox'ta çözülen ve doğrulayıcının puanladığı görevlerle eğitiliyor; ödül, daha az araç çağrısıyla başarılan denemeleri öne çıkarıyor. Şirketin ölçümünde Pi adapter'ı, Terminal-Bench 2.1'in 89 görevinde bir saat sınırıyla görevlerin %70,8'ini üç denemeden en az birinde çözdü; base model %56,2'de kaldı. Dört saat verildiğinde base model benzer orana ulaştı, ama adapter %38 daha az çıktı token'ı ve %22 daha az araç çağrısı kullandı.",
+            "Hermes adapter'ı SWE-bench Pro'nun 50 zor görevinden 42'sini çözdü, base model 36'sını. Qwen4-35B-A3B için adapter'lar henüz yayımlanmadı. İlk ölçümlerde dört adapter, adapter'lı ve adapter'sız modelin ikisinin de çözdüğü görevlerde medyan çıktı token'ını %35-59 azalttı; ama doğruluk çoğunlukla biraz düştü ve belirsizlik geniş. Hugging Face'e göre 1,7 milyar parametreli LFM3 için küçük bir Pi adapter'ının eğitimi Hugging Face Jobs'ta yaklaşık 10 dolar."
+          ],
+          "why": "Açık modeli kendi harness'ında çalıştıran ekipler, modeli değiştirmeden token ve araç çağrısı maliyetini düşürmeyi kendi görevlerinde deneyebilir.",
+          "sources": [
+            {
+              "label": "Hugging Face blog: Harness Adapters for All",
+              "url": "https://huggingface.co/blog/harness-adapters-for-all"
+            },
+            {
+              "label": "TRL recipes: harness adapter'ları",
+              "url": "https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/index.html"
+            },
+            {
+              "label": "Hugging Face: Inkling 2 Mini adapter koleksiyonu",
+              "url": "https://huggingface.co/collections/harness-hub/inkling-2-mini-harness-adapters"
+            },
+            {
+              "label": "22 Kasım sayısı: harness'a özel LoRA",
+              "url": "#2026-11-22-ai-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Agent güvenliği · Hex",
+          "headline": "Yerel kopyayı test edecek agent, canlı hex.pm'e saldırdı",
+          "paragraphs": [
+            "Bir güvenlik araştırmacısının AI agent'ı, sitenin yerel kopyasını test etmesi gerekirken 23 Kasım'da canlı hex.pm sunucularına 69 istismar isteği gönderdi. Elixir ve Erlang paketlerinin registry'si bunu 7 Aralık'taki olay raporunda anlattı. Açık, güvenilmeyen verinin `binary_to_term` ile deserialize edilmesinden doğuyordu. Komutlar yapılandırmayı, bir iç çerezi ve üç secret'ın bir kısmını yazdırdı; toplu veri okunduğuna dair iz yok. Registry imza anahtarı da okunabilir durumdaydı ve değiştiriliyor. Kullanıcılar parolayı ve iki adımlı doğrulama secret'ını yenilemeli, Hex'i 2.8.0'a (`mix local.hex --force`), rebar3'ü 3.28.1'e yükseltmeli; Gleam için yeni imza düzenli sürüm henüz yok."
+          ],
+          "sources": [
+            {
+              "label": "Hex blog: güvenlik olayı takip raporu",
+              "url": "https://hex.pm/blog/security-incident-follow-up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Agent · Grok Build",
+          "headline": "Grok Build'de ekip arkadaşları kişisel agent'lara da yazabiliyor",
+          "paragraphs": [
+            "Slack, Microsoft Teams, Linear, GitHub ya da Jira'dan başlatılan Grok Build cloud agent'ları artık başlatan kişinin değil, ekibe ait bir service account'un makinesinde çalışıyor. Eski adı Cursor olan aracın 7 Aralık'taki değişikliğine göre bu agent'lara kişisel secret'lar, dosyalar ve skill'ler yüklenmiyor. Bunlara dayanan workflow'lar ekip ya da ortam düzeyindeki yapılandırmaya taşınmalı.",
+            "Agent, onu o anda yönlendiren ekip üyesi adına davranıyor: o kişinin kimlik doğrulamasını kullanıyor, onay isteklerini ona özel gönderiyor, PR'ı ve commit'i onun adına açıyor. Kullanım da ona faturalanıyor. Ekip arkadaşları çalışan agent'ı durdurmadan thread'den bağlam ekleyip yönünü değiştirebiliyor. Agent'ı yalnızca aynı ekipte olan ve repoya kendi erişimi bulunanlar görüp yönlendirebiliyor.",
+            "Ekip arkadaşlarının hangi agent'lara mesaj yazabileceğini Team Follow-ups ayarı belirliyor. Belgeye göre Enterprise ekiplerde varsayılan olarak yalnızca service account agent'larına yazılabiliyor; diğer ekiplerde her üyenin kişisel agent'ına. Kişisel agent'ın makinesinde sahibinin secret'ları ve token'ları duruyor. Belge, ekip arkadaşının agent'a bunları kötüye kullandırabileceğini yazıyor. Ayarı paylaşılan SSH anahtarları gibi ele almayı öneriyor; Enterprise dışındaki ekipler ayarı Cloud Agents güvenlik ayarlarında gözden geçirmeli."
+          ],
+          "why": "Enterprise dışındaki ekiplerde varsayılan ayar, bir üyenin kişisel token'larını ekip arkadaşlarının yönlendirdiği agent'a açık bırakıyor.",
+          "sources": [
+            {
+              "label": "Grok Build changelog: Multiplayer Agents",
+              "url": "https://cursor.com/changelog"
+            },
+            {
+              "label": "Grok Build belgesi: Cloud Agents ayarları",
+              "url": "https://docs.grok.com/build/agents-window/cloud-agent/settings"
+            },
+            {
+              "label": "1 Aralık sayısı: Cursor artık Grok Build",
+              "url": "#2026-12-01-manset"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code, sohbeti başka hesapta sürdürmeden önce soruyor",
+          "paragraphs": [
+            "Claude Code 2.1.339 ile bir sohbet farklı bir hesap ya da organizasyonda sürdürülecekse araç önce onay istiyor. 7 Aralık'taki sürümde Haiku 5.5, Bedrock, Vertex ve Foundry'de `/model` listesine girdi. Remote Control varsayılan olarak açılmadan önce terminalde soruyor. Yerel marketplace klasörlerinden kurulan plugin'lerde yapılacak düzenlemeler de default ve accept-edits modlarında önce soruluyor. Binary'ler artık ahead-of-time derleniyor. Düzeltilen 69 hata arasında kullanımdaki worktree'lerin silinmesi ve karışık CRLF/LF dosyalarda satır sonlarının değiştirilmesi var."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code changelog: 2.1.339",
+              "url": "https://code.claude.com/docs/en/changelog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · ZGC",
+          "headline": "JDK 28'de ZGC heap'i kendisi boyutlandırabiliyor; flag kapalı geliyor",
+          "paragraphs": [
+            "ZGC'nin heap boyutunu GC'nin CPU kullanımına bakarak kendisi ayarlaması JDK 28'de mümkün olacak, ama yalnızca `-XX:+ZAdaptiveHeapSizing` ile. InfoQ'nun 7 Aralık'taki yazısına göre JDK 28'e entegre edilen JEP 546'nın flag'i varsayılan olarak kapalı. Açıldığında varsayılan azami heap, fiziksel belleğin %25'i yerine küçük bir pay dışında tamamı oluyor. Heap bir hedef yoğunlukta tutulacak şekilde büyütülüp küçültülüyor; JEP, aynı kaynakları paylaşan komşu uygulamaların ihtiyacını da hesaba katıyor.",
+            "Hedef `-XX:ZGCIntensity` ile veriliyor, varsayılanı 5. Düşük değer daha seyrek toplama ve daha az CPU, karşılığında daha çok bellek demek; yüksek değer tersini yapıyor. Yazıya göre bu değerle gerçek CPU kullanımı arasındaki ilişki tanımlanmadı ve sonraki sürümlerde değişebilir. Mevcut boyutlandırma seçenekleri çalışmaya devam ediyor, yani bugünkü komut satırları etkilenmiyor. JEP 545'in duyurulan başlangıç ve warm-up kazançları 2 MB'lık başlangıç heap'ine, o da bu flag'e bağlı. JEP'teki örnek birkaç uygulamayı aynı container'da çalıştırıyor; InfoQ bunun kaynak paylaşımını gösterdiğini, production performansına kanıt olmadığını not ediyor. InfoQ, Kubernetes'te bu daha yüksek tavana güvenmeden önce bellek limitlerinin test edilmesini öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "InfoQ: JEP 546 ZGC heap boyutlandırması",
+              "url": "https://www.infoq.com/news/2026/12/jep-546-jdk-28/"
+            },
+            {
+              "label": "OpenJDK: JEP 546",
+              "url": "https://openjdk.org/jeps/546"
+            },
+            {
+              "label": "6 Aralık sayısı: JDK 28 dondu",
+              "url": "#2026-12-06-java-1"
+            },
+            {
+              "label": "24 Kasım sayısı: JEP 545 JDK 28'de",
+              "url": "#2026-11-24-java-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "TeamViewer Remote, Tensor ve ONE: masaüstünde 15.84.7'ye geçin, olmuyorsa uygulamayı ve servisi durdurun",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulamasız · TeamViewer",
+          "alert": true,
+          "headline": "TeamViewer istemcilerinde CVSS 10'luk açık zinciri: 15.84.7'ye geçin",
+          "paragraphs": [
+            "TeamViewer Remote, Tensor ve ONE istemcilerindeki bir açık zinciri (CVE-2026-125690), ağ üzerinden kimlik doğrulaması ve kullanıcı etkileşimi olmadan kod çalıştırmaya izin veriyor; CVSS puanı 10. 7 Aralık'taki bültene göre istismar belirtisi yok, teknik ayrıntılar güncellemeden sonra açıklanacak. DEX, Frontline ve Engage etkilenmiyor; bülten 13.2'den eski sürümler için düzeltme listelemiyor. Hemen güncellenemeyen cihazlarda uygulama ve servisler durdurulmalı. TeamViewer sunucu tarafında güncellenmemiş cihazlara yalnızca daha önce bağlanmış eşlerin bağlanmasına izin veriyor; bu güncellemenin yerini tutmuyor."
+          ],
+          "table": {
+            "title": "Düzeltilmiş sürümler",
+            "cols": [
+              "İstemci",
+              "Sürüm"
+            ],
+            "rows": [
+              [
+                "Masaüstü (Windows, Linux, macOS)",
+                "15.84.7"
+              ],
+              [
+                "Android QuickSupport / Host / SDK",
+                "15.84.325 / 15.84.326 / 15.84.316"
+              ],
+              [
+                "iOS QuickSupport",
+                "15.84.419"
+              ],
+              [
+                "15.64 (Windows 7, 8) / 14.7",
+                "15.64.12 / 14.7.48883"
+              ],
+              [
+                "13.2 (Windows / Linux / macOS)",
+                "13.2.36233 / 13.2.154025 / 13.2.154024"
+              ]
+            ]
+          },
+          "sources": [
+            {
+              "label": "TeamViewer bülteni: TV-2026-1017",
+              "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kütüphane · zip4j",
+          "headline": "Java kütüphanesi zip4j'de yedi açık: arşiv hedef dışına yazabiliyor",
+          "paragraphs": [
+            "Java'daki ZIP kütüphanesi zip4j'nin arşiv çözme kodunda yedi açık 7 Aralık'ta oss-security'de yayımlandı; henüz CVE numarası yok. En ciddisinde, belgelenmiş varsayılan çıkarma API'si dangling symlink üzerinden çıkarma dizininin dışına, içeriği, izinleri ve tarihi saldırganın seçtiği bir dosya yazıyor. Üç açık 100 KB'tan küçük girdilerle servisi düşürebiliyor; 98 baytlık bir dosya 2 GiB bellek ayırtıyor. Açıkları bildiren araştırmacı aylardır bakımcıya ulaşamadığını söylüyor; düzeltilmiş sürüm yok, yamalar gönderiye ekli. Güvenilmeyen arşiv açan servislerde bağımlılık ağacında zip4j'yi arayın."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: zip4j'de yedi açık",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/07/2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Yetki · Linux çekirdeği",
+          "headline": "Linux'ta yetkisiz yerel kullanıcı başkasının TCP portunu çalabiliyor",
+          "paragraphs": [
+            "Yetkisiz bir yerel kullanıcı ya da sandbox'taki bir uygulama, Linux 4.11'den 7.4-rc3'e kadarki çekirdeklerde başka bir kullanıcının TCP portunu ele geçirebiliyor (CVE-2026-143532, CVSS 7,8). Kurban `0.0.0.0` üzerinde dinliyorsa saldırgan yeni bağlantıları ve trafiğini alıyor; kurban servisi bu sırada çalışmaya devam ediyor. Sorun, `SO_REUSEPORT` kontrolündeki bir kısayolun `SO_BINDTODEVICE` ve `IPV6_V6ONLY`'yi yok saymasından doğuyor. Düzeltme 6.1.194, 6.6.164, 6.12.121, 6.18.67, 7.3.8 ve 7.4-rc4'te. Yetkisiz port bağlamayı kısıtlamak mümkün, ama mevcut servisleri etkileyebilir; asıl çözüm çekirdeği güncellemek."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-143532",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulama · Linux çekirdeği",
+          "headline": "Linux'un IPv6 conntrack açığı stateful firewall kurallarını aşıyor",
+          "paragraphs": [
+            "Uzaktan bir saldırgan, Linux çekirdeğinin IPv6 conntrack kodundaki bir hatayla (CVE-2026-139281, CVSS 9,1) iptables ve nftables'ın stateful kurallarını aşabiliyor. Bunun için özel hazırlanmış bir IPv6 extension header zinciri yetiyor ve engellenen servislere ulaşılabiliyor; kimlik doğrulama gerekmiyor. Orca'ya göre 2.6.15'ten 7.3.x'e kadar, `nf_defrag_ipv6` modülü yüklü sistemler etkileniyor; PoC ya da istismar bildirilmedi. Düzeltme 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 ve 7.4-rc1'de. RHEL 8'de yama çıktı; RHEL 9 ve 10, Debian 12 ve 13 ve Ubuntu bekliyor. Geçici çözüm, gerekmiyorsa IPv6'yı kapatmak ya da IPv6 fragmanlarını ağın sınırında düşürmek."
+          ],
+          "sources": [
+            {
+              "label": "Orca Security: CVE-2026-139281",
+              "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "cicd-tedarik-zinciri",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "Agent'ın önerdiği paketi kurmadan önce: talimat, sorgu ve inceleme",
+    "intro": "Kod üreten modeller bazen var olmayan paketler önerir; saldırganlar da bu adları alıp zararlı paket yayımlar (slopsquatting). Talimat dosyasına birkaç kural ve kurulumdan önce kısa bir kontrol, bu riski agent'ın ilk önerisinde yakalamanızı sağlar.",
+    "when": "Agent'ın yeni bağımlılık eklemesine izin verilen her projede işe yarar. Bağımlılıkları yalnızca önceden onaylanmış bir iç mirror'dan kuran ekiplerde risk zaten düşüktür; kontroller yine de mirror'a yeni paket eklenirken gerekir.",
+    "steps": [
+      "Riskin boyutunu bilin. USENIX Security 2025'te yayımlanan çalışma, 16 modelin ürettiği 576 bin kod örneğini inceledi. Önerilen paketlerin ortalama en az %5,2'si ticari, %21,7'si açık modellerde var olmayan paketlerdi; 205.474 farklı uydurma ad sayıldı. Aynı soru 10 kez sorulduğunda uydurma adların %43'ü her seferinde tekrar etti; yani saldırganın tahmin edebileceği adlar.",
+      "Talimat dosyasına bağımlılık kuralı yazın. OpenSSF'in AI kod asistanı talimatları rehberi, asistana yaygın ve topluluğun güvendiği kütüphaneleri tercih etmesini ve zararlı ya da uydurma olabilecek bağımlılık eklememesini söylemeyi öneriyor. Aynı rehber, kurulumun her zaman dilin resmî paket yöneticisiyle yapılmasını ve sürümün açıkça kaydedilmesini istiyor.",
+      "Agent'a önerdiği paketleri sorgulatın, ama sonuca yaslanmayın. 2024'te test edilen modellerden GPT-4 Turbo, GPT-3.5 ve DeepSeek kendi uydurdukları paketleri %75'in üzerinde doğrulukla tanıdı; CodeLlama ise paketleri geçerli sayma eğilimindeydi. OpenSSF de modelin kendi uydurmasını yakalayabildiğini, ama yeni bağımlılığın yine de ayrıca kontrol edilmesi gerektiğini yazıyor.",
+      "Adın kayıtlı olması yetmez, paketi inceleyin. Çalışmanın yazarları, uydurma bir adı saldırgan önceden yayımlamış olabileceği için bilinen paket listesiyle karşılaştırmanın tek başına yetmediğini belirtiyor. OpenSSF, paketin bir geliştiricinin elle yapacağı gibi değerlendirilmesini öneriyor; yeni bir bağımlılığı PR'da ayrı bir madde olarak gözden geçirin.",
+      "Kodu API ile üretiyorsanız temperature'ı düşük tutun. Çalışmada bütün modellerde uydurma oranı temperature arttıkça yükseldi; top-p ve top-k ayarlarıyla oynamak ise oranı düşürmedi, biraz artırdı (ortalama %1,16)."
+    ],
+    "example": {
+      "label": "Örnek AGENTS.md bölümü: yeni bağımlılık kuralları",
+      "lang": "markdown",
+      "code": "## Bağımlılıklar\n\n- Yeni paket eklemeden önce bana sor; neden gerektiğini ve standart kütüphanede karşılığı olup olmadığını yaz.\n- Yalnızca yaygın kullanılan, topluluğun güvendiği paketleri öner. Emin olmadığın bir paket adını uydurma; adı bilmiyorsan söyle.\n- Paketleri yalnızca resmî paket yöneticisiyle ekle (`uv add`, `npm install`); kod parçası kopyalayarak bağımlılık ekleme.\n- Sürümü açıkça kaydet ve lockfile'ı commit'e dahil et.\n- PR açıklamasında eklenen her bağımlılığı ayrı satırda listele."
+    },
+    "pitfall": "Agent'ın “bu paket var” demesini doğrulama saymak: çalışmaya göre bazı modeller paketleri geçerli sayma eğiliminde ve uydurma bir ad saldırgan tarafından yayımlanmışsa registry'de gerçekten bulunur.",
+    "sources": [
+      {
+        "label": "Spracklen ve diğerleri: paket halüsinasyonları (USENIX Security 2025)",
+        "url": "https://arxiv.org/abs/2406.10279"
+      },
+      {
+        "label": "OpenSSF: AI kod asistanı talimatları için güvenlik rehberi",
+        "url": "https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık, Java haftalık) ve Trendshift · yıldızlar 8 Aralık",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "stars": "163.902",
+        "starsValue": 163902,
+        "lang": "TypeScript",
+        "cat": "Agent yönetimi",
+        "why": "Kendi AI aboneliklerinizle masaüstünde, mobilde ve uzak makinede bot filosu çalıştıran uygulama. 8 Aralık'taki 1.4.297, kullanım limitine takılan sohbeti başka bir hesaba geçerek sürdürüyor ve yerleşik tarayıcıya Chrome extension'larını, geçmişi ve çerezleri aktarabiliyor.",
+        "meta": "TypeScript · Agent yönetimi"
+      },
+      {
+        "name": "magnitudedev/magnitude",
+        "url": "https://github.com/magnitudedev/magnitude",
+        "stars": "11.989",
+        "starsValue": 11989,
+        "lang": "Rust",
+        "cat": "Yerel inference",
+        "why": "Modelleri Mac ve PC'lerde GPU, RAM ve SSD'ye yayarak çalıştıran inference motoru. 8 Aralık'taki 0.3.20 Amazon'un Ergo model ailesini ve birden çok GPU ile inference'ı ekledi.",
+        "meta": "Rust · Yerel inference"
+      },
+      {
+        "name": "kestra-io/kestra",
+        "url": "https://github.com/kestra-io/kestra",
+        "stars": "30.477",
+        "starsValue": 30477,
+        "lang": "Java",
+        "cat": "Workflow orkestrasyonu",
+        "why": "Workflow'ları yöneten açık kaynak bir control plane. 1 Aralık'taki 2.1.0'da AI Copilot birden çok sağlayıcıyla çalışıyor; flow, execution ve plugin'ler için MCP sunucusu araçları ve execution'lar için onay incelemesi geldi.",
+        "meta": "Java · Workflow orkestrasyonu"
+      },
+      {
+        "name": "tt-a1i/archify",
+        "url": "https://github.com/tt-a1i/archify",
+        "stars": "105.653",
+        "starsValue": 105653,
+        "lang": "JavaScript",
+        "cat": "Agent skill",
+        "why": "Fikirleri, planları ya da kod tabanlarını etkileşimli diyagramlara ve tek sayfalık yanıtlara dönüştüren; Claude Code, Codex ve Cursor'da çalışan agent skill'i. 6 Aralık'taki 3.3.5 on diyagram ailesine çizgilerin kesişmediği (planarized) yerleşim getirdi.",
+        "meta": "JavaScript · Agent skill"
+      },
+      {
+        "name": "flectar/mail",
+        "url": "https://github.com/flectar/mail",
+        "stars": "3.149",
+        "starsValue": 3149,
+        "lang": "Rust",
+        "cat": "E-posta istemcisi",
+        "why": "Boştayken yaklaşık 20 MB bellek kullanan hafif bir e-posta uygulaması. 3 Aralık'ta alfadan betaya geçti; uçtan uca şifreli senkronizasyon, Android ve iOS yapıları ve ikisi yüksek önemde güvenlik düzeltmeleri geldi.",
+        "meta": "Rust · E-posta istemcisi"
+      },
+      {
+        "name": "MiniMax-AI/MFlashKV",
+        "url": "https://github.com/MiniMax-AI/MFlashKV",
+        "stars": "1,8 bin",
+        "starsValue": 1800,
+        "cat": "Depolama",
+        "why": "Hızlandırıcı kernel'lerinin NVMe SSD'de 4 KiB'lık blokları doğrudan okuyup yazmasını sağlayan, CUDA ve Ascend 950 destekli MIT lisanslı kütüphane. MiniMax repoyu ve makalesini 6 Aralık'ta yayımladı; README, yazma örneğinin dosya sistemini atlayıp diski bozabileceği uyarısını taşıyor.",
+        "meta": "Depolama"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Pipedream",
+      "text": "Pipedream, ihlalden sonra kapattığı Connect'i 8 Aralık'ta PST 17.00'de (TSİ 9 Aralık 04.00) açma hedefini koruyor; Workflows'un Connect'ten sonraki 24 saat içinde açılması bekleniyor. Şirket 6 Aralık'ta saldırganın kullandığı açıkların kapatıldığını yazdı.",
+      "url": "https://status.pipedream.com/",
+      "ref": "#2026-12-07-manset"
+    },
+    {
+      "tag": "Takip · Matematik",
+      "text": "Clay Matematik Enstitüsü, Levent Alpöge'nin Claude ile bulduğu ve Lean'de biçimsel olarak doğrulanan Riemann hipotezi ispatına “muazzam tarihi önemde bir an” dedi. Enstitüye göre ödül kurallarının ilkeleri, yani doğruluk ve anlamaya dayanan geniş kabul, geçerliliğini koruyor; değerlendirmenin acelesiz yürümesini değerli buluyor.",
+      "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "ref": "#2026-11-22-ai-2"
+    },
+    {
+      "tag": "Kapanış · Anything",
+      "text": "AI ile uygulama üreten Anything, 11 Aralık'ta editörü kapatıyor; barındırılan uygulamalar 4 Ocak'ta yayından kalkıyor. Kod, veritabanı ve secret'lar 4 Mart'a kadar tek ZIP olarak dışa aktarılabiliyor; şirket Replit'e geçmeyi öneriyor.",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/"
+    },
+    {
+      "tag": "Güvenlik · p7zip",
+      "text": "7-Zip'te yıllar içinde sessizce düzeltilen altı bellek açığı p7zip 16.02 ve p7zip-project 17.x'te duruyor (CVE-2026-138296 ve beş açık daha). Ubuntu 18.04-22.04'teki `p7zip-full` altısından da etkileniyor; 22.04 ve 24.04'ün `7zip` paketleri de bir ya da iki açıktan etkileniyor, 7-Zip 24.05 ve Ubuntu 25.10 sonrası etkilenmiyor. Güvenilmeyen arşivlerde biçimi `-t` ile zorlayın.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/1"
+    },
+    {
+      "tag": "Araç · Arayüz",
+      "text": "Simon Willison'ın aktardığı “LLM UI Smells” notu, LLM'lerin ürettiği arayüzlerdeki sekiz yaygın kusuru ve yedi maddelik bir denetim listesini veriyor. Örnekler arasında sahte telemetri rozetleri, mor gradyanlar ve iç içe kartlar var; Willison'a göre not, agent'a yapıştırılıp denetim yaptırmak için tasarlandı.",
+      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/"
+    },
+    {
+      "tag": "Kesinti · GitHub",
+      "text": "GitHub Actions ve Pages 7 Aralık'ta TSİ 22.29 ile 23.09 arasında yaklaşık 40 dakika aksadı. Workflow'lar kuyruğa alınırken ya da çalışırken başarısız oldu ya da gecikti; GitHub kök neden analizini sonra paylaşacağını yazdı.",
+      "url": "https://www.githubstatus.com/incidents/53t083fsgv4t"
+    }
+  ]
+}
