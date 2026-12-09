@@ -1,0 +1,545 @@
+{
+  "date": "2026-12-09",
+  "number": 37,
+  "dateLabel": "Çarşamba, 9 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-09",
+      "text": "Node.js 26.x, 24.x ve 22.x güvenlik sürümleri",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+    },
+    {
+      "date": "2026-12-09",
+      "text": "Hugging Face SSH host anahtarları değişiyor (TSİ 12.00)",
+      "url": "https://huggingface.co/blog/ssh-post-quantum"
+    },
+    {
+      "date": "2026-12-12",
+      "text": "Pipedream Connect'in açılış hedefi (TSİ 04.00)",
+      "url": "https://status.pipedream.com/"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "Gemini API'de `lyria-realtime-exp` kapanıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot Fusion'daki %30 indirimin son günü",
+      "ref": "ai-1"
+    }
+  ],
+  "lead": {
+    "kicker": "Politika · Anthropic",
+    "alert": false,
+    "headline": "Anthropic, Claude ile yaygın kriptografiyi kırma araştırmasını yasakladı",
+    "deck": "8 Aralık'ta yürürlüğe giren kural Opus 5.5, Fable 5.2 ve Mythos 5.2'de korumalarla uygulanıyor ve Cyber Verification Program üyelerini de kapsıyor. Şifreleme eklemek ve kriptografi kodunda bug aramak serbest; sayılar teorisi gibi komşu araştırmalar yanlışlıkla engellenebilir.",
+    "paragraphs": [
+      "Claude artık yaygın kullanılan kriptografiyi kırmanın yeni ya da daha iyi yollarını geliştirmek için kullanılamıyor. Anthropic'in 8 Aralık'ta yürürlüğe giren kullanım politikası, bu kriptografinin güvenliğinin dayandığı matematik problemlerini çözmeyi de yasaklıyor. Kapsamda bugünkü standart algoritmalara, onların post-quantum karşılıklarına ve güvenli iletişim protokollerinin tasarımına yönelik saldırılar var. Genişletilen korumalar Cyber Verification Program üyeleri dahil bütün müşterilere uygulanıyor.",
+      "Anthropic, korumaların ihlal içermeyen bazı işleri de engelleyebileceğini kabul ediyor: yeni kriptografi tasarımı ve onunla örtüşen sayılar teorisi ile hesaplama karmaşıklığı araştırmaları. Şirketin tahminine göre korumalar Opus oturumlarının %0,006'sından azını etkileyecek. Yanlış engellemeler Claude Code'da `/feedback` ile bildirilebiliyor. Duyuruda resmi bir itiraz yolu ya da araştırmacılara özel bir istisna yok.",
+      "Karar, iki şirketin kriptografi bulgularının ardından geldi. TechCrunch'ın aktardığı New York Times haberine göre Anthropic Ekim'de eliptik eğri kriptografisinde bir zayıflık buldu; OpenAI'ın bunu Kasım'da tekrar ürettiği bildiriliyor. Zayıflığın ayrıntıları kamuya açık değil. Microsoft Başkanı Brad Smith de aynı gün, şifrelemeyi kırmak için tasarlanmış AI uygulamalarına özel taraflar için net sınır konmasını önerdi.",
+      "Michigan Üniversitesi'nden Paul Grubbs aynı gün yayımladığı yazıda kısıtlamaya karşı çıktı. Grubbs'a göre kriptografi ile kriptanaliz birbirinden ayrılamıyor; politikanın dili protokol tasarımını da kapsayabilir. Büyük şirketlerin muafiyet alabileceğini, girişimlerin ve bağımsız araştırmacıların ise yeni bir engelle karşılaşacağını yazıyor. Vatandaşlık ya da güvenlik izni şartı olmayan bir araştırmacı erişim programı öneriyor. Bütçesi olan araştırmacılara yerel açık ağırlıklı modellerle bir düzen kurmayı da tavsiye ediyor, ama bu modellerin kapalı modellerin gerisinde olduğunu kabul ediyor."
+    ],
+    "table": {
+      "title": "Anthropic'in duyurusuna göre kriptografi işleri",
+      "cols": [
+        "İş",
+        "Durum"
+      ],
+      "rows": [
+        [
+          "Bugünkü standart algoritmalara yeni saldırı yöntemi",
+          "Yasak"
+        ],
+        [
+          "Post-quantum algoritmalara ve protokol tasarımına saldırı",
+          "Yasak"
+        ],
+        [
+          "Uygulamaya şifreleme eklemek, kriptografi kodunda bug aramak",
+          "Serbest"
+        ],
+        [
+          "Eski cipher suite ve zayıf random seed düzeltmek",
+          "Serbest"
+        ],
+        [
+          "Yeni kriptografi tasarımı, sayılar teorisi, karmaşıklık teorisi",
+          "Serbest, ama engellenebilir"
+        ]
+      ],
+      "note": "Korumalar Opus 5.5, Fable 5.2 ve Mythos 5.2'de etkin; engellenen istekler yakında “cryptanalysis” kategorisinde görünecek."
+    },
+    "sources": [
+      {
+        "label": "Claude changelog: Usage Policy ve kriptanaliz korumaları",
+        "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+      },
+      {
+        "label": "TechCrunch: Anthropic şifreleme araştırmasını yasakladı",
+        "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+      },
+      {
+        "label": "Paul Grubbs: kriptografi araştırmasında LLM kısıtlamasına itiraz",
+        "url": "https://web.eecs.umich.edu/~paulgrub/essay.html"
+      },
+      {
+        "label": "Microsoft blog: AI safety can't wait",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Claude ile eski cipher suite'leri ya da zayıf random seed'leri düzeltiyorsanız bu işler kapsam dışında; engellenirseniz Claude Code'da `/feedback` ile bildirin. Anthropic yanlış engellemeleri azaltacağını yazıyor.",
+        "Opus 5.5, Fable 5.2 ya da Mythos 5.2 ile sayılar teorisi ya da karmaşıklık teorisi çalışıyorsanız engellenen istekleri “cryptanalysis” kategorisinde izleyin. Anthropic bu alanların yanlışlıkla engellenebileceğini kabul ediyor.",
+        "Kriptanaliz görevlerini Cyber Verification Program erişimine güvenerek planlamayın: yeni korumalar program üyelerine de uygulanıyor ve duyuruda itiraz yolu yok."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Takip · Copilot Fusion",
+          "headline": "Copilot Fusion'da her model kendi fiyatıyla faturalanıyor",
+          "paragraphs": [
+            "Görev başına model seçen Copilot Fusion'da kullanılan her model kendi standart ücretiyle faturalanıyor; GitHub'ın 7 Aralık'taki yazısına göre Fusion bütün Copilot planlarında var. Ücretli planlarda bu maliyetlere 31 Aralık'a kadar %30 indirim uygulanıyor. Kullanıcı Standard, High ya da Max efor seviyesini seçiyor; Max büyük refactor ve migrasyon gibi uzun, çok adımlı işler için. Yöneticiler Fusion'ın kullanabileceği modelleri sınırlayabiliyor ve onu varsayılan yapabiliyor.",
+            "GitHub'ın aktardığı Artificial Analysis Coding Agent Index v2.1 ölçümünde Fusion Max 60 puanla 17 agent arasında birinci. Tablodaki ilk beş agent arasındaki puan farkı iki puan, görev başına maliyet farkı ise dört katı aşıyor. Maliyetler liste API fiyatıyla hesaplandı; indirimler ve abonelikler dahil değil. Ölçüm yalnızca Copilot CLI'daki Fusion Max'i kapsıyor.",
+            "Fusion her turda üç akıştan birini seçiyor. Turu tek model yapabiliyor; ucuz bir modelin sonucunu bir judge puanlayabiliyor ya da farklı model ailesinden eleştirmenler bir taslağı inceleyebiliyor. GitHub'a göre çoklu model akışları uzun ve doğrulanabilir terminal görevlerinde kazandı. Çok turlu sohbet görevlerinde hiçbiri en iyi tek modeli geçemedi; bu yüzden turların çoğu tek modelle çalışıyor."
+          ],
+          "table": {
+            "title": "Artificial Analysis Coding Agent Index v2.1 (4 Aralık)",
+            "cols": [
+              "Agent ve model",
+              "Endeks",
+              "Görev başına maliyet",
+              "Görev başına süre"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Copilot Fusion Max",
+                  "60",
+                  "4,13 $",
+                  "30 dk"
+                ],
+                "highlight": true
+              },
+              [
+                "Antigravity CLI · Gemini 4 Neon (xhigh)",
+                "59",
+                "6,86 $",
+                "31 dk"
+              ],
+              [
+                "Claude Code · Fable 5.2 (xhigh)",
+                "58",
+                "15,47 $",
+                "53 dk"
+              ],
+              [
+                "Devin Fusion · Opus 5.5 + GPT-6 Luna",
+                "58",
+                "8,75 $",
+                "55 dk"
+              ],
+              [
+                "Claude Code · Opus 5.5 (max)",
+                "58",
+                "12,61 $",
+                "66 dk"
+              ]
+            ],
+            "note": "Rakamlar GitHub'ın blogundan; maliyet liste API fiyatıyla, önbellek dahil. Fusion yalnızca Copilot CLI'da ölçüldü."
+          },
+          "why": "Fusion'ı deneyecek ekipler için asıl fark puanda değil görev başına maliyette; %30 indirim 31 Aralık'ta bitiyor.",
+          "sources": [
+            {
+              "label": "GitHub blog: Copilot Fusion",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+            },
+            {
+              "label": "Artificial Analysis: Coding Agent Index",
+              "url": "https://artificialanalysis.ai/agents/coding"
+            },
+            {
+              "label": "19 Kasım sayısı: Copilot Fusion Terminal-Bench'te birinci",
+              "url": "#2026-11-19-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · Microsoft",
+          "headline": "Microsoft: frontier modeller yayın öncesi denetlenmeli",
+          "paragraphs": [
+            "Frontier modeller yayımlanmadan önce devlet değerlendirmesinden geçmeli; Microsoft Başkanı Brad Smith 8 Aralık'ta beş maddelik bir plan önerdi. Devletler gerekirse yayını durdurabilmeli; açık ağırlıklılar dahil frontier altındaki modeller muaf. Plan, şifrelemeyi kırmak için tasarlanmış uygulamalar gibi en tehlikeli yeteneklerin özel taraflara yasaklanmasını da istiyor. Bulut sağlayıcıları frontier ölçekte compute'a erişenlere risk bazlı “müşterini tanı” (KYC) denetimi uygulamalı; TechCrunch'a göre bu madde Microsoft'un kendi bulut işini de etkiliyor. Yazı AI'ın kapalı ortamlardan kaçtığı olaylardan söz ediyor, ama sayı ya da ayrıntı vermiyor."
+          ],
+          "sources": [
+            {
+              "label": "Microsoft blog: AI safety can't wait",
+              "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+            },
+            {
+              "label": "TechCrunch: Microsoft AI agent'ları için yasa istiyor",
+              "url": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenRouter",
+          "headline": "OpenRouter: Kasım'da token'ların %79'unu agent'lar gönderdi",
+          "paragraphs": [
+            "OpenRouter'ın kendi trafiğine dayanan State of AI 2026 raporuna göre agent gibi davranan API anahtarları Kasım'da token'ların %79'unu gönderdi; bir yıl önce oran yaklaşık %19'du. Açık ağırlıklı modellerin token payı 23 Kasım haftasında %78'e çıktı, ama harcamanın yaklaşık dörtte üçü hâlâ kapalı modellerde. Milyon token başına ortalama fiyat Ocak'taki 0,88 dolardan Kasım sonunda 0,14 dolara indi; rapor düşüşün en büyük payını prompt önbelleğine veriyor. Etiketler anahtarın davranışını anlatıyor, onu kimin kullandığını değil."
+          ],
+          "sources": [
+            {
+              "label": "OpenRouter: State of AI 2026",
+              "url": "https://openrouter.ai/state-of-ai/2026"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Google",
+          "headline": "Nano Banana 3 API'de: görseli katmanlara ayırıp SVG veriyor",
+          "paragraphs": [
+            "Google'ın görsel üretme ve düzenleme modeli Nano Banana 3, 8 Aralık'ta Gemini API'de `gemini-nano-banana-3` adıyla genel kullanıma açıldı; yalnızca ücretli katmanda. Model düz bir görseli 3 ila 6 katmana ayırabiliyor, şeffaf arka planlı PNG ve katmanlı SVG üretebiliyor. Maskeyle düzenleme ve 8K'ya kadar büyütme de var. Thinking level `minimal`, `medium` ya da `high` seçilebiliyor. Duyuru fiyat ve benchmark vermiyor. Önceki `gemini-nano-banana-2.1` kapanış tarihi olmadan kullanılmaya devam ediyor."
+          ],
+          "sources": [
+            {
+              "label": "Gemini API changelog",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "Google blog: Nano Banana 3",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Ai2",
+          "headline": "SPECTER3: makale ve patent araması için embedding modeli",
+          "paragraphs": [
+            "Ai2'nin bilimsel makale ve patent araması için yayımladığı SPECTER3 modelleri tam bir makaleyi tek seferde işleyebiliyor. Modeller 32 bin token'a kadar metin alıyor; SPECTER2'nin sınırı 512 token'dı. Ailede dört boy var. Ai2'nin kendi SPECTER-Bench ölçümünde base modelin sıralama puanı (nDCG@10) 0,828, SPECTER2'ninki 0,721. Base modelin kartında lisans Apache 2.0, dil yalnızca İngilizce. Rakamlar Ai2'nin kendi düzeneğinden; değerlendirme etiketleri GPT-6.1 ile filtrelendi."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: SPECTER3",
+              "url": "https://huggingface.co/blog/allenai/specter3"
+            },
+            {
+              "label": "Hugging Face: SPECTER3-base model kartı",
+              "url": "https://huggingface.co/allenai/specter3-base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.340: accept edits modu her `mv` için onay istiyor",
+          "paragraphs": [
+            "Claude Code'un accept edits modunda çalışan headless, arka plan ve zamanlanmış koşular 8 Aralık'taki 2.1.340 sürümünden sonra `mv` komutunda takılabilir. Mod artık her `mv` öncesi soruyor; bu koşular için `Bash(mv *)` gibi bir allow kuralı gerekiyor. Yöneticiler yeni `lockedEffortLevel` managed setting'iyle effort seviyesini kilitleyebiliyor. Windows'ta Bash komutları backslash'i Git Bash gibi işliyor; iki ardışık backslash içeren skill ve talimatlar kontrol edilmeli. Self-hosted runner oturumları artık `managed-settings.json`'daki bulut sağlayıcıyı kullanıyor ve maliyet o bulut hesabına yazılıyor; changelog istenmeyen ayarların güncellemeden önce silinmesini istiyor."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code changelog",
+              "url": "https://code.claude.com/docs/en/changelog"
+            },
+            {
+              "label": "Dünkü sayı: Claude Code hesap değişiminde soruyor",
+              "url": "#2026-12-08-gelistirme-2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "CLI · Cloudflare",
+          "headline": "Cloudflare'in `cf` CLI'ı 1.0 oldu; Wrangler ayarları taşınabiliyor",
+          "paragraphs": [
+            "Cloudflare'in API şemasından üretilen 2.900'den fazla komutu tek araçta toplayan `cf` CLI'ı 8 Aralık'ta 1.0 oldu ve bütün projeler için önerilen varsayılan araç. `cf migrate`, `wrangler.jsonc` ya da `wrangler.toml` dosyasını tipli bir `cloudflare.config.ts` dosyasına çeviriyor; önce `--dry-run` ile denenmesi öneriliyor. Wrangler ile derleyen projeler Wrangler 4.163.0 ya da üstünü istiyor. CLI, Copilot CLI, Kiro ve Cline gibi coding agent'ları ve `AI_AGENT` değişkenini ayarlayan harness'ları kendiliğinden algılıyor; API komutları JSON döndürüyor. `CLOUDFLARE_ACCOUNT_ID` build çıktısındaki hesapla uyuşmazsa deploy artık hata veriyor."
+          ],
+          "sources": [
+            {
+              "label": "Cloudflare changelog: cf 1.0",
+              "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Deneysel · Spring",
+          "headline": "Spring'den deneysel Compose HTML entegrasyonu: şablonsuz HTML",
+          "paragraphs": [
+            "Compose HTML, Kotlin ile HTML arayüzü yazmaya yarıyor. Spring ekibinden Sébastien Deleuze'ün deneysel spring-compose-html projesi, tipli `@Composable` fonksiyonlarını Spring MVC ya da WebFlux ile sunucuda HTML'e çeviriyor; şablon dosyası gerekmiyor. Etkileşimli parçalar tarayıcıda Kotlin/Wasm ya da Kotlin/JS ile hydrate ediliyor. Bileşenler Kotlin'de, uygulamanın geri kalanı Java'da olabiliyor. Spring'in 10 öğeli bir todo sayfasıyla yaptığı JMH ölçümünde saniyedeki sayfa sayısı Thymeleaf ve JMustache'in yaklaşık 5 ila 10 katı. Fark lowering plugin'inin kullanılıp kullanılmamasına bağlı. Artifact'ler henüz yayımlanmadı ve Compose HTML Early Access Preview'da olduğu için API'ler değişebilir."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring ve Compose HTML ile fullstack rendering",
+              "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · JDK 28",
+          "headline": "JDK 28 EA build 27'de primitive pattern kodu artık derlenmiyor",
+          "paragraphs": [
+            "Primitive pattern kullanan kod, JDK 28'in 4 Aralık'ta çıkan erken erişim build'inde derlenmiyor ve yeniden yazılmalı. Uzun süredir preview olan özellik (JEP 455) bu build'den çıkarıldı; etkilenenler preview'ı açarak JDK 28 EA ile derleyen projeler. Inside Java'nın uyarısına göre önceki build'lerle derlenmiş kod yenisinde çalışıyor gibi görünebilir. Yazıya göre bu durum güvenilir değil ve proje hiyerarşisi baştan temiz derlenmeli. Record pattern'lerde bileşen tipine uyan primitive tipler JDK 21'den beri kalıcı ve etkilenmiyor."
+          ],
+          "sources": [
+            {
+              "label": "Inside Java: JDK 28 primitive pattern preview'ı sona erdi",
+              "url": "https://inside.java/2026/12/08/quality-heads-up/"
+            },
+            {
+              "label": "6 Aralık sayısı: JDK 28 dondu",
+              "url": "#2026-12-06-java-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Exchange SE: OWA XSS'e kalıcı yama yok; EM mitigation'ı Health Checker ile doğrulayın, 2016/2019 kalıcı açık",
+          "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+        },
+        {
+          "text": ".NET Framework 3.5 ve 4.6.2-4.8.1 üzerindeki ASP.NET: 8 Aralık güncellemesini kurup yeniden başlatın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Azure API Management: istismar edilen CVE-2026-139934 kapandı; sızmış olabilecek secret'ları rotate edin",
+          "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulamasız · .NET Framework",
+          "alert": true,
+          "headline": ".NET Framework'te tek istekle uzaktan kod çalıştırma",
+          "paragraphs": [
+            "Kimlik doğrulaması olmayan bir saldırgan, runtime compilation'a izin veren bir ASP.NET uygulamasında hazırlanmış bir istekle kod çalıştırabiliyor (CVE-2026-142748, CVSS 9,8). IIS üzerinde ASP.NET çalıştıran sunucular risk altında; BleepingComputer'a göre OpenAI açığı test edilen bir Exchange kurulumunda da istismar edebildi. Microsoft açığı 8 Aralık'ta .NET Framework 3.5 ve 4.6.2-4.8.1 için kapattı; .NET 5+ ve .NET Core etkilenmiyor. Güncellemeden sonra yeniden başlatma gerekiyor. İstismar bildirilmedi, ama Microsoft istismarı “daha olası” sayıyor."
+          ],
+          "sources": [
+            {
+              "label": "MSRC: CVE-2026-142748",
+              "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+            },
+            {
+              "label": "BleepingComputer: Aralık Patch Tuesday",
+              "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki · Kubernetes",
+          "headline": "Kubernetes'te iki açık: kod çalıştırma ve GC token'ı",
+          "paragraphs": [
+            "Kubernetes 1.37.4, 1.36.8 ve 1.35.12 iki açığı kapatıyor; client-go'da düzeltme 0.37.4, 0.36.8 ve 0.35.12'de. CVE-2026-126533'te (CVSS 8,8) Service, Pod ya da Node'ları kontrol edebilen bir kullanıcı, garbage collector'ın Secret'lara da erişen token'ını alabiliyor. Audit log'da `generic-garbage-collector` hesabının proxy istekleri aranmalı. CVE-2026-124275'te (CVSS 8,0) CRD oluşturabilen yüksek yetkili kullanıcı, printer column'da JSONPath `range` ile kube-apiserver'ı çökertebiliyor, bazı build'lerde kod çalıştırabiliyor. Duyuru bu CRD'leri bulan `kubectl` komutunu ve geçici ValidatingAdmissionPolicy'leri veriyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-126533",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/08/18"
+            },
+            {
+              "label": "oss-security: CVE-2026-124275",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/08/19"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Tedarik zinciri · HashiCorp",
+          "headline": "HashiCorp: CI ihlali incelenirken otomatik yükseltmeyin",
+          "paragraphs": [
+            "HashiCorp CI sistemlerinde kötü niyetli etkinlik tespit etti; şirket yayımlanmış sürümlerin ele geçirildiğine dair kanıt bulmadığını söylüyor. 8 Aralık güncellemesine göre imzalama anahtarının ele geçirildiğine dair kanıt yok ve 4-8 Aralık arasında yetkisiz imzalama görülmedi. Başka credential'lar ve dağıtım süreçleri hâlâ inceleniyor. Şirket, inceleme bitene kadar Terraform, provider'lar ve diğer HashiCorp yazılımlarını otomatik yükseltmemeyi öneriyor. Bağımlılıklar lockfile ile sabitlenmeli, provider'lar Terraform Registry gibi resmi kanallardan alınmalı, loglar bültendeki IOC'lerle taranmalı."
+          ],
+          "sources": [
+            {
+              "label": "HashiCorp: HCSEC-2026-64",
+              "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "mimari-agent-mimarisi",
+    "kicker": "Mimari ve tasarım",
+    "title": "Agent kurmadan önce sorun: düz kod ya da tek LLM çağrısı yeter mi?",
+    "intro": "Anthropic'in 7 Aralık'ta yayımladığı rehbere göre tamamen deterministik bir işe agent kurmak sık görülen bir hata. Aşağıdaki adımlar, bir işin agent'a uygun olup olmadığını kod yazmadan önce ayırmanıza yarar.",
+    "when": "Bir iş sürecini (onay, inceleme, sınıflandırma) otomatikleştirecek sistemi tasarlamadan önce işe yarar. Anthropic'in rehberi büyük şirketlerde agent'ı production'a taşımayı anlatıyor; küçük bir iç araçta bütün kontrol noktaları gerekmeyebilir.",
+    "steps": [
+      "Önce daha basit araçları eleyin. Anthropic'in rehberi önce daha basit seçenekleri sormayı istiyor. Mevcut bir Claude ürünü, tahmin için bir ML modeli, optimizasyon çözücü, düz kod ya da tek API çağrısı yetebilir. Deterministik kuralların yettiği adımlar için önerisi kod yazmak. Anthropic'in 2024 tarihli “Building effective agents” yazısı da birçok uygulamanın tek bir LLM çağrısıyla yetinebileceğini söylüyor.",
+      "Süreci bu sorularla sınayın. Rehberin teknik listesinde beş soru var. İş birden çok adım ve sistem arasında koordinasyon istiyor mu, yargı gerektiriyor mu? Yazılı bir prosedürle yönlendirilebilir mi, çıktısı doğrulanabilir mi? Tetikleyici, girdi ve “bitti” tanımı açık mı? OpenAI'ın agent rehberi üç ölçüt veriyor: karmaşık karar, bakımı zor kural yığını ve yapılandırılmamış veri; bunlar yoksa deterministik bir çözüm yetebilir.",
+      "Adımları belli işte workflow seçin. “Building effective agents” yazısına göre adımları önceden tanımlı işlerde workflow (prompt zinciri, yönlendirme, paralel çalıştırma) öngörülebilirlik sağlıyor. Agent ise adım sayısının önceden bilinemediği açık uçlu işlere uygun. Agent'lar daha iyi sonuç için gecikmeyi ve maliyeti artırıyor, hataların birikme riski de daha yüksek.",
+      "Tek agent'la başlayın. OpenAI'ın rehberi önce tek bir agent'ın yeteneklerini sonuna kadar kullanmayı öneriyor. Birden çok agent'a ancak talimatlar izlenemez hale geldiğinde ya da araç seçimi güvenilir olmaktan çıktığında geçilmeli. Aynı rehbere göre ilk prototipi en yetenekli modelle kurup baseline çıkarın, sonra daha küçük modellerin aynı doğruluk hedefini tutup tutmadığını değerlendirme (eval) setiyle sınayın.",
+      "Kabul ölçütünü koddan önce yazın. Anthropic'in rehberi doğruluk hedefini, agent'ın asla yapmaması gereken kritik hataları, insan onayı gereken adımları ve iş metriklerinin başlangıç değerlerini yazılı olarak kararlaştırmayı istiyor. Bu seti sentetik veriyle değil production verisinin snapshot'larıyla kurmayı, agent'ı önce çıktısı uygulanmadan canlı vakalarda (shadow mode) çalıştırmayı öneriyor."
+    ],
+    "example": {
+      "label": "Örnek uygunluk kartı: fatura itiraz süreci",
+      "lang": "markdown",
+      "code": "# Agent uygunluk kartı: fatura itiraz süreci\n\n## 1. Daha basit seçenek\n- [ ] Hazır bir ürün yetiyor mu?\n- [ ] Kurallar deterministik mi? (evetse: kod)\n- [ ] Tek bir LLM çağrısı yetiyor mu?\n\n## 2. Agent ölçütleri\n- [ ] Birden çok adım ve sistem arasında koordinasyon\n- [ ] Yargı gerektiren istisnalar\n- [ ] Yazılı prosedür var ya da birkaç günde yazılabilir\n- [ ] Çıktı doğrulanabilir\n- [ ] Tetikleyici, girdi ve “bitti” tanımı açık\n\n## 3. Karar\n- Workflow mu, agent mı:\n- Doğruluk hedefi:\n- Asla yapılmayacak kritik hatalar:\n- İnsan onayı gereken adımlar:\n- Değerlendirme verisi (production snapshot'ı):"
+    },
+    "pitfall": "Prototipin birkaç günde çalışması işin bittiği anlamına gelmiyor; Anthropic'e göre zamanın çoğu sistem erişimine, güvenlik incelemesine ve uzmanların test edip onay vermesine gidiyor. Rehber, agent'ın sahibinin go-live'dan önce belirlenmesini ve model yükseltmesi dahil her değişiklikte regresyon değerlendirmesi koşulmasını istiyor.",
+    "sources": [
+      {
+        "label": "Claude: How Anthropic's engineers turn ideas into AI agents",
+        "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+      },
+      {
+        "label": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "label": "OpenAI: A practical guide to building agents",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık, Java haftalık) ve Trendshift · yıldızlar 9 Aralık",
+    "items": [
+      {
+        "name": "ChromeDevTools/chrome-devtools-mcp",
+        "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+        "stars": "62.330",
+        "starsValue": 62330,
+        "lang": "TypeScript",
+        "cat": "Agent aracı",
+        "why": "Coding agent'lara Chrome DevTools araçlarını sunan MCP sunucusu. 2 Aralık'taki 1.15.0 sürümü agent'lar için plugin marketplace'i ve Codex plugin manifest'i ekledi; MCP aracı hata döndürdüğünde CLI artık sıfırdan farklı kodla çıkıyor.",
+        "meta": "TypeScript · Agent aracı"
+      },
+      {
+        "name": "elastic/elasticsearch",
+        "url": "https://github.com/elastic/elasticsearch",
+        "stars": "79.123",
+        "starsValue": 79123,
+        "lang": "Java",
+        "cat": "Arama motoru",
+        "why": "Dağıtık, REST tabanlı arama motoru. Yeni ara sürüm 9.6.0, 7 Aralık'ta yayımlandı.",
+        "meta": "Java · Arama motoru"
+      },
+      {
+        "name": "helm/helm",
+        "url": "https://github.com/helm/helm",
+        "stars": "30.761",
+        "starsValue": 30761,
+        "lang": "Go",
+        "cat": "Kubernetes",
+        "why": "Kubernetes paket yöneticisi. 6 Aralık'taki 4.3.3 ve 3.22.2 güvenlik sürümleri yedi GitHub güvenlik bildirimine atıf yapıyor; proje kullanıcılara yükseltmeyi öneriyor.",
+        "meta": "Go · Kubernetes"
+      },
+      {
+        "name": "zhouxiaoka/autoclip",
+        "url": "https://github.com/zhouxiaoka/autoclip",
+        "stars": "23.418",
+        "starsValue": 23418,
+        "lang": "Python",
+        "cat": "Video",
+        "why": "Uzun videoları altyazılı kısa kliplere dönüştüren, yerelde çalışan açık kaynak AI aracı; MCP sunucusu da var. 8 Aralık'taki 1.7.1 sürümü Celery, Redis ve Flower yığınını SQLite tabanlı bir kuyrukla değiştirdi.",
+        "meta": "Python · Video"
+      },
+      {
+        "name": "prometheus/prometheus",
+        "url": "https://github.com/prometheus/prometheus",
+        "stars": "68.431",
+        "starsValue": 68431,
+        "lang": "Go",
+        "cat": "İzleme",
+        "why": "İzleme sistemi ve zaman serisi veritabanı. 8 Aralık'taki 3.17.0-rc.1, remote write kuyruklarını etiket değerlerine göre bölen deneysel `shard_by_labels` seçeneğini ekledi; 2 Aralık'taki 3.13.6 güvenlik düzeltmeleri getirdi.",
+        "meta": "Go · İzleme"
+      },
+      {
+        "name": "prettier/prettier",
+        "url": "https://github.com/prettier/prettier",
+        "stars": "52.723",
+        "starsValue": 52723,
+        "lang": "JavaScript",
+        "cat": "Kod biçimlendirici",
+        "why": "Az seçenekli, kendi kurallarını uygulayan kod biçimlendirici. 3 Aralık'taki 3.10.2, Flow'a definite assignment assertion desteği ekledi ve `.eslintrc` dosyasını YAML saymayı bıraktı.",
+        "meta": "JavaScript · Kod biçimlendirici"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Pipedream",
+      "text": "Pipedream, ihlalden sonra kapattığı Connect'in dönüşünü 11 Aralık PST 17.00'ye (TSİ 12 Aralık 04.00) erteledi; şirkete göre ek mimari ve güvenlik çalışması gerekiyor. Workflows için tarih verilmedi. Pipedream 8 Aralık'tan beri bağlı uygulamalardan event alıyor, ama bunları webhook ve workflow'lara henüz iletmiyor.",
+      "url": "https://status.pipedream.com/",
+      "ref": "#2026-12-07-manset"
+    },
+    {
+      "tag": "Güvenlik · Go",
+      "text": "Go 1.27.5 ve 1.26.12 altı güvenlik düzeltmesi getiriyor. En önemlisi `net/http`'deki CVE-2026-97053. HTTPS proxy üzerinden şifresiz bir istek gönderildikten sonra proxy'ye açılan şifreli bağlantı hedef sunucunun adresiyle havuza alınabiliyordu; sonraki HTTPS istekleri proxy'ye gidip okunabiliyordu. Diğer beşi aşırı CPU ve bellek tüketimine yol açıyor; Go ile yazılmış HTTP servisleri yeni sürümle yeniden derlenmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/08/7"
+    },
+    {
+      "tag": "İddia · Matematik",
+      "text": "The Decoder'a göre Anthropic matematikçisi Levent Alpöge, adı açıklanmayan bir meslektaşıyla Claude kullanarak sayılar teorisinin birkaç büyük problemini çözdüğünü X'te yazdı. Waterloo Üniversitesi'nin incelemesine göre paylaştığı 41 Lean dosyasının her biri bir önerme içeriyor ve ispat yerine `sorry` ile bitiyor; Alpöge ispatların yakında geleceğini söylüyor.",
+      "url": "https://the-decoder.com/anthropic-bans-cryptanalysis-with-claude-as-its-own-mathematician-claims-breakthroughs-in-number-theory/",
+      "ref": "#2026-11-22-ai-2"
+    },
+    {
+      "tag": "Dava · SpaceXAI",
+      "text": "The New York Times, Grok'u telifli içerikleriyle eğittiği iddiasıyla SpaceXAI'a dava açtı. Gazetenin OpenAI, Microsoft ve Perplexity'ye karşı da benzer davaları var; SpaceXAI haber yayımlandığında henüz yanıt vermemişti.",
+      "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
+    },
+    {
+      "tag": "API · Gemini",
+      "text": "Gemini API'de `lyria-realtime-exp` ve Live Music API 15 Aralık'ta kapanıyor; istekler başka modele yönlendirilmeyecek ve gerçek zamanlı bir alternatif yok. Gerçek zamanlı olmayan müzik üretimi için `lyria-3.5` ya da `lyria-3-clip-preview` öneriliyor.",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "tag": "Altyapı · Hugging Face",
+      "text": "Hugging Face, `hf.co`, `ssh.hf.space` ve `ssh.hf.jobs` host anahtarlarını 9 Aralık 09.00 UTC'de (TSİ 12.00) değiştiriyor; aynı anda SHA-1'li `ssh-rsa` imzaları ve DSA anahtarları reddedilecek. SSH kullanan CI'larda yeni satırlar `known_hosts`'a elle eklenmeli; şirket bunun için `ssh-keyscan` kullanılmamasını istiyor. HTTPS ve token kullananlar etkilenmiyor.",
+      "url": "https://huggingface.co/blog/ssh-post-quantum"
+    }
+  ]
+}
