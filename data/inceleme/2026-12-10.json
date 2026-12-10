@@ -1,0 +1,523 @@
+{
+  "tarih": "2026-12-10",
+  "sayi": 38,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 7.5,
+    "dil": 7.5,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet güçlü ve çekinceleri yerinde, Güvenlik eyleme dönük; ama Yapay Zekâ 5 haberde kaldı ve aday kaydı yok, iki haberi (Theta, enerji beyanı) okurun kararına az dokunuyor, Editörün önerilerinin üçü genel NCSC tavsiyesi.",
+    "dogruluk": "Manşet, Güvenlik, Takvim ve Atölye kaynakla büyük ölçüde örtüşüyor; ama textGrain haberinde bir rakam yanlış teste bağlanmış, Apache ve Gemini haberlerinde kaynakta olan önemli ayrıntılar eksik ya da yanlış ürüne atfedilmiş.",
+    "dil": "Dil genelde temiz ve kısa; birkaç terim kayması (login bilgisi/credential, secret taraması, sürü, sahibi), belirsiz gönderimler ve yoruma kayan bir manşet cümlesi var.",
+    "tasarim": "Dört ekranda taşma, bölünen kimlik ya da üst üste binme yok; kutular, numaralar ve kaynak satırları tutarlı. Kusurlar içerikten gelen küçük ayrıntılar: tablodaki açıklamalı boş hücre ve ekli kategori etiketleri."
+  },
+  "dogrulanan": 21,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-2 · OpenAI: metin filigranı düzenlenmiş metinde zayıflıyor",
+      "sorun": "“Kelimelerin yaklaşık %6'sı eş anlamlısıyla değiştirildiğinde oran %80,37. Aynı testte TextSeal %38,78'de kaldı.” TextSeal'in %38,78'i eş anlamlı testinin değil, %20 kelime silme testinin sonucu. Eş anlamlı testinde TextSeal %71,62, SynthID-Text %78,14.",
+      "kanit": "Makale s.15-16: “After 20% of the words are deleted, its power is 47.26%, compared with 43.45% for SynthID-Text and 38.78% for TextSeal. At a substitution probability of 0.2, the corresponding powers are 80.37%, 78.14% and 71.62%.” https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Okur editörünün ilk turdaki belirsiz gönderim bulgusuyla birlikte düzeltildi; TextSeal silme cümlesine taşındı."
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-1 · Gemini agent şirketlere açıldı, üçüncü paragraf",
+      "sorun": "“Ödeme kullanım başına ya da kullanım hakkı ve üst sınırı olan bir abonelikle yapılıyor” cümlesi Gemini agent'a atfedilmiş. The Decoder bu cümleyi Minis paragrafında veriyor; Google'ın blogunda agent için böyle bir ödeme modeli geçmiyor. Blogda yalnızca proje başına harcama limiti var.",
+      "kanit": "The Decoder (Minis paragrafı): “Customers can pay for what they use or choose a subscription with a usage allowance and a cap.” Google Cloud blogu fiyat ya da abonelik koşulu vermiyor. https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Ödeme modeli Minis'e bağlandı ve The Decoder'a atfedildi."
+    },
+    {
+      "id": "b3",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "ai-1 · Gemini agent şirketlere açıldı, kaynaklar",
+      "sorun": "Birinci kaynak (Gemini at Work 2026 blogu) 8 Ekim 2026 tarihli. Haberin asıl olgusu olan 9 Aralık'taki dünya geneli açılış ve Workspace müşterilerinin “önümüzdeki haftalarda” erişimi yalnızca The Decoder'da (Axios'a dayanarak) var. Metindeki “Google'ın duyurusuna göre seçenekler bugün…” ifadesindeki “bugün” Ekim'deki duyuruya ait. Büyük haberin güncel çekirdeği ikincil kaynağa dayanıyor; Axios linki yok.",
+      "kanit": "Google blogu tarih satırı: October 8, 2026; 9 Aralık ya da Workspace takvimi geçmiyor. The Decoder: “began rolling out its Gemini agent to businesses worldwide on Wednesday… Existing Workspace customers will get access in the coming weeks.”",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 3. bölüm pencereyi birincil kaynak tarihiyle ölçüyor; Ekim tarihli blog güncel olgunun kaynağı gibi kullanıldı, kaynak tarihine bakılmadı",
+      "not": "Google blogu '8 Ekim' etiketiyle üçüncü kaynağa indi, metinde 'Ekim'deki duyuru' diye anıldı; güncel çekirdek The Decoder ve TechCrunch'a dayanıyor (Axios 403)."
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-4 · Apache HTTP Server 2.4.72",
+      "sorun": "Metin HTTP/2 riskini yalnızca reverse DNS koşuluna bağlıyor. Oysa duyurudaki önemli açıklardan CVE-2026-130807 de HTTP/2 açık olan 2.4.17-2.4.71'i etkiliyor. Bu açıkta istekler sürerken gönderilen bir TLS protokol hatası use-after-free'ye, çökmeye ve olası kod çalıştırmaya yol açıyor; reverse DNS koşulu yok. Ayrıca GitHub'dan dağıtılan bağımsız mod_http2 sürümlerinin hepsi kritik açıktan etkileniyor. mod_ssl açığının (CVE-2026-121991) koşulu ve sürümü (dizin bazlı SSLVerifyClient, TLS 1.2 renegotiation ya da TLS 1.3 post-handshake auth; 2.4.26-2.4.71) yazılmamış. Sonuçta “HostnameLookups kapalıysa güvendeyim” sonucuna varan okur yanılır. Haber alert olduğu halde Acil önlemler'de de yok.",
+      "kanit": "oss-security: CVE-2026-130807 “use-after-free in connection shutdown… via a TLS protocol error sent on an HTTP/2 connection while requests are in progress… possibly execute arbitrary code”, 2.4.17-2.4.71; “All releases of mod_http2 from GitHub are affected by this issue.” https://www.openwall.com/lists/oss-security/2026/12/09/29",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: etkilenen sürümler ve koşullar eksiksiz yazılmalı; kritik açığın koşulu yazılıp aynı kitleyi etkileyen önemli açık atlandı",
+      "not": "CVE-2026-130807 ve GitHub mod_http2 eklendi. Acil önlemler'e eklenmedi: liste 3 maddeyle dolu, açık istismar edilmiyor ve RCE 'olası'; alert de kaldırıldı."
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · FortiManager'da kimlik doğrulama atlatma açığı",
+      "sorun": "Etkilenen ürünlerden FortiManager Cloud ve FortiAnalyzer Cloud metinde yok. Geçici önlemlerin yalnızca FortiManager için verildiği, üçüncü seçenek (HTTP/HTTPS yönetim arayüzünü kapatmak) ve tek bir kısıtlanmamış yöneticinin cihazı açık bıraktığı uyarısı da eksik. IOC'lerdeki dört IP adresi verilmemiş.",
+      "kanit": "FG-IR-26-290 tablosu: FortiManager / FortiManager Cloud ve FortiAnalyzer / FortiAnalyzer Cloud 8.0.1-8.0.2 ve 7.6.8. Workarounds “FortiManager only”: local-in policy, trusted hosts (bir kısıtsız yönetici cihazı açık bırakır), HTTP/HTTPS arayüzünü kapatma. IOC IP'leri: 166.88.100.226, 13.193.195.208, 96.126.191.254, 107.149.105.246. https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · Cisco e-posta gateway'inde root'a uzanan açık",
+      "sorun": "“Şüphede sanal cihaz yeniden kurulmalı” deniyor; Cisco ise önce adli verinin korunmasını istiyor, çünkü yükseltme, yeniden başlatma ya da reload izleri silebiliyor. Kümede bir cihaz ele geçirildiyse bütün üyelerin yeniden kurulması gerektiği (üyeler arası SSH anahtarları), fiziksel cihazda TAC'e başvurulması ve credential ile kriptografik materyalin yenilenmesi de yazılmamış. Sürüm kontrol komutu (`antispamstatus ironport`) yok; multiscan kullananlar için komut `antispamupdate multiscan force`.",
+      "kanit": "Cisco advisory: virtual appliance için önce “preserve forensic data… upgrading, rebooting, or reloading can destroy it”, ardından yeni VM, credential yenileme. Kümede “restore every member”. Sürüm: `antispamstatus ironport` / `antispamstatus multiscan`. https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "briefs[1] · Güvenlik · Jenkins",
+      "sorun": "Komut çalıştırmanın yalnızca build agent'ında olduğu yazılmış. Advisory'ye göre built-in node'da çalışan build'lerde komutlar Jenkins controller'da çalışıyor; okurun riskini belirleyen bu ayrım eksik.",
+      "kanit": "Jenkins Security Advisory 2026-12-09, SECURITY-4266 / CVE-2026-148490: “execute arbitrary OS commands on the agent running the build, or on the Jenkins controller for builds running on the built-in node.” https://www.jenkins.io/security/advisory/2026-12-09/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "manşet · AISI: Kimi K3.1 Pro, ikinci ya da üçüncü paragraf",
+      "sorun": "AISI'nin kendi çekincesi habere girmemiş: değerlendirmede özel elicitation ya da uzman desteği denemesi yapılmadı ve AISI bunların Kimi'nin sonucunu iyileştirebileceğini yazıyor. Bu çekince riskin yönünü söylüyor (ölçülen bir taban); “Testin sınırları var” paragrafında yalnızca ölçümü kolaylaştıran sınırlar var.",
+      "kanit": "AISI: “our evaluation set up did not pursue specific elicitation or expert uplift experiments”; böyle bir çalışmanın sonucu iyileştirebileceği belirtiliyor. https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm: kaynağın kendi çekincesi habere yazılır; AISI'nin 'elicitation yapılmadı' çekincesi notlara alınmadığı için kaçtı",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · ASP.NET açığı toplu istismar ediliyor",
+      "sorun": "CrowdStrike'ın yama gecikirse sunucunun internet erişiminin kısıtlanması önerisi ve `machineKey` ya da `AutoGenKeys` geçen komut satırlarını arama göstergesi metne girmemiş. Etkilenen sürümler iki kaynakta da yok; okuru Microsoft advisory'sine yönlendiren bir ifade yok.",
+      "kanit": "CrowdStrike: “If patching is delayed, limit exposure and restrict internet access”; “Command lines referencing machineKey or AutoGenKeys”. https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "briefs[2] · Şirket beyanı · OpenAI (simülasyonla tasarım)",
+      "sorun": "“araç sürtünmesi” ifadesi kaynakta karşılık bulmuyor. Kaynaktaki görev, otomobilin aerodinamik direncini (drag) azaltmak; “araç” okura tool olarak da okunabiliyor.",
+      "kanit": "OpenAI: held-out görevler “reducing car drag, designing a bicycle frame…, building a robotic hand”. https://openai.com/index/mazda-openai-automotive-design-astra/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "briefs[4] · Politika · Veri merkezi",
+      "sorun": "“Hawley bunu öneren ilk Cumhuriyetçi senatör” düz olgu olarak yazılmış; TechCrunch bunu Hawley'in ofisinin iddiası olarak aktarıyor.",
+      "kanit": "TechCrunch: Hawley'in ofisine göre “the first Republican Senator to call for a data center moratorium”. https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "ai-5 · Claude Explore",
+      "sorun": "Şirket içi Explore'un yalnızca Team ve Enterprise planlarında olduğu ve HIPAA-ready organizasyonların kapsam dışı kaldığı yazılmamış; mobil uygulamada da yok.",
+      "kanit": "TechCrunch: “HIPAA-ready organizations are not eligible”, mobil uygulamada yok. https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.ai",
+      "sorun": "Yapay Zekâ bölümünde 5 haber var ve yazarın aday kaydı (`aday` alanı: kaç aday bulundu, hangileri neden elendi, hangi ek aramalar yapıldı) yazılmamış. Üstelik mevcut beşten ai-4 (Theta) ve ai-3 (OpenAI enerji beyanı) okurun bir aracı, maliyeti ya da workflow'u hakkındaki kararını etkilemiyor; bölüm sayıca da nitelikçe zayıf.",
+      "kanit": "tools/kontrol.py: “ai: 5 haber var (6-8 beklenir); en az 3 ek arama yap ve bulgu kaydının `aday` alanını doldur”. KURALLAR.md 4. bölüm: 6'nın altında kalınan gün bulgu kaydında belgelenir.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 4. bölüm Yapay Zekâ: aday kaydı bulgu dosyasında tutuluyor ama editöre taslakla birlikte verilmiyor; editör kaydı göremeden bulgu yazıyor",
+      "not": "aday alanı bu kayda yazıldı; Theta bölümde kaldı (yerine geçecek aday yok)."
+    },
+    {
+      "id": "b14",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "guvenlik-3 kaynakları · Krebs on Security: Aralık Patch Tuesday",
+      "sorun": "Kaynak olarak verilen Krebs yazısının başlığı Aralık Patch Tuesday'de bir Exchange zero-day uyarısından söz ediyor; sayının hiçbir yerinde Patch Tuesday ya da Exchange geçmiyor. Aktif istismar edilen bir Exchange açığı varsa Acil önlemler'de ve Güvenlik'te yer alması gerekirdi.",
+      "kanit": "Kaynak URL: https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/ (“warns of Exchange zero-day”).",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Exchange OWA zero-day (CVE-2026-145693) ve Patch Tuesday 9 Aralık sayısında Acil önlemler'de işlendi; tekrar edilmedi. Krebs kaynağı CrowdStrike uyarısı için kullanılıyor, etiketi buna göre değiştirildi."
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "lead.box.items[0-2]",
+      "sorun": "Editörün önerilerinin ilk üç maddesi NCSC'nin genel siber hijyen tavsiyesi (varlık envanteri, yamayı saatlere indirmek, yamanamayan sistemi kaldırmak); her kuruma her gün uyar, koşul ve bu habere özgü somut bir eylem taşımıyor. İkinci maddenin gerekçesi de dayanaksız bir bağ kuruyor: simüle range'deki bir başarılı koşunun 42 dolarlık API maliyeti yama süresi hedefinin gerekçesi değil. Üçüncü madde 4. paragrafın son cümlesini neredeyse aynen tekrarlıyor.",
+      "kanit": "KURALLAR.md 6. bölüm: “her habere uyan genel madde ... yazılmaz”; ALTIN.md: “Her madde bir eylem, bir koşul ve bir gerekçe taşır”.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 6. bölüm 'her habere uyan genel madde' yasağı, manşetin kendisi genel bir kurum tavsiyesi olduğunda maddelerin nasıl koşullanacağını söylemiyor",
+      "not": "Maddeler okurun durumuna bağlandı, 42 dolar bağı kaldırıldı."
+    },
+    {
+      "id": "b16",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · Gemini agent şirketlere açıldı: model seçimine Claude da giriyor",
+      "sorun": "Başlık ve why, Google'ın kurumsal agent ürününü Claude üzerinden anlatıyor. Haberin okur için asıl sonucu agent'ın kendisi (her MCP sunucusu, agent başına kimlik ve sandbox, proje başına harcama limiti). Claude'u öne çıkarmak, Claude'un yazdığı bir gazetede eşit muamele açısından da kötü görünüyor. why yalnızca Claude'u açma kararından söz ediyor.",
+      "kanit": "headline: “… model seçimine Claude da giriyor”; why: “Workspace kullanan ekipler Claude'u ayrı bir araç kurmadan bu agent içinden kullanabilecek”. KURALLAR.md 2. bölüm (eşit muamele) ve 6. bölüm (why okur için sonuç).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "calendar[1] · Gemini agent'ta OpenAI modelleri denemeye açılıyor (14 Aralık)",
+      "sorun": "Takvim'deki 14 Aralık tarihi yalnızca The Decoder'ın Axios'a dayandırdığı ikincil bilgiye dayanıyor; ai-1'in kendisi “Google'ın kendi duyurusunda OpenAI geçmiyor” diyor. Takvim'de kesin bir olay gibi duruyor.",
+      "kanit": "ai-1 1. paragraf: “The Decoder'ın Axios'a dayandırdığı habere göre … OpenAI modelleri 14 Aralık'tan itibaren deneme olarak gelecek. Google'ın kendi duyurusunda OpenAI geçmiyor.”",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 6. bölüm Takvim: tarihin kaynakta açıkça yazması isteniyor ama tek ve ikincil kaynaklı tarihin girip giremeyeceği belirtilmemiş",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · Spring Tools 5.5.0: Codex ve Copilot CLI desteği, RCE yaması",
+      "sorun": "Bir IDE aracındaki uzaktan kod çalıştırma açığı (CVE-2026-123885) yazılmış ama etkilenen sürümler, giriş yolu ya da önkoşul (“live information” modunun ne olduğu, varsayılan açık mı), okurun nasıl kontrol edeceği yok. Okur “etkileniyor muyum” sorusunu cevaplayamıyor.",
+      "kanit": "KURALLAR.md 4. bölüm Güvenlik: “Her açık haberinde, hangi bölümde olursa olsun … etkilenen sürümler, giriş yolu … nasıl kontrol edileceği”; IDE plugin'lerinde bir kontrol adımı yazılır.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm: her açık haberinde, hangi bölümde olursa olsun sürüm ve kontrol; Java haberindeki CVE yan bilgi sanıldı",
+      "not": "spring.io/security/cve-2026-123885 açılıp sürümler, koşul ve geçici çözüm eklendi."
+    },
+    {
+      "id": "b19",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · ASP.NET açığı toplu istismar ediliyor",
+      "sorun": "“Yamayı hemen uygulayın” deniyor ama bugünkü haberde hangi .NET Framework/ASP.NET sürümlerinin etkilendiği ve hangi güncellemenin kurulacağı yok; okur dünkü sayıya gitmek zorunda. Acil önlemler maddesi de sürüm vermiyor.",
+      "kanit": "guvenlik-3 metni ve patch[0]: “IIS üzerinde ASP.NET (CVE-2026-142748): yamayı hemen kurun …”; KURALLAR.md Acil önlemler: “ürün ve etkilenen sürüm, ne yapılacağı”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · 4. paragraf son cümle",
+      "sorun": "“Taranamayan ya da yamanamayan internete açık sistemler kaldırılmalı, o zamana kadar ele geçirilmiş sayılmalı.” cümlesi atıfsız; gazetenin kendi tavsiyesi gibi okunuyor (haber cümlesi gibi yazılmış yorum).",
+      "kanit": "Önceki cümle “Kurum … öneriyor” ile bitiyor; bu cümle özneyi kaybediyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · 3. paragraf",
+      "sorun": "“Moonshot, açık ağırlıklı sürüm için siber verileri eğitimden çıkardığını yazmıştı.” cümlesi sonucu söylemeden bırakılmış; okur bunun neden önemli olduğunu (bu önleme rağmen mi bu düzeye ulaştı?) çıkaramıyor.",
+      "kanit": "Cümle testin sınırları ile 4,5 aylık fark arasında bağlamsız duruyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset deck ve 1. paragraf; ai-5",
+      "sorun": "Aynı ülke iki adla geçiyor: deck'te “İngiltere'nin AI Security Institute'u”, ai-5'te “Birleşik Krallık”. AISI ve NCSC Birleşik Krallık kurumları.",
+      "kanit": "deck: “İngiltere'nin AI Security Institute'u”; ai-5: “AB ve Birleşik Krallık'ta yok”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-2 · OpenAI: metin filigranı düzenlenmiş metinde zayıflıyor",
+      "sorun": "Tek paragrafta üç aracın beş oranı birikmiş; “Kelimelerin yaklaşık %6'sı eş anlamlısıyla değiştirildiğinde oran %80,37” cümlesinde oranın hangi araca ait olduğu, “Aynı testte TextSeal” cümlesinde “aynı test”in hangisi (silme mi, eş anlamlı mı) olduğu belirsiz.",
+      "kanit": "KURALLAR.md 5. bölüm: aynı ölçütte birkaç koşulun rakamları birikiyorsa tabloya taşı; belirsiz gönderim.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Claude Code 2.1.341",
+      "sorun": "“hepsine `sandbox.credentials.preset` değeri `\"none\"` yapılarak veriliyor” sezgiye ters (none = hepsine izin) ve açıklanmadan bırakılmış; “(kademeli)” parantezinin ne anlattığı (kademeli rollout mu?) anlaşılmıyor.",
+      "kanit": "gelistirme-1 metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · başlık ve metin",
+      "sorun": "“bulut login'leri” ve “login bilgileri” yazılmış; TERIMLER.md'de bu kavramın terimi credential, ayarın adı da `sandbox.credentials`. Aynı haberde iki terim.",
+      "kanit": "TERIMLER.md İngilizce kalır: credential; yasak çeviri: “kimlik bilgi*” → credential.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Copilot code review yorumları …",
+      "sorun": "GitHub özelliğinin adı “secret scanning” (kaynak etiketinde de böyle) ama metinde “secret taraması” diye çevrilmiş; aynı haberde Secret Protection ve Advanced Security çevrilmeden bırakılmış.",
+      "kanit": "TERIMLER.md: özellik adları kaynaktaki gibi yazılır (Dependabot alerts örneği). Kaynak etiketi: “Actions log'larında secret scanning”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-5 · Claude Explore",
+      "sorun": "“Enterprise'da sahibi açana kadar kapalı”: Claude Enterprise'daki rol adı (Owner) çevrilmiş, “sahibi” kimin sahibi olduğu belirsiz okunuyor.",
+      "kanit": "TERIMLER.md: rol adları kaynaktaki gibi yazılır, çevrilmez.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · ruvnet/ruflo",
+      "sorun": "“Çok agent'lı sürüler” — projenin kavramı swarm; Türk yazılımcı “agent swarm” der, “sürü” çeviri kokuyor.",
+      "kanit": "TERIMLER.md genel ölçüt: Türkçesi yerleşik değilse İngilizce kalır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-2 · başlık ve metin",
+      "sorun": "“Metin filigranı”: AI bağlamında yazılımcılar çoğunlukla “watermark” der; emin değilim, “filigran” basında da yerleşik.",
+      "kanit": "TERIMLER.md ölçütü: PR yorumunda ya da Slack'te kullanılan kelime.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · Theta",
+      "sorun": "“3B parametreli model” — Türkçe metinde “3B” (billion) okura “3 bin” ya da “üç boyutlu” gibi okunabilir; sayının geri kalanında “milyar” kullanılıyor.",
+      "kanit": "Nvidia kısasında “12,93 milyar dolarlık”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-2 · Spring AI'da ModelGraphAgent",
+      "sorun": "“API geri bildirime açık, Spring AI 3.0'a giden yolda oturacak.” çeviri kokuyor (“settle on the road to”).",
+      "kanit": "java-2 metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · FortiManager'da kimlik doğrulama atlatma açığı istismar ediliyor",
+      "sorun": "Başlık açığı “kimlik doğrulama atlatma” diye adlandırıyor, metin ise kimliği doğrulanmamış saldırganın komut çalıştırmasından söz ediyor; okur açığın türünü iki farklı biçimde okuyor.",
+      "kanit": "headline ile 1. cümle: “kimliği doğrulanmamış bir saldırganın hazırlanmış HTTP ya da HTTPS istekleriyle komut çalıştırmasına izin veriyor”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[3] · Şirketler · Nvidia",
+      "sorun": "“12,93 milyar dolarlık Hugging Face alımı için açık kaynak modelleri kısıtlayabilecek düzenlemeleri de ilk kez risk olarak yazdı” cümlesinde “için”in neyi nitelediği belirsiz: risk alım için mi, düzenleme alım için mi?",
+      "kanit": "briefs[3] metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · intro ve title",
+      "sorun": "Başlıktaki “stack” ve metindeki stacked PR kavramı hiç açıklanmıyor (her PR'ın bir alttakinin branch'ini hedef aldığı zincir). Yöntem tümüyle GitHub'ın `gh-stack` aracıyla anlatılıyor; öteki yaygın araçlardaki karşılığı tek cümleyle anılmamış. Ayrıca 5 Aralık Atölye'si “Önce plan, sonra kod” idi; başlıktaki “önce plan, sonra stack” kalıbı tekrar gibi okunuyor.",
+      "kanit": "ATOLYE.md 3. bölüm: araca özgü özelliğin öteki araçlardaki karşılığı tek cümleyle anılır; 2026-12-05 atolye.title: “Önce plan, sonra kod: agent'a planı yazdırıp onaylatın”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table.rows[1][2] · AISI'nin yeni range'lerinde uçtan uca çözülen deneme",
+      "sorun": "Claude Mythos 5 sütununda değer yerine “–, en iyi deneme 21. adım” yazıyor. TASARIM.md tablolarda eksik değer açıklamasını yasaklıyor. Ayrıca yan hücreler kesir (1/10, 0/12) iken bu hücre cümle, sütun hizasını bozuyor. Kısa çizgiden sonra virgül de garip duruyor.",
+      "kanit": "masaustu-lead.png, tablet-lead.png, yatay-lead.png: ikinci satırda “1/10 | –, en iyi deneme 21. adım”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "repos.items[1].cat (“UI framework'ü”) ve repos.items[3].cat (“Agent harness'ı”)",
+      "sorun": "Repo meta satırındaki kategori etiketleri ek almış; büyük harfe çevrilince “UI FRAMEWORK’Ü” ve “AGENT HARNESS’I” diye çıkıyor. Etiket bir şeyin adı olmalı. Ekli hali cümleden koparılmış parça gibi okunuyor. Diğer etiketler (AGENT ARACI, BİÇİMSEL DOĞRULAMA, FOUNDATION MODEL) yalın.",
+      "kanit": "telefon-sec-repolar.png: gpui altında “UI FRAMEWORK’Ü”, ruflo altında “TYPESCRIPT · AGENT HARNESS’I”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-4 · Apache HTTP Server 2.4.72 ve guvenlik.patch",
+      "sorun": "Apache haberi kırmızı kicker'la (acil) basılıyor, ama Acil önlemler kutusunda maddesi yok. Diğer üç kırmızı haberin her birinin kutuda bir maddesi var. Kırmızı işaret okura acil olduğunu söylüyor; kutu ise bunu tekrarlamıyor. Okur iki sinyalden hangisine güveneceğini bilemiyor.",
+      "kanit": "telefon-sec-guvenlik.png, tablet-sec-guvenlik.png: kutuda 3 madde (ASP.NET, Cisco, FortiManager) var; altında 4 kırmızı kicker'lı haber duruyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Apache: alert kaldırıldı, kicker 'Kimlik doğrulama · Apache HTTP Server'."
+    },
+    {
+      "id": "b38",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos",
+      "sorun": "Repolarda JVM reposu yok (kontrol.py UYARI).",
+      "kanit": "Java haftalık trending listesindeki repolarda son 7 günde sürüm ya da duyuru bulunamadı (libgdx son sürüm Haziran, cassandra yalnızca tentative etiketler); elasticsearch ve kafka son 7 günde yer aldı.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Olayı olmayan JVM reposu kural gereği seçilmedi."
+    },
+    {
+      "id": "b39",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos.items[4-5] · google/anneal, facebookresearch/universal-brain",
+      "sorun": "İki reponun 'neden şimdi'si sürüm değil Hacker News ön sayfası.",
+      "kanit": "Repo sayfalarında sürüm tarihi yok; HN ön sayfası 9-10 Aralık.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Repolar: 'bir haberde anılma' olay sayılıyor ama HN gönderisinin buna girip girmediği açık değil",
+      "not": "Altı repo sınırını doldurmak için alındı; yazar kendi bulgusu."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 10,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "OpenAI: dahili model simülasyonla tasarımda 0,26'dan 0,52'ye",
+          "neden": "zayıf (Kısa Kısa'ya indi; ölçek tanımsız, model kullanıma kapalı)"
+        },
+        {
+          "baslik": "Kimi K3.1 Pro AISI siber range değerlendirmesi",
+          "neden": "manşete çıktı"
+        },
+        {
+          "baslik": "Gemini 4 Carbon, Earthborne Rangers'ta insan pratiğine yaklaştı",
+          "neden": "zayıf"
+        },
+        {
+          "baslik": "CIA'nın ABD'li AI şirketleriyle gizli istihbarat paylaştığı iddiası",
+          "neden": "konu dışı"
+        },
+        {
+          "baslik": "Amodei'nin LibGen indirmelerini onayladığı dava belgeleri",
+          "neden": "kaynak tarihsiz (birincil dava belgesi bulunamadı)"
+        },
+        {
+          "baslik": "Nano Banana 3",
+          "neden": "tekrar (9 Aralık sayısında)"
+        },
+        {
+          "baslik": "Meta Universal Brain Model",
+          "neden": "konu dışı (repolara girdi)"
+        }
+      ]
+    }
+  }
+}

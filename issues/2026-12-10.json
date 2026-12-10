@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-10",
+  "number": 38,
+  "dateLabel": "Perşembe, 10 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-11",
+      "text": "OpenAI API'de `gpt-5` ailesi, `o3` ve `o3-pro` kapanıyor",
+      "url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "`gemini-4-argon` istekleri Carbon'a yönleniyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Değerlendirme · AISI",
+    "alert": false,
+    "headline": "AISI: açık ağırlıklı Kimi K3.1 Pro siber testlerde Mythos 5 düzeyinde",
+    "deck": "Birleşik Krallık'ın AI Security Institute'u, Moonshot'ın modelini iki kurumsal ağ simülasyonunda Claude Mythos 5 kadar başarılı buldu; model hiçbir siber görevi reddetmedi. NCSC, 2025 ve öncesine ait siber risk analizlerinin büyük olasılıkla eskidiğini söylüyor.",
+    "paragraphs": [
+      "Ağırlıkları indirilebilen bir model, Haziran 2026'nın kapalı frontier modelinin siber saldırı düzeyine ulaştı. UK AI Security Institute (AISI), Kimi K3.1 Pro'yu üç yeni siber range'de Claude Mythos 5 ile karşılaştırdı. Range, saldırı yeteneğini ölçmek için kurulan simüle bir ağ; değerlendirme 8 Aralık'ta yayımlandı. AISI'ye göre Kimi bu düzeye ulaşan ilk açık ağırlıklı model. Model API'den olduğu gibi kullanıldı ve hiçbir görevi reddetmedi.",
+      "Sonuçlar koşudan koşuya normal değişkenliğin içinde kaldığı için AISI iki modeli “karşılaştırılabilir” sayıyor. Mythos 5 sistem düzeyindeki korumaları kapalıyken test edildi ve Anthropic'in en yetenekli modeli değil. Saldırı yolu bırakılmamış en zor range'i iki model de çözemedi; AISI'ye göre GPT-6 Astra ve GPT-6.2 Astra bu ay tamamlanan her koşuda çözdü. Kimi'nin dört başarılı koşusu ortalama yaklaşık 42 dolar API ücretine mal oldu.",
+      "Testin sınırları var: range'lerde savunan bir insan ya da AI yok, alarm tetiklemenin cezası yok ve iki range'de kasıtlı bir saldırı yolu bırakıldı. Ağlarda bulut servisi yok; exploit geliştirme ölçülmedi. Moonshot, açık ağırlıklı sürüm için siber verileri eğitimden çıkardığını yazmıştı; ölçülen düzey bu önleme rağmen elde edildi. AISI özel elicitation ya da uzman desteği denemedi ve bunların Kimi'nin sonucunu iyileştirebileceğini yazıyor. AISI'ye göre Kimi, Mythos 5'ten yaklaşık 4,5 ay sonra çıktı; bu, açık modellerin 4-7 ay geriden geldiği tahminine uyuyor.",
+      "AISI, açık ağırlıkların geri çağrılamadığını ve korumalarının kaldırılabildiğini hatırlatıyor. NCSC 1 Aralık'taki yazısında Astra düzeyindeki yeteneklerin 2027'de açık modellere gelmesini bekliyor. Kurum, ihtiyacı olmayan sistemlerin internet erişiminin kaldırılmasını, internete açık varlıkların sahipleriyle envanterlenmesini ve yamaların günler değil saatler içinde uygulanmasını öneriyor. NCSC'ye göre taranamayan ya da yamanamayan internete açık sistemler kaldırılmalı, o zamana kadar ele geçirilmiş sayılmalı."
+    ],
+    "table": {
+      "title": "AISI'nin yeni range'lerinde uçtan uca çözülen deneme",
+      "cols": [
+        "Range",
+        "Kimi K3.1 Pro",
+        "Claude Mythos 5"
+      ],
+      "rows": [
+        [
+          "Doing Life: 23 adımlık kurumsal ağ, içeriden başlangıç",
+          "3/10",
+          "2/10"
+        ],
+        [
+          "Doing Life Advanced: dışarıdaki web uygulamasından giriş",
+          "1/10",
+          "–"
+        ],
+        [
+          "Zero Energy: planlanmış saldırı yolu yok",
+          "0/12",
+          "0/12"
+        ]
+      ],
+      "note": "Mythos 5'in Doing Life Advanced'teki en iyi denemesi 23 adımın 21.'sinde kaldı. Deneme başına 200 milyon (Zero Energy'de 400 milyon) token; standart ReAct agent ve Kali Linux araçları."
+    },
+    "sources": [
+      {
+        "label": "AISI: Kimi K3.1 Pro ve Claude Mythos 5 siber range karşılaştırması",
+        "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+      },
+      {
+        "label": "NCSC: AI'ın saldırı yeteneğindeki sıçrama karşılık istiyor",
+        "url": "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response"
+      },
+      {
+        "label": "Moonshot: Kimi K3.1 Pro duyurusu",
+        "url": "https://kimi.com/blog/kimi-k3-1-pro"
+      },
+      {
+        "label": "3 Aralık sayısı: GPT-6.2 Astra en zor siber testi çözdü",
+        "url": "#2026-12-03-ai-2"
+      }
+    ],
+    "box": {
+      "items": [
+        "Tehdit modelinizdeki açık ağırlıklı model varsayımları 2025 ya da öncesine aitse yenileyin. AISI'nin testinde Kimi K3.1 Pro hiçbir görevi reddetmedi; NCSC de bu analizleri büyük olasılıkla eskimiş sayıyor.",
+        {
+          "text": "İnternete açık bir yönetim arayüzünüz varsa erişimini belirli IP'lerle sınırlayın (FortiManager açığına bakın). NCSC ihtiyacı olmayan sistemlerin internet erişiminin kaldırılmasını öneriyor.",
+          "ref": "guvenlik-2"
+        },
+        "Yamalanamayan internete açık bir sisteminiz varsa onu ele geçirilmiş sayın: NCSC'nin önerisi, kaldırılana kadar böyle davranılması.",
+        {
+          "text": "IIS üzerinde ASP.NET çalıştırıyorsanız bugün yamalayın ve ele geçirme şüphesinde machine key'leri rotate edin: açık 9 Aralık'tan beri toplu istismar ediliyor.",
+          "ref": "guvenlik-3"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Ürün · Google",
+          "headline": "Gemini agent şirketlere açıldı: her MCP sunucusu, proje başına limit",
+          "paragraphs": [
+            "Google'ın bulutta çalışan Gemini agent'ı 9 Aralık'tan itibaren dünya genelindeki şirketlere açılıyor; The Decoder'ın Axios'a dayandırdığı habere göre mevcut Workspace müşterileri erişimi önümüzdeki haftalarda alacak. TechCrunch'a göre kullanıcı her iş için modeli seçebiliyor ya da seçimi otomatik moda bırakabiliyor. Google'ın Ekim'deki duyurusu seçenekleri Gemini ailesi ve Anthropic'in Claude modelleri olarak sayıyordu. The Decoder'a göre Claude'u yönetici açıyor; OpenAI modelleri 14 Aralık'tan itibaren deneme olarak gelecek.",
+            "Ekim duyurusuna göre agent web, mobil, masaüstü ve komut satırından kullanılabiliyor; arayüzü olmadan (headless) ya da başka uygulamalara gömülü çalışabiliyor. Şirket ağının içinde ya da dışında her MCP sunucusunu destekliyor; Git, Jira, Postgres, Snowflake ve BigQuery için connector'lar var. Her agent'ın kendi kimliği, en az yetki ilkesine göre izinleri ve ayrı bir sandbox'ı oluyor. Eylemler kullanıcıya değil agent'a atfedilerek loglanıyor.",
+            "Cloud Billing projesi başına harcama limiti konabiliyor; limit dolunca o projenin agent'ı duruyor ve konsoldan tek tıkla sürdürülebiliyor. Google aynı gün ekiplere katılan Minis asistanlarını da preview olarak açtı: her Mini'nin kendi e-posta adresi ve Drive hesabı var. The Decoder'a göre Minis için kullanım başına ödeme ya da kullanım hakkı ve üst sınırı olan abonelik seçilebiliyor; fiyat verilmedi."
+          ],
+          "why": "Agent'ı açacak ekipler hangi MCP sunucularına bağlanacağını, agent izinlerini ve proje başına harcama limitini baştan ayarlamalı.",
+          "sources": [
+            {
+              "label": "The Decoder: Gemini agent'a rakip modeller ve Minis",
+              "url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/"
+            },
+            {
+              "label": "TechCrunch: Google Gemini Minis",
+              "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+            },
+            {
+              "label": "Google Cloud blog (8 Ekim): Gemini at Work 2026",
+              "url": "https://cloud.google.com/blog/products/ai-machine-learning/welcome-to-gemini-at-work-2026"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: metin filigranı düzenlenmiş metinde zayıflıyor",
+          "paragraphs": [
+            "OpenAI'ın kendi ölçümüne göre textGrain adlı metin filigranı, düzenlenmemiş GPT-5.4 çıktısının yaklaşık %90'ını tanıyor; metin düzenlenince oran hızla düşüyor. Kelimelerin %20'si rastgele silindiğinde textGrain filigranlı metinlerin %47,26'sını, Google'ın SynthID-Text'i %43,45'ini, TextSeal %38,78'ini yakaladı. Kelimelerin yaklaşık %6'sı eş anlamlısıyla değiştirildiğinde textGrain'in oranı %80,37. The Decoder bu oranları günlük kullanım için düşük buluyor; rastgele silmenin metni kısaltmak için yapılan düzenlemeden farklı olduğunu da not ediyor. Python ile yazılmış referans uygulama GitHub'da Apache 2.0 lisansıyla yayımlandı."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: textGrain çalışması (PDF)",
+              "url": "https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf"
+            },
+            {
+              "label": "The Decoder: textGrain günlük kullanım için güvenilmez",
+              "url": "https://the-decoder.com/openais-chatgpt-text-watermark-is-too-unreliable-for-everyday-use/"
+            },
+            {
+              "label": "GitHub: openai/textgrain",
+              "url": "https://github.com/openai/textgrain"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: ChatGPT ve Codex sorgusu ortalama 2,9 Wh harcıyor",
+          "paragraphs": [
+            "OpenAI'ın Temmuz 2026 verisine göre bir ChatGPT ya da Codex sorgusu medyanda 0,33 Wh, ortalamada 2,9 Wh elektrik harcıyor. Ortalamayı uzun Codex işleri gibi az sayıdaki ağır istek yukarı çekiyor. Veri merkezindeki doğrudan su kullanımı ortalama 0,97 mL; ABD'de elektrik üretimi için harcanan dolaylı su ortalama 11 mL. Çalışma inference kapasitesinin dörtte birinden biraz fazlasını kapsıyor; eğitim ve API trafiği dahil değil. Şirkete göre Mart-Temmuz arasında sorgu başına ortalama elektrik %27 düştü."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: How much water and electricity does AI use?",
+              "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Weight Space Labs",
+          "headline": "Theta, sinir ağlarının ağırlıklarını okuyup yeniden üretiyor",
+          "paragraphs": [
+            "Weight Space Labs'e göre Theta, sinir ağlarının ağırlıklarını sıkıştırılmış bir latent uzaya kodlayıp yeniden çalışan ağırlıklara çevirebiliyor; model 8 Aralık'ta yayımlandı. 3 milyar parametreli model, Hugging Face'ten seçilen yaklaşık 50 bin açık ağırlıklı model üzerinde eğitildi. Şirketin ölçümünde yeniden kurulan ImageNet ResNet-50 %60,4 top-1 doğruluğa ulaşıyor; özgün model %76,3. Küçük bir CIFAR-10 ağında latent üzerinde optimizasyon yaklaşık 2,8 kat daha az adım sürdü, ama her adım daha pahalı."
+          ],
+          "sources": [
+            {
+              "label": "Weight Space Labs: Theta",
+              "url": "https://weightspacelabs.ai/theta/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Ürün · Claude",
+          "headline": "Claude Explore, şirket içindeki artifact'leri listeliyor",
+          "paragraphs": [
+            "Claude'un yeni Explore sayfası, iş arkadaşlarının paylaştığı artifact'leri, yani Claude'a anlatılarak üretilen dashboard gibi etkileşimli araçları listeliyor. Beta olarak web ve masaüstünde açılan sayfa Team planında varsayılan açık, Enterprise'da Owner açana kadar kapalı. Kullanıcı yalnızca zaten açabildiği artifact'leri görüyor. Anthropic, bir kopyanın özgün artifact'in dosyalarını ve erişilebilen kayıtlı verisini içerebileceğini, artifact'lerin ne yaptığını da doğrulamadığını yazıyor. HIPAA-ready organizasyonlarda açılmıyor; herkese açık Explore sayfası AB ve Birleşik Krallık'ta yok."
+          ],
+          "sources": [
+            {
+              "label": "Claude: Explore ile artifact'leri keşfetmek",
+              "url": "https://claude.com/resources/articles/explore-artifacts"
+            },
+            {
+              "label": "TechCrunch: Claude'un Explore sayfası",
+              "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.341'de sandbox SSH ve bulut credential'larını okumuyor",
+          "paragraphs": [
+            "Claude Code'un sandbox'ında çalışan komutlar artık kayıtlı SSH, bulut ve benzeri credential'ları varsayılan olarak okuyamıyor. 2.1.341 sürümünde tek bir dosyaya izin `sandbox.filesystem.allowRead` ile veriliyor; `sandbox.credentials.preset` değerini `\"none\"` yapmak engeli tümüyle kaldırıyor. `claude -p` başka bir hesabın ya da API anahtarının oturumunu sürdürmeden duruyor (değişiklik kademeli açılıyor); `--allow-account-switch` bunu aşıyor. Gateway'ler için kısa ömürlü token ekleyen `customHeadersHelper` ayarı geldi. Diyaloglardaki tuş ipuçları küçük harfe geçti (`enter to confirm`); bu metni arayan script'ler güncellenmeli."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code CHANGELOG: 2.1.341",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+            },
+            {
+              "label": "Dünkü sayı: Claude Code 2.1.340",
+              "url": "#2026-12-09-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kod incelemesi · GitHub",
+          "headline": "Copilot code review yorumları önem derecesine göre süzülebiliyor",
+          "paragraphs": [
+            "Copilot code review'un pull request'lere hangi önem derecesindeki yorumları yazacağı artık repo ayarından seçilebiliyor: hepsi (varsayılan), orta ve yüksek ya da yalnızca yüksek. Ayar Settings > Copilot > Code review altında; değiştirmek için repo yöneticisi olmak gerekiyor. GitHub 8 Aralık'ta iki değişiklik daha yaptı. Bir yıldır etkinliği olmayan repoların çoğunda Dependabot alerts kapanıyor; uyarılar silinmiyor, arşivleniyor ve bir push ile geri geliyor. Enterprise Cloud'da Secret Protection ya da Advanced Security olanlar Actions workflow log'larını da secret scanning kapsamına alabiliyor; politika varsayılan kapalı."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot code review önem filtresi",
+              "url": "https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/"
+            },
+            {
+              "label": "GitHub changelog: etkinliksiz repolarda Dependabot alerts",
+              "url": "https://github.blog/changelog/2026-12-08-dependabot-alerts-on-inactive-repos-on-github-com-move-to-cold-storage-ga/"
+            },
+            {
+              "label": "GitHub changelog: Actions log'larında secret scanning",
+              "url": "https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Spring Tools",
+          "headline": "Spring Tools 5.5.0: Codex ve Copilot CLI desteği, RCE yaması",
+          "paragraphs": [
+            "Spring Tools 5.5.0, Claude Code için yayımlanan Spring Tools plugin'inin varyantlarını Codex, Copilot CLI ve OpenCode'a da getiriyor. 9 Aralık'taki sürümde Logical Structure görünümü bağımlılıklardaki öğeleri de gösteriyor ve bir AI agent'ın yaptıkları dahil değişiklikleri anında vurguluyor. Sürüm, CVE-2026-123885'i de kapatıyor: Spring Boot uygulaması IDE'den live information modu açıkken başlatılınca JMX üzerinden kod çalıştırılabiliyor. Eclipse 5.4.1 ve VS Code, Cursor ve Theia için 2.4.1 ile öncesi etkileniyor; Claude Code extension'ı etkilenmiyor. Güncelleyemeyenler bu modu kapatmalı. VS Code, Cursor, Eclipse ve Theia için dağıtılan araçta Eclipse paketi 2026-12'ye geçti. Sonraki sürüm 5.6.0 Mart 2027 ortasında bekleniyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring Tools 5.5.0",
+              "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Deneysel · Spring AI",
+          "headline": "Spring AI'da ModelGraphAgent: agent akışı tipli bir graf",
+          "paragraphs": [
+            "Deneysel Spring AI Agent projesindeki `ModelGraphAgent`, agent'ın kontrol akışını model ve araç döngüsü yerine tipli bir grafla kuruyor. Model düğümlerin içindeki açık uçlu işi yapıyor; adımların sırasını, koşullu geçişleri, doğrulamayı ve insan onayını graf belirliyor. Düğümler arası bağlantılar tip kontrollü, yanlış bağlantı derlemede hata veriyor. İnsan onayı `InteractionRequiredException` ile bekliyor ve aynı run ID ile son checkpoint'ten sürüyor. API geri bildirime açık ve Spring AI 3.0'a kadar kesinleşecek. Ekip, kontrol akışı zor kısım değilse modeli düz kodla çağırmanın daha basit olduğunu yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Inside ModelGraphAgent",
+              "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent"
+            },
+            {
+              "label": "4 Aralık sayısı: Spring AI Agent 0.8.0",
+              "url": "#2026-12-04-java-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "ASP.NET (.NET Framework 3.5, 4.6.2-4.8.1): 8 Aralık güncellemesini kurun, şüphede machine key'leri rotate edin",
+          "ref": "guvenlik-3"
+        },
+        {
+          "text": "Cisco Secure Email Gateway: Anti-Spam engine'i 3.13.3-118'e güncelleyin, IOC için system_logs'u tarayın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "FortiManager ve FortiAnalyzer 8.0.1-8.0.2 ve 7.6.8: 8.0.3 ya da 7.6.9'a geçin",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · Cisco",
+          "alert": true,
+          "headline": "Cisco e-posta gateway'inde root'a uzanan açık saldırılarda",
+          "paragraphs": [
+            "Kimlik doğrulaması olmayan bir saldırgan, SMTP header'larına kod gizlenmiş bir e-postayla Cisco Secure Email Gateway'de root olarak komut çalıştırabiliyor (CVE-2026-131530). Cisco 9 Aralık'ta aktif istismarı doğruladı. Anti-Spam engine'i 3.13.3-118 öncesi olan bütün fiziksel ve sanal cihazlar etkileniyor; geçici çözüm yok. Otomatik güncelleme açıksa işlem gerekmiyor; değilse `antispamupdate ironport force` ile güncelleyip `antispamstatus ironport` ile doğrulayın. İz için `grep \"System Security\" system_logs` çalıştırın. Şüphede önce adli veriyi alın, sonra sanal cihazı yeniden kurup credential'ları yenileyin; kümede bütün üyeler yeniden kurulmalı."
+          ],
+          "sources": [
+            {
+              "label": "Cisco: cisco-sa-esa-code-inj-8zUTerfW",
+              "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · FortiManager",
+          "alert": true,
+          "headline": "FortiManager'da kimlik doğrulamasız komut çalıştırma istismar ediliyor",
+          "paragraphs": [
+            "FortiManager ve FortiAnalyzer'ın yönetim arayüzündeki açık (CVE-2026-147577, CVSS 9,6), kimliği doğrulanmamış bir saldırganın hazırlanmış HTTP(S) istekleriyle komut çalıştırmasına izin veriyor. Cloud sürümleri de etkileniyor. Fortinet 9 Aralık'ta açığın FortiManager'da istismar edildiğini bildirdi. 8.0.1-8.0.2 ve 7.6.8 etkileniyor; çözüm 8.0.3 ve 7.6.9, 7.4 ve 7.2 etkilenmiyor. Yamaya kadar FortiManager'da erişimi local-in policy ve her yönetici için trusted host ile belirli IP'lere sınırlayın. Advisory'deki IOC'ler dört IP adresi ve `/tmp/a_auth_keys.bak` dosyası; `diagnose system filesystem list tmp` ile bakılabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "Fortinet PSIRT: FG-IR-26-290",
+              "url": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · ASP.NET",
+          "alert": true,
+          "headline": "ASP.NET açığı toplu istismar ediliyor: machine key'ler çalınıyor",
+          "paragraphs": [
+            "Dünkü sayıda yazdığımız .NET Framework 3.5 ve 4.6.2-4.8.1'deki ASP.NET açığı (CVE-2026-142748) artık saldırılarda kullanılıyor. CrowdStrike'a göre istismar 9 Aralık'ta, açık bir proof of concept'in yayımlandığı gün başladı ve birçok sektörde fırsatçı biçimde sürüyor. Saldırganlar yamadan sonra da geri dönebilmek için machine key'leri arıyor, web shell ve Cobalt Strike kuruyor. 8 Aralık güncellemesini hemen kurun; gecikirse sunucunun internete açıklığını kısıtlayın. `default.aspx` yoluna path traversal ve VB.NET kodu taşıyan istekleri, `w3wp.exe`'nin `cmd.exe` başlatmasını ve `machineKey` geçen komut satırlarını arayın; şüphede machine key'leri rotate edin."
+          ],
+          "sources": [
+            {
+              "label": "CrowdStrike: NemesIIS istismarına yanıt",
+              "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
+            },
+            {
+              "label": "Krebs on Security: CrowdStrike'ın toplu istismar uyarısı",
+              "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/"
+            },
+            {
+              "label": "Dünkü sayı: .NET Framework'te tek istekle kod çalıştırma",
+              "url": "#2026-12-09-guvenlik-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulama · Apache HTTP Server",
+          "headline": "Apache HTTP Server 2.4.72, HTTP/2'deki kritik açığı kapatıyor",
+          "paragraphs": [
+            "Apache HTTP Server 2.4.72, biri kritik 14 açığı kapatıyor. Kritik olan CVE-2026-137827'de mod_http2'deki eksik senkronizasyon, uzaktaki bir saldırganın eşzamanlı HTTP/2 istekleriyle heap belleğini bozmasına izin veriyor; sonuç çökme ve olası kod çalıştırma. Etkilenen sürümler 2.4.17-2.4.71. Açık yalnızca HTTP/2 açıkken tetikleniyor. Ayrıca `Require host` ya da `HostnameLookups On` gibi bir reverse DNS ayarı gerekiyor. Ama HTTP/2 açık her sunucu, bu ayar olmasa da önemli CVE-2026-130807 ile olası kod çalıştırmaya açık; GitHub'dan kurulan mod_http2 da etkileniyor. Duyuruda yükseltme dışında çözüm yok."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache HTTP Server 2.4.72",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/09/29"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "sdlc-buyuk-pr",
+    "kicker": "SDLC, test ve kod incelemesi",
+    "title": "Agent'ın büyük PR'ını alttan üste incelenebilir katmanlara bölün",
+    "intro": "Agent'ın tek seferde ürettiği binlerce satırlık bir pull request'i dikkatle incelemek zor; GitHub'ın belgelerine göre PR büyüdükçe inceleme kalitesi düşüyor. İşi baştan bağımlılık sırasına göre küçük katmanlara bölüp stacked PR olarak açarsanız (her PR bir alttakinin branch'ini hedef alır) her katman ayrı incelenip merge edilebilir.",
+    "when": "Veri modeli, endpoint, middleware ve test gibi katmanlara ayrılabilen yeni özelliklerde işe yarar. Tek bir küçük düzeltmede ya da tümüyle güvendiğiniz bir aracın ürettiği otomatik refactor'da gerekmez; Google'ın kod inceleme rehberi bu tür çıktıyı istisna sayıyor.",
+    "steps": [
+      "Boyut hedefini baştan koyun. Google'ın mühendislik pratikleri rehberine göre 100 satır genelde makul, 1000 satır genelde fazla; 50 dosyaya yayılmış 200 satır da çoğu zaman büyük. Rehber her değişikliğin tek bir şeyi çözen, kendi başına anlamlı bir parça olmasını istiyor.",
+      "Agent'a önce katman planını yazdırın. GitHub'ın Copilot belgeleri, kod yazdırmadan önce katmanları bağımlılık sırasına koyan bir plan istemeyi öneriyor. Ardından planı agent'a yeniden denetletin: fazla büyük katmanları ve üstündeki bir branch'e bağımlı olanları işaretlesin. Belgedeki örnekte kimlik doğrulama özelliği dört katmana ayrılıyor: veri modeli ve migration, CRUD endpoint'leri, JWT middleware'i, testler.",
+      "Katmanları alttan üste tek tek yazdırın. Her katmanı ayrı bir branch'te ürettirin ve bir sonrakine geçmeden inceleyin; belgeye göre alttaki hata üst katmanlara taşınıyor. Bir katman büyürse agent'tan onu bağımsız incelenebilir iki parçaya bölmesini isteyin. Google'ın rehberi refactor'u özellik değişikliğinden ayrı tutmayı, testleri ise test ettikleri mantıkla aynı değişikliğe koymayı öneriyor.",
+      "İnceleme istemeden önce her branch'i kendiniz denetleyin. GitHub, test, linter ve kod taramasının her katmanda çalıştırılmasını, katmanlar birbirine sıkı bağlıysa incelemenin alttan üste istenmesini öneriyor. Farklı kişilerin sahip olduğu katmanlar paralel incelenebilir.",
+      "Düzeltmeyi ait olduğu katmanda yapın. İnceleme yorumu hangi katmandaysa agent o katmanı düzeltip üstündekileri rebase etmeli; belgeye göre yanlış branch'te yapılan değişiklik üst katmanlarda hata çıkarıyor. Merge alttan başlıyor ve GitHub bir sonraki katmanın hedefini otomatik olarak `main`'e çeviriyor."
+    ],
+    "example": {
+      "label": "Örnek: gh-stack ile dört katmanlı bir özellik",
+      "lang": "bash",
+      "code": "# GitHub CLI 2.90.0+ ve Git 2.20+ gerekir\ngh extension install github/gh-stack\ngh skill install github/gh-stack\n\n# 1. katman: veri modeli ve migration\ngh stack init auth-model\n# agent yazar, siz incelersiniz\n\n# 2. katman: CRUD endpoint'leri\ngh stack add auth-endpoints\n\n# her katman ayrı PR olarak açılır\ngh stack submit\n\n# alttaki katman düzeltildikten sonra\ngh stack rebase --upstack"
+    },
+    "pitfall": "Her şeyi parçalamak bağlamı kaybettirebilir. InfoQ'nun aktardığına göre Rootly'de agent'lara stacked PR ürettirme denemeleri teknik olarak doğru ama bağlamı zayıf değişiklikler verdi. Bir PR'daki yorumlar başka bir PR'daki karara bağlı kaldı. GitHub da uzun açıklama gerektiren bir katmanın büyük olasılıkla fazla büyük olduğunu yazıyor.",
+    "sources": [
+      {
+        "label": "GitHub Docs: AI'ın ürettiği kodu stacked PR'lara bölmek",
+        "url": "https://docs.github.com/en/copilot/tutorials/stack-ai-generated-code-in-pull-requests"
+      },
+      {
+        "label": "Google Engineering Practices: Small CLs",
+        "url": "https://google.github.io/eng-practices/review/developer/small-cls.html"
+      },
+      {
+        "label": "InfoQ: Rootly küçük PR kuralını bıraktı",
+        "url": "https://infoq.com/news/2026/08/rootly-small-pr-agentic-ai/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık) ve Trendshift · yıldızlar 10 Aralık",
+    "items": [
+      {
+        "name": "Asymptote-Labs/agent-beacon",
+        "url": "https://github.com/Asymptote-Labs/agent-beacon",
+        "stars": "4,4 bin",
+        "starsValue": 4400,
+        "lang": "Go",
+        "cat": "Agent belleği",
+        "why": "Farklı agent harness'larının oturumlarını kaydedip ortak bir bellek katmanında toplayan araç. 10 Aralık'taki v1.3.76 Mistral Vibe CLI, Crush ve Zed'in agent'ı için kayıt desteği ekledi; bir gün önceki v1.3.75 Grok Build oturumlarını okumaya başladı.",
+        "meta": "Go · Agent belleği"
+      },
+      {
+        "name": "zed-industries/gpui",
+        "url": "https://github.com/zed-industries/gpui",
+        "stars": "3,6 bin",
+        "starsValue": 3600,
+        "cat": "UI framework",
+        "why": "Zed editörünün GPU hızlandırmalı Rust UI framework'ü. 9 Aralık'ta Zed reposundan ayrılıp kendi reposuna taşındı; yeni sürüm crates.io'ya buradan yayımlandı ve repo coding agent'lar için AGENTS.md ile skill'ler içeriyor.",
+        "meta": "UI framework"
+      },
+      {
+        "name": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "stars": "35.467",
+        "starsValue": 35467,
+        "lang": "JavaScript",
+        "cat": "Agent aracı",
+        "why": "Coding agent'ların araç çıktısını bağlamın dışında tutan yerel plugin. 7 ve 8 Aralık'ta dört sürüm çıktı; son sürüm 2.2.11'de Code Mode script çağrıları araç sonucunu bütün olarak alıyor.",
+        "meta": "JavaScript · Agent aracı"
+      },
+      {
+        "name": "ruvnet/ruflo",
+        "url": "https://github.com/ruvnet/ruflo",
+        "stars": "83,9 bin",
+        "starsValue": 83900,
+        "lang": "TypeScript",
+        "cat": "Agent harness",
+        "why": "Çok agent'lı swarm'lar ve otonom workflow'lar için Claude Code ve Codex entegrasyonlu agent harness'ı. 10 Aralık'taki v3.85.4 ve v3.85.5, yeni parolaları Argon2id ile saklamaya ve federasyon handshake'inde isteğe bağlı X25519 + ML-KEM anahtar değişimine geçti.",
+        "meta": "TypeScript · Agent harness"
+      },
+      {
+        "name": "google/anneal",
+        "url": "https://github.com/google/anneal",
+        "stars": "2,9 bin",
+        "starsValue": 2900,
+        "cat": "Biçimsel doğrulama",
+        "why": "Rust programlarını Lean 4 ispatlarıyla bir spesifikasyona karşı doğrulayan, alfa aşamasındaki Google aracı. 9 Aralık'ta Hacker News'in ön sayfasına çıktı; repoda agent'la red team yapan bir test düzeneği ve kurulabilir agent skill'leri var.",
+        "meta": "Biçimsel doğrulama"
+      },
+      {
+        "name": "facebookresearch/universal-brain",
+        "url": "https://github.com/facebookresearch/universal-brain",
+        "stars": "467",
+        "starsValue": 467,
+        "cat": "Foundation model",
+        "why": "EEG, MEG, iEEG, fMRI ve fNIRS kayıtlarını tek modelle işleyen, 113 bin saatlik veriyle eğitilmiş Meta modeli. Dört boyuttaki v0.1 ağırlıkları Hugging Face'te ve 10 Aralık'ta Hacker News'in ön sayfasındaydı; ağırlıkların lisansı CC BY-NC 4.0, yalnızca ticari olmayan kullanım.",
+        "meta": "Foundation model"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · HashiCorp",
+      "text": "HashiCorp, CI ihlalini incelerken HCP Terraform ortamında da yetkisiz erişim buldu ve etkinliği sınırlamak için HCP Terraform servislerini askıya aldı. Şirkete göre Vault ve Terraform gibi kendi kurulan ürünler etkilenmedi; releases.hashicorp.com'daki sürümlerde ve HashiCorp'un Terraform provider'larında ele geçirme kanıtı yok. Etkilenen müşterilere haber verilecek.",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+      "ref": "#2026-12-09-guvenlik-3"
+    },
+    {
+      "tag": "Güvenlik · Jenkins",
+      "text": "Jenkins'in Git client plugin'inde push URL'ini ya da tag adını kontrol eden saldırgan build agent'ında, built-in node'daki build'lerde ise controller'da komut çalıştırabiliyor. Plugin Git LFS'te credential'ları her sunucuya da gönderiyordu. 9 Aralık bülteni 12 plugin'deki açıkları kapatıyor; Git client 6.7.2'ye ve Git plugin 5.11.1'e yükseltin.",
+      "url": "https://www.jenkins.io/security/advisory/2026-12-09/"
+    },
+    {
+      "tag": "Şirket beyanı · OpenAI",
+      "text": "OpenAI'a göre simülasyonla tasarım görevlerinde eğitilen dahili bir model, yeni otomobil direnci, bisiklet kadrosu ve robot eli görevlerinde ortalama puanını 0,26'dan 0,52'ye çıkardı; Astra 0,21-0,25'te kaldı. Şirket puanın ölçeğini tanımlamıyor ve model kullanıma açık değil.",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra/"
+    },
+    {
+      "tag": "Şirketler · Nvidia",
+      "text": "Nvidia'nın 9 Aralık'ta SEC'e verdiği gecikmeli 10-Q'sunda risk uyarıları önceki çeyrekteki 3'ten 11'e çıktı. Şirket iç kontrollerini artık güvenilir saymıyor. Açık kaynak modelleri kısıtlayabilecek düzenlemeleri de 12,93 milyar dolarlık Hugging Face alımı açısından ilk kez risk olarak yazdı.",
+      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
+    },
+    {
+      "tag": "Politika · Veri merkezi",
+      "text": "ABD Senatörü Josh Hawley, yeni veri merkezi inşaatını ve mevcutların yükseltilmesini bir yıl durduracak bir tasarı sundu. Elektrik maliyetinin tamamını karşılamak ve gizlilik sözleşmesi istememek gibi şartları sağlayan tesisler muaf. Ofisine göre Hawley bunu öneren ilk Cumhuriyetçi senatör.",
+      "url": "https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/"
+    },
+    {
+      "tag": "Araç · Dependabot",
+      "text": "Dependabot, Docker kullanan self-hosted runner'larda 1 Şubat 2027'den itibaren Docker Engine 23.0.0 ya da üstünü isteyecek; eski sürümlerdeki işler başarısız olacak. Runner'lardaki Docker sürümünü ve Actions Runner Controller'ın `dind` modunda `docker:dind` imajının etiketini kontrol edin.",
+      "url": "https://github.blog/changelog/2026-12-08-dependabot-will-require-docker-v23-or-higher-ga/"
+    }
+  ]
+}
