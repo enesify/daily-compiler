@@ -671,3 +671,7 @@ aside.box ol,.patch ol{max-width:none}
 /* Ortak numara bileşeni: dolu zemin, rakam kâğıt renginde (Editörün önerileri ve Atölye petrol, Acil önlemler kırmızı) */
 aside.box ol>li::before,.at-steps li::before{background:var(--accent);color:var(--paper);font-weight:600}
 .patch li::before{background:var(--alert);color:var(--paper);font-weight:600}
+/* Sayfa içi ok: silik petrol zeminli kare (dış bağlantı oku ↗ sade kalır) */
+.xc{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-left:.3em;border-radius:3px;background:color-mix(in srgb,var(--accent) 13%,transparent);vertical-align:-.15em}
+.xc .xi{margin:0!important;width:.68em;height:.68em}
+a[aria-label="Haber"]>.xc{margin-left:0}

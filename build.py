@@ -775,6 +775,12 @@ THEME_BOOT = ("<script>try{var t=localStorage.getItem('dc-theme');"
               "if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
 
 
+def inner_arrows(html):
+    """Sayfa içi oklar (↓ ↑) silik zeminli küçük bir karede durur; dış bağlantı oku (↗) sade kalır."""
+    return re.sub(r'<i class="xi (xd|xu)" aria-hidden="true"></i>',
+                  r'<span class="xc"><i class="xi \1" aria-hidden="true"></i></span>', html)
+
+
 def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, base="", published=None, cur=None, scripts=""):
     can = f'<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     # Spot italiği yalnızca sayı sayfalarında kullanılır; orada önden yüklenir ki spot yazı tipi gelince yeniden kırılıp manşeti kaydırmasın
@@ -791,7 +797,7 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
                '<meta name="twitter:card" content="summary_large_image">\n')
     if published:
         og += f'<meta property="article:published_time" content="{esc(published)}">\n'
-    return f"""<!doctype html>
+    return inner_arrows(f"""<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -827,7 +833,7 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
 <script src="{esc(asset(ctx, 'assets/site.js'))}" defer></script>{scripts}
 </body>
 </html>
-"""
+""")
 
 
 def render_issue(ctx, cur):
