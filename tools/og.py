@@ -41,7 +41,7 @@ html,body{{margin:0;width:1200px;height:630px;background:{renk('paper')};color:{
 .t{{font:600 30px 'IBM Plex Sans Condensed'}}
 .s{{font:400 25px 'IBM Plex Sans Condensed';color:{renk('ink-soft')};margin-top:10px}}
 .row{{display:flex;gap:22px;align-items:center}}
-.n{{font:500 24px 'IBM Plex Mono';color:{renk('accent')};border:2px solid {renk('accent')};border-radius:5px;padding:6px 12px}}
+.n{{font:600 24px 'IBM Plex Mono';color:{renk('paper')};background:{renk('accent')};border-radius:5px;padding:8px 14px}}
 .d{{font:600 34px 'IBM Plex Sans Condensed'}}
 .d span{{font-weight:400;color:{renk('ink-soft')}}}
 </style></head><body><div class="c">{ic}</div></body></html>"""
