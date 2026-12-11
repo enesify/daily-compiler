@@ -609,6 +609,9 @@ details.src-more[open]>summary{display:none}
 /* Sayı dışı sayfalarda kadran satırı: solda bugünkü sayıya dönüş, sağda Arşiv ve tema (her genişlikte tek satır) */
 .dial.dial-page{display:flex;justify-content:space-between;align-items:center;gap:12px;grid-template-areas:none}
 .dial-page .dial-meta{line-height:1;padding-bottom:0}
+/* Satır yüksekliği ana sayfadaki kadranın tek satırıyla aynı (sayfalar arasında geçerken bar zıplamasın); dokunmatikte bağlantılar 44 px */
+.dial.dial-page{min-height:37px;box-sizing:border-box}
+@media (pointer:coarse){.dial.dial-page{min-height:52px}.dial-page .dial-meta a{display:inline-flex;align-items:center;min-height:44px}}
 .dial-meta a.dial-back{display:inline-flex;align-items:center;gap:8px;border-bottom:0}
 .dial-back svg{width:6px;height:10px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.dial-meta a.dial-back:hover{color:var(--accent)}}
