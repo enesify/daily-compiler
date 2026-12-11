@@ -369,6 +369,15 @@
       "sorun": "Yasak 'eklenti' ve 'iş akışı' kalıpları ekli biçimleri (eklentisine, iş akışının) kaçırıyordu",
       "neden": "olcum-yok",
       "cozum": "TERIMLER: kalıplar \\beklenti\\w* ve \\biş akış\\w* olarak genişledi"
+    },
+    {
+      "tarih": "2026-12-11",
+      "sayi": "site",
+      "bulan": "kullanici",
+      "kategori": "tasarim",
+      "sorun": "Masaüstünde Editörün önerileri daraltılınca (37em) yanında, Takvim manşetten kısa kaldığı için de sağ sütunda 600 px'ten fazla boşluk açıldı.",
+      "neden": "olcum-yok",
+      "cozum": "Kutu masaüstünde manşet ve Takvim'in altında tam genişlik, maddeler iki sütun; TASARIM.md'ye 'kutunun yanında ya da üstündeki sütunda boşluk bırakılmaz' eklendi. Kök neden: değişiklik yalnızca kutunun kendi ekran görüntüsüyle denetlendi, çevresiyle değil."
     }
   ]
 }
