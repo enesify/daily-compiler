@@ -552,13 +552,12 @@ details.src-more>summary::-webkit-details-marker{display:none}
 details.src-more[open]>summary{display:none}
 @media (hover:hover){details.src-more>summary:hover{color:var(--ink)}}
 /* Dar ekranda slogan kırılmasın: bağlantı ve tema düğmesi sloganın altına iner */
-/* Manşet ızgarası: solda manşet ve altında Pratik çıkarım, sağda Bu sayıda + Takvim (iki satır boyunca) */
+/* Manşet ızgarası: solda manşet, sağda Bu sayıda + Takvim; Editörün önerileri ikisinin altında tam genişlik */
 @media (min-width:901px){
-  .lead{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"m s" "b s";row-gap:26px}
+  .lead{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"m s" "b b";row-gap:26px}
   .lead>#a-manset{grid-area:m}
   .lead>aside.box{grid-area:b;align-self:start}
   .lead>.lead-side{grid-area:s}
-  /* Dört madde 2 × 2, iki madde 2 sütun: tek kalan madde olmasın */
 }
 @media (max-width:900px){
   .lead>#a-manset{order:1}.lead .toc{order:2}.lead .cal-list{order:3}.lead>aside.box{order:4}.lead .lc-side{order:5}
@@ -664,3 +663,8 @@ aside.box ol>li::before{content:counter(not,decimal-leading-zero);justify-self:s
 /* İki kutu (Editörün önerileri, Acil önlemler) tek sütun ve aynı en büyük genişlikte: metin sütunu (62ch) + iç boşluk */
 aside.box,.patch{max-width:37em;box-sizing:border-box}
 aside.box ol,.patch ol{max-width:none}
+/* Masaüstünde iki kutu tam genişlik, maddeler iki sütun (her sütun ≈ metin sütunu); telefon ve tablette tek sütun 37em */
+@media (min-width:901px){
+  .lead>aside.box,.patch{max-width:none}
+  .lead>aside.box ol,.patch ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;row-gap:12px}
+}
