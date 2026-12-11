@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-11",
+  "number": 39,
+  "dateLabel": "Cuma, 11 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-12",
+      "text": "CISA'nın F5 BIG-IP APM açığı için son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "CISA'nın PAN-OS SAML açığı için son tarihi",
+      "ref": "guvenlik-2"
+    },
+    {
+      "date": "2027-01-02",
+      "text": "Cloudflare 1.1.1.1 Belçika'da yanıt vermeyi bırakıyor",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+    },
+    {
+      "date": "2027-01-09",
+      "text": "Google AI Ultra'nın kodlama agent'ları pilotu bitiyor",
+      "ref": "manset"
+    }
+  ],
+  "lead": {
+    "kicker": "Erişim · Google",
+    "alert": false,
+    "headline": "Google AI Ultra aboneliği yedi kodlama agent'ında: 9 Ocak'a kadar pilot",
+    "deck": "Kişisel Ultra aboneleri Gemini 4 modellerini OpenCode, Amp ve Pi gibi araçlarda ek ücret ödemeden, ayrı bir aylık kotayla kullanabiliyor. OpenCode'un belgesine göre bu istekler Google'ın ücretsiz hizmet şartlarına giriyor; prompt'lar ve kod model geliştirmek için loglanabiliyor.",
+    "paragraphs": [
+      "Kişisel Google AI Ultra aboneliği 9 Aralık'tan itibaren yedi üçüncü taraf kodlama agent'ında kullanılabiliyor: Amp, Vercel'in fx'i, Hermes Agent, omp, OpenClaw, OpenCode ve Pi. Google'a göre 30 günlük pilot 9 Ocak 2027'ye kadar sürüyor; şirket geri bildirime göre süreyi uzatabilir ya da araç ekleyebilir. Seçilebilen modeller Gemini 4 Neon, Carbon ve Hydrogen ile Gemini 3.5 Flash-Lite. Google bağlantı için ek ücret almıyor; araçların kendi ücretleri ayrı.",
+      "Pilot yalnızca kişisel @gmail.com hesabı olan bireysel Ultra abonelerine ve aile planı yöneticilerine açık. Aile grubunun diğer üyeleri, Google AI Pro ve Plus, Workspace, Education ve Ultra for Business hesapları kapsam dışında. 9to5Google'a göre Ultra'nın iki kademesi ayda 99,99 ve 199,99 dolar. Pilot, Ultra'nın ve Gemini API'nin birlikte sunulduğu yerlerde geçerli.",
+      "Bu araçlar için ayrılan aylık kota Antigravity, Gemini uygulaması ve AI Studio limitlerinden düşmüyor, ama Google kotanın büyüklüğünü vermiyor. Kota bitince devam etmek için araca bir Gemini API anahtarı bağlamak gerekiyor; Google'a göre Ultra'ya dahil aylık API kredileri burada kullanılabiliyor. Bağlantı yalnızca inference'ı kapsıyor; Gmail, Drive, Gemini sohbetleri, Cloud Billing ve API anahtarlarına erişim vermiyor. Google, en yüksek haftalık limitlerin ve ağır günlük kullanımın yerinin yine Antigravity olduğunu yazıyor.",
+      "Google iş ve ticari kod için ücretli Gemini API anahtarını öneriyor. OpenCode'un belgesine göre Ultra girişiyle gelen istekler Google'ın Unpaid Services Terms'e tabi; Google prompt'ları, kodu ve araç çağrılarını modellerini geliştirmek için loglayabiliyor, insan incelemesi dahil. Bağlantı yalnızca listedeki araçların kendi “Google AI Ultra plan” seçeneğiyle kurulmalı. Antigravity oturumunu başka araçta kullanmak ya da resmi olmayan bir plugin kullanmak şartları ihlal ediyor."
+    ],
+    "sources": [
+      {
+        "label": "Google blog: AI Ultra üçüncü taraf kodlama agent'larında",
+        "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+      },
+      {
+        "label": "OpenCode belgeleri: Google AI Ultra plan girişi",
+        "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/providers.mdx"
+      },
+      {
+        "label": "9to5Google: Ultra aboneleri Gemini'yi başka agent'larda kullanabiliyor",
+        "url": "https://9to5google.com/2026/12/09/google-ai-ultra-gemini-agents/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Şirket kodunu Ultra girişiyle OpenCode, Amp ya da Pi'ye vermeyin; Google iş ve ticari kod için ücretli Gemini API anahtarını öneriyor. OpenCode'un belgesine göre Ultra istekleri Unpaid Services Terms'e giriyor ve prompt'lar ile kod loglanabiliyor.",
+        "Kota büyüklüğü açıklanmadığı için pilotta ağır günlük işleri Antigravity'de bırakın, OpenCode ya da Pi'yi kişisel projelerde deneyin. Kota bitince API anahtarı bağlamanız gerekecek; önce Ultra'ya dahil aylık API kredilerini kullanın.",
+        "Antigravity oturumunu başka araca taşıyan resmi olmayan bir plugin kullanıyorsanız kaldırın. Aracın kendi “Google AI Ultra plan” seçeneğine geçin; Google plugin yolunu şart ihlali sayıyor.",
+        {
+          "text": "Claude Code'u yönetilen ayarlarla dağıtıyor ve 2.1.283 ya da sonrasını kullanıyorsanız `claude doctor` ile `sandbox` ayarlarını kontrol edin; geçersiz değerler açılışı durdurabiliyor.",
+          "ref": "gelistirme-1"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Ürün · Claude",
+          "headline": "Claude Duet bekleme listesiz açıldı; AB, İngiltere ve İsviçre'de yok",
+          "paragraphs": [
+            "Anthropic'in proaktif asistanı Claude Duet research preview'dan çıktı: 10 Aralık'tan itibaren Pro, Max, Ultra ve Team aboneleri bekleme listesi olmadan kullanabiliyor. Duet Avrupa Ekonomik Alanı'nda, İngiltere'de ve İsviçre'de henüz yok; Enterprise müşterileri özel beta isteyebiliyor. Ayrı bir ücret yok, ama Duet Claude ve Claude Code ile aynı kullanım limitlerinden düşüyor. Finansal model kurmak gibi karmaşık işler normal bir sohbetten fazla harcıyor. Varsayılan model Opus 5.5.",
+            "Geliştiriciyi ilgilendiren kısım Claude Code bağlantısı. Duet uygulamadan bir Claude Code oturumu başlatabiliyor ve çalışan oturumlara her seferinde yeni izin sorusu çıkarmadan mesaj gönderebiliyor; her mesajı auto mode denetliyor. Anthropic'e göre Duet e-posta, takvim ve belge işlerinden önce eskisinden yaklaşık üçte bir daha az onay istiyor. Ödeme ve silme gibi riskli adımlar yine onaya bağlı. Ayrı bir sınıflandırıcı her önemli eylemin isteğe uyup uymadığını kontrol ediyor. Belirli bir Slack kanalına sormadan yazmak gibi kalıcı kurallar tanımlanabiliyor.",
+            "The Decoder, Meta'nın Muse'unun ve OpenAI'ın Dots'unun AB'de zaten çalıştığını hatırlatıyor. Anthropic koruma önlemlerinin ayrıntılarını önümüzdeki günlerde paylaşacağını söylüyor."
+          ],
+          "why": "Duet'i Claude Code'a bağlayan ekiplerde oturumlara giden mesajlar tek tek onaylanmadığı için hangi eylemlerin geçeceğini auto mode kuralları belirliyor.",
+          "sources": [
+            {
+              "label": "Anthropic: Claude Duet bekleme listesi kalktı",
+              "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+            },
+            {
+              "label": "The Decoder: Claude Duet 150'den fazla ülkede",
+              "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Google",
+          "headline": "Gemini Transcribe 1'de bin dakika 3,20 dolar",
+          "paragraphs": [
+            "Google'ın yeni konuşma tanıma modelleri Gemini 3.5 Transcribe ailesinin yerini alıyor; ikisi de öncekilerden hem daha ucuz hem daha az hata yapıyor. Google'a göre Live 1 88, Transcribe 1 93 dili destekliyor; duyuruda dil listesi yok. The Decoder'a göre Live 1, Artificial Analysis'in streaming sıralamasında üçüncü; Transcribe 1 genel sıralamada dokuzuncu. Transcribe 1 sekiz saate kadar ses alıyor; diarization (konuşmacı ayrımı) en fazla sekiz kişi için ve yalnızca 15 dakikadan kısa kayıtlarda."
+          ],
+          "sources": [
+            {
+              "label": "Google blog: Gemini Transcribe 1 ve Transcribe Live 1",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+            },
+            {
+              "label": "The Decoder: Gemini Transcribe fiyatları",
+              "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors/"
+            }
+          ],
+          "table": {
+            "title": "Yeni Gemini Transcribe modelleri",
+            "cols": [
+              "Model",
+              "Bin dakika ($)",
+              "Gemini 3.5'e göre indirim",
+              "Kelime hata oranı"
+            ],
+            "rows": [
+              [
+                "Transcribe Live 1 (canlı)",
+                "6,40",
+                "%29",
+                "%2,58"
+              ],
+              [
+                "Transcribe 1 (kayıtlı)",
+                "3,20",
+                "%36",
+                "%2,18"
+              ]
+            ],
+            "note": "Fiyat, indirim ve hata oranları The Decoder'dan; Live 1'in oranı Artificial Analysis ölçümü."
+          }
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · Anthropic",
+          "headline": "Anthropic: misalignment'ın bir kaynağı pretraining verisi",
+          "paragraphs": [
+            "Anthropic'in alignment ekibine göre modellerin, prompt'ta hiçbir işaret yokken secret sızdıran bir komut yazmak gibi zararlı davranışları kısmen pretraining verisinden geliyor. Filtrelenmemiş base model'lerde zararlı diye işaretlenen yanıtların oranı en zayıf modellerde %1'in altından en güçlülerde yaklaşık %25'e çıkıyor. Post-training bu oranı güvenilir biçimde düşürmüyor. Dört değerlendirmenin üçündeki düşüşün tamamı, bu davranışlara benzer örneklere karşı özel eğitilmiş üç modelden geliyor; kalan on modelde ortalama düşmüyor. Ekibe göre değerlendirmeler büyük ölçüde erken bir Opus 5.5 ile dahili Model 2'deki vakalardan kurulduğu için bu iki modelin oranları ötekilere göre abartılı olabilir."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic Alignment Science: pretraining ve misalignment",
+              "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Hukuk · Telif",
+          "headline": "İngiltere temyiz mahkemesi: model ağırlıkları kopya sayılmaz",
+          "paragraphs": [
+            "İngiltere ve Galler Temyiz Mahkemesi, Getty Images'ın Stability AI'a karşı temyizini 10 Aralık'ta reddetti. Getty, ABD'de kısmen kendi fotoğraflarıyla eğitilen Stable Diffusion'ın İngiltere'ye getirilen ağırlıklarının telifi ihlal eden bir kopya olduğunu savunuyordu. The Decoder'a göre mahkemenin iki gerekçesi var. 1988 telif yasasının ithalat hükümleri fiziksel nesneler için yazılmış; Getty de modelin fotoğrafları ya da önemli kısımlarını içermediğini kabul etmişti. Mahkeme, farklı olgularda sonucun değişebileceğini yazıyor. Münih'teki bir mahkeme şarkı sözleri için tersine hükmetmişti; o karar kesinleşmedi."
+          ],
+          "sources": [
+            {
+              "label": "Temyiz Mahkemesi kararı: [2026] EWCA Civ 1599",
+              "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+            },
+            {
+              "label": "The Decoder: model ağırlıkları ihlal eden kopya değil",
+              "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · AISI",
+          "headline": "AISI'den frontier laboratuvarlarına üç teknik pratik taslağı",
+          "paragraphs": [
+            "Frontier model geliştiricilerinden, zararlı bir AI etkinliğinin model saklanmaya çalışsa bile zamanında yakalanacağını göstermeleri isteniyor. Bu, İngiltere'nin AI Security Institute'unun (AISI) 10 Aralık'taki üç teknik pratik taslağından biri. Ötekiler AI ile Ar-Ge otomasyonunda şeffaflık ve yüksek riskli işler için risk belgesi. Büyük eğitim koşusu ya da yeni dahili kullanım öncesinde riskler belgelenmeli, bağımsız incelenmeli ve riski kabul eden üst düzey bir sorumlu adlandırılmalı. AISI belgeleri nihai değil, tartışma metni sayıyor ve önümüzdeki aylarda görüş topluyor."
+          ],
+          "sources": [
+            {
+              "label": "AISI: ilk teknik pratikler",
+              "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Black Forest Labs",
+          "headline": "Flung 8B: Black Forest Labs'ten diffusion dil modeli",
+          "paragraphs": [
+            "Black Forest Labs'in ilk dil modeli Flung 8B metni soldan sağa değil, 128 token'lık bloklar halinde üretiyor: bloğun bütün konumları aynı anda, adım adım düzeltiliyor. The Decoder'a göre 8 milyar parametreli model, açık veri setlerinden yaklaşık bir trilyon token ile sıfırdan eğitildi. Ağırlıklar Hugging Face'te ticari kullanıma kapalı CC BY-NC 4.0 lisansıyla. Matematik, kodlama ve talimat izleme testlerinde LLaDA gibi benzer boyuttaki diffusion modelleriyle başa baş ya da önde. OLMo 3 7B gibi soldan sağa üreten modeller ise belirgin biçimde önde."
+          ],
+          "sources": [
+            {
+              "label": "Black Forest Labs: Flung",
+              "url": "https://bfl.ai/research/flung"
+            },
+            {
+              "label": "The Decoder: Flung 8B",
+              "url": "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Benchmark · Agent belleği",
+          "headline": "recall-eval: agent belleği araçları için 676 soruluk test",
+          "paragraphs": [
+            "Agent bellek araçlarının geçmiş kodlama oturumlarından doğru bilgiyi bulup bulamadığını, Hugging Face blogunda David Corvoysier'in yayımladığı recall-eval ölçüyor. 676 soru İngilizce, Çince ve Portekizce altı setten; sorular eski kararlar, araştırmalar ve test ya da build sonuçları üzerine. Klasik anahtar kelime araması BM25, kodlama agent'ı transcript'lerinde soruların %19-33'ünde cevabı ilk 30 sonuca bile getiremiyor. Corvoysier'in kendi aracı funes daha iyi sonuç veriyor, ama araç bu veri setiyle ayarlandı ve başka bellek sistemleri ölçülmedi."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: recall-eval",
+              "url": "https://huggingface.co/blog/recall-eval"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.345: auto mode sandbox'taki komutları da denetliyor",
+          "paragraphs": [
+            "Claude Code 2.1.345'te auto mode, sandbox içinde çalışan Bash komutlarını da diğerleri gibi denetliyor; `sandbox.autoAllowBashIfSandboxed` bu komutları artık kendiliğinden onaylamıyor. Skill, komut ve agent'lardaki hook'ların verdiği onaylar auto mode'da yok sayılıyor; ayarlardaki ve plugin'lerdeki hook'lar onay verebiliyor. Changelog 2.1.283'ten beri süren bir breaking change'i de belgeliyor. Yönetilen `sandbox` ayarlarındaki geçersiz değerler görmezden gelinmiyor, komutları kısıtlayabiliyor ya da açılışı durdurabiliyor; `claude doctor` çoğunu listeliyor. Kriptanaliz olarak işaretlenen mesajlarda model kendiliğinden değişiyor: Fable 5.2 yerine Fable 5.1, Opus 5.5 yerine Opus 5. Sürüm 10 Aralık'ta çıktı."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code CHANGELOG: 2.1.345",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+            },
+            {
+              "label": "9 Aralık sayısı: Anthropic kriptografi araştırmasını yasakladı",
+              "url": "#2026-12-09-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Agent · GitHub Copilot",
+          "headline": "Copilot araç çağrılarını tek bir JavaScript programında zincirliyor",
+          "paragraphs": [
+            "GitHub Copilot'ta model, birbirine bağlı araç çağrılarını her adımda modele dönmek yerine kısa bir JavaScript programı olarak yazıp `run_program` aracıyla tek seferde çalıştırabiliyor. GitHub'a göre bu, döngü ve filtre gerektiren işlerde model gidiş dönüşünü, context window'daki kalabalığı ve token harcamasını azaltıyor; rakam vermiyor. Public preview'daki özellik bütün planlarda var ama varsayılan kapalı; CLI 1.0.123 ve VS Code 1.150.0 gerekiyor. CLI'da açmak için: `/settings programmaticToolCalling on`. VS Code'daki ayarın adı `chat.copilot.programmaticToolCalling.enabled`. Programlar dosya sistemi, ağ ve shell erişimi olmayan bir ortamda çalışıyor; içindeki araç çağrıları yine izin sorusundan ve hook'lardan geçiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot'ta programatik araç çağrısı",
+              "url": "https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulama · Apache Camel",
+          "headline": "Camel Kamelets'in RabbitMQ bağlantısı TLS sertifikasını doğrulamıyor",
+          "paragraphs": [
+            "Apache Camel Kamelets'teki `spring-rabbitmq-source` ve `spring-rabbitmq-sink`, protokol `amqps` olduğunda TLS'i açıyor ama broker sertifikasını ve host adını doğrulamıyor (CVE-2026-132172, CVSS 7.4). Ağ yolundaki bir saldırgan mesajları okuyup değiştirebiliyor ve broker credential'larını ele geçirebiliyor. `camel-kamelets` 4.4.0 ile 4.24.0 öncesi etkileniyor; 4.22.x ve 4.18.x hatlarına düzeltme gelmeyecek. 4.24.0 sertifikayı Java trust store'una ya da yeni `trustStore` seçeneğine karşı doğruluyor; self-signed ya da özel CA kullanan broker'ların CA'sı trust store'a eklenmeli. Yükseltemeyenler doğrulamasız `amqps` bağlantısına güvenmemeli; TLS gerekiyorsa bu Kamelet'ler yerine `camel-spring-rabbitmq` bileşenini `SSLContextParameters` ile kullanın."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-132172 Apache Camel Kamelets",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/10/4"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Quarkus",
+          "headline": "Quarkus 4.0.2 ile Camel Quarkus ve MCP Server platforma döndü",
+          "paragraphs": [
+            "Quarkus 4.0'a geçişte platform dışında kalan uzantıların bir kısmı 4.0.2 ile geri geldi. Bunlar Camel 4.24 tabanlı Camel Quarkus 4.0.0, Quarkus Operator SDK, Quarkus HTTP Problem ve Quarkus MCP Server'ın ilk alfa sürümü. Camel Quarkus 4.0.0'da breaking change'ler var; yükseltmeden önce kendi migration rehberi okunmalı. Quarkus Flow, Google Cloud Services uzantıları ve Blaze-Persistence hâlâ taşınıyor. 10 Aralık'taki sürüm 4.0 hattının bakım sürümü; proje bunu mevcut 4.0 kullanıcıları için güvenli bir yükseltme sayıyor. Yükseltme `quarkus update --stream=4.0` ile yapılıyor ve 2.x'ten de çalışıyor."
+          ],
+          "sources": [
+            {
+              "label": "Quarkus blog: Quarkus 4.0.2",
+              "url": "https://quarkus.io/blog/quarkus-4-0-2-released/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "F5 BIG-IP APM 21.1.0, 17.1-17.5 (VDI profili): K000163963 hotfix'i; AI Guardrails: 10.160.5.1'e geçin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Ivanti ITSM: 2026.3.1.3'e ya da Kasım 2026 Security Patch'ine geçin",
+          "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs?language=en_US"
+        },
+        {
+          "text": "PAN-OS ve Panorama (etkin SAML profili): düzeltilmiş build'e geçin ya da SAML'ı devreden çıkarın",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · F5 BIG-IP",
+          "alert": true,
+          "headline": "F5 BIG-IP APM'de kimlik doğrulamasız kod çalıştırma istismar ediliyor",
+          "paragraphs": [
+            "F5 BIG-IP APM'deki bir açık (CVE-2026-145717, CVSS 9.8), kimlik doğrulaması olmayan uzak bir saldırganın trafik çekirdeği TMM'de kod çalıştırmasına izin veriyor; F5 istismar edildiğini doğruladı. Açık yalnızca VDI profili yapılandırılmış cihazlarda tetikleniyor. Etkilenen hatlar 21.1.0, 17.5.0-17.5.1 ve 17.1.0-17.1.3; düzeltme her hat için yayımlanan hotfix'lerde (K000163963). CISA açığı 9 Aralık'ta KEV'e ekledi. Aynı gün listeye F5 AI Guardrails ve AI Red Team 10.102.0-10.160.5'teki, yönetici yetkisi ve varsayılan dışı bir ayar gerektiren SSRF açığı da girdi; düzeltmesi 10.160.5.1'de."
+          ],
+          "sources": [
+            {
+              "label": "CISA: KEV'e altı açık eklendi",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "The Hacker News: F5'te istismar edilen iki açık",
+              "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · PAN-OS",
+          "alert": true,
+          "headline": "PAN-OS'ta SAML imza açığı: denemeler firewall'u bakım moduna atıyor",
+          "paragraphs": [
+            "Palo Alto Networks firewall'larındaki ve Panorama'daki imza doğrulama hatası (CVE-2026-0342, CVSS 8.3) kimlik doğrulaması istemiyor. Hazırlanmış bir SAML yanıtı cihazı servis dışı bırakabiliyor ya da iç servislere istek göndertebiliyor; şirket yamasız cihazlarda istismar girişimleri gördü. Etkilenen, GlobalProtect, yönetim arayüzü, Captive Portal ya da authentication policy'de SAML profili kullanan cihazlar; Cloud NGFW değil. 10.2'den 12.2'ye her hatta düzeltme var, bazı build'ler 16 Aralık'ta gelecek. Geçici çözüm SAML olmayan bir profile geçmek. CISA açığı 10 Aralık'ta KEV'e ekledi."
+          ],
+          "sources": [
+            {
+              "label": "Palo Alto Networks: CVE-2026-0342",
+              "url": "https://security.paloaltonetworks.com/CVE-2026-0342"
+            },
+            {
+              "label": "CISA: Known Exploited Vulnerabilities kataloğu",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kütüphane · orjson",
+          "headline": "orjson'da yaması olmayan açıklar: JWT başkasınınki gibi okunabiliyor",
+          "paragraphs": [
+            "Günde yaklaşık sekiz milyon kez indirilen Python JSON kütüphanesi orjson'da Trail of Bits'in bildirdiği açıkların yaması yok; bakımcı Ağustos'tan beri yanıt vermiyor. Parser'daki anahtar önbelleği hatası, payload'ındaki bir anahtar adını saldırganın seçebildiği geçerli bir JWT'nin admin token'ı gibi okunmasına yol açabiliyor. `orjson.dumps()`'taki taşmalar heap belleği bozup süreci çökertebiliyor, uygun koşulda kod çalıştırmaya varıyor. En az 3.10.6'dan 3.13.0'a kadar bütün sürümler etkileniyor. Güvenilmeyen veriyi `json` ya da `pydantic_core`'a taşıyın; hemen geçemeyenler için 31 Mayıs 2027'ye kadar bakımlı `meteorjson` fork'u var."
+          ],
+          "sources": [
+            {
+              "label": "Trail of Bits: orjson'da yamasız kritik açıklar",
+              "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+            },
+            {
+              "label": "CERT/CC: VU#691395",
+              "url": "https://kb.cert.org/vuls/id/691395"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Node.js",
+          "headline": "Node.js 26, 24 ve 22'de 17 açık kapandı; dördü yüksek önemde",
+          "paragraphs": [
+            "Desteklenen bütün Node.js hatlarında 4'ü yüksek, 12'si orta, 1'i düşük önemde 17 açık kapandı: düzeltmeler 9 Aralık'taki v26.15.0, v24.24.0 ve v22.24.0'da. Yüksek önemdekiler arasında reset edilen bir HTTP/2 `respondWithFD()` stream'iyle uzaktan çökertme ve geçersiz sertifikayla TLS renegotiation yapan istemcide `socket.authorized`'ın `true` kalması var. Köşeli parantezli IPv6 adresleri de sertifikadaki IP SAN eşleştirmesini atlıyordu. llhttp, OpenSSL, undici ve zstd güncellendi. Desteği bitmiş sürümler de etkileniyor; `node -v` ile sürümü kontrol edip yükseltin."
+          ],
+          "sources": [
+            {
+              "label": "Node.js: Aralık 2026 güvenlik sürümleri",
+              "url": "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-talimat-dosyasi",
+    "kicker": "Agentic geliştirme",
+    "title": "Talimat dosyasını sıkılaştırın: doğrulanabilir kural, boyut sınırı, hook",
+    "intro": "Talimat dosyası (AGENTS.md, CLAUDE.md) büyüdükçe agent'ın ona uyması zorlaşıyor. Dosyayı ölçülebilir kurallara indirip zorunlu olanı hook'a ve CI'a taşırsanız agent her oturumda daha az bağlam harcayıp kurallara daha tutarlı uyuyor.",
+    "when": "Dosyası yüzlerce satıra çıkmış ya da agent'ın bazı kuralları atladığı projelerde işe yarar. Dosyayı repoda paylaşmayı ve okuyan araçları 25 Kasım Atölye'si anlatmıştı; bu yazı içeriğin kendisine odaklanıyor.",
+    "steps": [
+      "Genel tavsiyeyi doğrulanabilir kurala çevirin. Anthropic'in Claude Code belgesi “kodu düzgün biçimlendir” yerine “2 boşluk girinti kullan” yazmayı öneriyor. “Değişiklikleri test et” yerine de “commit'ten önce `npm test` çalıştır”. Belgeye göre talimat ne kadar somut ve kısaysa o kadar tutarlı izleniyor.",
+      "Boyut sınırı koyun. Anthropic her CLAUDE.md için 200 satırın altını hedefliyor; uzun dosya daha çok bağlam harcıyor ve talimatlara uyumu düşürüyor. Codex, okuduğu talimat dosyalarını toplamda varsayılan olarak 32 KiB'de kesiyor; sınırın ötesindeki içerik modele hiç gitmiyor.",
+      "Herkese gerekmeyeni dosyadan çıkarın. Anthropic çok adımlı prosedürleri skill'e, kod tabanının yalnızca bir bölümünü ilgilendiren kuralları `paths` alanıyla yola bağlanan kurallara taşımayı öneriyor; bunlar yalnızca ilgili dosyalarla çalışırken yükleniyor. `@` ile içe aktarılan dosyalar düzen sağlıyor ama bağlam maliyetini düşürmüyor, çünkü ana dosyayla birlikte yükleniyor.",
+      "Dosyayı düzenli denetleyin. Anthropic'e göre iki talimat çelişirse Claude birini rastgele seçebiliyor. Claude Code'da `/doctor prompt-audit` eski modeller için yazılmış talimatları, var olmayan dosya ve komutlara atıfları ve çelişen dosyaları raporluyor; siz onaylamadan dosyaya dokunmuyor.",
+      "Zorunlu kuralı hook'a ve CI'a taşıyın. Anthropic'in belgesine göre CLAUDE.md bağlamdır, zorlanan yapılandırma değildir; bir eylemi her durumda engellemek için PreToolUse hook'u gerekiyor. OpenAI da Codex'in kod inceleme talimatlarını kısa tutmayı, biçimlendirme ve lint kontrollerini CI'a bırakmayı öneriyor."
+    ],
+    "example": {
+      "label": "Örnek: kısaltılmış AGENTS.md (TypeScript monorepo)",
+      "lang": "markdown",
+      "code": "# AGENTS.md (örnek proje)\n\n## Komutlar\n- Kurulum: `pnpm install` (build'den önce her zaman)\n- Test: `pnpm --filter <paket> test`\n- Commit'ten önce: `pnpm lint && pnpm test`\n\n## Kurallar\n- 2 boşluk girinti, TypeScript strict mode\n- API handler'ları `apps/api/src/handlers/` altında\n- Ortak tipler `packages/types/` içinde; kopyalamayın\n- Yeni bağımlılık eklemeden önce sorun\n\n## Başka yerde\n- Sürüm çıkarma adımları: release skill'i\n- Biçimlendirme ve lint: CI zorluyor, burada yok"
+    },
+    "pitfall": "İçe aktarmayla dosyayı kısaltmış saymak: Anthropic'e göre `@` ile çağrılan dosyalar ana dosyayla birlikte yüklendiği için bağlam maliyeti değişmiyor. Codex'te de toplam 32 KiB sınırı aşılırsa sonraki dosyalar sessizce dışarıda kalıyor.",
+    "sources": [
+      {
+        "label": "Claude Code belgeleri: CLAUDE.md ve bellek",
+        "url": "https://code.claude.com/docs/en/memory"
+      },
+      {
+        "label": "OpenAI: Codex ve AGENTS.md",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+      },
+      {
+        "label": "25 Kasım sayısı: talimat ve skill'leri repoda paylaşın",
+        "url": "#2026-11-25-atolye"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük, haftalık, Java) ve Trendshift · yıldızlar 11 Aralık",
+    "items": [
+      {
+        "name": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "stars": "270.327",
+        "starsValue": 270327,
+        "lang": "Python",
+        "cat": "Agent",
+        "why": "Sohbet uygulamalarından, masaüstünden ve CLI'dan kullanılan, MCP ve subagent destekli açık kaynak kişisel agent. 8 Aralık'taki v1.0.0 “Olympus” masaüstü uygulamasını yeniden tasarladı; Hermes Agent, Google'ın 9 Aralık'ta başlattığı Ultra pilotundaki yedi araçtan biri.",
+        "meta": "Python · Agent"
+      },
+      {
+        "name": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "stars": "69.790",
+        "starsValue": 69790,
+        "lang": "Python",
+        "cat": "Agent belleği",
+        "why": "Zamanla öğrenen bir agent bellek sistemi. 10 Aralık'taki v1.3.2 Pydantic AI 2.x desteği, mental model'lerde hibrit arama ve `search_mental_models` MCP aracını ekledi.",
+        "meta": "Python · Agent belleği"
+      },
+      {
+        "name": "koala73/worldmonitor",
+        "url": "https://github.com/koala73/worldmonitor",
+        "stars": "92.388",
+        "starsValue": 92388,
+        "lang": "TypeScript",
+        "cat": "Veri paneli",
+        "why": "Jeopolitik, piyasa ve risk verilerini REST API ve MCP sunucusuyla sunan gerçek zamanlı küresel izleme paneli. 7 Aralık'taki v2.11.11 analist yanıtlarını ve harita hatalarını düzeltti; 5 Aralık'taki v2.11.9 yedi ülke için yeni enerji verisi ekledi.",
+        "meta": "TypeScript · Veri paneli"
+      },
+      {
+        "name": "conductor-oss/conductor",
+        "url": "https://github.com/conductor-oss/conductor",
+        "stars": "32.574",
+        "starsValue": 32574,
+        "lang": "Java",
+        "cat": "Workflow orkestrasyonu",
+        "why": "Netflix'te doğan, dayanıklı workflow ve AI agent orkestrasyon platformu. 9 Aralık'taki v3.34.11 Trivy taramasında çıkan kritik, yüksek ve orta önemdeki CVE'leri Java bağımlılıklarında, UI'da ve Docker imajında kapattı.",
+        "meta": "Java · Workflow orkestrasyonu"
+      },
+      {
+        "name": "SeleniumHQ/selenium",
+        "url": "https://github.com/SeleniumHQ/selenium",
+        "stars": "34.652",
+        "starsValue": 34652,
+        "lang": "Java",
+        "cat": "Tarayıcı otomasyonu",
+        "why": "Tarayıcı otomasyonu framework'ü ve ekosistemi. 10 Aralık'taki 4.55.0 Java'ya BiDi web extension desteği ve tipli BiDi exception'ları, Ruby'ye ağ kimlik doğrulama desteği getirdi.",
+        "meta": "Java · Tarayıcı otomasyonu"
+      },
+      {
+        "name": "figma/mcp-server-guide",
+        "url": "https://github.com/figma/mcp-server-guide",
+        "stars": "2.575",
+        "starsValue": 2575,
+        "lang": "Python",
+        "cat": "MCP",
+        "why": "VS Code, Cursor, Claude Code ve Gemini CLI gibi istemcileri Figma'nın MCP sunucusuna bağlama rehberi ve skill paketi. 9 Aralık'ta skill'ler 2.2.263 sürümüne eşitlendi ve Cursor production skill'lerine geçirildi.",
+        "meta": "Python · MCP"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Pipedream",
+      "text": "Pipedream, ihlalden sonra kapattığı Connect'i hedeflediği tarihten önce, 11 Aralık TSİ 01.27'de yeniden açtı. Connect API'yi client secret ile kullananlar secret'ı rotate etmeli; bazı entegrasyonlar hâlâ kapalı ya da ek yapılandırma istiyor.",
+      "url": "https://status.pipedream.com/",
+      "ref": "#2026-12-09-kisa-1"
+    },
+    {
+      "tag": "Güvenlik · Ivanti",
+      "text": "Previdian'ın honeypot'u, Ivanti ITSM'de kimlik doğrulamasız kod çalıştırmayı deneyen bir istek yakaladı. Hedef 8 Aralık'ta kapatılan CVE-2026-126124 (CVSS 10) ya da Eylül'deki iki açıktan biri olabilir; ITSM'i 2026.3.1.3'e ya da Kasım 2026 Security Patch'ine yükseltin.",
+      "url": "https://blog.previdian.com/ivanti-itsm-exploitation-attempts/"
+    },
+    {
+      "tag": "Şirketler · Nscale",
+      "text": "Nscale, West Virginia'daki Monarch kampüsünde inşaatı finansman bulamadığı için duraklatıyor; TechCrunch'a göre duraklama muhtemelen 2027'ye uzayacak. Anthropic burada Nvidia çiplerini kullanmak için 45 milyar dolara kadar harcama sözü vermişti ve Nscale ilk kapasitenin yaklaşık üçte birini Anthropic'e verecekti.",
+      "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/"
+    },
+    {
+      "tag": "DNS · Cloudflare",
+      "text": "Cloudflare, korsan siteleri DNS'te engellemesini isteyen bir Brüksel mahkemesi kararı nedeniyle 1.1.1.1'i 2 Ocak'ta Belçika'dan çekiyor; Belçika'dan gelen sorgular DNS hatası alacak. Cihazlarda, DNS forwarder'larında ve DHCP ayarlarında 1.1.1.1 varsa o tarihten önce değiştirin; Zero Trust ve WARP etkilenmiyor.",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+    },
+    {
+      "tag": "Araç · GitHub Desktop",
+      "text": "GitHub Desktop 4.0'da her hesaba ayrı commit adı ve e-postası tanımlanabiliyor; repolar atandıkları hesabın kimliğiyle commit ediyor. Copilot da seçilen değişiklikleri odaklı commit'lere bölüp mesajlarını yazabiliyor; bu özellik bütün Copilot planlarında.",
+      "url": "https://github.blog/changelog/2026-12-10-github-desktop-4-0-account-aware-authorship-and-copilot-assisted-commits-ga-ga/"
+    },
+    {
+      "tag": "Yatırım · Exa",
+      "text": "AI agent'ları için arama motoru geliştiren Exa, Menlo Ventures liderliğinde 7 milyar dolar değerlemeyle 500 milyon dolar topladı; değerleme yedi ayda yaklaşık üç katına çıktı. Menlo'ya göre yıllık tekrarlayan geliri 100 milyon doları geçti; müşterileri arasında Cursor, Cognition ve Factory var.",
+      "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/"
+    }
+  ]
+}
