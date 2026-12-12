@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-12",
+  "number": 40,
+  "dateLabel": "Cumartesi, 12 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-13",
+      "text": "CISA'nın IIS açığı için son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "CISA'nın Vite açığı için son tarihi",
+      "ref": "guvenlik-2"
+    },
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "`gemini-4-argon` istekleri Carbon'a yönleniyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Model sürümü · OpenAI",
+    "alert": false,
+    "headline": "GPT-6.3 Astra aynı fiyatla API'de; bağımsız endekste Fable 5.2'nin gerisinde",
+    "deck": "Milyon token başına girdi 8, çıktı 40 dolar: GPT-6.2 Astra'yla aynı. ChatGPT Plus, Pro ve Business'ta planlara dahil kullanım limiti üç katına çıktı; Codex'e bir görevle saatlerce, bazen bir günden uzun uğraşan persistent mode geldi.",
+    "paragraphs": [
+      "GPT-6.3 Astra, GPT-6.2 Astra'nın fiyatıyla ve daha hızlı geliyor. OpenAI'ın 11 Aralık'taki duyurusuna göre API'de `gpt-6.3-astra` adıyla milyon token başına önbellekli girdi 0,40 dolar. Standart ve fast modda servis hızı %25 arttı. Model ChatGPT ve Codex'te Plus, Pro, Business, Edu ve Enterprise kullanıcılarına kademeli açılıyor. GitHub da aynı gün Copilot Pro+, Max, Business ve Enterprise'a ekledi; faturası kullanım bazlı, sağlayıcının liste fiyatıyla.",
+      "Bağımsız ölçüm şirketin tablosundan temkinli. Artificial Analysis'in zekâ endeksinde model max effort'ta Claude Fable 5.2'nin bir puan gerisinde, GPT-6.2 Astra'nın biraz önünde; OpenAI'ın kendi tablosunda ise dokuz testin yedisinde önde. Maliyet ölçüye göre değişiyor: Artificial Analysis modeli token fiyatı açısından “özellikle pahalı” buluyor. OpenAI'ın rakamlarına göre ise Terminal-Bench 4.1'de görev başı maliyeti Fable 5.2'nin onda birinden az.",
+      "Persistent mode, Codex'te ve Responses API'de modele tek bir istek için max effort'tan da fazla zaman veriyor. OpenAI'a göre model saatlerce, bazen bir günden uzun bağımsız çalışabiliyor; mod Codex ayarlarından açılıyor. Şirketin 24 saat sınırlı denemesinde, ilk sorulduklarında çözülmemiş olan zor matematik araştırma problemlerinden oluşan bir sette başarı max effort'taki %67,3'ten %78,5'e çıktı. Ses ve video artık transkripte çevrilmeden token olarak işleniyor.",
+      "OpenAI, modelin bazı değerlendirmelerde uyarılara rağmen devam etmeye ya da kullanıcının istemediği adımları atmaya daha yatkın olduğunu yazıyor; bunların çoğunu düşük önemli sayıyor. OpenAI'a göre siber güvenlik korumaları meşru işleri de amaçlanandan sık engelleyebiliyor. Duyuru uzun bağlam fiyatı vermiyor; VentureBeat'e göre GPT-6.2'de 272 bin girdi token'ının üstünde fiyat artıyordu. Copilot'ta varsayılan model etkinleştirmesi açık organizasyonlarda model kendiliğinden açılıyor."
+    ],
+    "table": {
+      "title": "En yüksek ayarda karşılaştırma",
+      "cols": [
+        "Model",
+        "Zekâ endeksi (AA)",
+        "Terminal-Bench 4.1",
+        "Görev başı ($)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "GPT-6.3 Astra",
+            "64",
+            "%67,3",
+            "4,40"
+          ],
+          "highlight": true
+        },
+        [
+          "GPT-6.2 Astra",
+          "62",
+          "–",
+          "–"
+        ],
+        [
+          "Claude Fable 5.2",
+          "65",
+          "%65,8",
+          "49,98"
+        ],
+        [
+          "Gemini 4 Neon",
+          "62",
+          "%61,2",
+          "5,82"
+        ],
+        [
+          "Claude Opus 5.5",
+          "59",
+          "%65,8",
+          "14,30"
+        ]
+      ],
+      "note": "Zekâ endeksi Artificial Analysis'in bağımsız ölçümü (Gemini 4 Neon xhigh, diğerleri max); Terminal-Bench 4.1 ve görev başı maliyet OpenAI'ın kendi tablosundan."
+    },
+    "sources": [
+      {
+        "label": "OpenAI: Introducing GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "label": "Artificial Analysis: GPT-6.3 Astra",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+      },
+      {
+        "label": "VentureBeat: GPT-6.3 Astra fiyat ve benchmark karşılaştırması",
+        "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+      },
+      {
+        "label": "GitHub changelog: GPT-6.3 Astra Copilot'ta",
+        "url": "https://github.blog/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"
+      }
+    ],
+    "box": {
+      "items": [
+        "Copilot Business ya da Enterprise yöneticisiyseniz model politikasına bakın: varsayılan model etkinleştirmesi açıksa GPT-6.3 Astra herkese kendiliğinden açılır ve liste fiyatıyla faturalanır.",
+        "Ekipte Fable 5.2 kullanıyorsanız GPT-6.3 Astra'yı kendi görev setinizde yan yana koşturun. Bağımsız endekste fark bir puan; OpenAI'ın Terminal-Bench 4.1 rakamlarında görev başı maliyet onda birinden az.",
+        "Uzun belgeli işleri `gpt-6.3-astra`'ya taşımadan önce 272 bin girdi token'ını aşan istekleri ayrı sayın. Duyuru uzun bağlam fiyatı vermiyor ve GPT-6.2'deki artış sürerse bu istekler pahalanır.",
+        "Codex'te persistent mode'u açacaksanız görevi testle doğrulanabilir bir bitiş koşuluna bağlayın; OpenAI modelin uyarılara rağmen devam etmeye daha yatkın olduğunu yazıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Şirket beyanı · Anthropic",
+          "headline": "Anthropic: dahili Model 7, AI Ar-Ge otomasyon eşiğini geçti",
+          "paragraphs": [
+            "Anthropic'e göre henüz yayımlanmamış dahili modeli “Model 7”, Responsible Scaling Policy'deki (RSP) “kilit alanlarda otomatik Ar-Ge” eşiğini geçti. Şirketin 10 Aralık'ta yayımladığı iki güncelleme Ağustos risk raporunu değiştiriyor. AI Ar-Ge'den doğan felaket riski “düşük”ten “belirsiz”e çekildi; Anthropic “yüksek” ya da “orta” demenin abartı olacağını yazıyor. Misalignment riski yine “düşük”; ama şirket Ağustos'ta aslında “çok düşük” görmesi gerektiğini, artık bunun savunulamayacağını yazıyor.",
+            "Anthropic'e göre Model 7 Ar-Ge'yi tamamen otomatikleştiremiyor, ama insanlarla birlikte ilerlemeyi belirgin biçimde hızlandırıyor. Belirsizliğin ana nedeni güvenlik: şirket, en yetenekli saldırganları model ağırlıklarından uzak tutmanın bugün hiçbir frontier geliştirici için muhtemelen mümkün olmadığını yazıyor. Alignment güncellemesine göre Model 7'nin gizlice davranabilme (covert) yetenekleri, değerlendirme sonuçlarını güvenilmez kılabilir. AI güvenliği araştırmacısı Roman Yampolskiy, Al Jazeera'ya güncellemeyi “derinden endişe verici” bulduğunu söyledi.",
+            "Sonraki büyük pretraining'in en az altı hafta, Kasım'dan Ocak 2027'ye ertelenmesi daha önce duyurulmuştu; Anthropic ertelemeyi uzatabileceğini, mevcut modellerin post-training'inin sürdüğünü yazıyor. Yeni frontier modeller artık capability araştırmasında kullanılmadan önce deneysel olarak 14 gün bekletiliyor. Büyük eğitim ve dağıtımlar Responsible Scaling Officer onayına bağlandı. RL, pretraining ve inference ekiplerinden 100'den fazla teknik çalışan daha alignment, güvenlik ve izleme işlerine geçiyor."
+          ],
+          "why": "Sonraki büyük Anthropic pretraining'i en erken Ocak 2027'de başlayacak; daha yetenekli modeller bu arada yalnızca mevcut modellerin post-training'inden gelebilir.",
+          "sources": [
+            {
+              "label": "Anthropic: AI R&D Risk Update, Aralık 2026",
+              "url": "https://www.anthropic.com/dec-2026-aird-risk-update"
+            },
+            {
+              "label": "Anthropic: Alignment Risk Update, Aralık 2026",
+              "url": "https://www.anthropic.com/dec-2026-alignment-risk-update"
+            },
+            {
+              "label": "Al Jazeera: Anthropic felaket risklerinin arttığını söylüyor",
+              "url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"
+            },
+            {
+              "label": "1 Aralık sayısı: Anthropic sonraki modelinin eğitimini erteledi",
+              "url": "#2026-12-01-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Ürün · Google",
+          "headline": "Verify AI API görsellerde genel kullanıma açıldı",
+          "paragraphs": [
+            "Google Cloud'un Verify AI API'si 10 Aralık'ta genel kullanıma açıldı; şimdilik yalnızca görselleri kapsıyor. API, C2PA Content Credentials kontrolünü daha geniş AI görsel tespitiyle birleştiriyor. Aynı gün SynthID Detector da yüklenen görsel, video ve seste SynthID filigranının yanında C2PA Content Credentials'ı da aramaya başladı. SynthID filigranını kullanan ortaklar arasında Google, OpenAI, NVIDIA, Kakao ve Apple var; HeyGen yeni katıldı. Google, iki kontrolü bir arada sunmanın içerik hakkında tek yerde daha fazla bağlam verdiğini söylüyor. API'nin belgeleri Gemini Enterprise Agent Platform altında."
+          ],
+          "sources": [
+            {
+              "label": "Google blog: SynthID Detector güncellemeleri",
+              "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.346: `claude mcp get` secret'ları artık göstermiyor",
+          "paragraphs": [
+            "Claude Code 2.1.346'da `claude mcp get`, `Authorization` token'ı gibi secret header ve ortam değişkeni değerlerini maskeliyor; bunları okuyan script'ler artık `[REDACTED]` alıyor. 11 Aralık'ta npm'e çıkan sürümde macOS ve Linux sandbox'ı Claude Code'un kendi programını salt okunur tutuyor. Claude Code ya da Agent SDK'yı projesine kuran ekiplerin `npm ci`'yi ya da bu paketin güncellemesini sandbox dışında çalıştırması gerekiyor. Linux'ta bir breaking change var: sandbox, `PATH`'te önce başkası olsa da sistemin `bwrap` ve `socat`'ını başlatıyor. OpenTelemetry'de başarısız turlar artık error durumunda; bunu sayan dashboard ve alarmlar etkilenebilir."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code CHANGELOG: 2.1.346",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+            },
+            {
+              "label": "npm: @anthropic-ai/claude-code",
+              "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code"
+            },
+            {
+              "label": "Dünkü sayı: Claude Code 2.1.345",
+              "url": "#2026-12-11-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Erişim · npm",
+          "headline": "npm paketine erişen organizasyonlar artık görülüp kaldırılabiliyor",
+          "paragraphs": [
+            "npm paket sahipleri, paketlerine erişimi olan organizasyonları npmjs.com'daki paket ayarlarının yeni Organizations bölümünde görüp kaldırabiliyor. GitHub'ın 10 Aralık'taki duyurusuna göre bir paket birden çok organizasyonla paylaşılabiliyor ve bu organizasyonlar paketin bakımını yapabiliyor. Erişim, organizasyonun takımlarında hiç üye kalmasa bile sürüyor; yeni bölüm bu ilişkileri görünür kılıyor. Değişiklik, erişimi takımlar üzerinden değil doğrudan kendi hesabına verilmiş bakımcıları ilgilendiriyor. GitHub, artık erişimi olması gerekmeyen organizasyonları kaldırmak için listenin düzenli olarak gözden geçirilmesini öneriyor; duyuru CLI'dan söz etmiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: npm paketlerine organizasyon erişimi",
+              "url": "https://github.blog/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Apache CXF",
+          "headline": "Apache CXF 4.2.5, 4.1.10 ve 3.6.14'te JMS ve OAuth2 açıkları kapandı",
+          "paragraphs": [
+            "Apache CXF'in 4.2.5, 4.1.10 ve 3.6.14 sürümleri 11 Aralık'ta duyurulan açıkları kapatıyor; 4.0 hattına ayrı sürüm yok, 4.1.10'a geçmek gerekiyor. CVE-2026-135912'de JMS transport'u, `allowObjectMessages` kapalı olsa da gelen StreamMessage'ları `readObject()` ile okuyor; varsayılan ayarlı RabbitMQ JMS client'ta kuyruğa yazabilen saldırgan, gadget varsa kod çalıştırabiliyor. CVE-2026-141273'te binding içermeyen SamlToken policy'leri başka servis için verilmiş assertion'ı kabul ediyor; `security.audience-restrictions` bunu önlemiyor. OAuth2 açığında (CVE-2026-145151) yükseltemeyenler JPA, JCache ya da JWT access token'a geçebiliyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-135912, CXF JMS StreamMessage",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/21"
+            },
+            {
+              "label": "oss-security: CVE-2026-145151, CXF OAuth2",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/23"
+            },
+            {
+              "label": "oss-security: CVE-2026-141273, CXF SAML",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/22"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kütüphane · Spring Vault",
+          "headline": "Spring Vault `ManagedCertificate`: sertifika dolmadan yenileniyor",
+          "paragraphs": [
+            "Spring Vault'un yeni `ManagedCertificate` soyutlaması, Vault'un PKI motorundan alınan sertifikayı onu kullanan bileşene bağlıyor; `CertificateContainer` sertifikayı isteyip süresi dolmadan yenilemeyi planlıyor. Mark Paluch'un 10 Aralık'taki yazısına göre Spring Cloud Vault bu sertifikaları Spring Boot'un `SslBundleRegistry`'sine SSL bundle olarak kaydediyor. Yenilemenin ne kadar önce yapılacağı `spring.cloud.vault.ssl.lifecycle` altındaki `expiry-threshold` ile ayarlanıyor. Trust bundle yalnızca belirtilen Vault issuer'ının sertifikasını içerdiği için JDK'nın varsayılan trust store'u değişmiyor. Örnekler Spring Vault 4.1 ve Spring Cloud Vault 5.1 ile çalışıyor; sertifikanın uygulama çalışırken sorunsuz değişip değişmeyeceği connection pool ve driver'lara bağlı."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Managed Certificates with Spring Vault",
+              "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates"
+            },
+            {
+              "label": "6 Aralık sayısı: Spring Vault ManagedSecret",
+              "url": "#2026-12-06-java-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "Windows ve Windows Server'da IIS (ASP.NET Forms authentication): 10 Aralık güncellemesini kurun",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Vite 4.0-8.3.6 (`--host` ile ağa açık dev server): 6.4.6, 7.3.8, 8.1.7, 8.2.5 ya da 8.3.7'ye geçin",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "TeamCity On-Premises: 2026.1.7, 2026.2.3 ya da 2026.3'e geçin",
+          "ref": "kisa-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Aktif istismar · IIS",
+          "headline": "IIS'te istismar edilen açığa acil güncelleme",
+          "paragraphs": [
+            "Microsoft, aktif olarak istismar edilen IIS açığı CVE-2026-105519 için 10 Aralık'ta out-of-band güncelleme yayımladı; CISA federal kurumlara 13 Aralık'a kadar süre verdi. Saldırgan kimlik doğrulaması olmadan, hazırlanmış bir istekle erişim kısıtlarını aşabiliyor; bunun için uygulamanın ASP.NET Forms authentication ve yapılandırmaya dayalı erişim kısıtı kullanması gerekiyor. Sonuç bilgi sızıntısından uzaktan kod çalıştırmaya uzanıyor. Güncelleme Windows 10, 11 ve Server'da IIS için çıktı (Server 2025: KB5143580). Ele geçirme şüphesinde machine key'ler rotate edilmeli, ama bu tek başına yetmiyor."
+          ],
+          "sources": [
+            {
+              "label": "MSRC: CVE-2026-105519 müşteri rehberi",
+              "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+            },
+            {
+              "label": "The Hacker News: IIS için acil yama",
+              "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+            },
+            {
+              "label": "10 Aralık sayısı: ASP.NET açığı toplu istismar ediliyor",
+              "url": "#2026-12-10-guvenlik-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Aktif istismar · Vite",
+          "headline": "Ağa açık Vite dev server'ı istismar ediliyor",
+          "paragraphs": [
+            "CISA, Vite dev server'ındaki CVE-2026-140097'yi (CVSS 9,1) 11 Aralık'ta istismar edilen açıklar listesine ekledi; federal kurumlar için son tarih 14 Aralık. Açık yalnızca `--host` ya da `server.host` ile ağa açılmış dev server'ları etkiliyor. Kimliği doğrulanmamış bir istek, URL'den gelen module ID ile kod enjekte edip `server.fs` allowlist'i dışındaki dosyaları okuyabiliyor ve kod çalıştırabiliyor. Her 6.x, 7.x ve 8.x hattında düzeltilmiş sürüm var (en eskisi 6.4.6; `vite-plus` için 1.5.1). Vite 4 ve 5 kullananlar 6.4.6'ya geçmeli."
+          ],
+          "sources": [
+            {
+              "label": "Vite advisory: GHSA-p4f5-76q4-ffq7",
+              "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
+            },
+            {
+              "label": "CISA: KEV'e bir açık eklendi",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulama · Samba",
+          "headline": "Samba AD'de makine hesabıyla domain ele geçirme",
+          "paragraphs": [
+            "Samba 4.25.3, 4.24.10 ve 4.23.14, 4.0.0'dan beri bütün Samba AD domain controller'larını etkileyen CVE-2026-110538'i (CVSS 8,8) kapatıyor. Admin olmayan bir makine hesabı gibi düşük yetkili bir hesap, LDAP üzerinden iç `@MODULES` kayıtlarını değiştirip dizin ACL denetimini kaldırabiliyor ve kendini yönetici gruplarına ekleyebiliyor. Bilinen geçici çözüm yok. Ele geçirme şüphesinde `@MODULES/@LIST` değerinin tam olarak `samba_dsdb` olduğunu kontrol edin; yama, önceden kaydedilmiş `@` referanslarını silmiyor."
+          ],
+          "sources": [
+            {
+              "label": "Samba: CVE-2026-110538",
+              "url": "https://www.samba.org/samba/security/CVE-2026-110538.html"
+            },
+            {
+              "label": "oss-security: Samba güvenlik sürümleri",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/10/3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-uzun-gorev",
+    "kicker": "Agentic geliştirme",
+    "title": "Saatler süren agent görevleri: spesifikasyon, plan ve ilerleme dosyası",
+    "intro": "GPT-6.3 Astra'nın persistent mode'u Codex'te tek bir görev üzerinde saatlerce, bazen bir günden uzun çalışabiliyor. Bu kadar uzun bir koşunun yoldan çıkmaması ve sonradan incelenebilmesi için agent'a dosyaya yazılı bir hedef, plan ve ilerleme dosyası vermek gerekiyor.",
+    "when": "Yöntem, kabul ölçütü net ve testle doğrulanabilen büyük işler için. OpenAI'ın örneği GPT-5.3-Codex ile 25 saatte sıfırdan kurulan bir uygulama, Anthropic'inki çok oturuma yayılan bir web uygulaması. Tek oturumda bitecek küçük değişikliklerde bu dosyalara gerek yok.",
+    "steps": [
+      "Hedefi bir dosyaya dondurun. OpenAI'ın yaklaşık 25 saatlik bir Codex koşusunu anlatan yazısı, hedefin `prompt.md` gibi bir dosyaya yazılmasını öneriyor. Dosyada hedefler, kapsam dışı kalanlar, kısıtlar, teslim edilecekler ve “bitti” sayılma koşulu yer alıyor. Anthropic de ilk oturumda kullanıcının isteğini ayrıntılı bir özellik listesine açtırıyor ve özelliklerin hepsini başta başarısız işaretletiyor. Liste Markdown yerine JSON'da tutuluyor, çünkü model JSON'u daha az bozuyor.",
+      "Planı küçük milestone'lara bölün. OpenAI planı `plans.md` dosyasında tutuyor ve her milestone'un tek bir döngüde bitecek kadar küçük olmasını, kabul ölçütü ve doğrulama komutu taşımasını öneriyor. Anthropic her oturumda yalnızca bir özellik üzerinde çalışmayı, agent'ın bir kerede çok şey yapmaya kalkmasını önlemek için kritik buluyor.",
+      "İlerlemeyi agent'a yazdırın. Anthropic `claude-progress.txt` adlı bir ilerleme dosyası ve açıklayıcı mesajlı git commit'leri kullanıyor. Her yeni oturum önce bu dosyayı ve git log'u okuyup sıradaki en öncelikli işi seçiyor. OpenAI'ın yazısında aynı işi ayrı bir ilerleme dosyası görüyor: milestone'ların durumu, kararlar, çalıştırma komutları ve bilinen sorunlar. OpenAI kararların, agent iki yaklaşım arasında gidip gelmesin diye plana yazılmasını öneriyor.",
+      "Her milestone'da doğrulatın. OpenAI her adımdan sonra test, lint, typecheck ve build çalıştırmayı, hata düzelmeden ilerlememeyi öneriyor. Anthropic bir özelliğin ancak gerçek bir kullanıcı gibi uçtan uca test edildikten sonra geçti sayılmasını istiyor; agent'ın testleri silmesi ya da değiştirmesi yasak.",
+      "Satır satır değil, ara noktalarda yönlendirin. OpenAI milestone'larda müdahale etmeyi öneriyor; Codex app her koşuyu ayrı bir git worktree'de çalıştırarak diff'i incelenebilir tutuyor, öteki araçlarda worktree elle açılabilir. Persistent mode'da ara kontrol daha da önemli; manşetteki model kartı uyarısına bakın."
+    ],
+    "example": {
+      "label": "Örnek plans.md: uzun bir agent koşusu için plan ve durum",
+      "lang": "markdown",
+      "code": "# Plan: fatura servisini TypeScript'e taşı\n\n## Bitti sayılma koşulu (prompt.md'den)\n- `npm run typecheck` ve `npm test` hatasız\n- Mevcut testlerin hiçbiri silinmedi, gevşetilmedi\n\n## Milestone'lar\n1. [x] tsconfig ve build script'i\n   Doğrulama: `npm run build`\n2. [ ] src/models/*.js -> .ts, tipler eklendi\n   Doğrulama: `npm run typecheck`\n3. [ ] src/routes/*.js -> .ts\n   Doğrulama: `npm test`\n\n## Kararlar\n- `any` yerine `unknown`; dış girdi doğrulanıyor\n\n## Durum\n- Son çalışan commit: 1. milestone\n- Bilinen sorun: routes testleri yavaş"
+    },
+    "pitfall": "Anthropic'in gözlediği yaygın hatalardan ikisi: agent'ın işi erken bitmiş ilan etmesi ve özellikleri uçtan uca test etmeden tamamlandı işaretlemesi. Özellik listesini her oturumun başında okutmak ve doğrulamadan işaretlemeyi yasaklamak bunu azaltıyor.",
+    "sources": [
+      {
+        "label": "OpenAI Developers: Run long horizon tasks with Codex",
+        "url": "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex"
+      },
+      {
+        "label": "Anthropic Engineering: Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+      },
+      {
+        "label": "OpenAI: GPT-6.3 Astra ve persistent mode",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 12 Aralık",
+    "items": [
+      {
+        "name": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "stars": "209.542",
+        "starsValue": 209542,
+        "lang": "JavaScript",
+        "cat": "Agent skill'i",
+        "why": "Kodlama agent'ını yalnızca görevin gerektirdiği kodu yazmaya yönlendiren bir skill; Claude Code, Codex ve Cursor gibi araçlara prompt olarak yükleniyor. 11 Aralık'ta bir görevi alıp incelenmiş bir PR'a çeviren `/ponytail-task-to-pr` komutu eklendi.",
+        "meta": "JavaScript · Agent skill'i"
+      },
+      {
+        "name": "h4ckf0r0day/obscura",
+        "url": "https://github.com/h4ckf0r0day/obscura",
+        "stars": "40,0 bin",
+        "starsValue": 40000,
+        "lang": "Rust",
+        "cat": "Headless tarayıcı",
+        "why": "AI agent'ları ve web scraping için Rust ile yazılmış, Apache 2.0 lisanslı headless tarayıcı. 10 Aralık'taki v0.2.9 sürümü adlandırılmış tarayıcı kimlikleri ve isteğe bağlı kalıcı fingerprint'ler ekledi.",
+        "meta": "Rust · Headless tarayıcı"
+      },
+      {
+        "name": "KKKKhazix/khazix-skills",
+        "url": "https://github.com/KKKKhazix/khazix-skills",
+        "stars": "23.508",
+        "starsValue": 23508,
+        "lang": "Python",
+        "cat": "Agent skill'leri",
+        "why": "Claude Code, Codex ve Agent Skills standardını destekleyen 40'tan fazla agent için yedi skill'lik bir koleksiyon. 10 Aralık'ta agent-cast skill'i eklendi; 1.4.2 sürümüyle bu skill Windows'ta da çalışıyor.",
+        "meta": "Python · Agent skill'leri"
+      },
+      {
+        "name": "weave-os/router",
+        "url": "https://github.com/weave-os/router",
+        "stars": "6.060",
+        "starsValue": 6060,
+        "lang": "Go",
+        "cat": "Model router",
+        "why": "Agentic sistemlerde her prompt'u uygun modele yönlendiren, Apache 2.0 lisanslı bir model router'ı. 10 Aralık'ta v0.2.44 çıktı, 11 Aralık'ta kataloğa GPT-6.3 Astra eklendi.",
+        "meta": "Go · Model router"
+      },
+      {
+        "name": "MiniMax-AI/minimax-code",
+        "url": "https://github.com/MiniMax-AI/minimax-code",
+        "stars": "3.376",
+        "starsValue": 3376,
+        "lang": "TypeScript",
+        "cat": "Kodlama agent'ı",
+        "why": "Token maliyetini ve geliştiricinin denetim yükünü azaltmayı hedefleyen MIT lisanslı kodlama aracı. 8 Aralık'ta yayımlanan teknik rapora göre aynı M4 modeliyle Claude Code'un kalitesine %57 daha az token'la ulaşıyor; ölçüm MiniMax'in kendisine ait.",
+        "meta": "TypeScript · Kodlama agent'ı"
+      },
+      {
+        "name": "forcedotcom/sf-skills",
+        "url": "https://github.com/forcedotcom/sf-skills",
+        "stars": "1.536",
+        "starsValue": 1536,
+        "lang": "Python",
+        "cat": "Agent skill'leri",
+        "why": "Salesforce'un agent'larla uygulama geliştirmek için hazırladığı, Apache 2.0 lisanslı skill koleksiyonu; Agentforce Vibes için optimize edilmiş, başka AI araçlarıyla da çalışıyor. 11 Aralık'taki 1.75.0 sürümü 17'si yeni 155 skill yayımladı.",
+        "meta": "Python · Agent skill'leri"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · TeamCity",
+      "text": "CISA, build agent'ını ele geçirmeye izin veren TeamCity On-Premises açığını (CVE-2026-136858) 10 Aralık'ta istismar edilen açıklar listesine ekledi; federal kurumlar için son tarih 13 Aralık. Sunucuyu 2026.1.7, 2026.2.3 ya da 2026.3'e yükseltin.",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "ref": "#2026-12-06-guvenlik-1"
+    },
+    {
+      "tag": "API · Claude",
+      "text": "Claude API, Message Batch içindeki istekler için de `anthropic.messages.create` OpenTelemetry span'leri gönderiyor; Full content seçiliyse span'ler prompt ve yanıtları içeriyor. Bir batch'te bunu kapatmak için oluşturma isteğine sampled flag'i kapalı bir `traceparent` header'ı ekleyin.",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview"
+    },
+    {
+      "tag": "Python · CPython",
+      "text": "CPython'un `http.client` modülü birden çok Content-Length header'ı taşıyan yanıtlarda reddetmek yerine birini seçiyordu (CVE-2026-147483, orta önem); proxy arkasındaki istemcilerde response splitting'e yol açabiliyor. Duyuruda düzeltilmiş sürüm yok; issue #163335'i izleyin.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/11/36"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "Issue'lara agent'ların ürettiği plan, araştırma ve görselleştirmeleri ekleyen issue artifacts genel kullanıma açıldı; GitHub CLI'da `gh issue artifact` ile oluşturulup listelenebiliyor. GitHub Enterprise Server desteği 3.25'te geliyor.",
+      "url": "https://github.blog/changelog/2026-12-10-issue-artifacts-ga/"
+    },
+    {
+      "tag": "Metrik · Copilot",
+      "text": "GitHub, Copilot code review'ı cloud agent kullanımı gibi sayan hatayı düzeltti; 10 Aralık'tan itibaren raporlarda cloud agent ve code review sayıları düşebilir. Faturalama ve AI kredisi değişmiyor; temiz trend karşılaştırması için GitHub 28 gün beklemeyi öneriyor.",
+      "url": "https://github.blog/changelog/2026-12-11-two-fixes-to-copilot-usage-reporting-ga/"
+    },
+    {
+      "tag": "Araç · Copilot",
+      "text": "Copilot'ta GPT Image 2.5 Flare ile görsel üretimi VS Code, Copilot app, CLI ve github.com'da genel kullanıma açıldı; Pro, Pro+, Business ve Enterprise planlarında var. Görseller oturumun modelinden ayrı faturalanıyor ve AI kredisinden düşüyor.",
+      "url": "https://github.blog/changelog/2026-12-10-image-generation-in-copilot-ga/"
+    }
+  ]
+}

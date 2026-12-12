@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05",
-  "eksik_onaylandi": "2026-12-05",
+  "updated": "2026-12-12",
+  "eksik_onaylandi": "2026-12-12",
   "sources": {
     "aa": {
       "name": "Artificial Analysis",
@@ -70,21 +70,21 @@
       "acik": false,
       "zeka": 65,
       "maliyet": 26.54,
-      "sure": 41.9,
+      "sure": 42.1,
       "kodlama": 61.3,
       "kod_maliyet": 48.11
     },
     {
-      "ad": "GPT-6.2 Astra",
-      "kisa": "GPT-6.2 Astra",
+      "ad": "GPT-6.3 Astra",
+      "kisa": "GPT-6.3 Astra",
       "saglayici": "OpenAI",
       "ayar": "max",
       "acik": false,
-      "zeka": 62,
-      "maliyet": 4.0,
-      "sure": 18.5,
-      "kodlama": 65.2,
-      "kod_maliyet": 8.12
+      "zeka": 64,
+      "maliyet": 6.13,
+      "sure": 11.7,
+      "kodlama": null,
+      "kod_maliyet": null
     },
     {
       "ad": "Gemini 4 Neon",
@@ -94,7 +94,7 @@
       "acik": false,
       "zeka": 62,
       "maliyet": 6.44,
-      "sure": 27.5,
+      "sure": 21.0,
       "kodlama": 65.4,
       "kod_maliyet": 10.67
     },
@@ -106,7 +106,7 @@
       "acik": false,
       "zeka": 60,
       "maliyet": 7.76,
-      "sure": 40.1,
+      "sure": 25.4,
       "kodlama": 61.5,
       "kod_maliyet": 8.52
     },
@@ -118,7 +118,7 @@
       "acik": false,
       "zeka": 59,
       "maliyet": 10.04,
-      "sure": 25.5,
+      "sure": 24.8,
       "kodlama": 58.1,
       "kod_maliyet": 11.88
     },
@@ -130,7 +130,7 @@
       "acik": false,
       "zeka": 57,
       "maliyet": 1.01,
-      "sure": 12.7,
+      "sure": 12.4,
       "kodlama": 57.3,
       "kod_maliyet": 1.67
     },
@@ -142,7 +142,7 @@
       "acik": false,
       "zeka": 55,
       "maliyet": 10.02,
-      "sure": 32.1,
+      "sure": 32.5,
       "kodlama": 54.4,
       "kod_maliyet": 8.63
     },
@@ -154,7 +154,7 @@
       "acik": false,
       "zeka": 54,
       "maliyet": 3.16,
-      "sure": 15.3,
+      "sure": 13.7,
       "kodlama": 61.4,
       "kod_maliyet": 8.09
     },
@@ -166,7 +166,7 @@
       "acik": false,
       "zeka": 51,
       "maliyet": 0.96,
-      "sure": 20.3,
+      "sure": 16.3,
       "kodlama": 54.6,
       "kod_maliyet": 1.56
     },
@@ -178,7 +178,7 @@
       "acik": false,
       "zeka": 51,
       "maliyet": 7.06,
-      "sure": 24.9,
+      "sure": 32.9,
       "kodlama": 56.5,
       "kod_maliyet": 9.14
     },
@@ -198,11 +198,11 @@
       "ad": "MiniMax-M4",
       "kisa": "MiniMax M4",
       "saglayici": "MiniMax",
-      "ayar": "",
+      "ayar": "max",
       "acik": false,
       "zeka": 47,
       "maliyet": 1.74,
-      "sure": 16.9,
+      "sure": 31.8,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -214,7 +214,7 @@
       "acik": true,
       "zeka": 47,
       "maliyet": 3.68,
-      "sure": 39.1,
+      "sure": 39.9,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -226,7 +226,7 @@
       "acik": false,
       "zeka": 44,
       "maliyet": 6.95,
-      "sure": 17.2,
+      "sure": 15.6,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -238,7 +238,7 @@
       "acik": false,
       "zeka": 43,
       "maliyet": 3.27,
-      "sure": 19.2,
+      "sure": 19.0,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -250,9 +250,21 @@
       "acik": false,
       "zeka": 42,
       "maliyet": 5.08,
-      "sure": 14.9,
+      "sure": 14.0,
       "kodlama": null,
       "kod_maliyet": null
+    },
+    {
+      "ad": "Muse Ember 1.1",
+      "kisa": "Muse Ember 1.1",
+      "saglayici": "Meta",
+      "ayar": "max",
+      "acik": false,
+      "zeka": 41,
+      "maliyet": 0.0773,
+      "sure": 6.1,
+      "kodlama": 47.1,
+      "kod_maliyet": 0.06
     },
     {
       "ad": "Step 5",
@@ -262,7 +274,7 @@
       "acik": false,
       "zeka": 40,
       "maliyet": 1.48,
-      "sure": 7.8,
+      "sure": 6.9,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -274,7 +286,7 @@
       "acik": true,
       "zeka": 38,
       "maliyet": 1.67,
-      "sure": 7.8,
+      "sure": 7.0,
       "kodlama": null,
       "kod_maliyet": null
     },
@@ -285,22 +297,10 @@
       "ayar": "max",
       "acik": false,
       "zeka": 37,
-      "maliyet": 0.41,
-      "sure": 15.5,
+      "maliyet": 1.87,
+      "sure": 14.6,
       "kodlama": 48.4,
       "kod_maliyet": 1.14
-    },
-    {
-      "ad": "Muse Ember",
-      "kisa": "Muse Ember",
-      "saglayici": "Meta",
-      "ayar": "max",
-      "acik": false,
-      "zeka": 36,
-      "maliyet": 0.14,
-      "sure": 4.4,
-      "kodlama": null,
-      "kod_maliyet": null
     },
     {
       "ad": "Grok 4.7",
@@ -309,8 +309,8 @@
       "ayar": "xhigh",
       "acik": false,
       "zeka": 35,
-      "maliyet": 7.77,
-      "sure": 21.2,
+      "maliyet": 12.43,
+      "sure": 17.5,
       "kodlama": 48.6,
       "kod_maliyet": 10.19,
       "yalniz": [
@@ -318,6 +318,19 @@
         "sure",
         "kodlama"
       ]
+    },
+    {
+      "ad": "GPT-6.2 Astra",
+      "kisa": "GPT-6.2 Astra",
+      "saglayici": "OpenAI",
+      "ayar": "max",
+      "acik": false,
+      "zeka": null,
+      "maliyet": null,
+      "sure": null,
+      "kodlama": 65.2,
+      "kod_maliyet": 8.12,
+      "yalniz": "kodlama"
     },
     {
       "ad": "GPT-6.1 Sol",

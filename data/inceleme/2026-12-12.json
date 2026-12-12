@@ -1,0 +1,535 @@
+{
+  "tarih": "2026-12-12",
+  "sayi": 40,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 7.5,
+    "dil": 7.0,
+    "tasarim": 8.5
+  },
+  "gerekce": {
+    "icerik": "Manşet eylem veriyor, tablosu ve Editörün önerileri iyi. Ama ana bölüm Yapay Zekâ iki haberde kaldı ve bölüme uyan altı adayın neden elendiği yazılmamış. ai-1'in why satırı haberde olmayan bir çıkarıma dayanıyor.",
+    "dogruluk": "Manşetin bütün rakamları, tablo, Takvim tarihleri ve KEV son tarihleri kaynakla tutuyor; ama Atölye'de ve iki haberde kaynağın çekincesi düşmüş ya da kaynakta olmayan bir ayrıntı eklenmiş, CXF haberinde de varsayılan ayarda çalışan SAML açığı metne girmemiş.",
+    "dil": "Dil genelde temiz. Manşette iki maliyet iddiası birbiriyle çelişiyor gibi duruyor, bir rakam yanlış anlaşılabilecek biçimde çevrilmiş, birkaç yerde de terim tutarsızlığı ve açıklanmamış jargon var.",
+    "tasarim": "Dört ekranda da düzen sakin ve tutarlı; manşet tablosu, kutular ve Atölye altın sayı düzeyinde, yalnızca birkaç küçük kırılma ve yönlendirme kusuru var."
+  },
+  "dogrulanan": 19,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "atolye",
+      "onem": "kritik",
+      "konum": "atolye.pitfall",
+      "sorun": "Anthropic'e kaynakta olmayan bir sıralama atfediliyor: 'Anthropic'in gözlediği en yaygın hata'. Yazı hataları sıralamıyor. Erken bitiş ilanını ve testsiz tamamlandı işaretlemesini 'four common failure modes' (yaygın dört hata) arasında sayıyor; testsiz işaretlemeyi ayrıca 'one final major failure mode' diye anıyor.",
+      "kanit": "Tabloda 'Summarizing four common failure modes and solutions'; metinde 'A second failure mode…declare the job done', 'One final major failure mode…mark a feature as complete without proper testing'. https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm “Her öneri bir kaynağa dayanır”: kural açık, kaynağın “yaygın dört hata” ifadesi “en yaygın” diye sıralamaya çevrildi",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "gelistirme-2 · npm paketine erişen organizasyonlar artık görülüp kaldırılabiliyor",
+      "sorun": "Son cümledeki 'bölüm yalnızca npmjs.com'un web arayüzünde' ifadesi kaynakta yok. Duyuru bölümün npmjs.com'daki paket ayarlarında olduğunu söylüyor, ama CLI ya da API için bir şey yazmıyor; 'yalnızca' çıkarımdır. 'Bu yüzden eski ilişkiler kolayca gözden kaçıyordu' da kaynakta yazmıyor. Kaynak yalnızca yeni bölümün bu ilişkileri görünür kıldığını söylüyor. 'Bu organizasyonların üyeleri paketin bakımını yapabiliyor' cümlesinde de kaynak organizasyonların bakım yapabildiğini söylüyor, üyelerden söz etmiyor.",
+      "kanit": "'from a new Organizations section in your package settings on npmjs.com'; 'You can share your package with multiple organizations, and those organizations can maintain it'; 'The new section makes these relationships visible'. https://github.blog/changelog/2026-12-10-view-and-remove-organization-access-to-your-npm-packages/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm “Kaynakta yazmayan yazılmaz”: kural açık, “yalnızca web” ve “gözden kaçıyordu” çıkarım olarak eklendi; ilk taslakta uydurulmuş bir sonuç cümlesi de vardı",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Anthropic: dahili Model 7, AI Ar-Ge otomasyon eşiğini geçti, 2. paragraf",
+      "sorun": "Kaynağın çekincesi kesin hükme dönmüş. Metin, Anthropic'in en yetenekli saldırganların ağırlık hırsızlığını 'bugün hiçbir frontier geliştiricinin engelleyemeyeceğini' yazdığını söylüyor. Kaynak ise bunun 'son derece zor' ve bugün hiçbir geliştirici için 'muhtemelen mümkün olmadığını' söylüyor.",
+      "kanit": "'keeping out the most capable threat actors is inherently extremely difficult and unlikely to be feasible for any frontier AI developer as of today' (AI R&D Risk Update, s. 3). https://www.anthropic.com/dec-2026-aird-risk-update",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm “Çekince ve yorum”: kaynağın “muhtemelen mümkün değil” çekincesi kesin hükme çevrildi",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · Apache CXF 4.2.5, 4.1.10 ve 3.6.14'te JMS ve OAuth2 açıkları kapandı",
+      "sorun": "Üçüncü kaynak olarak verilen CVE-2026-141273 (SAML) metinde hiç geçmiyor. Oysa bu açık varsayılan ayarda çalışıyor ve `security.audience-restrictions` ayarı onu engellemiyor. Binding içermeyen bir SamlToken policy'sinde başka bir servis için verilmiş geçerli bir assertion kabul ediliyor. OAuth2 açığında da koşul ve geçici çözüm eksik. Etkilenenler yalnızca `DefaultEncryptingOAuthDataProvider`, `DefaultEncryptingCodeDataProvider` ve `JoseSessionTokenProvider`. Açık, ayırıcı karakter içeren bir kullanıcı adıyla ya da hazırlanmış bir istekle tetikleniyor. Yükseltemeyenler JPA, JCache ya da JWT access token'a geçebiliyor.",
+      "kanit": "SAML: 'This occurs in the default configuration. Explicitly setting security.audience-restrictions does not prevent it.' https://www.openwall.com/lists/oss-security/2026/12/11/22 ; OAuth2: 'If upgrading isn't possible, switch to the JPA or JCache data providers, or to JWT access tokens.' https://www.openwall.com/lists/oss-security/2026/12/11/23",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: “etkileniyor muyum, ne yapmalıyım” kuralı açık; varsayılan ayarda çalışan SAML açığı 110 kelime sınırına sığdırmak için atlandı",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · why",
+      "sorun": "why, ertelemeden 'model geçişi planlayanlar' için bir sonuç çıkarıyor. Kaynakta ertelenen şey yalnızca bir sonraki büyük pretraining. Mevcut base modellerin post-training'i sürüyor ve Anthropic bunun 'anlamlı ölçüde daha yetenekli modeller' üretebileceğini yazıyor. Yani yayın takviminin ertelendiği kaynakta yok. Pratik bilgi de metinde eksik: erteleme Kasım 2026'dan Ocak 2027'ye ve Ocak'ta uzatılabilir.",
+      "kanit": "'delay this training run by at least six weeks, from November 2026 to January 2027… We may extend this delay further'; 'Post-training may also produce meaningfully more capable models' (bölüm 3.2.1). https://www.anthropic.com/dec-2026-aird-risk-update",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "calendar[0] ve calendar[1] (ref guvenlik-1, guvenlik-2)",
+      "sorun": "Takvim'de 13 Aralık 'CISA'nın IIS açığı için son tarihi', 14 Aralık 'CISA'nın Vite açığı için son tarihi' olarak geçiyor ve ikisi de ilgili habere bağlanıyor. Ama haberlerde bu tarihler yok. IIS haberi CISA'dan ve KEV'den hiç söz etmiyor; Vite haberi KEV eklenmesini veriyor, son tarihi vermiyor. Tarihler doğru: KEV'de CVE-2026-105519 için dueDate 2026-12-13, CVE-2026-140097 için 2026-12-14.",
+      "kanit": "CISA KEV JSON: CVE-2026-105519 dateAdded 2026-12-10, dueDate 2026-12-13; CVE-2026-140097 dateAdded 2026-12-11, dueDate 2026-12-14. https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json ; THN: 'FCEB agencies must apply fixes by December 13, 2026'",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py: Takvim ref'i bir habere bağlıyken tarihin o haberin metninde geçip geçmediği denetlenmiyor",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.steps[2] ve atolye.steps[4]",
+      "sorun": "İki adımda kaynağın dili aşılıyor. (1) 'Kararları yazmak, agent'ın iki yaklaşım arasında gidip gelmesini önlüyor' kesin kipte yazılmış. OpenAI yazısı karar notlarının bunun için konduğunu söylüyor, sonuç ölçmüyor. (2) 'OpenAI…her koşuyu ayrı bir git worktree'de çalıştırıp diff'i incelenebilir tutmayı öneriyor' cümlesinde de kaynak worktree'yi Codex app'in koşuları ayıran bir özelliği olarak anıyor; anlatılan koşuda kullanıldığını ya da önerildiğini yazmıyor.",
+      "kanit": "plans.md 'decision notes to avoid oscillation'; worktrees, Codex app özellikleri arasında 'isolates runs and keeps diffs reviewable' diye geçiyor. https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm: kaynağın amaç cümlesi sonuç gibi, araç özelliği öneri gibi yazıldı",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Samba AD'de makine hesabıyla domain ele geçirme",
+      "sorun": "Kaynakta bir kontrol yöntemi ve müdahale adımları var, ama metinde yalnızca audit log seviyeleri geçiyor. Kaynağa göre `@MODULES/@LIST` değeri tam olarak `samba_dsdb` olmalı ve `sam.ldb`'nin son değişiklik zamanına bakılabilir. Yama, daha önce kaydedilmiş `@` ile başlayan `otherWellKnownObjects` değerlerini temizlemiyor; bunları elle silmek gerekiyor. Yamadan sonra da yapılması gereken bu iş metinde yok.",
+      "kanit": "'Confirm @MODULES/@LIST is exactly samba_dsdb'; 'Stale references to special DNs stored before the update are not removed by the patch.' https://www.samba.org/samba/security/CVE-2026-110538.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: kontrol yöntemi kaynakta olduğu halde metne girmedi",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead.table.title",
+      "sorun": "Tablo başlığı 'Max ayarda karşılaştırma' diyor. OpenAI'ın tablosu ayar belirtmiyor (VentureBeat 'aksi belirtilmedikçe max' diyor). `data/modeller.json`'da Gemini 4 Neon'un 62 puanı xhigh ayarında. Rakamlar modeller.json'la aynı: Fable 65, Neon 62, Opus 59, GPT-6.3 Astra 64 (AA sayfasında Max). Ama Neon satırı max değil.",
+      "kanit": "data/modeller.json: Gemini 4 Neon 'ayar': 'xhigh', 'zeka': 62; OpenAI tablosu: AA Index v5.0.2 Neon 61.5, ayar yok. https://openai.com/index/introducing-gpt-6-3-astra/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · 1. paragraf, son cümle",
+      "sorun": "'Misalignment riski “düşük” kalıyor' ifadesi etiket olarak doğru, ama Anthropic artık Ağustos'taki doğru değerlendirmenin 'çok düşük' olduğunu yazıyor. O zaman 'düşük' demelerinin sebebi güvenlik payıydı. Yani gerçek değerlendirme 'çok düşük'ten 'düşük'e çıktı; Al Jazeera da böyle aktarıyor. Metin 'riskin arttığını' söylüyor, ama 'kalıyor' fiili okuru etiketin hiç değişmediğine yönlendiriyor.",
+      "kanit": "'In retrospect, we believe that “very low” was the correct designation. However… we no longer believe our arguments support “very low” risk' (Alignment Risk Update, s. 5); Al Jazeera: 'low, up from very low in August'. https://www.anthropic.com/dec-2026-alignment-risk-update",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch[0] ve guvenlik-1",
+      "sorun": "Acil önlemler maddesi ve haber yalnızca Windows Server 2025 ve 2022 KB'lerini veriyor. MSRC, IIS kurulu Windows 10 ve 11 istemcileri için de güncellemeleri listeliyor: KB5143578, KB5143579, KB5143581–KB5143583, ayrıca hotpatch KB'leri. Geliştirici makinesinde IIS çalıştıran okur kendini bulamıyor.",
+      "kanit": "MSRC tablo: Windows 11 26H1 KB5143578; Windows 11 24H2/25H2/26H2 KB5143579; Windows 10 21H2/22H2 KB5143583 … https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch[2] (TeamCity) url",
+      "sorun": "JetBrains duyurusu iki denemede de HTTP 403 döndü; düzeltilmiş sürümleri bu kaynaktan doğrulayamadım. Sürümler 6 Aralık sayısıyla aynı, CISA KEV kaydı da açığı ve 13 Aralık son tarihini doğruluyor. 6 Aralık sayısındaki 'yeniden başlatma gerektirmeyen yama plugin'i' seçeneği bu maddede yok.",
+      "kanit": "https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858 (403, iki deneme); KEV: CVE-2026-136858 dueDate 2026-12-13",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "JetBrains duyurusu 403 veriyor; madde artık Kısa Kısa'daki CISA kaynaklı habere bağlanıyor (ref kisa-1). Yama plugin'i seçeneği yer darlığından eklenmedi."
+    },
+    {
+      "id": "b13",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.sources[1] ve atolye.example",
+      "sorun": "Anthropic yazısı 26 Kasım 2025 tarihli, yani 12 aydan eski. OpenAI'ın 25 saatlik koşusu da GPT-6.3 Astra ile değil GPT-5.3-Codex ile yapılmış. Giriş yöntemi persistent mode'a bağladığı için okur yöntemin bu modelle denendiğini sanabilir. Ayrıca örnek `plans.md`'de 'Bitti sayılma koşulu' bölümü var; OpenAI'da bu bölüm `prompt.md`'de (1. adım da böyle anlatıyor).",
+      "kanit": "Anthropic: 'published Nov 26, 2025'; OpenAI: 'About 25 hours… using GPT-5.3-Codex', 'Done when' prompt.md içinde. https://developers.openai.com/blog/run-long-horizon-tasks-with-codex",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm “Tarih”: 12 aydan eski Anthropic yazısı ve farklı modelle yapılan OpenAI koşusu belirtilmedi; Anthropic yazısı genel yöntem anlattığı için kaynakta bırakıldı",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections[ai] · aday kaydı",
+      "sorun": "Yapay Zekâ bölümünde yalnızca 2 haber var. Elenen adayların altısının eleme gerekçesi yok: Newsom kararnamesi, TRACE Act, CMA'nın Meta/WhatsApp soruşturması, AutomationBench denetimi, FLUX 3.1 Video ve Ideogram 4.6 Dev. Midjourney V9, Nvidia makalesi, BFL-mimic ve AlphaFold Kinome için verilen gerekçeler (pencere dışı, birincil kaynak yok) makul. Ama KURALLAR 4. bölüm düzenlemeyi ve benchmark'ı açıkça bölümün konusu sayıyor. Altın sayı 18 Kasım'da da bir düzenleme haberi var.",
+      "kanit": "KURALLAR 4: 'Yapay Zekâ & LLM ... benchmark'lar, ... AI düzenlemeleri ve politika değişiklikleri'. Görev notundaki eleme listesi bu altı aday için neden vermiyor.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Yapay Zekâ: 6'nın altında kalınca eleme gerekçesinin aday kaydında nasıl yazılacağı (doğrulanamayan adaylar için) tanımlı değil",
+      "not": "Gerekçeler aday kaydına tek tek yazıldı: CMA, FLUX 3.1 Video, Ideogram 4.6 Dev birincil kaynak tarihine göre 9 Aralık (pencere dışı); Newsom kararnamesi gov.ca.gov'da bulunamadı, TRACE Act yalnızca tek ikincil kaynakta, AutomationBench denetimi doğrulanamadı (benchmark Amazon'un değil Zapier'in). Eklenecek pencere içi, birincil kaynaklı aday yok."
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · why",
+      "sorun": "why satırı haberde olmayan bir çıkarıma dayanıyor: 'Sonraki büyük Anthropic modelinin takvimi ağırlık güvenliği ve alignment ilerlemesine bağlandı'. Metinde altı haftalık erteleme (daha önce duyurulmuş), 14 günlük bekletme ve Responsible Scaling Officer onayı var. Takvimin ağırlık güvenliğine ya da alignment ilerlemesine bağlandığını söyleyen bir cümle yok. 'Model geçişi planlayanlar ertelemeyi hesaba katmalı' ise 1 Aralık'ta verilmiş bir bilginin tekrarı.",
+      "kanit": "ai-1 paragraf 3: 'Sonraki büyük pretraining'in en az altı hafta ertelenmesi daha önce duyurulmuştu... Büyük eğitim ve dağıtımlar Responsible Scaling Officer onayına bağlandı.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6. bölüm why: haberde olmayan çıkarım yazıldı; doğruluk editörünün kaynak cümlesiyle yeniden yazıldı",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraf 2 ve tablo",
+      "sorun": "Aynı paragrafta iki maliyet iddiası zıt yönü gösteriyor ve aralarındaki fark açıklanmıyor. Artificial Analysis modeli 'özellikle pahalı' buluyor, hemen ardından da görev başı maliyetin Fable 5.2'nin onda birinden az olduğu söyleniyor. Okur hangisinin geçerli olduğunu anlayamıyor. Çelişki olduğu için Artificial Analysis sayfasını açtım: 'pahalı' nitelemesi milyon token başına harmanlanmış liste fiyatına (5,88 dolar) dayanıyor. Aynı sayfada endeks görevi başına maliyet 6,13 dolar (110 modelde 88. sıra). OpenAI'ın rakamı ise Terminal-Bench 4.1'deki görev başı maliyet.",
+      "kanit": "artificialanalysis.ai/models/gpt-6-3-astra: 'particularly expensive compared to other models with a blended price above $1 per 1M tokens'; 'Cost per Intelligence Index task: $6.13'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "dil",
+      "onem": "onemli",
+      "konum": "manset · paragraf 3",
+      "sorun": "'Açık matematik problemlerinde başarı %67,3'ten %78,5'e çıktı' cümlesi Türkçede 'çözülmemiş problemlerin %78,5'i çözüldü' diye okunur. Bu, kaynağın söylediğini aşan bir iddiaya dönüşüyor. Ayrıca %67,3 tablodaki Terminal-Bench 4.1 rakamıyla aynı, bu da okurda karışıklık şüphesi uyandırıyor. Çelişki şüphesi nedeniyle OpenAI sayfasını açtım: test, 'ilk sorulduklarında açık olan zor matematik araştırma problemlerinden bir set'. Rakamlar doğru, iki %67,3 ayrı sonuçlar.",
+      "kanit": "openai.com/index/introducing-gpt-6-3-astra: 'a set of difficult mathematical research problems that were open when first posed'; 67.3% at max effort, 78.5% in persistent mode.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · Apache CXF",
+      "sorun": "Metne göre 4.0 hattı ve bütün 3.x hatları etkileniyor, ama düzeltilmiş sürümler yalnızca 4.2.5, 4.1.10 ve 3.6.14. 4.0 ya da 3.6 öncesi bir 3.x hattını kullanan okur ne yapacağını bilemiyor. Kaynaklarda üçüncü bir açık (CVE-2026-141273, SAML) var ama metinde hiç geçmiyor; 'bir dizi açık' da belirsiz kalıyor.",
+      "kanit": "java-1: 'bu sürümlerin öncesindeki bütün 4.2, 4.1, 4.0 ve 3.x hatları etkileniyor'. Üçüncü kaynak: oss-security 2026/12/11/22 (CXF SAML).",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: düzeltilmiş sürümü olmayan hat (4.0) için ne yapılacağı yazılmadı",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "calendar[0] ve calendar[1] · CISA son tarihleri",
+      "sorun": "Takvimdeki 'CISA'nın IIS açığı için son tarihi' maddesi guvenlik-1'e bağlı. Ama guvenlik-1 CISA'yı, KEV'i ya da 13 Aralık'ı hiç anmıyor. guvenlik-2 de KEV'i anıyor ama 14 Aralık tarihini vermiyor. Bağlantıya tıklayan okur tarihi haberde bulamıyor. Ayrıca dört maddenin ikisi ABD federal kurumlarına yönelik son tarihler; bu okur için düşük değerli.",
+      "kanit": "guvenlik-1 metninde 'CISA' ya da '13 Aralık' geçmiyor; guvenlik-2'de '14 Aralık' geçmiyor.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py: Takvim ref'li tarih haberin metninde aranmıyor (dogruluk b5 ile aynı)",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · table",
+      "sorun": "Başlık ve deck GPT-6.2 Astra ile 'aynı fiyat' diyor, metinde 6.2'nin endeks puanı (62) da geçiyor. Ama tabloda GPT-6.2 Astra satırı yok. Mevcut OpenAI kullanıcısının asıl kararı (6.2'den 6.3'e geçmek) tablodan okunamıyor. Paragraf 2 de tablodaki endeks rakamlarını (64, 65) metinde tek tek sayıyor.",
+      "kanit": "Tablo satırları: GPT-6.3 Astra, Claude Fable 5.2, Gemini 4 Neon, Claude Opus 5.5. Paragraf 2: 'Claude Fable 5.2'nin (65) bir puan gerisinde, GPT-6.2 Astra'nın (62) iki puan önünde'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · kicker",
+      "sorun": "'Tedarik zinciri · npm' kicker'ı, bir paket ayarı özelliğini güvenlik haberi gibi gösteriyor. Böyle okunursa java-1 (CXF) ile birlikte bölüm dışında iki güvenlik temalı haber olur, kural en fazla bir tane diyor.",
+      "kanit": "KURALLAR 4: 'bölüm dışında bir sayıda en fazla 1 haber ve 2 kısa haber güvenlik temalı olabilir'.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: bölüm dışı güvenlik sınırında “tedarik zinciri” kicker'lı ama açık içermeyen haberin sayılıp sayılmadığı belirsiz",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraf 2 ve 3",
+      "sorun": "'güçlü covert yetenekleri' açıklanmamış jargon, cümle de anlaşılmıyor: hangi kanıtı nasıl zayıflatıyor? 'capabilities araştırması'nda İngilizce çoğul eki Türkçe cümlenin içinde kalmış. Roman Yampolskiy'nin kim olduğu söylenmemiş.",
+      "kanit": "'Model 7'nin güçlü covert yeteneklerinin eldeki kanıtları zayıflatabileceğini söylüyor'; 'capabilities araştırmasında kullanılmadan önce'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manset · tablo başlığı, paragraf 2-3",
+      "sorun": "Aynı ayar için 'max ayar' (tablo, paragraf 2) ve 'max effort' (paragraf 3) birlikte kullanılmış. Deck'teki 'dahil kullanım' da anlaşılması güç bir ifade.",
+      "kanit": "'Max ayarda karşılaştırma'; 'max effort'tan da fazla zaman'; 'dahil kullanım üç katına çıktı'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "manset · paragraf 4, box[3], atolye.steps[4]",
+      "sorun": "'Uyarılara rağmen devam etmeye daha yatkın' çekincesi sayıda üç kez geçiyor: manşet metni, Editörün önerileri ve Atölye. Paragraf 4'teki 'beklenenden sık' da belirsiz: kimin beklentisi?",
+      "kanit": "Üç yerde aynı ifade geçiyor.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 5. bölüm “Dolgu ve tekrar yok”: aynı çekincenin manşet, Editörün önerileri ve Atölye'de tekrarlanması için ölçü yok",
+      "not": "Atölye'de iç göndermeye indirildi; Editörün önerileri maddesi eylem taşıdığı için kaldı."
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Claude Code 2.1.346",
+      "sorun": "Başlıkta 'secret', metinde 'gizli header' denmiş (terim tutarsızlığı; 'gizli ... gizliyor' tekrarı da var). 'Claude Code'un kendi programını salt okunur tutuyor' belirsiz. `npm ci`'nin neden sandbox dışında çalıştırılması gerektiği de söylenmiyor. 'çalıştırmalı' ve 'gözden geçirilmeli' haber cümlesi içinde tavsiye.",
+      "kanit": "'gizli header ve ortam değişkeni değerlerini gizliyor'; 'Projesine Claude Code ya da Agent SDK kuran ekipler `npm ci`'yi sandbox dışında çalıştırmalı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Vite",
+      "sorun": "'modül kimliği' ifadesi 'module ID'nin çevirisi; Vite geliştiricisi 'module ID' der. 'vite-plus' açıklanmamış.",
+      "kanit": "'URL'den gelen modül kimliğiyle kod enjekte edip'; '(en eskisi 6.4.6; vite-plus için 1.5.1)'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[2] · CPython",
+      "sorun": "'rastgele birini kabul ediyordu' muhtemelen 'arbitrary' kelimesinin düz çevirisi; davranış rastgele değil.",
+      "kanit": "'birden çok Content-Length header'ı taşıyan yanıtlarda rastgele birini kabul ediyordu'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · title, intro, example.label",
+      "sorun": "Başlıkta 'spesifikasyon' ve 'ilerleme dosyası', girişte 'ilerleme günlüğü', adımlarda `prompt.md` ve 'durum dosyası', örnekte `plans.md` geçiyor. Örnek dosyanın adı metinde hiç geçmiyor; okur bu dosyanın adımlardaki hangi dosya olduğunu çıkaramıyor.",
+      "kanit": "example.label: 'Örnek plans.md'. Adım 1'de `prompt.md`, adım 3'te 'durum dosyası'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye · steps",
+      "sorun": "Emin değilim: 'kilometre taşı' Türkçede yerleşik bir kelime, ama ekiplerde bu kavram için çoğunlukla 'milestone' deniyor (GitHub'daki adı da milestone).",
+      "kanit": "'Planı küçük kilometre taşlarına bölün.'",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: “milestone” sözlükte yok; İngilizce kalır listesine eklenmeli",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · MiniMax-AI/minimax-code",
+      "sorun": "'dikkat sınırları' belirsiz: modelin attention'ı mı, geliştiricinin dikkati mi? Model kastediliyorsa sözlük 'attention' der.",
+      "kanit": "'Maliyet ve dikkat sınırları altında çalışmaya odaklanan'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos",
+      "sorun": "Alt başlık 'GitHub Trending (günlük, Java)' diyor, ama listede JVM reposu yok. Ayrıca altı reponun üçü skill koleksiyonu (ponytail, khazix-skills, sf-skills).",
+      "kanit": "repos.subtitle ve items[].lang: JavaScript, Rust, Python, Go, TypeScript, Python.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Alt başlıktan Java çıkarıldı; Java trending'de son 7 günde olayı olan JVM reposu yok (floci 2.6.0 30 Kasım, keycloak 26.8.2 5 Kasım). Skill ağırlığı trending listesinin kendisinden geliyor."
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-2 · Verify AI",
+      "sorun": "Haberin sonunda şirket açıklamasının tekrarı ('daha fazla bağlam verdiğini söylüyor') ve bilgi taşımayan bir cümle var ('belgeleri ... altında'). Geliştiricinin bilmesi gereken pratik bilgi (fiyat, erişim) yok.",
+      "kanit": "'Google, iki kontrolü bir arada sunmanın içerik hakkında tek yerde daha fazla bağlam verdiğini söylüyor. API'nin belgeleri Gemini Enterprise Agent Platform altında.'",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "İki cümle çıkarılırsa haber 4 kolonluk alt sınırın (80 kelime) altına düşüyor; kaynakta fiyat ya da erişim koşulu yok."
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-2 · Spring Vault",
+      "sorun": "Açılış cümlesi çeviri kokuyor ('sertifikayı onu kullanan kodla birleştiriyor'). Son cümledeki 'değişim' belirsiz: sertifikanın çalışırken yenilenmesi mi kastediliyor?",
+      "kanit": "'değişimin ne kadar sorunsuz olacağı connection pool ve driver'lara bağlı'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch[2] · TeamCity On-Premises: 2026.1.7, 2026.2.3 ya da 2026.3'e geçin",
+      "sorun": "Acil önlemler'in üçüncü maddesi dış bağlantı okuyla (↗) JetBrains bloguna gidiyor. Oysa aynı açık (CVE-2026-136858, son tarih 13 Aralık) bu sayının Kısa Kısa'sındaki ilk maddede anlatılıyor. Diğer iki madde sayfa içi okla (↓) habere gidiyor; okur üçüncüde tutarlılık bekliyor ama sayfadan çıkarılıyor ve bağlamı (CISA listesi, son tarih, 6 Aralık sayısına atıf) görmüyor.",
+      "kanit": "masaustu-sec-guvenlik.png, telefon-sec-guvenlik.png, yatay-sec-guvenlik.png (03 maddesinde ↗), masaustu-sec-kisa.png (TAKİP · TEAMCITY); build.py patch_list() ref ile a-kisa-N çapasına bağlanabiliyor",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-2 · Spring Vault ManagedCertificate (spring.cloud.vault.ssl.lifecycle.expiry-threshold) · telefon dikey",
+      "sorun": "Telefonda 49 karakterlik ayar adı sütuna sığmıyor; tirenin yerinden bölünüyor (\"...lifecycle.expiry-\" / \"threshold\") ve ardından gelen \"ile\" yer olduğu halde ayrı bir satıra düşüyor. Sonuç: tek sözcüklük kod satırı, altında yeni bir satırdan başlayan cümle; tirenin ayar adının parçası mı satır sonu tiresi mi olduğu da belirsizleşiyor. Betik yalnızca kısa kodun bölünmesini ölçtüğü için yakalanmadı.",
+      "kanit": "telefon-sec-java.png (\"spring.cloud.vault.ssl.lifecycle.expiry-\" / \"threshold\" / \"ile ayarlanıyor\")",
+      "durum": "duzeltildi",
+      "kok": "kod",
+      "kural": "build.py/style.css: uzun satır içi kod noktalardan bölünmüyor ve ardındaki sözcük alt satıra itiliyor; ekran.py yalnızca kısa kodun bölünmesini ölçüyor",
+      "not": "Taslakta ayar adı iki kısa koda bölündü."
+    },
+    {
+      "id": "b36",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Ağa açık Vite dev server'ı istismar ediliyor (\"vite-plus için 1.5.1\") · masaüstü",
+      "sorun": "Paket adı vite-plus düz metin olarak yazıldığı için masaüstünde tireden bölünüyor (\"vite-\" / \"plus için 1.5.1\"). Aynı haberde `vite` kod yazısıyla duruyor; ikinci paket adı farklı biçimde ve iki satıra ayrılmış görünüyor.",
+      "kanit": "masaustu-sec-guvenlik.png (Vite haberi, \"(en eskisi 6.4.6; vite-\" / \"plus için 1.5.1)\")",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos",
+      "sorun": "kontrol.py UYARI: repolarda JVM reposu yok",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Java trending'deki repoların hiçbirinde son 7 günde sürüm ya da duyuru yok; kural olayı olmayan JVM reposunu seçmeyi yasaklıyor."
+    },
+    {
+      "id": "b38",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "sections[ai]",
+      "sorun": "kontrol.py UYARI: Yapay Zekâ bölümünde 2 haber",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Aday kaydı aşağıda; pencere içinde birincil kaynağı doğrulanan başka AI haberi bulunamadı."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 15,
+      "ek_arama": 8,
+      "elenen": [
+        {
+          "baslik": "FLUX 3.1 Video",
+          "neden": "pencere dışı (BFL duyurusu 9 Aralık)"
+        },
+        {
+          "baslik": "Ideogram 4.6 Dev açık ağırlıklar",
+          "neden": "pencere dışı (9 Aralık)"
+        },
+        {
+          "baslik": "CMA'nın Meta/WhatsApp agent soruşturması",
+          "neden": "pencere dışı (9 Aralık)"
+        },
+        {
+          "baslik": "Midjourney V9",
+          "neden": "pencere dışı (9 Aralık), tüketici ürünü"
+        },
+        {
+          "baslik": "Nvidia: LLM'in yazdığı CUDA kernel'lerinde bellek güvenliği",
+          "neden": "pencere dışı (arXiv 4 Aralık)"
+        },
+        {
+          "baslik": "Newsom'un AI acil kapatma kararnamesi",
+          "neden": "kaynak tarihsiz; gov.ca.gov'da 11 Aralık kaydı bulunamadı"
+        },
+        {
+          "baslik": "TRACE Act: AI model indirmede kimlik doğrulama",
+          "neden": "zayıf; tek ikincil kaynak, tasarı metni yok"
+        },
+        {
+          "baslik": "AutomationBench görev denetimi",
+          "neden": "zayıf; iddia doğrulanamadı"
+        },
+        {
+          "baslik": "Black Forest Labs'in mimic robotics'i alması",
+          "neden": "zayıf; birincil kaynak bulunamadı"
+        },
+        {
+          "baslik": "AlphaFold Kinome",
+          "neden": "konu dışı (biyoloji), birincil kaynak bulunamadı"
+        },
+        {
+          "baslik": "Databricks Smart Router maliyet iddiası",
+          "neden": "kaynak tarihsiz, eski duyuru"
+        },
+        {
+          "baslik": "Claude API Message Batch OpenTelemetry span'leri",
+          "neden": "Kısa Kısa'ya alındı"
+        },
+        {
+          "baslik": "GPT-6.3 Astra Copilot'ta",
+          "neden": "tekrar; manşette"
+        }
+      ]
+    }
+  }
+}
