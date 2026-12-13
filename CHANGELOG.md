@@ -6,6 +6,13 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Ara sürüm (v1.1):** yeni özellik ya da tasarım değişikliği
 - **Düzeltme (v1.0.1):** hata düzeltmeleri
 
+## v1.3 · 13 Aralık 2026
+
+### Logo
+- Yeni logo A2: yarım boy “The” D'nin omzunda, “Daily Compiler” sıkı dizimde. Her harf bir öncekinden kâğıt boşluğuyla ısırık alır; DC monogramındaki hareket bütün logoya yayılır. Yazı tipi aynı (Fraunces italik).
+- Masthead ve paylaşım kartlarında A2, 200 px altında (yapışan menü, altbilgi) tam boy “The” ile A1. Bütün paylaşım kartları yeniden üretildi.
+- Logo kuralları `kurallar/LOGO.md`; logo, kimlik ve renk kararları için kalıcı marka danışmanı ajanı `.claude/agents/marka-danismani.md`.
+
 ## v1.2 · 30 Kasım 2026
 
 ### İçerik kuralları (1 Aralık sayısından itibaren denetlenir)

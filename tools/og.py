@@ -48,14 +48,14 @@ html,body{{margin:0;width:1200px;height:630px;background:{renk('paper')};color:{
 
 
 def genel():
-    return sayfa(f"{logo('full')}<div class='r'></div><div class='t'>{esc(TAGLINE_B)}</div>"
+    return sayfa(f"{logo('a2')}<div class='r'></div><div class='t'>{esc(TAGLINE_B)}</div>"
                  f"<div class='s'>{esc(TAGLINE)} · dailycompiler.com</div>")
 
 
 def sayi(cur):
     tarih, gun = date_parts(cur)
     no = f"Sayı {int(cur.get('number') or 0):03d}"
-    return sayfa(f"{logo('full')}<div class='r'></div><div class='row'><span class='n'>{esc(no)}</span>"
+    return sayfa(f"{logo('a2')}<div class='r'></div><div class='row'><span class='n'>{esc(no)}</span>"
                  f"<span class='d'>{esc(tarih)}{' <span>· ' + esc(gun) + '</span>' if gun else ''}</span></div>"
                  f"<div class='s' style='margin-top:18px'>{esc(TAGLINE_B)} · {esc(TAGLINE)}</div>")
 
