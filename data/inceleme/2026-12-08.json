@@ -529,7 +529,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py table(): NUMERIC kalıbı “7.4-rc1” gibi sürüm eklerini kabul etmediği için sütun hizası tutarsızlaşıyor.",
-      "not": "Bugünkü sayıda tablo kaldırıldığı için görünmüyor."
+      "not": "Bugünkü sayıda tablo kaldırıldığı için görünmüyor.",
+      "kapandi": "2026-12-13 · build.py NUMERIC sürüm eklerini (7.4-rc1) sayı sayıyor"
     },
     {
       "id": "b44",

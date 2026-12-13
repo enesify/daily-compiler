@@ -378,6 +378,42 @@
       "sorun": "Masaüstünde Editörün önerileri daraltılınca (37em) yanında, Takvim manşetten kısa kaldığı için de sağ sütunda 600 px'ten fazla boşluk açıldı.",
       "neden": "olcum-yok",
       "cozum": "Kutu masaüstünde manşet ve Takvim'in altında tam genişlik, maddeler iki sütun; TASARIM.md'ye 'kutunun yanında ya da üstündeki sütunda boşluk bırakılmaz' eklendi. Kök neden: değişiklik yalnızca kutunun kendi ekran görüntüsüyle denetlendi, çevresiyle değil."
+    },
+    {
+      "tarih": "2026-12-13",
+      "sayi": "2026-12-07..13",
+      "bulan": "haftalik",
+      "kategori": "terim",
+      "sorun": "Dil taraması 12 terim bulgusu: fragman (fragment), tuzak sistem (honeypot), efor/effort aynı sayıda, depo (repo, 13 Aralık başlığı dahil), küme (cluster), uzantı (Quarkus extension), Android yapısı (build), olay kaydı, repo yöneticisi; günlük editörler hiçbirini yakalamadı.",
+      "neden": "kural-yok",
+      "cozum": "TERIMLER: 8 yeni yasak kalıp; repo, build, fragment, honeypot, incident İngilizce kalır listesinde. küme ve yönetilen ayar yanlış pozitif ya da yayıncı kararı yüzünden eklenmedi."
+    },
+    {
+      "tarih": "2026-12-13",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Hakkında, Arşiv, Benchmark ve 404 son sayıya “Bugünkü sayı” diyor; ana sayfa ve sayı sayfaları aynı bağlantıya “Son sayı” diyor. Sabah sayısı çıkmadan etiket yanlış.",
+      "neden": "kapsam-disi",
+      "cozum": "Öneri: build.py'de “Son sayı” (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-13",
+      "sayi": "2026-12-13",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "Aynı sayfada iç atıf iki tarih biçimiyle basılıyor: Kısa Kısa “6 Ara sayısı”, kaynak satırları “6 Aralık sayısı”.",
+      "neden": "kural-yok",
+      "cozum": "Öneri: ref_label tam ay adı yazsın (yayıncı onayı bekliyor)"
+    },
+    {
+      "tarih": "2026-12-13",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "icerik",
+      "sorun": "Hakkında “Pazartesi sayılarında hafta sonunu da kapsar” diyor; oysa Cumartesi ve Pazar sayıları da çıkıyor ve KURALLAR'daki 72 saatlik Pazartesi penceresi hafta sonu sayılarıyla örtüşüyor.",
+      "neden": "kapsam-disi",
+      "cozum": "Öneri: kural ya da Hakkında metni (yayıncı kararı bekliyor)"
     }
   ]
 }

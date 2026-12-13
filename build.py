@@ -78,6 +78,7 @@ def typo(text):
     # Sayı aralığı; paket sürümleri (3.6-4+deb12u3, 1.2-3~bpo) aralık sayılmaz
     s = re.sub(r"(?<![\w\-/.,:+~])(%?\d+(?:[.,:]\d+)*)-(%?\d+(?:[.,:]\d+)*)(?![\w\-/+~])",
                lambda m: f"{m.group(1)}{WJ}–{WJ}{m.group(2)}", s)
+    s = re.sub(r"(?<=\d)–(?=\d)", f"{WJ}–{WJ}", s)   # JSON'a hazır yazılmış kısa çizgi de bölünmesin (1.5–2.4.1)
     return s
 
 
@@ -134,6 +135,13 @@ def keep_ids(h):
                           else f"{m.group(1)}\u00a0{m.group(2)}"), h)   # “Terminal-Bench 4.1” tireden de bölünmesin
     h = re.sub(r"(?<![\w>/.\-])((?=[\w.]*[A-Za-z])[\w.]+-\d[\w.\-]*" + ek + r")(?![\w\-])",
                   lambda m: m.group(1) if len(m.group(1)) > 26 else f'<span class="nw">{m.group(1)}</span>', h)
+    # Büyük harfli önekli tireli adlar (“HIPAA-ready”, “AI-native”): “HIPAA-” | “ready” diye bölünmesin
+    h = re.sub(r"(?<![\w&#\-])([A-Z]{2,6}-[a-z]{2,12}" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
+    # İki sözcüklü adlar: kısa büyük harfli sözcük ile yanındaki ad (“VS Code”, “Jakarta EE 11”, “Spring AI”)
+    h = re.sub(r"(?<![\w&#])([A-Z]{2,3}) (?=[A-Z][a-z]{2,10}\b)", "\\1\u00a0", h)
+    h = re.sub(r"(?<![\w&#])([A-Z][a-z]{2,10}) (?=[A-Z]{2,3}(?:\u00a0\d|’|\b))", "\\1\u00a0", h)
+    # Rakam ile birimi (“32 KiB”, “230 ms”)
+    h = re.sub(r"(?<![\w.,])(\d+(?:[.,]\d+)?) (?=(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|ms|µs|ns)(?:’|\b))", "\\1\u00a0", h)
     # Üç parçalı adlar: sürümden sonra gelen kısa ad da bağlanır (“Gemini 4 Neon”, “GPT-6.2 Astra”)
     return re.sub(r"(\u00a0[A-Z]?\d+(?:[.,]\d+)*|<span class=\"nw\">[^<]*-\d[^<]*</span>) (?=[A-Z][a-z]{2,9}\b)", "\\1\u00a0", h)
 
@@ -438,8 +446,8 @@ def sources(ctx, lst):
     return f'<p class="src">{pre}{" · ".join(exts + refs)}</p>'
 
 
-NUMERIC = re.compile(r"^[\s−\-–+~≈<>%$€£×x*]*\d[\d\s.,%×x/:$€£kKMBmb+−\-–]*"
-                     r"(?:\s?(?:ms|µs|ns|sn|dk|sa|saat|gün|GB|MB|TB|KB|GiB|MiB|bin|milyon|milyar|puan))?$")   # “230 ms” de sayıdır
+NUMERIC = re.compile(r"^[\s−\-–+~≈<>%$€£×x*]*\d[\d\s.,%×x/:$€£kKMBmb+−\-–]*(?:-(?:rc|alpha|beta|ea|M)\d+)?"
+                     r"(?:\s?(?:ms|µs|ns|sn|dk|sa|saat|gün|GB|MB|TB|KB|GiB|MiB|bin|milyon|milyar|puan))?$")   # “230 ms”, “7.4-rc1” de sayıdır
 
 
 def table(t):
@@ -856,11 +864,12 @@ def render_issue(ctx, cur):
         f'<a href="#sec-{esc(i)}">{nav_label(t)}</a>' for i, t in nav_items) + "</div>"
         f'<button type="button" class="nav-more" aria-label="Menüde sağa kaydır" tabindex="-1">{CHEV_R}</button></nav>')
 
-    # ref: "manset" ya da "<bölüm id>-<sıra>" (haberin kendi id'si varsa o); hedef bu sayıda yoksa kutu link olmaz
+    # ref: "manset", "<bölüm id>-<sıra>" (haberin kendi id'si varsa o) ya da "kisa-<sıra>"; hedef bu sayıda yoksa kutu link olmaz
     targets = {"manset"} if cur.get("lead") else set()
     for s in secs:
         for i, a in enumerate(s.get("articles") or []):
             targets.add(str(a.get("id") or f"{s.get('id') or 'bolum'}-{i + 1}"))
+    targets.update(f"kisa-{i + 1}" for i in range(len(cur.get("briefs") or [])))   # Kısa Kısa: #a-kisa-<sıra>
     cal = calendar_items(cur)
     figs = [] if cal else (cur.get("figures") or [])   # eski sayılar: Günün rakamları
     if cal:

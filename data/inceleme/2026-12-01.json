@@ -495,7 +495,8 @@
    "durum": "oneri",
    "kok": "kod",
    "kural": "style.css gövde paragraflarında text-wrap:pretty cümle sonunda erken kırıyor olabilir",
-   "not": ""
+   "not": "",
+   "kapandi": "2026-12-13 · text-wrap:pretty artık yalnızca .deck'te; 390, 820, 1440 px'te cümle önceki satırda devam ediyor (tasarım koordinatörü)"
   },
   {
    "id": "b41",

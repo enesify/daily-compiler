@@ -169,7 +169,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py: Takvim ref hedefleri kisa-<sıra> çapalarını içermiyor",
-      "not": "Kısa haber pencere dışı olduğu için çıkarıldı; Takvim url'i kaldı."
+      "not": "Kısa haber pencere dışı olduğu için çıkarıldı; Takvim url'i kaldı.",
+      "kapandi": "2026-12-13 · build.py Takvim ref hedeflerine kisa-<sıra> eklendi; kontrol.py kabul ediyor"
     },
     {
       "id": "b14",
@@ -181,7 +182,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py: tireli kısa özel adlar (HIPAA-ready) nw sarmalayıcısına alınmıyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-13 · build.py keep_ids büyük harf önekli tireli adları (HIPAA-ready) bölünmez tutuyor"
     },
     {
       "id": "b15",

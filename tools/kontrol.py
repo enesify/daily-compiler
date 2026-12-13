@@ -218,6 +218,8 @@ def main():
             E(f"{where}: düz çift tırnak kullanılmış, Türkçe tırnak “ ” olmalı")
         if "’" in s:
             W(f"{where}: kıvrık kesme işareti yazılmış; düz ' yaz, sayfa kendisi çevirir")
+        if re.search(r"\d–\d", re.sub(r"`[^`]*`", "", s)) and not where.endswith(".code"):
+            W(f"{where}: rakamlar arasında kısa çizgi (–) yazılmış; düz - yaz, sayfa kendisi çevirir ve bölünmez bağlar")
 
     # Çapalar
     secs = d.get("sections") or []
@@ -525,8 +527,15 @@ def main():
             r, u = c.get("ref"), c.get("url")
             if not r and not u:
                 E(f"{w}: ref ya da url gerekli")
-            if r and r not in anchors:
-                E(f"{w}: ref {r!r} bu sayıda yok (geçerli: {', '.join(anchors)})")
+            kisa = {f"kisa-{j + 1}" for j in range(len(d.get("briefs") or []))}
+            if r and r not in anchors and r not in kisa:
+                E(f"{w}: ref {r!r} bu sayıda yok (geçerli: {', '.join(anchors)}, kisa-<sıra>)")
+            elif r:   # ref'li tarih hedef haberin metninde geçmeli; okur linke tıklayınca dayanağını bulmalı
+                hedef = d["briefs"][int(r.split("-")[1]) - 1] if r in kisa and r not in anchors else anchors[r]
+                metin = " ".join(v for _, v in strings(hedef))
+                ay = MONTHS.split("|")[cd.month - 1]
+                if not re.search(rf"(?<!\d){cd.day}[\s\u00a0]+{ay}", metin):
+                    W(f"{w}: “{cd.day} {ay}” ref verilen haberde ({r}) geçmiyor; tarihi habere yaz ya da url ver")
             if u and not re.match(r"^https://", u):
                 E(f"{w}: url https ile başlamalı")
 

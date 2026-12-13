@@ -627,7 +627,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py: Editörün önerileri kutusundaki öğelerde ref desteği yok.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-13 · 9 Aralık'ta (2013353) box.items {text, ref} biçimi eklendi"
     },
     {
       "id": "b52",

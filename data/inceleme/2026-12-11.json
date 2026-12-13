@@ -406,7 +406,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py bölünmez ad kuralı “ad + sürüm numarası”, iki sözcüklü ürün adları ve “rakam + birim” kalıplarını kapsamıyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-13 · build.py keep_ids: VS Code, Jakarta EE 11, rakam+birim (32 KiB) bölünmez"
     },
     {
       "id": "b35",

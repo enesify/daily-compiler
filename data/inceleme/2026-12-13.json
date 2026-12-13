@@ -440,7 +440,8 @@
       "kanit": "telefon-sec-atolye.png 6. adımla ve “Devamı · 4 adım ve örnek” düğmesiyle bitiyor, örnek blok yok; assets/style.css: .clamp>.src,.clamp .src{display:none}; tools/ekran.py: yalnızca .rest kaldırılıyor.",
       "durum": "oneri",
       "kok": "kod",
-      "kural": "tools/ekran.py katlı metni açarken .clamp sınıfını kaldırmıyor; telefonda Atölye örneği ve kaynak satırları denetlenemiyor."
+      "kural": "tools/ekran.py katlı metni açarken .clamp sınıfını kaldırmıyor; telefonda Atölye örneği ve kaynak satırları denetlenemiyor.",
+      "kapandi": "2026-12-13 · ekran.py katlı haberleri açıp .clamp sınıfını kaldırıyor; telefon görüntüsünde örnek ve kaynaklar var"
     }
   ],
   "aday": {

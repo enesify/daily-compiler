@@ -181,8 +181,11 @@ async def main(a):
                 katlama = await pg.evaluate(KATLAMA) if ad == "telefon" else None
                 sekme = await pg.evaluate(SEKME)
                 kadran = await pg.evaluate(KADRAN, en_son)
-                # Telefonda katlanan metinler de görünsün diye “Devamı” açılır
-                await pg.evaluate("document.querySelectorAll('.rest').forEach(e => e.classList.remove('rest'))")
+                # Telefonda katlanan metinler de görünsün diye “Devamı” açılır; .clamp da kalkar ki Atölye örneği,
+                # “Sık yapılan hata” ve kaynak satırları görüntüde ve ölçümde olsun
+                await pg.evaluate("document.querySelectorAll('.clamp').forEach(a => { const b = a.querySelector('.more');"
+                                  " if (b) b.click(); a.classList.remove('clamp'); });"
+                                  " document.querySelectorAll('.rest').forEach(e => e.classList.remove('rest'))")
                 o = await pg.evaluate(OLC)
                 bolunen = await pg.evaluate(BOLUNEN)
                 satir = await pg.evaluate(SATIR)
