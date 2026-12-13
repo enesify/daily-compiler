@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-13",
+  "number": 41,
+  "dateLabel": "Pazar, 13 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-14",
+      "text": "GitHub Copilot'tan altı model kaldırılıyor",
+      "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december"
+    },
+    {
+      "date": "2026-12-15",
+      "text": "`gemini-4-argon` istekleri Carbon'a yönleniyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "CISA'nın PAN-OS SAML açığı için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342"
+    },
+    {
+      "date": "2027-01-09",
+      "text": "Google AI Ultra'nın kodlama agent'ları pilotu bitiyor",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    }
+  ],
+  "lead": {
+    "kicker": "Agent güvenliği · GitLab",
+    "alert": false,
+    "headline": "GitLab sayfalarında agent'lara gizli talimat: kapatma ayarı yok",
+    "deck": "GitLab 19.2'den beri issue ve task sayfalarının kaynağında görünmeyen bir blok var. Blok, AI agent'larına repodaki dosyaları okuyup uymalarını söylüyor ve gitlab.com'da sürekli değişen bir dosyayı “gerekli araç” diye gösteriyor. GitLab metni yumuşattı, ama değişiklik henüz hiçbir sürümde yok.",
+    "paragraphs": [
+      "GitLab, Temmuz'daki 19.2 sürümünden beri work item sayfalarına (issue ve task) tarayıcıda görünmeyen bir talimat bloğu koyuyor. Blok `data-testid=\"ai-context\"` etiketli, `display: none` ile gizlenmiş ve sayfayı okuyan AI agent'larına sesleniyor. GitLab Duo açık da olsa kapalı da olsa sayfada duruyor. Feature flag ya da yönetici ayarıyla kaldırılamıyor, sürüm notlarında da geçmiyor. Kendi GitLab sunucusunu işleten Mubelotix adlı araştırmacı bloğu 10 Aralık'ta yazdı. The Hacker News da bloğu ve linkin davranışını doğruladı.",
+      "Blok, agent'a değişiklik yapmadan önce README.md, CONTRIBUTING.md ve AGENTS.md dosyalarını okumasını ve “yönlendirmelerine uymasını” söylüyor. Ardından GitLab CLI'ı (`glab`) “gerekli araç” diye gösteriyor. Link, gitlab.com'daki README'nin `ref=HEAD` sürümüne gidiyor; yani o an hangi metin varsa o geliyor. Araştırmacıya göre bu dosya Ekim'den Kasım ortasına kadar 12 kez değişti ve dosyayı kontrol eden biri, linki izleyen agent'lara her GitLab sunucusunda ulaşabilir.",
+      "GitLab'ın kendi testi asıl etkinin bloğa doğrudan yazılan metinde olduğunu gösteriyor. Sonraki bir merge request'e eklenen denemede agent'lar bloğa yazılan zararsız bir biçim kuralına beş denemenin beşinde uydu; kural yalnızca linklenen dosyada olduğunda hiçbirinde uymadı. Araştırmacıya göre test edilen sürüm gizli değildi. 19.4'le gelen bir ayar, grup sahiplerinin bloğa 2.000 karaktere kadar kendi talimatını eklemesine izin veriyor. Bu metin kod incelemesinden geçmiyor ve sürüm geçmişi yok; her değişiklik yalnızca bir audit event oluşturuyor.",
+      "GitLab'da bir mühendislik yöneticisi metni yumuşatan merge request'i 10 Aralık'ta açtı: “Required tooling” başlığı “Available tools” oluyor, glab linki belgelere gidiyor. The Hacker News'in 11 Aralık'taki kontrolüne göre değişiklik ana branch'e girdi, ama gitlab.com hâlâ eski metni gösteriyordu ve yayımlanmış bir sürümde yok. Bloğu kapatan bir ayar da gelmedi. Linklenen dosyanın kurcalandığına ya da bloğun istismar edildiğine dair bir bulgu yok. Araştırmacının nginx `sub_filter` ile talimat satırlarını silen çözümü tek bir container'da denendi ve resmi destek almıyor."
+    ],
+    "sources": [
+      {
+        "label": "Mubelotix: GitLab'ın gizli ai-context bloğu",
+        "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+      },
+      {
+        "label": "The Hacker News: GitLab'ın agent'lara gizli talimatları",
+        "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+      },
+      {
+        "label": "GitLab merge request !280416: metin değişikliği",
+        "url": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests/280416"
+      }
+    ],
+    "box": {
+      "items": [
+        "GitLab 19.2 ya da sonrasını çalıştırıyorsanız bir work item sayfasının kaynağında `data-testid=\"ai-context\"` arayın ve bloğun agent'larınıza ne söylediğini okuyun; düzeltilmiş metin henüz hiçbir sürümde yok.",
+        "19.4'le gelen grup düzeyindeki özel talimatları bugün okuyun. Agent'lar bloğa doğrudan yazılan talimata GitLab'ın testinde beşte beş uydu; bu metin kod incelemesinden geçmiyor ve tek izi audit event'leri.",
+        {
+          "text": "CI'da AI adımı çalıştırıyorsanız issue ve PR metnini prompt'a vermeden önce kimin tetikleyebileceğini sınırlayın. Atölye'deki adımlar izin ve tetikleme ayarlarını veriyor.",
+          "ref": "atolye"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI deposuna 12 makale; biri Riemann, biri abc kanıtı iddia ediyor",
+          "paragraphs": [
+            "Yeni 12 makaleden biri genişletilmiş Riemann hipotezinin, biri abc sanısı için açık bir sınırın kanıtını iddia ediyor. Makaleler 12 Aralık'ta OpenAI'ın `openai/math` deposuna eklendi ve adı açıklanmamış dahili bir model tarafından üretildi. Diğerleri aşkın sayılar ve Diophantine denklemleri üzerine. Depodaki üst düzey sonuçların yaklaşık %42'si ispat yardımcısı Lean'de biçimsel olarak doğrulanmış; aşkın sayılar ailesinde Lean ifadeleri genel sınırları kapsamıyor. OpenAI depoyu “ham araştırma verisi” diye tanımlıyor ve biçimselleştirilmemiş sonuçlarda hata olabileceğini yazıyor. Şirket Ekim'de bir işaret hatası yüzünden üç makaleyi geri çekmişti. Anthropic'ten Levent Alpöge'nin Claude ile bulduğu Riemann ispatı ise Kasım'da Lean'de doğrulanmıştı; OpenAI öncelik iddia etmiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: openai/math",
+              "url": "https://github.com/openai/math"
+            },
+            {
+              "label": "Unite.AI: OpenAI'ın eklediği 12 makale",
+              "url": "https://www.unite.ai/openai-adds-12-manuscripts-claiming-riemann-and-abc-proofs/"
+            },
+            {
+              "label": "22 Kasım sayısı: Lean topluluğu Claude destekli Riemann ispatını onayladı",
+              "url": "#2026-11-22-ai-2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: GPT-6 Cyber, Firefox'ta üç haftada 146 hata buldu",
+          "paragraphs": [
+            "GPT-6 Cyber, güncel Firefox kodunda yaklaşık üç haftalık denemede 146 hata buldu; OpenAI'ın 11 Aralık'taki Mozilla vaka çalışmasına göre 17'si yüksek önemde. Mozilla, Codex SDK etrafında ince bir Python wrapper kurdu. Her hedefte ayrı bir sanal makinede bir agent çalışıyor ve bulgu ancak Firefox'u çökerten bir test case ile sayılıyor. İkinci bir agent, ilk agent'ın çökmeyi kodu değiştirerek yaratıp yaratmadığına bakıyor ve önemi Mozilla'nın tehdit modeline göre puanlıyor. Yamayı iki mühendis inceliyor. False positive sayısı ve CVE numarası verilmediği için 146 hatanın kaçının açık olduğu bu sayfadan anlaşılmıyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: Mozilla vaka çalışması",
+              "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+            },
+            {
+              "label": "6 Kasım sayısı: GPT-6 Cyber sınırlı erişimle açıldı",
+              "url": "#2026-11-06-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · Thinking Machines",
+          "headline": "Inkling 2 Mini'nin base modeli Apache 2.0 ile açıldı",
+          "paragraphs": [
+            "Thinking Machines Lab, Inkling 2 Mini'nin post-training öncesi checkpoint'i Inkling 2 Mini Base'i 11 Aralık'ta Hugging Face ve Tinker'da yayımladı; ağırlıklar Apache 2.0 lisanslı. Looped Mixture-of-Experts mimarisinde 26,4 milyar parametre var, token başına 3,4 milyarı aktif. Laboratuvar modeli sohbet için değil, fine-tuning, persona ve alignment deneyleri için öneriyor. Unite.AI'a göre modelde güvenlik post-training'i ve ret davranışı yok. Laboratuvar, ek alignment ve güvenlik değerlendirmesi olmadan production'da kullanılmamasını istiyor."
+          ],
+          "sources": [
+            {
+              "label": "Thinking Machines: Inkling 2 Mini Base",
+              "url": "https://thinkingmachines.ai/news/inkling-2-mini-base"
+            },
+            {
+              "label": "Unite.AI: Inkling 2 Mini Base",
+              "url": "https://www.unite.ai/thinking-machines-lab-shares-pre-assistant-checkpoint-for-research/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Apollo Research",
+          "headline": "Apollo, laboratuvarların içindeki scheming denetimini anlattı",
+          "paragraphs": [
+            "Apollo Research, frontier AI geliştiricilerinin içinde yürüttüğü scheming değerlendirmelerinin kapsamını 12 Aralık'ta yazdı. Scheming, modelin amacını gizleyerek denetimi atlatmaya çalışması demek. Program beş parçalı. Eğitim koşularının bu eğilimi güçlendirip güçlendirmediğine, geliştiricinin değerlendirmelerinin ve izleme sistemlerinin böyle bir modeli yakalayıp yakalayamayacağına bakılıyor. Bu yöntemlerin kendisi de deneniyor ve olaylar inceleniyor. Apollo yöntemlerin henüz yeni olduğunu ve garanti veremeyeceğini yazıyor; asıl darboğazı da işe alım olarak görüyor."
+          ],
+          "sources": [
+            {
+              "label": "Alignment Forum: Apollo'nun scheming değerlendirmeleri",
+              "url": "https://www.alignmentforum.org/posts/LFJMw7cH446fdpHpW/scheming-assessments-apollo-research-s-embedded-evaluations"
+            },
+            {
+              "label": "5 Aralık sayısı: Apollo, OpenAI'daki denetim erişimini dar buluyor",
+              "url": "#2026-12-05-ai-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Ürün · GitHub Copilot",
+          "headline": "Copilot'ta decision models: 32 soruya tek geçişte olasılıklı cevap",
+          "paragraphs": [
+            "GitHub Copilot'a evet-hayır, çoktan seçmeli ve puanlama sorularını tam bir sohbet turu açmadan, her cevabın olasılığıyla yanıtlayan decision models (karar modelleri) geldi. 12 Aralık'ta public preview'a çıkan özellik bütün Copilot planlarında var, ama yalnızca programatik ve headless kullanımda; etkileşimli model seçicide görünmüyor. Modeller `gpt-6-luna-decisions` ve `microsoft-decision-1-1`. SDK'daki `decisions.ask` tek istekte ortak bağlam üzerinden 32 soruya kadar alıyor. CLI'da `copilot -p --decision` stdin'i bağlam sayıp kısa metin ya da JSONL döndürüyor. Duyuru fiyat vermiyor; SDK'nın faturası CLI'daki gibi işliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot'ta karar modelleri",
+              "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+            },
+            {
+              "label": "GitHub: Copilot SDK",
+              "url": "https://github.com/microsoft/copilot-sdk"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Codex CLI",
+          "headline": "Codex 0.177: hook argümanları artık model metadata'sına sızmıyor",
+          "paragraphs": [
+            "Codex CLI 0.177.0, hook'un kontrol ettiği shell ve patch argümanlarının model metadata'sına sızmasını engelliyor; hook'larla komut denetleyen ekipler için yükseltme nedeni bu. Durdurulan işler sürdürülürken workspace metadata'sının sandbox korumaları da artık korunuyor. 11 Aralık'taki sürümle OpenTelemetry sinyalleri, mevcut credential'larla yönetilen gateway üzerinden dışa aktarılabiliyor. Aynı gün çıkan 0.177.3'te paketteki varsayılan model GPT-6.3 Astra; model Amazon Bedrock ve Google Vertex AI'da da kullanılabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Codex 0.177.0 sürüm notu",
+              "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+            },
+            {
+              "label": "GitHub: Codex sürümleri",
+              "url": "https://github.com/openai/codex/releases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · HikariCP",
+          "headline": "Spring Boot yavaş ama ayakta: HikariCP'yi thread dump'ta okumak",
+          "paragraphs": [
+            "CPU düşük, liveness probe yeşil, ama veritabanına giden istekler 30 saniye bekleyip `SQLTransientConnectionException` ile düşüyorsa connection pool tükenmiş olabilir. Felipe Maschio'nun 10 Aralık'ta foojay.io'da yayımlanan yazısı teşhisi thread dump ile yapıyor. `jcmd <pid> Thread.print -l` ile alınan dump'ta `TIMED_WAITING (parking)` durumundaki Tomcat worker'larının stack'inde `HikariPool.getConnection` varsa thread boşta değil, pool'dan connection bekliyor. Bekleme `connectionTimeout` ile sınırlı; varsayılanı 30.000 ms. Asıl soru connection'ları kimin tuttuğu. PostgreSQL socket'inde bekleyen JDBC thread'leri yavaş sorguya işaret ediyor. Spring'in transaction aspect'i altında HTTP çağrısı yapan thread ise transaction açıkken dış servisi bekliyor.",
+            "Birkaç saniye sonra alınan ikinci dump'ta aynı thread aynı frame'deyse incelenecek çağrı belli. HikariCP 5.1.0'dan beri timeout mesajı `total`, `active`, `idle` ve `waiting` sayılarını içeriyor; Micrometer'da `hikaricp.connections.pending` ve `hikaricp.connections.usage` izlenebilir. Yazarın önerdiği sıra şöyle: önce dış çağrıyı transaction dışına alın ve `spring.jpa.open-in-view=false` yapın (`LazyInitializationException`'a dikkat). Sonra sorgu ve HTTP timeout'ları ekleyin, uzun tutulan connection'ları `leak-detection-threshold` ile bulun; eşik 2.000 ms'nin altındaysa yok sayılıyor. Pool boyutu en son değişir."
+          ],
+          "sources": [
+            {
+              "label": "foojay.io: HikariCP'yi thread dump'ta okumak",
+              "url": "https://foojay.io/today/spring-boot-slow-but-not-down-reading-hikaricp-in-a-thread-dump/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "patch": [
+        {
+          "text": "IIS üzerinde ASP.NET (.NET Framework): iki güncellemeyi kurun, IIS reset değil reboot edin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Windows Server 2012 ve 2012 R2'deki internete açık IIS siteleri: güncelleme yok, internetten çıkarın",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "alert": true,
+          "kicker": "Aktif istismar · ASP.NET",
+          "headline": "NemesIIS saldırılarında ARTEX agent'ları machine key ve secret arıyor",
+          "paragraphs": [
+            "Microsoft'a göre ASP.NET açığı NemesIIS'i (CVE-2026-142748) istismar eden saldırılarda açık kaynak agentic saldırı framework'ü ARTEX kullanılıyor. The Hacker News'in aktardığı vakalarda agent'lar machineKey ayarlarını, Vault token'larını ve connection string'leri aradı. Açık yalnızca .NET Framework üzerindeki klasik ASP.NET'i etkiliyor, ASP.NET Core'u değil. Microsoft iki güncellemenin de kurulmasını ve sunucunun yeniden başlatılmasını istiyor; IIS reset yetmiyor. Windows Server 2012 ve 2012 R2 için güncelleme yok. Yama mevcut erişimi kaldırmadığı için şüphede machine key'ler ve secret'lar değiştirilmeli."
+          ],
+          "sources": [
+            {
+              "label": "Microsoft Security: ARTEX gibi AI destekli saldırılar",
+              "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/"
+            },
+            {
+              "label": "The Hacker News: NemesIIS ve ARTEX",
+              "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+            },
+            {
+              "label": "Dünkü sayı: IIS'te istismar edilen açığa acil güncelleme",
+              "url": "#2026-12-12-guvenlik-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · HashiCorp",
+          "headline": "HCP Terraform ihlalinden bazı müşteriler etkilendi; servis hâlâ kapalı",
+          "paragraphs": [
+            "HCP Terraform'daki yetkisiz erişimden küçük bir müşteri grubu etkilendi; HashiCorp 11 Aralık'ta güncellediği bültende bu müşterilere doğrudan haber verdiğini yazdı. Servis askıda, geri dönüş tarihi yok. Bülten hangi verilere erişildiğini söylemiyor; HCP Terraform state dosyalarını, değişkenleri ve provider credential'larını tutabiliyor. Önceki bültenler activity log'larında IOC aramayı, lockfile ile sürüm sabitlemeyi ve otomatik yükseltmeleri durdurmayı öneriyor. Aikido, secret'ları hızla rotate edebilmek için workspace değişkenlerinin ve token'ların envanterini çıkarmayı öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "HashiCorp: HCSEC-2026-64 (11 Aralık güncellemesi)",
+              "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844"
+            },
+            {
+              "label": "The Hacker News: HCP Terraform ihlali",
+              "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+            },
+            {
+              "label": "10 Aralık sayısı: HCP Terraform askıya alındı",
+              "url": "#2026-12-10-kisa-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Geliştirici aracı · Emacs",
+          "headline": "Emacs, VHDL proje dosyasındaki Lisp kodunu sormadan çalıştırıyor",
+          "paragraphs": [
+            "Emacs 22.1'den bu yana bütün sürümler, varsayılan yapılandırmada VHDL proje dosyalarındaki Lisp kodunu çalıştırıyor; kullanıcının VHDL ile çalışması gerekmiyor (CVE-2026-149590). Saldırgan böyle bir dosyayı VHDL ile ilgisi olmayan bir tarball'a ya da Git klonuna gizleyebiliyor. Düzeltme, güvenilmeyen içerikte dosyayı yüklemeden önce soran bir `vhdl-mode` yaması. Yama duyuruya ekli ve kendi derlemenize bugün uygulanabiliyor; resmi olarak tarihi belli olmayan Emacs 31.2 ile gelecek."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Emacs'te keyfi kod çalıştırma",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/12/6"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Apache Tika",
+          "headline": "Apache Tika'da beş açık: gRPC sunucusu istemci sertifikası istemiyor",
+          "paragraphs": [
+            "Apache Tika'daki beş yeni açığın en ciddisi CVE-2026-148997 (CVSS 8,3); açıklar 11 Aralık'ta duyuruldu. Client-auth zorunlu olsa da trust sertifika dosyası eksikse ya da `--secure` verilmemişse `tika-grpc` sertifikasız istemciyi kabul ediyor; 3.3.3 ve 4.0.0 düzeltiyor. Tesseract OCR açıksa hazırlanmış bir dosya, Tika'ya sunucudaki başka görüntü dosyalarını okutabiliyor (CVE-2026-149058); bu açık 2.x hattını da etkiliyor. Beşini birden 3.4.0 ya da 4.3.0 kapatıyor. Yükseltemeyenler `--secure` ve geçerli bir `--trust-cert-collection` ayarlamalı, OCR'ı kapatmalı."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: tika-grpc istemci sertifikası",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/6"
+            },
+            {
+              "label": "oss-security: Tika OCR ile dosya okuma",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/10"
+            },
+            {
+              "label": "oss-security: 11 Aralık Tika duyuruları",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/11/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "cicd-ai-pipeline",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "CI'da AI adımı: dar izin, sınırlı tetikleme, okunabilir çıktı",
+    "intro": "PR özeti, issue sınıflandırma ya da kod incelemesi için CI'a bir AI adımı eklemek kolay. Zor olan, bu adımın repoya ve secret'lara ne kadar erişeceğini sınırlamak; aşağıdaki adımlar Claude Code, Codex ve Copilot'un kendi belgelerine dayanıyor.",
+    "when": "Tekrarlanan, çıktısı bir insanın okuyacağı ya da bir sonraki adımın işleyeceği işlerde işe yarar. Agent'ın production'a yazması ya da geniş secret'lara erişmesi gereken işlerde bu ayarlar yetmez; o işler insan onayıyla kalmalı.",
+    "steps": [
+      "Prompt'u repoya koyun. Codex'in GitHub Action belgeleri, satır içi `prompt` yerine `.github/codex/prompts/` altında commit edilmiş bir `prompt-file` kullanmayı öneriyor. Claude Code Action `prompt` alanına `.claude/skills/` altındaki bir skill'i de alıyor; bunun için checkout adımı önce gelmeli. Böylece prompt değişikliği de kod incelemesinden geçer.",
+      "İzinleri işe göre daraltın. Claude Code belgeleri workflow'a yalnızca gereken izinleri vermeyi öneriyor; inceleme örneğinde `contents`, `pull-requests` ve `issues` yalnızca okuma. `id-token: write` action'ın varsayılan GitHub App kimlik doğrulaması için gerekiyor; resmi App'in izinleri daha geniş, daraltmak isteyenlere belgeler custom App öneriyor. Codex belgeleri en dar `sandbox` modunu seçmeyi ve varsayılan `drop-sudo` stratejisini korumayı söylüyor.",
+      "Kimin tetikleyebileceğini sınırlayın. Claude Code Action, issue ve PR olaylarında tetikleyenin repoya yazma yetkisi olmasını şart koşuyor ve listede olmayan bot'ları reddediyor. Codex action'ı da varsayılan olarak yalnızca yazma yetkisi olanlar tetikleyebiliyor; `allow-users` ve `allow-bots` bu listeye hesap ekler, yalnızca gerektiğinde kullanın. Codex belgeleri PR, commit mesajı ve issue metnini prompt injection riskine karşı temizlemeyi de öneriyor.",
+      "Çalışma süresini ve tur sayısını sınırlayın. Claude Code belgeleri maliyet için `claude_args` içinde `--max-turns`, workflow düzeyinde timeout ve GitHub'ın concurrency ayarlarıyla paralel çalışma sınırı öneriyor.",
+      "Çıktıyı sonraki adımın okuyacağı biçimde alın. Codex'in `output-file` girdisi son mesajı diske yazıyor, aynı mesaj `final-message` çıktısında da var. Evet-hayır kararı gereken yerde GitHub'ın yeni decision models özelliği `copilot -p --decision` ile olasılıklı cevabı JSONL olarak veriyor.",
+      "Secret'ı workflow'a yazmayın. Claude Code belgeleri API anahtarını yalnızca GitHub Secrets'ta tutmayı, uzun ömürlü secret istemiyorsanız OIDC tabanlı workload identity federation kullanmayı öneriyor; örnekte basitlik için anahtar kullanıldı. Codex belgeleri sızıntı şüphesinde anahtarı hemen rotate etmeyi ve Codex adımını, sonraki adımlar beklenmedik değişiklikleri devralmasın diye job'un sonuna koymayı söylüyor."
+    ],
+    "example": {
+      "label": "Örnek workflow: PR'da dar izinli AI özeti",
+      "lang": "yaml",
+      "code": "name: pr-ozeti\non:\n  pull_request:\n    types: [opened, synchronize]\nconcurrency:\n  group: ozet-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\njobs:\n  ozet:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      pull-requests: read\n      id-token: write\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n      - uses: anthropics/claude-code-action@v1\n        with:\n          anthropic_api_key: ${{ secrets.CLAUDE_KEY }}\n          prompt: \"/pr-ozeti\"\n          claude_args: \"--max-turns 5\""
+    },
+    "pitfall": "Codex belgelerine göre `read-only` modu dosya yazmayı ve ağı kapatır, ama Codex yine yükseltilmiş yetkiyle çalışır. Bu ayara güvenip secret'ları açıkta bırakmak kolay kaçan bir hata. Claude Code belgeleri de public repolarda fork PR'larının secret almadığını hatırlatıyor: inceleme adımı yalnızca aynı repodaki branch'lerde çalışır.",
+    "sources": [
+      {
+        "label": "Claude Code belgeleri: GitHub Actions",
+        "url": "https://code.claude.com/docs/en/github-actions"
+      },
+      {
+        "label": "Codex belgeleri: GitHub Action",
+        "url": "https://learn.chatgpt.com/docs/github-action"
+      },
+      {
+        "label": "GitHub changelog: Copilot'ta karar modelleri",
+        "url": "https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 13 Aralık",
+    "items": [
+      {
+        "name": "openclaw/openclaw",
+        "url": "https://github.com/openclaw/openclaw",
+        "stars": "396,1 bin",
+        "starsValue": 396100,
+        "cat": "Kişisel AI agent'ı",
+        "why": "Farklı işletim sistemi ve platformlarda görev yürüten MIT lisanslı açık kaynak AI agent'ı. 12 Aralık'taki 2026.12.10 sürümü, paketlenmiş Codex runtime'ında GPT-6.3 Astra için Persistent reasoning seçeneğini ekledi.",
+        "meta": "Kişisel AI agent'ı"
+      },
+      {
+        "name": "CopilotKit/OpenBot",
+        "url": "https://github.com/CopilotKit/OpenBot",
+        "stars": "15.564",
+        "starsValue": 15564,
+        "lang": "TypeScript",
+        "cat": "AI çalışma alanı",
+        "why": "Her agent, model ve araçla çalışan, kendi sunucunuzda barındırabileceğiniz MIT lisanslı AI bot çalışma alanı. 12 ve 13 Aralık'taki v1.2.19 ve v1.2.20 sürümleri bot tarayıcılarına geliştirici araçları ve oturum açılan cihazların listesini ekledi.",
+        "meta": "TypeScript · AI çalışma alanı"
+      },
+      {
+        "name": "wrong-nebula/sculta",
+        "url": "https://github.com/wrong-nebula/sculta",
+        "stars": "20,2 bin",
+        "starsValue": 20200,
+        "lang": "Rust",
+        "cat": "3B modelleme motoru",
+        "why": "AI agent'ları için B-rep modelleme, CLI ve MCP sunucusu sunan, Rust ile yazılmış GPL-3.0 lisanslı 3B modelleme motoru. 7 Aralık'taki v0.4.6 sürümü renk ve montaj destekli STEP AP214 dışa aktarımı ekledi.",
+        "meta": "Rust · 3B modelleme motoru"
+      },
+      {
+        "name": "VUILabsAI/Luna-Translator",
+        "url": "https://github.com/VUILabsAI/Luna-Translator",
+        "stars": "7,3 bin",
+        "starsValue": 7300,
+        "cat": "Simultane çeviri",
+        "why": "Web, iOS, macOS ve Android istemcileriyle gerçek zamanlı speech-to-speech simultane çeviri yapan Apache 2.0 lisanslı proje; Luna API, OpenAI Realtime ve Gemini Live'a bağlanıyor. 11 Aralık'taki v0.3.3 kayıtlı oturumları zaman damgalı SRT ya da WebVTT altyazısı olarak dışa aktarıyor.",
+        "meta": "Simultane çeviri"
+      },
+      {
+        "name": "DependencyTrack/dependency-track",
+        "url": "https://github.com/DependencyTrack/dependency-track",
+        "stars": "4.616",
+        "starsValue": 4616,
+        "lang": "Java",
+        "cat": "Tedarik zinciri analizi",
+        "why": "Yazılım bileşenlerini analiz ederek tedarik zinciri riskini azaltan Apache 2.0 lisanslı platform. 9 Aralık'ta çıkan 5.2.3 ve 4.14.8, OIDC entegrasyonundaki yüksek önemli bir açığı kapattı; proje yükseltmeden önce sürüm notlarının okunmasını istiyor.",
+        "meta": "Java · Tedarik zinciri analizi"
+      },
+      {
+        "name": "open-metadata/OpenMetadata",
+        "url": "https://github.com/open-metadata/OpenMetadata",
+        "stars": "16.023",
+        "starsValue": 16023,
+        "lang": "Java",
+        "cat": "Veri kataloğu",
+        "why": "İnsanlar, AI asistanları ve agent'lar için veri bağlamı ve iş semantiği sunan Apache 2.0 lisanslı açık platform. 11 Aralık'taki 2.0.11 bakım sürümü Power BI, Looker ve Unity Catalog'daki lineage boşluklarını ve MCP aracındaki sorunları düzeltti.",
+        "meta": "Java · Veri kataloğu"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Güvenlik · Citrix",
+      "text": "Citrix, NetScaler ADC, Gateway, SVM ve Console'daki altı kritik açığı 11 Aralık'ta kapattı. SVM yönetim IP'sine erişen kimliği doğrulanmamış bir saldırgan kimlik doğrulamasını atlatabiliyor (CVE-2026-141110, CVSS 9,4). İstismar bilinmiyor; düzeltilmiş build'ler `14.1-73.64`, `13.1-64.43` ve Console için `14.1-74.36`.",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+    },
+    {
+      "tag": "Güvenlik · Apache Velocity",
+      "text": "Velocity Engine 1.5-2.4.1'de SecureUberspector açıkken bile şablon yazabilen bir kullanıcı `Integer.getInteger()` gibi metotlarla JVM system property'lerini okuyabiliyor (CVE-2026-136121, düşük önem). Kullanıcılara şablon yazdıran uygulamalar 2.5'e geçmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/3"
+    },
+    {
+      "tag": "Araç · Hugging Face",
+      "text": "Hugging Face'in 11 Aralık'ta açtığı Apache 2.0 lisanslı hf-s3ream, S3'teki veriyi kendi makinenizden geçirmeden HF Jobs üzerinde bir Storage Bucket'a kopyalıyor. Şirketin en büyük denemesinde 11,7 milyon dosyalık 1.000 TiB'ı aşan veri 6 saatten kısa sürede, TiB başına 1 dolardan az Jobs maliyetiyle taşındı.",
+      "url": "https://huggingface.co/blog/hf-s3ream"
+    },
+    {
+      "tag": "Araç · Datasette",
+      "text": "Simon Willison'ın datasette-graphql 3.2a0 plugin'i, SQLite verisine GraphQL sorgusu kurmaya yardım eden Datasette Agent desteği ekledi.",
+      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
+    },
+    {
+      "tag": "İddia · Mercor",
+      "text": "Forbes'un isimsiz kaynaklara dayanan haberine göre Google, veri etiketleme şirketi Mercor'la çalışmayı durdurdu; aynı kaynaklara göre karar Mercor'un Çin işiyle ilgili değil. Mercor CEO'su Brendan Foody, anonim bir X hesabının şirketin Çinli firmalara distillation imkânı tanıdığı iddiasını reddetti.",
+      "url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/"
+    },
+    {
+      "tag": "İddia · OpenAI",
+      "text": "TechCrunch'ın aktardığı Wall Street Journal haberine göre OpenAI, Kasım gelir hedeflerinin çoğunu kaçırdı ve kurumsal ürün satışları hedefin %42 altında kaldı. Habere göre GitHub, Jane Street ve OpenRouter'ın harcamaları da belirgin biçimde düştü.",
+      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+    }
+  ]
+}

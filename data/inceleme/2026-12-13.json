@@ -1,0 +1,498 @@
+{
+  "tarih": "2026-12-13",
+  "sayi": 41,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 6.5,
+    "dil": 7.5,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet okura somut bir kontrol ve Atölye bağlantısı veriyor, ama kendi içindeki test sonucu ana risk iddiasını zayıflatıyor; 8 kolonluk büyük haber okurun işine dokunmayan bir matematik deposu, Yapay Zekâ'da AI'ı yan konu olan bir siber güvenlik muhtırası var ve bölüm dışı güvenlik sınırı aşılmış.",
+    "dogruluk": "Manşet ve haberlerin çoğu kaynakla tutuyor. Ama Güvenlik'in kırmızı haberinde ARTEX yanlış açığa bağlanmış, Atölye'de allow-users'ın etkisi ters yazılmış, iki haberde de kaynağın çekincesi ya da etkilenen sürüm eksik.",
+    "dil": "Cümleler genelde kısa ve terimler büyük ölçüde sözlüğe uygun; birkaç çevrilmiş özellik adı, belirsiz gönderim, 'açıklanmadı' cümlesiyle biten haber ve Atölye'de tekrar eden olgu var.",
+    "tasarim": "Düzen dört ekranda temiz ve tutarlı: kutular, numaralar, oklar ve katlama doğru çalışıyor. Puanı düşüren, sürüm ve bileşen adlarındaki tire ile kısa çizgi kusurları; biri Citrix sürümlerini aralık gibi gösterip okuru yanıltıyor."
+  },
+  "dogrulanan": 19,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-1 · NemesIIS saldırılarında ARTEX agent'ları machine key ve secret arıyor (ilk cümle)",
+      "sorun": "Metin, Microsoft'a göre ARTEX'in hem NemesIIS (CVE-2026-142748) hem de IIS açığı CVE-2026-105519'u istismar eden saldırılarda kullanıldığını söylüyor. Kaynaklar ARTEX'i yalnızca NemesIIS'e bağlıyor.",
+      "kanit": "THN: CVE-2026-105519 için 'No ARTEX activity against it was reported'. Microsoft blogu ARTEX'i NemesIIS istismarında gördüğünü yazıyor; CVE-2026-105519'u ayrı bir aktif istismar açığı olarak anıyor. https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html ; https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm 'Kaynakta yazmayan yazılmaz' açık; iki CVE'li haberde bağlam iki açığa genellendi."
+    },
+    {
+      "id": "b2",
+      "kategori": "atolye",
+      "onem": "kritik",
+      "konum": "atolye.steps[2] · Kimin tetikleyebileceğini sınırlayın",
+      "sorun": "Metin, Codex belgelerinin `allow-users` ile tetiklemeyi sınırlamayı önerdiğini söylüyor. Belgelere göre ise action'ı varsayılan olarak zaten yalnızca yazma yetkisi olanlar çalıştırabiliyor. `allow-users` (ve `allow-bots`) bu listeye güvenilen hesap ekliyor, yani erişimi genişletiyor. Bu haliyle okur bir genişletme ayarını kısıtlama sanabilir.",
+      "kanit": "Codex belgeleri: 'By default only users with write access can run the action.' Güvenilen hesaplar `allow-users` ve `allow-bots` ile ekleniyor. https://learn.chatgpt.com/docs/github-action",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm: her adım kaynakta yazmalı; ayarın yönü kaynakla karşılaştırılmadı."
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-1 · OpenAI'ın açık deposuna Riemann ve abc kanıtı iddia eden 12 makale (başlık ve ilk cümle)",
+      "sorun": "Başlık da ilk cümle de 12 makalenin hepsinin Riemann ve abc kanıtı iddia ettiği izlenimini veriyor. Kaynağa göre bunu yalnızca iki makale iddia ediyor: biri genişletilmiş Riemann, biri abc için açık sınır. Diğer onu aşkın sayılar ve başka Diophantine sonuçları.",
+      "kanit": "Unite.AI: sekiz makale transcendence (Schanuel vb.), üç Diophantine (abc açık sınırı, Vojta, Zilber–Pink), bir Riemann. https://www.unite.ai/openai-adds-12-manuscripts-claiming-riemann-and-abc-proofs/",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · NemesIIS ve sections[guvenlik].patch",
+      "sorun": "Kaynakta yazdığı halde metne ve Acil önlemler'e girmeyen iki bilgi var. Birincisi, yaması olmayan sürüm: Windows Server 2012 ve 2012 R2 için güncelleme yok, bu siteler kapatılmalı ya da internetten çıkarılmalı. İkincisi, kapsam: yalnızca .NET Framework üzerindeki klasik ASP.NET etkileniyor, ASP.NET Core ve .NET 5+ etkilenmiyor. Ayrıca kaynağa göre IIS'i yeniden başlatmak ya da app pool'u geri dönüştürmek yetmiyor, sunucunun reboot edilmesi gerekiyor.",
+      "kanit": "THN: 'Windows Server 2012 and 2012 R2 have no listed update. Take those sites offline...'; 'Restarting IIS or recycling app pools does not complete the updates'; NemesIIS 'not ASP.NET Core or .NET 5+'. https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: etkilenen ve yaması olmayan sürümler yazılır; EDITOR.md üç sorudan 2. soru yazarken uygulanmadı."
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "briefs[4] · İddia · Mercor",
+      "sorun": "Kısa, Google'ın Mercor'la çalışmayı durdurmasını Çin'e distillation iddiasıyla yan yana koyuyor; okur ikisi arasında bağ kuruyor. Oysa kaynağın çekincesi tersini söylüyor: Forbes'un kaynaklarına göre karar Mercor'un Çin işiyle ilgili değil. Distillation iddiası da kendini Mercor çalışanı olarak tanıtan anonim bir X hesabından çıktı.",
+      "kanit": "TechCrunch: Forbes'un kaynakları kararın Mercor'un Çin işiyle ilgisi olmadığını söyledi; iddia anonim bir X hesabından geldi. https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm 'Çekince ve yorum': kaynağın çekincesi yazılır."
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Emacs, VHDL proje dosyasındaki Lisp kodunu sormadan çalıştırıyor",
+      "sorun": "Metin yamanın Emacs 31.2 ile geleceğini ve o zamana kadar her sürümün etkilendiğini söylüyor. Oysa duyuruda yama ekli ve bugün uygulanabilir. Haber bir geliştirici aracını hedef alan açıkla ilgili, ama okura bugün yapabileceği hiçbir adım vermiyor.",
+      "kanit": "oss-security (Sean Whitton): 'The attached patch resolves the problem' ('vhdl-mode: Prompt before load file on untrusted content'); 31.2 'upcoming', tarih yok. https://www.openwall.com/lists/oss-security/2026/12/12/6",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: geliştirici aracını hedef alan bulguda bugün yapılabilecek adım yazılır."
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-4 · Apache Tika'da beş açık",
+      "sorun": "OCR açığı (CVE-2026-149058) Tika 2.x'i de etkiliyor: 2.0.0'dan 3.4.0'a kadar. Metin bu sürüm hattını anmıyor; 2.x kullanan okur etkilendiğini anlayamıyor. Ayrıca beş açıktan yalnızca ikisinin kaynağı verilmiş. Diğer üçü 11 Aralık oss-security 7, 8 ve 9 numaralı mesajlar: tika-server'ın JVM trust store'u kullanması, RecursiveParserWrapper limitleri ve chunked upload.",
+      "kanit": "oss-security 2026/12/11/10: 'Apache Tika 2.0.0 before 3.4.0'; arşiv listesi 6–10 numaralı beş Tika mesajı. https://www.openwall.com/lists/oss-security/2026/12/11/10 ; https://www.openwall.com/lists/oss-security/2026/12/11/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: etkilenen sürüm hatları eksiksiz yazılır."
+    },
+    {
+      "id": "b8",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.example ve steps[1]",
+      "sorun": "Örnek 'salt okunur' diye etiketlenmiş ve `permissions` yalnızca okuma veriyor. Ancak `id-token: write` ile action varsayılan olarak Claude GitHub App kimliğiyle çalışıyor. Belgelere göre bu App'in Contents, Issues ve Pull requests izinleri okuma-yazma. Workflow izinlerinin App token'ını da daralttığı kaynakta yazmıyor; okur 'salt okunur' etiketinden fazlasını anlayabilir.",
+      "kanit": "Claude Code belgeleri: 'id-token: write: required for the Claude Code GitHub Action's default GitHub App authentication'. App izin tablosu: Contents/Issues/Pull requests read and write. Yalnızca bu izinleri isteyenlere custom GitHub App öneriliyor. https://code.claude.com/docs/en/github-actions",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b9",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[5] · Secret'ı workflow'a yazmayın",
+      "sorun": "'Codex belgeleri adımı job'un en sonuna koymayı' önerisi secret başlığı altında duruyor. Belgedeki gerekçe ise secret değil: sonraki adımların beklenmedik durum değişikliklerini devralmaması.",
+      "kanit": "Codex belgeleri: 'Put the Codex step last in a job so later steps don't inherit unexpected state changes.' https://learn.chatgpt.com/docs/github-action",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · ikinci paragraf, 'Yeni ailelerde Lean ifadeleri…'",
+      "sorun": "Kaynak, Lean ifadelerinin genel sınırları kapsamadığını yalnızca aşkın sayılar ailesi için söylüyor. Metin bunu 'yeni aileler'in hepsine genelliyor.",
+      "kanit": "Unite.AI: 'For the transcendence family, the Comparator statements do not cover the general tensor bounds, ... or the Mumford–Tate conjecture'. https://www.unite.ai/openai-adds-12-manuscripts-claiming-riemann-and-abc-proofs/",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b11",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "calendar[2] · CISA'nın PAN-OS SAML açığı için son tarihi (24 Aralık)",
+      "sorun": "Linklenen CISA uyarı sayfasında son tarih de SAML ifadesi de yok. 24 Aralık tarihi yalnızca KEV kataloğundaki girdide yazıyor.",
+      "kanit": "KEV kataloğu: CVE-2026-0342 eklenme 2026-12-10, son tarih 2026-12-24. https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b12",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "lead · ikinci paragraf",
+      "sorun": "Metin, bloğun agent'a README.md ve AGENTS.md okumasını söylediğini yazıyor. THN, listede CONTRIBUTING.md'nin de olduğunu yazıyor. Ayrıca araştırmacıya göre GitLab'ın testinde denenen sürüm ekran okuyucuda görünür bir sürümdü; `display: none` ile yayımlanan sürüm hiç test edilmedi. Metin testi bloğun etkisinin kanıtı olarak sunuyor, ama bu çekinceyi vermiyor.",
+      "kanit": "THN: 'read repository files, including README, CONTRIBUTING.md, and AGENTS.md'. Mubelotix: 'The tested version was screen-reader readable, and the shipped display: none version was never tested.' https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html ; https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b13",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[1] ve paragraphs[2]",
+      "sorun": "İkinci paragraf 'Dosyayı kontrol eden ya da ele geçiren biri, linki izleyen agent'lara her GitLab sunucusunda ulaşabiliyor' cümlesini olgu gibi kuruyor. Üçüncü paragraf ise 'GitLab'ın kendi testi bloğun etkisini gösteriyor' diye açılıyor ve testte agent'ların yalnızca linklenen dosyadaki kurala beş koşunun hiçbirinde uymadığını söylüyor. Yani test, manşetin ana risk yolunu (linklenen dosya) destekleyen değil zayıflatan bir sonuç. Okur iki paragrafı yan yana okuyunca hangisine inanacağını bilemiyor.",
+      "kanit": "Mubelotix'in yazısı (blog.dera.page, 10 Aralık): erişim cümlesi yazarın iddiası ('reaches every agent that follows the link, from any GitLab instance'). The Hacker News (11 Aralık): sonraki MR'daki denemede agent'lar bloktaki talimata 5/5, yalnızca linklenen dosyadaki talimata 0/5 uydu; harmless formatting rule, saldırı denenmedi.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b14",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "manset · pencere",
+      "sorun": "Manşetin birincil kaynakları (araştırmacının yazısı ve GitLab merge request'i) 10 Aralık tarihli; 13 Aralık sayısının 48 saatlik penceresinin dışında kalıyor. Pencere içindeki tek kaynak The Hacker News'in 11 Aralık doğrulaması.",
+      "kanit": "Taslak: 'Mubelotix adlı araştırmacı bloğu 10 Aralık'ta yazdı', 'merge request'i 10 Aralık'ta açtı'. KURALLAR §3: pencere birincil kaynağın tarihiyle ölçülür. The Hacker News makalesi 11 Aralık tarihli.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 3. bölüm pencere birincil kaynağın tarihiyle ölçülür; birincil yazı 10 Aralık, pencere içindeki yeni olgu (THN doğrulaması, main'e giren ama yayımlanmayan düzeltme) 11 Aralık. Gelişmeyi pencere içine taşıyan doğrulamanın sayılıp sayılmadığı yazmıyor.",
+      "not": "Manşet THN'nin 11 Aralık kontrolüne dayanan yeni olguyla güncellendi; pencere içinde AI ya da geliştirme alanında daha güçlü manşet adayı yoktu."
+    },
+    {
+      "id": "b15",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-1 · OpenAI'ın açık deposuna Riemann ve abc kanıtı iddia eden 12 makale",
+      "sorun": "8 kolonluk büyük haber ve sayının en uzun haberi, okurun (yazılımcı ve teknik lider) hiçbir kararını etkilemeyen bir matematik deposu güncellemesine gidiyor. why satırı da bunu kurtarmak için yapay bir eylem üretiyor: okurun AI'ın ürettiği bir matematik kanıtını 'kullanması' gerçekçi bir senaryo değil. Copilot'un karar modelleri ya da GPT-6 Cyber'ın Firefox'ta agent'larla hata avı (okurun kendi CI'ına taşıyabileceği bir workflow) büyük haber için daha güçlü adaylardı.",
+      "kanit": "KURALLAR §4 Yer dağılımı: '8 kolonluk büyük haberler okuyucunun işine en çok dokunan haberlere gider'. ALTIN.md: 26 Kasım ai-2 (codegolf rekoru) 'okurun bir kararını etkilemiyor' diye örnek alınmayacaklar arasında.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "not": "Büyük haber kaldırıldı; matematik haberi 6 kolona indi, why çıktı."
+    },
+    {
+      "id": "b16",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-3 · ABD kurumları internete açık sistemlerini AI ile tarayacak",
+      "sorun": "Haberin ana konusu federal kurumların siber risk envanteri ve eski sistemlerin kaldırılması. AI yalnızca 'yetkili, uygun ve etkili olduğu yerde' kullanılacak bir araç olarak geçiyor; AI'ı çıkarınca haber ayakta kalıyor. Başlık da metni aşıyor: metin AI'ı uygun olduğu yerde kullanmayı söylerken başlık taramanın AI ile yapılacağını söylüyor.",
+      "kanit": "KURALLAR §4: 'modeli çıkarınca haber ayakta kalıyorsa ... ana konu AI değildir'. Taslak metni: 'Kurumlar bu incelemelerde AI'ı yetkili, uygun ve etkili olduğu yerde kullanacak.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Yapay Zekâ ölçütü (modeli çıkarınca haber ayakta kalıyorsa ana konu AI değildir) uygulanmadı.",
+      "not": "Haber çıkarıldı."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-2, ai-3 · bölüm dışı güvenlik sınırı",
+      "sorun": "Güvenlik bölümü dışında güvenlik temalı iki haber var: ai-2 (GPT-6 Cyber'ın Firefox'ta bulduğu güvenlik hataları) ve ai-3 (kurumların siber risk değerlendirmesi). Manşet de agent güvenliği konusunda. Kısa Kısa'da da iki güvenlik kısası (Citrix, Velocity) var.",
+      "kanit": "KURALLAR §4 Güvenlik: 'bölüm dışında bir sayıda en fazla 1 haber ve 2 kısa haber güvenlik temalı olabilir'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: bölüm dışı en fazla 1 haber; manşet ve ai-2'nin bu sayıma girip girmediği belirsiz.",
+      "not": "ai-3 çıkarıldı; ai-2 agent workflow'u açısından yazıldı."
+    },
+    {
+      "id": "b18",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "java-1 · Okuma · HikariCP",
+      "sorun": "Java & Spring bölümünde pencere içinde JVM haberi varken okuma yazısı konmuş. Apache Tika (Java kütüphanesi, 11 Aralık'ta beş açık) Güvenlik'te, Apache Velocity Engine açığı (12 Aralık) Kısa Kısa'da, Dependency-Track 5.2.3 ve 4.14.8'in OIDC açığı da repolarda geçiyor.",
+      "kanit": "KURALLAR §4 Java & Spring: 'Haber varken okuma yazısı koyma'; izlenecek kaynaklar arasında oss-security'deki Java/Apache güvenlik duyuruları var.",
+      "durum": "birakildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md'de 'Java & Spring her sayıda 2-3 haber' ile 'bölüm dışı güvenlik en fazla 1 haber' çatışıyor: pencere içindeki tek JVM haberleri güvenlik açıklarıysa (Tika, Velocity) ve manşet de güvenlik temalıysa hangisinin önce geldiği yazmıyor.",
+      "not": "Tika Güvenlik'e, Velocity Kısa Kısa'ya kondu; Java'da pencere içinde güvenlik dışı JVM haberi bulunamadığı için okuma yazısı seçildi."
+    },
+    {
+      "id": "b19",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · paragraphs[2]",
+      "sorun": "'Unite.AI'a göre Levent Alpöge de 7 Aralık'ta bir meslektaşıyla birkaç Diophantine ve Riemann probleminde Claude kullandığını yazmıştı; OpenAI makalelerin öncelik iddiası taşımadığını söylüyor.' Cümlenin iki yarısı arasındaki bağ (öncelik kimden kime?) okura anlatılmıyor. Gazete Alpöge'nin Claude ile bulduğu ve Lean topluluğunun onayladığı GRH ispatını daha önce manşet ve Takip olarak işledi; bu bağlam ve iç atıf yok. Oysa haberin kendi why'ı 'Lean doğrulaması olup olmadığına bakın' diyor ve önceki ispat tam da Lean'de doğrulanmıştı.",
+      "kanit": "tools/ara.py 'Riemann': #2026-11-21-manset, #2026-11-22-ai-2 (Lean topluluğu onayladı), #2026-12-08-kisa-2 (Clay Enstitüsü).",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md iç atıf kuralı var ama yazar arşivde önceki ilgili haberi (Alpöge) aramadan yazdı; GOREV.md 3. adım 'her konuyu ara.py ile ara' uygulanmadı.",
+      "not": "Cümle sadeleştirildi, 22 Kasım haberine iç atıf eklendi."
+    },
+    {
+      "id": "b20",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-2 · OpenAI: GPT-6 Cyber, Firefox'ta üç haftada 146 hata buldu",
+      "sorun": "Haber 'Sayfada CVE numarası ve false positive sayısı yok.' cümlesiyle bitiyor. Eksikliğin okura sonucu (146 rakamının ne kadarının gerçek açık olduğunu bu sayfadan bilemeyiz) söylenmiyor.",
+      "kanit": "KURALLAR §4 ve EDITOR.md: haber 'açıklanmadı / belirtmiyor' cümlesiyle bitmez; kararı etkileyen eksiklik sonucuyla birlikte yazılır.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b21",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Codex 0.177",
+      "sorun": "Haber birbirinden bağımsız beş sürüm notu maddesini sıralıyor (metadata sızıntısı, sandbox korumaları, OpenTelemetry, compaction mesajları, varsayılan model). Başlıktaki düzeltmenin okur için anlamı ('model metadata'sına sızma' neyi açığa çıkarıyordu, kimin yükseltmesi gerekir) açıklanmıyor.",
+      "kanit": "KURALLAR §5: 'Rakam seç' ve dolgu kuralı; Geliştirme haberi geliştiricinin bir kararını etkilemeli.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[2]",
+      "sorun": "'Sayfadaki metni ve linklenen dosyaları komut değil, veri sayın.' her prompt injection haberine uyan genel bir tavsiye; somut ayar ya da komut taşımıyor. 'Yalnızca okuma izni verin' ise Atölye maddesiyle (items[3]) örtüşüyor.",
+      "kanit": "KURALLAR §6: Editörün önerileri'nde her habere uyan genel madde yazılmaz; ALTIN.md: her madde bir eylem, bir koşul ve bir gerekçe taşır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "not": "Kutu üç maddeye indi."
+    },
+    {
+      "id": "b23",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.example ve steps[5]",
+      "sorun": "Örneğin etiketi 'salt okunur AI özeti' diyor ama izinlerde açıklamasız `id-token: write` var. Ayrıca örnek uzun ömürlü `secrets.CLAUDE_KEY` kullanırken 6. adım uzun ömürlü secret yerine OIDC tabanlı workload identity federation'ı öneriyor. Okur örnek ile adım arasında hangisini uygulayacağını bilemiyor.",
+      "kanit": "Taslak: example.code `id-token: write`, `anthropic_api_key: ${{ secrets.CLAUDE_KEY }}`; steps[5] 'uzun ömürlü secret yerine OIDC tabanlı workload identity federation'ı öneriyor'.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "atolye.pitfall ve steps[1]",
+      "sorun": "Codex'in `read-only` modunun secret'ları tek başına korumadığı hem 2. adımda hem pitfall'da söyleniyor; aynı olgu iki kez.",
+      "kanit": "steps[1]: '`read-only` ayarının tek başına secret'ları korumadığını yazıyor'; pitfall: '`read-only` modu dosya yazmayı ve ağı kapatır, ama Codex yine yükseltilmiş yetkiyle çalışır.'",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b25",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 başlık ve metin; atolye.steps[4]",
+      "sorun": "GitHub'ın özellik adı 'decision models' çevrilerek 'karar modelleri' yazılmış. Özellik adı çevrilmez.",
+      "kanit": "TERIMLER.md: 'Şirket, ürün, özellik, plan, rol ve ayar adları kaynaktaki gibi yazılır, çevrilmez'. Changelog başlığı: 'Decision models in GitHub Copilot CLI and SDK'.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md'de özellik adı çevrilmez kuralı var; kontrol.py 'karar modelleri' gibi çevrilmiş özellik adlarını yakalayamıyor."
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-1 · paragraphs[0]",
+      "sorun": "'connection havuzu' karma bir terim; Türk Java geliştiricisi 'connection pool' der. Aynı yazıda 'havuz boyutu', 'havuzdan connection bekliyor' da geçiyor.",
+      "kanit": "TERIMLER.md ölçütü: yazılımcının işte kullandığı kelime. HikariCP kendini 'JDBC connection pool' diye tanımlıyor.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md İngilizce kalır listesinde 'connection pool' yok."
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[3]",
+      "sorun": "'emir satırları' sayının geri kalanında kullanılan 'talimat' terimiyle tutarsız; aynı kavram iki terimle yazılmış.",
+      "kanit": "Manşette 'talimat bloğu', 'kendi talimatını'; son paragrafta 'emir satırlarını silen çözüm'.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manset paragraphs[2], atolye.steps[3]",
+      "sorun": "'koşu' (run) Türk yazılımcının yaygın kullandığı bir karşılık değil; özellikle 'Koşunun boyunu sınırlayın' çeviri kokuyor. Emin değilim, bu yüzden küçük.",
+      "kanit": "Atölye: 'Koşunun boyunu sınırlayın.', 'paralel koşu sınırı'; manşet: 'beş koşunun beşinde'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de 'run' (koşu/çalışma) için tercih edilen karşılık yok."
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraphs[0]",
+      "sorun": "'sonuç ailesi' (result family) açıklanmamış jargon; okur 376'dan 379'a çıkan şeyin ne olduğunu anlamıyor.",
+      "kanit": "'Depodaki makale sayısı 736'dan 748'e, sonuç ailesi 376'dan 379'a çıktı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "not": "Rakam çifti çıkarıldı."
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "kisa-5 · İddia · Mercor",
+      "sorun": "'Çinli şirketlere distillation imkânı tanıdıkları iddiasını reddetti': iddia daha önce anılmıyor ve 'tanıdıkları' kimi kastediyor belirsiz (Mercor mu, Mercor'un çalışanları mı?). Okur Google'ın neden çalışmayı durdurduğunu bu cümleden çıkarmak zorunda kalıyor.",
+      "kanit": "Taslak metni, kısa haberin iki cümlesi.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "kisa-1 · Güvenlik · Citrix",
+      "sorun": "Kısa haber üç cümle; Kısa Kısa tek-iki cümle.",
+      "kanit": "KURALLAR §4 Kısa Kısa: 'Tek-iki cümlelik haberler.'",
+      "durum": "birakildi",
+      "kok": "yok",
+      "not": "Kısa üç cümle kaldı; sürüm kimlikleri ayrı cümlede okunur kalsın diye."
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "kisa-2 · Apache Velocity",
+      "sorun": "Sürüm aralığında JSON'a tipografik kısa çizgi yazılmış ('1.5–2.4.1'); JSON'da düz '-' yazılır, kısa çizgiyi build ekler.",
+      "kanit": "CLAUDE.md: 'JSON'da düz ' ve - yazılır'.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "KURALLAR.md 5. bölüm: JSON'da düz tire; kontrol.py tipografik kısa çizgiyi yakalamıyor."
+    },
+    {
+      "id": "b33",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "repos.items[3] · VUILabsAI/Luna-Translator",
+      "sorun": "İkinci cümle ('Projenin v0.3.3 sürümü 12 Aralık'ta çıktı.') sürümde neyin değiştiğini söylemiyor; 'neden şimdi' bilgi taşımıyor.",
+      "kanit": "KURALLAR §4 Repolar: ikinci cümle son 7 gündeki olayı söyler.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · paragraphs[1] son cümle",
+      "sorun": "'Leak detection eşiği 2.000 ms'nin altındaysa yok sayılıyor.' yazarın öneri sırasından sonra, kopuk bir ek olarak duruyor; 'Havuz boyutu en son değişir' gibi güçlü bir kapanışı zayıflatıyor.",
+      "kanit": "Taslak metni.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-5 · başlık",
+      "sorun": "'scheming denetimi kuruyor' yeni bir kuruluş izlenimi veriyor; metin ise Apollo'nun hâlihazırda yürüttüğü değerlendirmelerin kapsamını yazdığını söylüyor.",
+      "kanit": "Metin: 'yürüttüğü scheming değerlendirmelerinin kapsamını 12 Aralık'ta yazdı'.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b36",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "briefs · Güvenlik · Citrix (“14.1-73.64, 13.1-64.43 ve Console için 14.1-74.36'ya geçin”) · build.py typo() sayı aralığı kuralı",
+      "sorun": "Citrix'in sürüm kimlikleri (sürüm 14.1, build 73.64) build.py'nin sayı aralığı kuralına takılıyor. Tire kısa çizgiye dönüşüyor ve sayfada “14.1–73.64” diye basılıyor. Okur bunu “14.1'den 73.64'e kadar” gibi bir aralık olarak okur, oysa bu kurulacak tek bir sürüm. Okur hangi sürüme geçeceğini yanlış anlayabilir.",
+      "kanit": "Dört ekranda da “14.1–73.64, 13.1–64.43 ve Console için 14.1–74.36'ya” yazıyor (masaustu-sec-kisa.png, tablet-sec-kisa.png, telefon-sec-kisa.png, yatay-sec-kisa.png). HTML: 14.1\\u2060–\\u206073.64.",
+      "durum": "duzeltildi",
+      "kok": "kod",
+      "kural": "build.py typo() aralık kuralı sürüm-build biçimini (14.1-73.64) aralık sayıyor; içerikte kod biçimine alındı."
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "guvenlik-4 · Apache Tika'da beş açık: tika-grpc istemci sertifikası istemiyor (başlık ve ilk cümle)",
+      "sorun": "Telefonda bileşen adı tika-grpc hem başlıkta hem metnin ilk cümlesinde tireden bölünüyor (“tika-” / “grpc”). Bölünme başlıkta, en görünür yerde oluyor. Ad düz metin olarak yazıldığı için ekran.py'nin kod ve kimlik denetimine takılmıyor.",
+      "kanit": "telefon-sec-guvenlik.png: başlık “Apache Tika'da beş açık: tika-” / “grpc istemci sertifikası istemiyor”; metin “en ciddisi, tika-” / “grpc'deki CVE-2026-148997”.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b38",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "briefs · Güvenlik · Apache Velocity (“Velocity Engine 1.5–2.4.1'de”)",
+      "sorun": "Sürüm aralığı JSON'a hazır kısa çizgiyle (–) yazılmış. Bu yüzden build.py araya bölünmez bağlayıcı koymuyor ve aralık bütün ekranlarda satır sonunda bölünüyor (“1.5–” / “2.4.1'de”). Kural JSON'da düz tire yazılmasını istiyor.",
+      "kanit": "masaustu-sec-kisa.png, tablet-sec-kisa.png ve telefon-sec-kisa.png'de “Velocity Engine 1.5–” satır sonunda kalıyor; issues/2026-12-13.json briefs: \"Velocity Engine 1.5–2.4.1'de\".",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "kontrol.py JSON'daki tipografik kısa çizgiyi uyarmıyor."
+    },
+    {
+      "id": "b39",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring Boot yavaş ama ayakta: HikariCP'yi thread dump'ta okumak (1. paragrafın son cümlesi); benzeri gelistirme-1 model adları",
+      "sorun": "Tablet ve telefonda uzun satır içi kod `TransactionAspectSupport.invokeWithinTransaction` noktadan ikiye bölünüyor ve üç kısa satır oluşturuyor. Tablette sağ sütun bu bölünmüş kodla başlıyor. Aynı paragrafta `SQLTransientConnectionException` da önündeki “bekleyip” sözcüğünü tek başına bir satırda bırakıyor. Okuma yazısında 15 kadar satır içi kod var, satırlar bu yüzden çok düzensiz kırılıyor. gelistirme-1'de de telefonda “Modeller” / `gpt-6-luna-decisions` ve / `microsoft-decision-1-1`. biçiminde kısa satırlar çıkıyor.",
+      "kanit": "tablet-sec-java.png: sağ sütun “TransactionAspectSupport.” / “invokeWithinTransaction” / “altında HTTP…”, sol sütunda “bekleyip” tek başına; telefon-sec-java.png aynı kırılım; telefon-sec-gelistirme.png.",
+      "durum": "duzeltildi",
+      "kok": "yok"
+    },
+    {
+      "id": "b40",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "tools/ekran.py · telefon ekran görüntüsü (Atölye ve katlı haberler)",
+      "sorun": "ekran.py katlı metni göstermek için yalnızca .rest sınıfını kaldırıyor, .clamp sınıfını bırakıyor. Bu yüzden telefon görüntülerinde Atölye'nin örnek bloğu ile “Sık yapılan hata” (.atolye.clamp .at-side{display:none}) ve haberlerin kaynak satırları hiç görünmüyor. Son satırlar da solma gradyanıyla basılıyor. Tasarım editörü örnek bloğu ve kaynak satırlarını telefonda denetleyemiyor.",
+      "kanit": "telefon-sec-atolye.png 6. adımla ve “Devamı · 4 adım ve örnek” düğmesiyle bitiyor, örnek blok yok; assets/style.css: .clamp>.src,.clamp .src{display:none}; tools/ekran.py: yalnızca .rest kaldırılıyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "tools/ekran.py katlı metni açarken .clamp sınıfını kaldırmıyor; telefonda Atölye örneği ve kaynak satırları denetlenemiyor."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 13,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "ABD muhtırası: kurumlar internete açık sistemleri AI ile değerlendirecek",
+          "neden": "konu dışı (AI yan konu)"
+        },
+        {
+          "baslik": "Qwen-SVG: görsel, ses ve animasyonu kod olarak üreten model",
+          "neden": "pencere dışı (arXiv 9 Aralık)"
+        },
+        {
+          "baslik": "Shared roots: LLM veri tedarikçileri ağı çalışması",
+          "neden": "pencere dışı (arXiv 9 Aralık)"
+        },
+        {
+          "baslik": "Tracebit: oyunlar AI saldırı agent'larını yavaşlatıyor",
+          "neden": "pencere dışı (9 Aralık)"
+        },
+        {
+          "baslik": "Molmo 3",
+          "neden": "tekrar"
+        },
+        {
+          "baslik": "Andon Labs MMM-Bench",
+          "neden": "tekrar"
+        },
+        {
+          "baslik": "SynthID Detector C2PA desteği",
+          "neden": "tekrar"
+        },
+        {
+          "baslik": "TRACE Act: açık ağırlıklı model indirmelerine kimlik doğrulama",
+          "neden": "pencere dışı (9 Aralık)"
+        },
+        {
+          "baslik": "Çin modellerinin Blackwell parmak izi (DePue)",
+          "neden": "pencere dışı (12 Kasım)"
+        },
+        {
+          "baslik": "Google'ın Mercor'la çalışmayı durdurması",
+          "neden": "zayıf (tek ve isimsiz kaynak; Kısa Kısa'ya İddia olarak)"
+        },
+        {
+          "baslik": "OpenAI'ın Kasım gelir hedeflerini kaçırması",
+          "neden": "zayıf (WSJ'ye dayanan iddia; Kısa Kısa'ya)"
+        }
+      ]
+    }
+  }
+}
