@@ -823,9 +823,9 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
 {THEME_BOOT}
 {can}
 <link rel="alternate" type="application/atom+xml" title="{esc(SITE_NAME)}" href="{esc(ctx.href('feed.xml'))}">
-<link rel="icon" href="{esc(ctx.href('favicon.ico'))}" sizes="32x32">
-<link rel="icon" href="{esc(ctx.href('assets/favicon.svg'))}" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{esc(ctx.href('assets/apple-touch-icon.png'))}">
+<link rel="icon" href="{esc(asset(ctx, 'favicon.ico'))}" sizes="32x32">
+<link rel="icon" href="{esc(asset(ctx, 'assets/favicon.svg'))}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{esc(asset(ctx, 'assets/apple-touch-icon.png'))}">
 <link rel="manifest" href="{esc(ctx.href('site.webmanifest'))}">
 <meta name="theme-color" content="#EEF0EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151B20" media="(prefers-color-scheme: dark)">
