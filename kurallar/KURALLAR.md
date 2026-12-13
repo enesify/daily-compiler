@@ -24,7 +24,7 @@ Gazete herkese açıktır. Metinde belirli bir kişiye, şirkete ya da ekibe hit
 
 ## 3. Araştırma
 
-- **Pencere:** son 24 saat, en fazla 48 saat; Pazartesi sayılarında 72 saat (Cuma sabahından itibaren). Pencere birincil kaynağın tarihiyle ölçülür (sürüm notu, etiket, duyuru), toplayıcıda ya da Hacker News'te görüldüğü günle değil; kaynakta tarih yoksa etiket, commit ya da arşiv kaydından bulunur, bulunamazsa haber alınmaz. Java okuma yazıları ve Takip haberleri bu sınırın dışındadır.
+- **Pencere:** son 24 saat, en fazla 48 saat (haftasonu sayıları da çıktığı için Pazartesi dahil her gün aynı). Pencere birincil kaynağın tarihiyle ölçülür (sürüm notu, etiket, duyuru), toplayıcıda ya da Hacker News'te görüldüğü günle değil; kaynakta tarih yoksa etiket, commit ya da arşiv kaydından bulunur, bulunamazsa haber alınmaz. Java okuma yazıları ve Takip haberleri bu sınırın dışındadır.
 - **Arama:** her bölüm için ayrı arama; toplam 15-25 WebSearch (25 üst sınır; Pazartesi 30), en az üçte biri yapay zekâ için ve farklı açılardan (model, araştırma, benchmark, agent, düzenleme); Güvenlik için 2-3 arama yeter.
 - **Okuma:** asıl kaynakları WebFetch ile oku. İki denemede açılmayan kaynağı bırak, aynı bilgiyi veren başka bir birincil kaynak ara; bot korumasını aşmaya çalışma.
 - **Tekrar:** arşivde işlenmiş bir haberi yeni gelişme olmadan tekrar etme; yeni gelişmeyi yaz ve önceki habere iç atıf ver.

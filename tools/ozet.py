@@ -85,7 +85,7 @@ def main():
     p = lines.append
 
     p(f"BUGÜN: {today} · dateLabel: \"{DAYS[now.weekday()]}, {now.day} {MONTHS[now.month - 1]} {now.year}\"")
-    window = "72 saat (Pazartesi)" if now.weekday() == 0 else "48 saat"
+    window = "48 saat"
     p(f"ZAMAN PENCERESİ: {window}")
     if any(d["date"] == today for d in issues):
         p(f"!! issues/{today}.json ZATEN VAR: yeniden yazma, dur ve bildir.")

@@ -414,13 +414,13 @@ def ref_link(ctx, label, url):
         return f'<span class="ref-gone" title="Bu sayı bulunamadı">{esc(label)}</span>'
     date, anchor = m.group(1), m.group(2)
     h = ctx.href(issue_path(date)) + (f"#a-{anchor}" if anchor else "")
-    return f'<a class="ref" href="{esc(h)}" title="{esc(short_date(date))} sayısındaki habere git">{ref_label(label)}</a>'
+    return f'<a class="ref" href="{esc(h)}" title="{d_of(date).day} {MONTHS_LONG[d_of(date).month - 1]} sayısındaki habere git">{ref_label(label)}</a>'
 
 
 def ref_date_label(url):
-    """Kısa Kısa'daki iç atıf etiketi hedef sayının tarihini söyler (“1 Ara sayısı”); her zaman bir önceki sayıya gitmez."""
+    """Kısa Kısa'daki iç atıf etiketi hedef sayının tarihini söyler (“1 Aralık sayısı”); her zaman bir önceki sayıya gitmez."""
     m = re.match(r"^#?(\d{4})-(\d{2})-(\d{2})", url or "")
-    return f"{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} sayısı" if m else "önceki sayı"
+    return f"{int(m.group(3))} {MONTHS_LONG[int(m.group(2)) - 1]} sayısı" if m else "önceki sayı"
 
 
 def ext_link(label, url):
@@ -727,10 +727,10 @@ def masthead(ctx, cur=None, title=""):
     if cur:
         return head
     # Sayı dışı sayfalar (Arşiv, Hakkında, Benchmark): sayı sayfasındaki kadran satırıyla aynı bileşen;
-    # solda bugünkü sayıya dönüş, sağda Arşiv ve tema
+    # solda son sayıya dönüş, sağda Arşiv ve tema
     arsiv = "" if title.startswith("Arşiv") else f'<a href="{esc(ctx.href("arsiv.html"))}">{esc(caps("Arşiv"))}</a><span class="sep">·</span>'
     return (head + f'<nav class="dial dial-page" aria-label="Sayfalar arasında gezinme">'
-            f'<span class="dial-meta dial-l"><a class="dial-back" href="{esc(ctx.href("index.html"))}">{CHEV_L}{esc(caps("Bugünkü sayı"))}</a></span>'
+            f'<span class="dial-meta dial-l"><a class="dial-back" href="{esc(ctx.href("index.html"))}">{CHEV_L}{esc(caps("Son sayı"))}</a></span>'
             f'<span class="dial-meta dial-r">{arsiv}{THEME_BTN}</span></nav>')
 
 
@@ -773,7 +773,7 @@ def render_404(ctx):
             f'<p class="kicker">{esc(caps("Sayfa bulunamadı"))}</p>'
             '<h2>Üzgünüz, aradığınız sayfayı bulamadık.</h2>'
             '<p class="nf-p">Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.</p>'
-            f'<p class="nf-go"><a href="{esc(ctx.href("index.html"))}">{esc(caps("Bugünkü sayı"))}</a>'
+            f'<p class="nf-go"><a href="{esc(ctx.href("index.html"))}">{esc(caps("Son sayı"))}</a>'
             f'<a href="{esc(ctx.href("arsiv.html"))}">{esc(caps("Arşiv"))}</a></p></div>'
             f'{art_404()}</main>')
 
@@ -1142,7 +1142,7 @@ def render_about(ctx):
 <h2>Hakkında</h2>
 <p>The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir. Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>
 <h3>Nasıl hazırlanıyor?</h3>
-<p>Her sayı otomatik olarak, bir yapay zekâ modeli tarafından hazırlanır. Model son 24–48 saatin haberlerini tarar (Pazartesi sayılarında hafta sonunu da kapsar), asıl kaynakları okur ve haberleri kendi cümleleriyle özetler. Yayından önce üç ayrı yapay zekâ editörü taslağı inceler. Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler. Sayı, bu düzeltmelerden sonra yayımlanır.</p>
+<p>Her sayı otomatik olarak, bir yapay zekâ modeli tarafından hazırlanır. Model son 24–48 saatin haberlerini tarar, asıl kaynakları okur ve haberleri kendi cümleleriyle özetler. Yayından önce üç ayrı yapay zekâ editörü taslağı inceler. Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler. Sayı, bu düzeltmelerden sonra yayımlanır.</p>
 <p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir: bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>
 <p>Gazeteyi yazan modeli geliştiren şirket de gazetede haberleri çıkan yapay zekâ şirketlerinden biri olduğu için o şirketin haberlerinde bir çıkar çatışması vardır. Bu haberlere de diğer şirketlerle aynı etiketler, çekinceler ve ölçütler uygulanır; övgü sıfatı kullanılmaz. Manşete ya da büyük habere çıkan ürün duyurularında, hangi şirketten olursa olsun, şartlar ve sınırlar şirket dışındaki bir kaynakta da aranır.</p>
 </main>"""

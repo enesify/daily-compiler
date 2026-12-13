@@ -265,6 +265,16 @@ def main():
                 for h, n in say.items():
                     if n > 2:
                         W(f"guvenlik: {n} haberin ilk kaynağı {h} (aynı listeden en fazla 2)")
+        # Güvenlik haberi etkilenen sürümü söylemeli (en sık eksik kalan bilgi; GOREV.md 3. adım)
+        for s in secs:
+            if s.get("id") != "guvenlik":
+                continue
+            for i, a in enumerate(s.get("articles") or []):
+                metin = " ".join([a.get("headline") or ""] + list(a.get("paragraphs") or []))
+                if (a.get("kicker") or "").startswith(("Olay", "Okuma", "Rapor", "Düzenleme", "Takip")):
+                    continue
+                if not re.search(r"\d+\.\d+(?:\.\d+)*|\b\d{4}\.\d+|\bv\d+\b|\b(KB|K)\d{5,}\b", metin):
+                    W(f"guvenlik-{i + 1}: metinde rakamlı sürüm yok; kaynağın etkilenen ve düzeltilmiş sürümlerini yaz (ya da kicker Olay/Rapor ise geç)")
         idd = [b for b in (d.get("briefs") or []) if re.match(r"\s*İddia\b", b.get("tag") or "")]
         if len(idd) > 2:
             E(f"Kısa Kısa'da {len(idd)} İddia kısası (en fazla 2)")
