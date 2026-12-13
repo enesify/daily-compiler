@@ -39,7 +39,7 @@ Yayıncılık ve medya markaları, gazete başlıkları (masthead) ve dijital ü
 - **Yazı tipleri:** Logo Fraunces italik (çok kalın, `Th` bağıyla); gövde ve başlık Newsreader; etiketler IBM Plex Sans Condensed; kod IBM Plex Mono. Yazı tipleri sitenin kendi sunucusundan gelir.
 - **Yasaklar:** Emoji, stok görsel, gölge, gradyan ve süs öğesi kullanılmaz. Hareket yalnızca okurun bir eylemine yanıt olarak kullanılır. Aynı bilgi iki yerde verilmez.
 - **Başvuru dosyaları** (repo kökü): tasarım ilkeleri `kurallar/TASARIM.md` (her görüşte bu ölçütlere başvur), logo kuralları `kurallar/LOGO.md`, repo notları `CLAUDE.md`, logo yolları `build.py` içinde `LOGO` sözlüğü (`a2`, `full`, `mono`), monogram `assets/icon-src/icon.svg` ve `assets/favicon.svg`, paylaşım kartı `tools/og.py` (logo 800 px).
-- **Monogram:** "DC". D mürekkep, C petrol; C, D'nin üstüne biner, aralarında 22 birimlik kâğıt boşluğu vardır. İkon, favicon ve telefonda yapışan menüde kullanılır. Değişmez.
+- **Monogram: ısırıklı mühür (R2, Aralık 2026).** Tek renk. Sıkı, dikey bir kare D'yi taşır; D kareden oyulmuştur. C öndedir ve karenin sağ kenarını kâğıt boşluğuyla derin ısırır (menüde 40, 16–32 px'te 85 birim). Harfleri renk değil kutupluluk ayırır. Telefonda yapışan menü, favicon ve bütün uygulama simgelerinde aynı çizim. Süreç: petrol C menüde etkin sekmeyle çatıştığı için kalktı; "The DC" yayıncıya göre fazla yazı gibiydi; düz tek renk DC düz yazı gibiydi; yayıncı mühürü en kimlikli buldu. Rafine turunda italik mühür (16 px'te tırtık, hız/spor kalıbı) ve D'nin de kareyi kırması (kırıntı) elendi. Ayrıntılar `kurallar/LOGO.md`.
 
 # Alınmış logo kararları (Aralık 2026)
 
