@@ -299,6 +299,17 @@ def main():
     box = L.get("box") or {}
     for i, t in enumerate(box.get("items") or []):
         check_sentences(f"box[{i}]", t if isinstance(t, str) else (t or {}).get("text"))
+    # Atölye örneğinde koddaki adlar İngilizce (yorum satırları ve prompt metni hariç)
+    ex = (d.get("atolye") or {}).get("example") or {}
+    if (d.get("date") or "") >= "2026-12-14" and (ex.get("lang") or "").lower() not in ("", "md", "markdown", "text", "txt", "prompt"):
+        TR_AD = r"\b(ozet\w*|ornek\w*|deger\w*|sonuc\w*|kullanici\w*|dosya\w*|ayar\w*|liste\w*|gorev\w*|kontrol_\w*|calistir\w*|hata_\w*)\b"
+        for n, satir in enumerate((ex.get("code") or "").split("\n"), 1):
+            kod = re.split(r"\s(#|//|--)\s|^\s*(#|//|--|<!--)", satir)[0]
+            kod = re.sub(r'"[^"]*\s[^"]*"', '""', kod)   # boşluklu dize: prompt ya da mesaj metni
+            if len(kod.split()) >= 6:   # düzyazı satırı (prompt metni) Türkçe olabilir
+                continue
+            if re.search(r"[çğıöşüÇĞİÖŞÜ]", kod) or re.search(TR_AD, kod):
+                W(f"atolye.example satır {n}: koddaki ad Türkçe görünüyor; job, değişken, dosya ve anahtar adları İngilizce yazılır: {satir.strip()[:60]}")
     # Kutudaki ad, rakam ve kod metinde geçmeli (Editörün önerileri metinde olmayan olgu getirmez)
     if YENI_KUTU := (d.get("date") or "") >= "2026-12-07":
         def duz(x):
