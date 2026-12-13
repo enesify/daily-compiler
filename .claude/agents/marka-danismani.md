@@ -47,7 +47,7 @@ Yayıncılık ve medya markaları, gazete başlıkları (masthead) ve dijital ü
 
 **Seçilen sistem: A2 ile A1** (ayrıntılar `kurallar/LOGO.md`).
 - **A2 (`LOGO["a2"]`, unvan "The"):** "The" 0,52 ölçekte, büyük harf yüksekliği D'ye hizalı, D'nin sol omzunda. "Daily Compiler" sıkı dizilmiş (−40 harf, −60 sözcük); harfler birbirine biniyor ve **her harf bir öncekinden 22 birimlik kâğıt boşluğuyla ısırık alıyor**. Bu, DC monogramındaki C–D hareketinin bütün logoya yayılması. Ne söylüyor: "Adım Daily Compiler; 'The' bir unvan." D ve C baskın şekiller olduğu için monogram, renge gerek kalmadan logonun kısaltması olarak okunuyor. Masthead'de ve paylaşım kartında kullanılır.
-- **A1 (`LOGO["full"]`, küçük boy):** Aynı sıkı dizim, tam boy "The", 40 birimlik ısırık boşluğu. 200 px altında kullanılır (yapışan menü, altbilgi); daha küçükte monogram.
+- **A1 (`LOGO["full"]`, küçük boy):** Aynı sıkı dizim, tam boy "The", 40 birimlik ısırık boşluğu. Yalnızca 200 px altında kullanılır (masaüstünde yapışan menü); daha küçükte monogram. Altbilgi A2'dir (220 px): yayıncı sayfanın sonunda farklı bir logo görmeyi tutarsız buldu.
 
 **Elenenler ve nedenleri:**
 - **İç kontur (inline), bütün harflerde.** Yayıncı önce "ideale yakın" bulmuştu; ikinci sıraya düştü. 1× ekranda 290 px'te grileşiyor; 150 px'te ölüyor. Kartta çizgi kenara yakın kalınca "çift kontur" gibi görünüyor. İki sürüm ve gerçek delik gerektiriyor. Ayrıca teşhisi değil, yalnızca yüzeyi çözüyor.
