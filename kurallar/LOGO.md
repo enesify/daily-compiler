@@ -6,8 +6,8 @@ Logo Fraunces italik harf yollarından çizilmiştir; yazı tipi yüklenmez. Yol
 
 | Anahtar | Ne | Nerede |
 |---|---|---|
-| `a2` | Yarım boy “The” (0,52 ölçek, büyük harf yüksekliği D'ye hizalı, D'nin omzunda), sıkı dizim | Masthead (telefonda 290 px, masaüstünde 240–433 px), paylaşım kartları (800 px) |
-| `full` | Aynı sıkı dizim, tam boy “The” | 200 px altı: yapışan menü, altbilgi |
+| `a2` | Yarım boy “The” (0,52 ölçek, büyük harf yüksekliği D'ye hizalı, D'nin omzunda), sıkı dizim | Masthead (telefonda 290 px, masaüstünde 240–433 px), altbilgi (220 px), paylaşım kartları (800 px) |
+| `full` | Aynı sıkı dizim, tam boy “The” | 200 px altı: masaüstünde yapışan menü (23 px yükseklik) |
 | `mono` ve `MONO_DC` | DC monogramı | Telefonda yapışan menü, favicon, uygulama simgesi |
 
 ## Dizimin kuralı: ısırık

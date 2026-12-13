@@ -739,7 +739,7 @@ def footer(ctx):
     """Altbilgi: solda küçük yazı logosu (ana sayfaya gider), sağda sabit bağlantılar (yayın ritmi başlıkta yazıyor)."""
     links = [("arsiv.html", "Arşiv")] + ([("benchmark.html", "Benchmark")] if ctx.models else []) + [("feed.xml", "RSS"), ("hakkinda.html", "Hakkında")]
     nav = " · ".join(f'<a href="{esc(ctx.href(h))}">{t}</a>' for h, t in links)
-    return (f'<footer><a class="ft-logo" href="{esc(ctx.href("index.html"))}">{logo("full")}</a>'
+    return (f'<footer><a class="ft-logo" href="{esc(ctx.href("index.html"))}">{logo("a2")}</a>'
             f'<p class="ft-nav">{nav}</p></footer>')
 
 
