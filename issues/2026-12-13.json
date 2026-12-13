@@ -322,7 +322,7 @@
     "example": {
       "label": "Örnek workflow: PR'da dar izinli AI özeti",
       "lang": "yaml",
-      "code": "name: pr-summary\non:\n  pull_request:\n    types: [opened, synchronize]\nconcurrency:\n  group: summary-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\njobs:\n  summary:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      pull-requests: read\n      id-token: write\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n      - uses: anthropics/claude-code-action@v1\n        with:\n          anthropic_api_key: ${{ secrets.CLAUDE_KEY }}\n          prompt: \"/pr-summary\"\n          claude_args: \"--max-turns 5\""
+      "code": "name: pr-summary\non:\n  pull_request:\n    types: [opened, synchronize]\nconcurrency:\n  group: pr-${{ github.event.pull_request.number }}\n  cancel-in-progress: true\njobs:\n  summary:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    permissions:\n      contents: read\n      pull-requests: read\n      id-token: write\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          fetch-depth: 1\n      - uses: anthropics/claude-code-action@v1\n        with:\n          anthropic_api_key: ${{ secrets.CLAUDE_KEY }}\n          prompt: \"/pr-summary\"\n          claude_args: \"--max-turns 5\""
     },
     "pitfall": "Codex belgelerine göre `read-only` modu dosya yazmayı ve ağı kapatır, ama Codex yine yükseltilmiş yetkiyle çalışır. Bu ayara güvenip secret'ları açıkta bırakmak kolay kaçan bir hata. Claude Code belgeleri de public repolarda fork PR'larının secret almadığını hatırlatıyor: inceleme adımı yalnızca aynı repodaki branch'lerde çalışır.",
     "sources": [
