@@ -1,0 +1,338 @@
+{
+  "date": "2026-12-14",
+  "number": 42,
+  "dateLabel": "Pazartesi, 14 Aralık 2026",
+  "readingMinutes": 11,
+  "calendar": [
+    {
+      "date": "2026-12-15",
+      "text": "`gemini-4-argon` istekleri Carbon'a yönleniyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "CISA'nın PAN-OS SAML açığı için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma 1,25 kat fiyata çıkıyor",
+      "ref": "kisa-3"
+    }
+  ],
+  "lead": {
+    "kicker": "Bağımsız deneme · GPT-6.3 Astra",
+    "alert": false,
+    "headline": "Bir tarihçi Astra'ya mikrofilm taratıyor: sayfa başına 3,7 saniye",
+    "deck": "Codex'teki computer use ile çalışan model, tarayıcı yazılımını 20 dakikada öğrenip kendine bir skill yazdı; hata oranı ölçülmedi. Aynı türden uzun işler için OpenAI'ın belgesi iki uyarı veriyor: Persistent mode bazı işlerde çok daha fazla token harcayıp kullanım limitini erken doldurabiliyor, `/goal` ise sandbox'ı ve izinleri genişletmiyor.",
+    "paragraphs": [
+      "Tarihçi Mark Humphries, GPT-6.3 Astra'ya USB'ye bağlı bir ScanPro 3000 mikrofilm tarayıcısını Codex uygulamasındaki computer use ile kullandırdı. Model tarayıcının yazılımını yaklaşık 20 dakika denedi, ardından tekrar kullanılabilir bir skill yazıp taramaya başladı. Her kareyi JPG olarak makara klasörlerine kaydetti ve hiçbir karenin eksik olmadığını kendisi kontrol etti. Humphries'in 12 Aralık'taki yazısına göre sayfa başına süre yaklaşık 3,7 saniye, bir makara iki saatten kısa sürüyor.",
+      "Humphries'e göre bir makara, çoğu önbellekten okunan yaklaşık 5 milyon token tuttu. Aylık 100 dolarlık ChatGPT planının limiti ayda yaklaşık 200 makaraya, yani 200 bin görüntüye yetiyor; bu da makara başına yaklaşık 50 sent demek. Hata oranı ölçülmedi; Humphries tek makaradaki sonucu “kusursuz” diye anlatıyor. Haftalardır süren denemelerinde olgu hatasından doğan bir sorun görmediğini, yeniden yaptırdığı işlerin de çoğunlukla kendi çalışma tasarımından kaynaklandığını yazıyor. Makaranın sonunda film taşıyıcısını geri çekmek için bir insan gerekti.",
+      "OpenAI'ın uzun işler belgesine göre Persistent mode yalnızca ChatGPT masaüstü uygulamasında ve GPT-6.3 Astra'da açılıyor; açıkken reasoning seviyesi sabit kalıyor. Persistent mode bazı işlerde çok daha fazla token harcayıp kullanım limitine erken ulaşabiliyor. Codex ekranda “Resting” görünürken, yani kontroller arasında beklerken model token'ı harcamıyor. Desteklenen modellerde `/persistent` ve `/goal` komutları da Persistent mode'u açıyor.",
+      "Persistent mode yoksa `/goal`, masaüstü uygulamasında, Codex CLI'da ve IDE extension'ında Goal mode'u başlatıyor; hedef metni hem ilk prompt hem bitiş ölçütü oluyor. Hedef başlatmak daha geniş erişim vermiyor: sandbox ve approval policy aynı kalıyor, karar gerektiğinde iş duruyor. OpenAI hedefe sonucu, kısıtları ve doğrulama ölçütünü yazmayı, sonuç belirsizse önce `/plan` kullanmayı öneriyor. Belge plan ve süre sınırı vermediği için limitinizi ilk uzun işte izlemeniz gerekiyor."
+    ],
+    "sources": [
+      {
+        "label": "Mark Humphries: AI can operate microfilm scanners",
+        "url": "https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners"
+      },
+      {
+        "label": "OpenAI belgesi: Codex'te uzun süren işler",
+        "url": "https://learn.chatgpt.com/docs/long-running-work?surface=app"
+      },
+      {
+        "label": "The Decoder: Astra mikrofilm tarayıcısını 20 dakikada öğrendi",
+        "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes/"
+      },
+      {
+        "label": "12 Aralık sayısı: GPT-6.3 Astra aynı fiyatla API'de",
+        "url": "#2026-12-12-manset"
+      }
+    ],
+    "box": {
+      "items": [
+        "Codex'te uzun bir işe `/goal` ile başlamadan önce hedefe sonucu, kısıtları ve doğrulama ölçütünü yazın; sonuç belirsizse önce `/plan` çalıştırın. Hedef sandbox'ı ve approval policy'yi genişletmiyor, karar gerektiğinde iş duruyor.",
+        "Persistent mode'u açmadan önce kullanım limitinize bakın. OpenAI bu modun bazı işlerde çok daha fazla token harcayıp limite erken ulaşabildiğini yazıyor.",
+        "Tekrarlanan bir arayüz işini computer use'a verecekseniz Humphries'in sırasını izleyin: agent önce yazılımı denesin, sonra bir skill yazsın, toplu iş ondan sonra başlasın. Humphries'in yaptığı gibi her karenin kaydedildiğini agent'a ayrıca kontrol ettirin; hata oranı ölçülmüş değil.",
+        {
+          "text": "Agent'a bir rakam araştırtıyorsanız cevaptan önce kullandığı arama sorgularına bakın; Atölye'deki adımlar tahmini sorguya sokan aramayı nasıl yakalayacağınızı anlatıyor.",
+          "ref": "atolye"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Deneme · GPT-6.3 Astra",
+          "headline": "Simon Willison: Astra video için 1.635 satır C++ yazdı",
+          "paragraphs": [
+            "Simon Willison'ın denemesinde GPT-6.3 Astra videoyu kendi yazdığı kodla üretti. Willison 13 Aralık'ta ChatGPT'de Ultra mode ile “olabildiğince AI-slop” bir video istedi. Model altı görsel üretti ve 30 saniyelik videoyu 1.635 satır C++ ile yazdığı bir animasyon motorunda kurdu; yanına Python ve JavaScript kodu da ekledi. Codex'te Blender ile yaptırdığı kākāpō videosunda ilk kare iyi göründü, ama oynatınca yüz gövdeyle uyumsuz hareket etti. 130 MB'lık dosyada yalnızca görünen kısımlar modellenmişti. Willison 200 dolarlık planı kullanıyor; 6.3'ün 6.2'nin üç katı kullanım hakkı verdiğini yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Simon Willison: GPT-6.3 Astra is a beast at video creation and 3D modeling",
+              "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · OpenAI",
+          "headline": "OpenAI'ın Riemann makalesinin Lean ifadeleri testlerden geçti",
+          "paragraphs": [
+            "OpenAI'ın yeni matematik makalelerindeki ispat asistanı Lean ifadeleri, MIT'den Andrew Sutherland'in Claude Code ile yaptığı denetimden büyük ölçüde geçti. The Decoder'a göre genişletilmiş Riemann hipotezi ispatı bütün testlerinden, abc varsayımının birkaç sürümü de geçti. Bir ifade, yardımcı bir lemmadaki fark yüzünden karşılaştırma testine takıldı. Sutherland testlerin makalelerdeki iddiaları değil yalnızca Lean ifadelerini kapsadığını belirtiyor; ispatın kendisi bu testlerle denetlenmiş olmuyor. 150 sayfalık Riemann makalesi, biri 200 öteki 100 sayfayı aşan iki AI üretimi makaleye dayanıyor. Matematikçi Abhishek Saha'ya göre metin tanınabilir insan matematiğine pek benzemiyor."
+          ],
+          "sources": [
+            {
+              "label": "The Decoder: OpenAI'ın genişletilmiş Riemann ispatına tepkiler",
+              "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/"
+            },
+            {
+              "label": "OpenAI math reposu: 12 Aralık kaydı",
+              "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026"
+            },
+            {
+              "label": "Abhishek Saha'nın X paylaşımı",
+              "url": "https://x.com/ObhishekSaha/status/2132028542888071474"
+            },
+            {
+              "label": "Dünkü sayı: OpenAI'ın reposuna 12 makale",
+              "url": "#2026-12-13-ai-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Nvidia Research",
+          "headline": "Nanolize: agent'lar repoyu sıfırdan yazdı, kod %45 küçüldü",
+          "paragraphs": [
+            "Nvidia Research'ün Nanolize'ı bir repoyu yerinde düzenlemek yerine, dışarıdan çağrılan arayüzlerin davranış spesifikasyonundan sıfırdan yeniden yazdırıyor. Rolleri birbirinden ayırıyor: test tasarımcısı yeni kodu görmeden testleri orijinal kod üzerinde güçlendirip donduruyor, yazar agent test dosyalarını görmüyor. Geçti-kaldı kararını model değil deterministik bir doğrulayıcı veriyor. 7 Aralık'ta arXiv'e konan makalede yöntem yedi dilde 23 açık kaynak repoda denendi.",
+            "Dokuz Python reposunun (tomli, requests, click, Detectron2 gibi) tam yeniden yazımında kod token'ları ortalama %45,3 azaldı ve 715 dondurulmuş kontrolün hepsi geçti. Claude Fable 5.2 ile yapılan karşılaştırmada Nanolize repo başına ortalama 1 saat 15 dakikada ve tek agent'lı “Goal mode” baseline koşusunun yaklaşık yarı maliyetiyle bitti. Baseline 5 saat 28 dakika sürdü ve kontrollerin bir kısmını geçemedi. Küçülen Detectron2 üzerinde sonraki agent görevleri yaklaşık üçte bir daha az token kullandı. Yazarlara göre ön maliyetin geri dönüp dönmeyeceği sonraki işlerin sıklığına bağlı. %45,3 tam yeniden yazımlara ait; özellik seçilen öteki repolarda küçülmenin bir kısmı seçilmeyen özelliklerin atılmasından geliyor."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: nanolize Code with Agents",
+              "url": "https://arxiv.org/abs/2612.10354"
+            },
+            {
+              "label": "The Decoder: Nanolize şişkin kod tabanlarını yeniden yazıyor",
+              "url": "https://the-decoder.com/nvidias-nanolize-uses-ai-agents-to-rebuild-bloated-codebases-from-scratch/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Spring AI",
+          "headline": "Spring AI agent'ının yanlış cevabını yakalamak: production'dan CI'a",
+          "paragraphs": [
+            "Bir destek agent'ı müşteriye 30 günlük iade süresi olduğunu söylüyor, politika 14 gün diyor; durum kodları, gecikme ve birim testler yine yeşil. Geertjan Wielenga, 11 Aralık'ta foojay.io'da bu hatayı yakalayan döngüyü Spring Boot ve Spring AI üzerinde adım adım kurdu. Agent politikayı `lookup_policy` aracıyla okuyor; her çağrının sorusu, getirilen politika ve cevap bir JSONL dosyasına yazılıyor. Bir LLM judge, cevabı iddialara bölüp her birini getirilen metinle karşılaştıran faithfulness metriğiyle production çağrılarını puanlıyor.",
+            "Başarısız çağrılar DuckDB ile dışa aktarılıyor; bir insan bunları inceleyip kişisel veriyi siliyor, doğru cevabı yazıyor ve golden dataset'e ekliyor. Bu set CI'da pull request'ler için gate oluyor: puan 0,8'in altına düşerse ya da cevapta “30-day” geçerse build kırılıyor. Düzeltilmiş prompt feature flag ile trafiğin %10'una veriliyor, yaklaşık bir gün sonra eski ve düzeltilmiş prompt'un hata oranları karşılaştırılıyor. Wielenga'nın uyarısı: rubrik de yanlış olabilir; kendi CI gate'i düzeltilmiş agent'a karşı birkaç kez kırıldı. JSONL dosyası gerçek müşteri sorularını tuttuğu için erişim ve saklama kuralı gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay.io: Catching LLM Lies in Java",
+              "url": "https://foojay.io/today/catching-llm-lies-in-java/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kod çalıştırma · ExifTool",
+          "headline": "ExifTool 13.20-13.67, görseldeki JSON'dan Perl kodu çalıştırıyor",
+          "paragraphs": [
+            "Image::ExifTool'un 13.20 ile 13.67 arasındaki sürümleri, görsel metadata'sındaki JSON'a gömülü Perl kodunu etiket kopyalarken `eval`'e veriyor (CVE-2026-151084). Giriş yolu, EXIF'in 0x9999 etiketinde (XiaomiSettings) JSON taşıyan bir JPEG ya da Struct seçeneğiyle okunan bir JSON dosyası. `exiftool -tagsFromFile` ve etiket yönlendirmeleri Struct'ı varsayılan olarak açıyor. Kod, dosyayı okuyan ya da etiket kopyalayan kullanıcının yetkisiyle çalışıyor. CPAN Security Group açığı 13 Aralık'ta duyurdu; geçici çözüm yok. `exiftool -ver` 13.68'in altında bir sürüm gösteriyorsa yükseltin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-151084 Image::ExifTool",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/13/3"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "İddia · MediaTek",
+          "headline": "Araştırmacı: MediaTek erişim noktası sürücüsünde WPA3 atlatılıyor",
+          "paragraphs": [
+            "Mohammed al-Ramadany'ye göre MediaTek'in kapalı kaynak `mt_wifi` erişim noktası sürücüsünde hazırlanmış bir association isteği WPA2 ve WPA3 kimlik doğrulamasını atlatıyor. Zayıf rastgele sayı üreteci WPA3 oturum anahtarlarını pasif dinlemeye açıyor, iki NULL pointer hatası da router'ı kimlik doğrulamasız yeniden başlatıyor. Sürücü GL.iNet, ASUS, Xiaomi, TP-Link ve Cudy'nin stok firmware'lerinde; testler GL.iNet GL-MT6000 4.11.4 (mt_wifi 7.6.7.1) üzerinde yapıldı. 12 Aralık'taki yazı üreticiyle koordine edilmedi; incelenen 7.6.x firmware'lerin hiçbirinde bu açıklar kapanmamış. Araştırmacı mümkünse açık kaynak mt76 sürücülü OpenWrt'ye geçmeyi öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: MediaTek mt_wifi AP sürücüsü",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5"
+            },
+            {
+              "label": "Araştırmacının yazısı: saenguine",
+              "url": "https://subjective.work/blog/saenguine/en.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "arastirma-derin-arastirma",
+    "kicker": "Araştırma ve analiz",
+    "title": "Derin araştırma agent'ına rakam topladırırken arama sorgularını denetlemek",
+    "intro": "Agent'a bir rakam araştırttığınızda gösterdiği kaynaklar gerçek ve doğru olabilir, ama arama baştan taraflı kurulmuş olabilir. Dan Shapiro buna “search smuggling” diyor: model önce bir cevap tahmin ediyor, sonra o tahmini doğrulayan sayfaları arıyor.",
+    "when": "Yöntem, tek bir yerde yayımlanmamış ve birçok kaynaktan derlenmesi gereken rakamlarda (fiyat dağılımı, ücret aralığı, piyasa payı) işe yarar. Tek bir resmi kaynağı olan olgularda gerekmez; OpenAI da kısa olgu soruları için deep research yerine normal aramayı öneriyor.",
+    "steps": [
+      "Soruyu, istediğiniz çıktıyı ve kısıtları baştan yazın. OpenAI'ın deep research belgesi iyi bir prompt için sorunun, beklenen sonucun ve kısıtların açıkça yazılmasını öneriyor. ChatGPT araştırmaya başlamadan netleştirici sorular sorabiliyor; önerdiği araştırma planını onaylamadan önce düzenleyebiliyorsunuz.",
+      "Kaynak alanını sınırlayın. ChatGPT'de Sites menüsüne alan adlarını girip “Prioritize these sites, but allow full-web search” seçeneğini kapalı bırakırsanız araştırma yalnızca o sitelerde yapılıyor. Seçenek açıkken siteler yalnızca daha fazla ağırlık alıyor, web'in geri kalanı da taranıyor.",
+      "Cevaba değil sorgulara bakın. Shapiro'nun testinde 11 modelin 1.075 koşusunun 579'unda en az bir aramaya bir fiyat yazıldı. Seattle'daki terapistlerin saatlik ücretinin 95. yüzdeliği sorulduğunda ortalama cevap 274 dolar çıktı; Medicare verisindeki değer 447 dolar. Shapiro'ya göre alıntıları kontrol etmek bunu yakalamıyor; tek yerde yayımlanmamış rakamlarda agent'ın gerçek arama sorgularını inceleyin. ChatGPT'nin deep research raporları kullanılan kaynakları ve araştırmanın etkinlik geçmişini gösteriyor.",
+      "Açık uçlu veri toplamada en yüksek reasoning seviyesini varsayılan yapmayın. Shapiro'nun ölçümünde aramaya fiyat sokan koşuların payı Low'da %32, Medium'da %42, High'da %65, XHigh'da %79 oldu. Koşu başına arama sayısı 3,4'ten 26,1'e çıkarken tek tek aramaların yalnızca %13-15'i taraflıydı; daha çok arama, daha çok koşuyu kirletti.",
+      "Prompt'a tahmini aramaya koymama talimatı ekleyin. Shapiro, agent'tan önce bu sorunu anlatan yazısını okumasını istediğinde fiyat sokan sorguların 131'de 42'den 190'da sıfıra indiğini bildiriyor. Bu, yazarın kendi denemesi; örnek prompt aynı fikri talimat olarak yazıyor ve sorguların listelenmesini istiyor."
+    ],
+    "example": {
+      "label": "Örnek prompt: rakam toplama görevi",
+      "lang": "text",
+      "code": "Soru: Bir şehirdeki kıdemli backend geliştiricilerin brüt aylık maaşının medyanı ve 90. yüzdeliği.\nÇıktı: iki rakam, her biri için kaynak listesi ve örneklem büyüklüğü.\nKısıtlar:\n- Arama sorgularına tahmin ettiğin bir rakam ya da aralık yazma; rakamsız sorgularla ara.\n- Önce kaynakları topla, rakamı en son hesapla.\n- Kullandığın bütün arama sorgularını cevabın sonunda olduğu gibi listele.\n- Rakam tek bir yerde yayımlanmamışsa bunu söyle ve dağılımı nasıl kurduğunu açıkla."
+    },
+    "pitfall": "Kaynakların doğru çıkması aramanın doğru kurulduğunu göstermez; Shapiro'nun deyişiyle alıntılar tutar, ama arama baştan ayarlanmıştır. Ölçümde en büyük modeller ortalamada en küçüklerden kötü sonuç verdi; daha büyük model seçmek tek başına çözüm değil.",
+    "sources": [
+      {
+        "label": "Dan Shapiro: Search smuggling",
+        "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/"
+      },
+      {
+        "label": "OpenAI yardım merkezi: ChatGPT'de derin araştırma",
+        "url": "https://help.openai.com/en/articles/10500283-deep-research"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending (günlük ve haftalık) · yıldızlar 14 Aralık",
+    "items": [
+      {
+        "name": "AlexsJones/llmfit",
+        "url": "https://github.com/AlexsJones/llmfit",
+        "stars": "40.295",
+        "starsValue": 40295,
+        "lang": "Rust",
+        "cat": "Model ve donanım uyumu",
+        "why": "Donanımınızda hangi LLM'lerin ve sağlayıcıların çalışacağını bulan araç. 12 Aralık'taki v1.1.23, Kubernetes'te GPU keşfi, cluster planı ve `estimate_storage` ile `get_model_info` MCP araçlarını ekledi.",
+        "meta": "Rust · Model ve donanım uyumu"
+      },
+      {
+        "name": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "stars": "83.884",
+        "starsValue": 83884,
+        "lang": "Python",
+        "cat": "Yerel model eğitimi",
+        "why": "LLM ve diffusion modellerini yerelde çalıştırıp eğitmek için arayüz. 12 Aralık'taki v0.1.934-beta canlı token/s, CPU, GPU ve bellek kullanımını gösteren Monitor sayfasını ekledi ve Qwen4'ün Mac'te çalışmasını hızlandırdı.",
+        "meta": "Python · Yerel model eğitimi"
+      },
+      {
+        "name": "Infisical/infisical",
+        "url": "https://github.com/Infisical/infisical",
+        "stars": "34.030",
+        "starsValue": 34030,
+        "lang": "TypeScript",
+        "cat": "Secret yönetimi",
+        "why": "Secret'ları, sertifikaları, erişimi ve AI agent'larını yönetmek için açık kaynak platform. 11 Aralık'taki v0.167.26, Agent Vault'ta servis ve skill'lere doğrudan yetki verilmesini ve ZeroSSL'i dış CA olarak ekledi.",
+        "meta": "TypeScript · Secret yönetimi"
+      },
+      {
+        "name": "jackwener/OpenCLI",
+        "url": "https://github.com/jackwener/OpenCLI",
+        "stars": "33.354",
+        "starsValue": 33354,
+        "lang": "JavaScript",
+        "cat": "Agent için tarayıcı otomasyonu",
+        "why": "Web sitelerini CLI'a çeviren ve AI agent'ları için oturum açılmış Chrome'u otomatikleştiren araç. 9 Aralık'taki v2.1.0, `opencli browser session list` komutunu ve `OPENCLI_CONFIG_DIR` desteğini getirdi.",
+        "meta": "JavaScript · Agent için tarayıcı otomasyonu"
+      },
+      {
+        "name": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "stars": "23.446",
+        "starsValue": 23446,
+        "lang": "TypeScript",
+        "cat": "Generative UI",
+        "why": "Generative UI için açık standart. 9 Aralık'taki `@openuidev/server` 0.8.0, agent'lara Gateway üzerinden `web_search` ve `image_search` araçları veren `search.tools()` fonksiyonunu ekledi.",
+        "meta": "TypeScript · Generative UI"
+      },
+      {
+        "name": "debpalash/VoiceStudio",
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "stars": "127,2 bin",
+        "starsValue": 127200,
+        "cat": "Yerel ses üretimi",
+        "why": "Ses klonlama, dublaj, dikte ve sesli kitap üretimini tamamen yerelde yapan AGPL-3.0 lisanslı araç. 12 Aralık'taki v0.6.1, 50 arayüz dilini ve uzak MCP bağlantısı için isteğe bağlı API anahtarını ekledi.",
+        "meta": "Yerel ses üretimi"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Güvenlik · PostHog",
+      "text": "PostHog'a 6-8 Aralık'ta giren saldırgan, LLM trace'lerinde ve AI sohbetlerinde düz metin duran 329 AI sağlayıcı anahtarını aldı (250'si Google, 26'sı OpenAI, 25'i Anthropic). PostHog bu anahtarları sağlayıcılarla iptal etti. AI Observability ayarlarında saklanan anahtarları ise iptal edemiyor; bunları sahipleri değiştirmeli, prompt ya da trace'e anahtar yazdıysanız onu da rotate edin.",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+    },
+    {
+      "tag": "Güvenlik · Dropbear",
+      "text": "Dropbear 2026.95, ECDSA imzalamada özel anahtarı sızdırabilen bir timing açığını kapattı (CVE-2026-146431). P-256 için 32 bit platformda yaklaşık 1.300-2.000, 64 bit platformda 1,3-2 milyon imza yetiyor; router gibi 32 bit cihazlar en açık olanlar. Düzeltmenin çoğu libtomcrypt'te: sistem libtomcrypt'iyle derlenen Dropbear o kütüphane yamalanana kadar açık kalıyor.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/13/2"
+    },
+    {
+      "tag": "API · Gemini",
+      "text": "12 Ocak 2027'den itibaren bütün Gemini 4 modellerinde önbelleğe yazma, servis katmanının temel girdi fiyatının 1,25 katına çıkıyor. Önbellekten okumada %95 indirim sürüyor ve varsayılan TTL en az 5 dakika oluyor; Google 11 Aralık'taki duyuruda değişiklikten önce opt-out edilebileceğini yazıyor.",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "tag": "Açık kaynak · Cloudflare",
+      "text": "Cloudflare, Rust ile yazdığı inference motoru Infire'ı 11 Aralık'ta Apache 2.0 lisansıyla açtı. Şirketin Kimi K2.7 Code ölçümünde prefill, yüksek eşzamanlılıkta SGLang 0.5.18'den %44'e kadar hızlı. Cloudflare motoru production'a hazır olmayan bir araştırma projesi olarak sunuyor ve yeni model dağıtımlarında kullanmayı planlamıyor.",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/"
+    },
+    {
+      "tag": "Politika · Kaliforniya",
+      "text": "Kaliforniya Valisi Newsom'ın 11 Aralık'ta imzaladığı kararname, eyalet kurumlarına iki taslak hazırlatıyor. Biri recursive self-improvement'ı (RSI) sınırlamaya yarayacak geliştirici metrikleri, öteki frontier geliştiriciler için acil kapatma protokolü rehberi. Kararname, Meclis'teki tasarılar yasalaşırsa uygulanacak kuralların hazırlığını başlatıyor; Teknoloji Dairesi'nin de 72 saat içinde kurumlara zayıf şifreleme algoritmalarını bırakma talimatı vermesi gerekiyor.",
+      "url": "https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf"
+    },
+    {
+      "tag": "Araştırma · Veri tedariki",
+      "text": "Haolang Zhao, Yunbo Long ve Alexandra Brintrup'un 9 Aralık'ta arXiv'e koyduğu çalışma, LLM'ler için veri tedarik ağında 1.386 düğüm arasında 1.950 ticari ilişki çıkardı. Ortak tedarikçi sıralamasında Scale AI ve Mercor başta. Yazarlar bir tedarikçideki veri kirliliğinin ne kadar yayılabileceğine dair rakamları üst sınır olarak veriyor.",
+      "url": "https://arxiv.org/abs/2612.15301",
+      "ref": "#2026-12-13-kisa-5"
+    }
+  ]
+}

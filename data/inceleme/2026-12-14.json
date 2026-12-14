@@ -1,0 +1,571 @@
+{
+ "tarih": "2026-12-14",
+ "sayi": 42,
+ "puan": {
+  "icerik": 5.5,
+  "dogruluk": 7.0,
+  "dil": 7.0,
+  "tasarim": 8.5
+ },
+ "gerekce": {
+  "icerik": "Pencere içi haber az olan bir günde Yapay Zekâ iki habere düşmüş, Geliştirme'de pencere içi aday dururken okuma yazısı var, Kısa Kısa'nın altı haberinden beşi pencere dışında; manşetin eyleme dönük kısmı (Persistent mode, /goal) bir anekdotun arkasında kalıyor.",
+  "dogruluk": "Manşet, Nanolize, Spring AI, ExifTool ve repo sürümleri kaynakla birebir tutuyor; ama iki yerde kaynakta olmayan nitelendirme var (Willison'ın '30 saniyelik video istediği', tedarik çalışmasındaki 'tek hata noktası'), manşette de bir çekince bağlamından koparılmış.",
+  "dil": "Cümleler kısa ve okunur; ama manşetin üçüncü paragrafında yanlış özneye bağlanan bir cümle, sözlükteki baseline'ın çevrilmesi ve birkaç ürün ya da ayar adının Türkçeleştirilmesi var.",
+  "tasarim": "Dört ekranda da taşma, üst üste binme ya da tutarsız bileşen yok; numaralı listeler, kutu, Takvim okları ve kaynak satırları kurala uygun. Puanı düşüren tek şey telefonda manşet altı bir başlıkta Wi-Fi'nin tireden bölünmesi ve iki küçük yönlendirme kusuru."
+ },
+ "dogrulanan": 13,
+ "bulgular": [
+  {
+   "id": "b1",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "ai-1 · Simon Willison: Astra video için 1.635 satır C++ yazdı",
+   "sorun": "Metin Willison'ın '30 saniyelik bir video istedi'ğini yazıyor. Willison süre belirtmedi; '30 saniyelik' ifadesi modelin kendi açıklamasından geliyor. Prompt 'Make the most AI-slop video you possibly can' idi ve iOS'taki ChatGPT uygulamasında yeni bir Work oturumunda verildi.",
+   "kanit": "Kaynak: 'I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video' (Astra'nın açıklaması); prompt süre belirtmiyor. https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm 'Kaynakta yazmayan yazılmaz' açık; modelin açıklamasındaki süre kullanıcının isteği gibi yazıldı.",
+   "not": ""
+  },
+  {
+   "id": "b2",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "briefs[5] · Araştırma · Veri tedariki",
+   "sorun": "'Scale AI ve Mercor en büyük tek hata noktaları' nitelendirmesi kaynakta yok. Makale ikisini ortak tedarikçi örtüşme sıralamasının başına koyuyor (Scale AI 1,00, Mercor 0,88). Scale AI'ın erişim rakamlarını da üst sınır olarak sunuyor ve bir operasyonun durup durmayacağının bilinmediğini yazıyor. Ayrıca 1.386 düğüm yalnızca kuruluş değil, anonim karşı taraflar da düğüm olarak sayılıyor.",
+   "kanit": "Bölüm 6.1.2: 'Scale AI (1.00), Mercor (0.88), Appen (0.76)... lead this ranking'; 6.1.4: sayılar 'give an upper bound on how far contamination could spread'. Özet: '1,386 nodes and 1,950 typed commercial supply edges'. https://arxiv.org/html/2612.15301",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm nitelendirme kuralı açık; ikincil kaynağın (The Decoder) özeti makale yerine aktarıldı.",
+   "not": ""
+  },
+  {
+   "id": "b3",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "lead · paragraf 2 (hata oranı cümlesi)",
+   "sorun": "'Haftalardır süren denemelerde bazı işleri yeniden yaptırdığını da yazıyor' cümlesi, tarayıcı taramasının güvenilirliğine dair bir çekince gibi okunuyor. Humphries yeniden yaptırmaların nedenini 'neredeyse her zaman kusurlu çalışma tasarımı (genellikle benim)' diye açıklıyor. Aynı yazıda haftalardır süren testlerde olgu hatasından kaynaklı sorun görmediğini de söylüyor. Bu cümle tarama işiyle ilgili değil.",
+   "kanit": "'While it will still sometimes produce results that I must ask it to redo, it's now almost always because of a flawed study design (usually mine).' / 'In weeks of testing, I have not seen any problems arising from errors of factuality.' https://generativehistory.substack.com/p/ai-can-operate-microfilm-scanners",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm: kaynağın çekincesi bağlamıyla yazılır; cümle kısaltılırken gerekçe düştü.",
+   "not": ""
+  },
+  {
+   "id": "b4",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "briefs[1] · Güvenlik · Dropbear",
+   "sorun": "Yalnızca 64 bit P-256 için gereken imza sayısı (1,3-2 milyon) verilmiş. Kaynağa göre 32 bit platformda P-256 için yaklaşık 1.300-2.000 imza yetiyor; P-521 32 bitte ise 5-6 milyon. Dropbear'ın asıl kullanım alanı 32 bit gömülü cihazlar ve router'lar olduğu için en ciddi risk metinde yok. Etkilenen sürümler kaynakta yazmıyor; bunun söylenmesi de faydalı olur.",
+   "kanit": "'P-256 32-bit: about 1,300 to 2,000 signatures'; P-256 64-bit 1.3M-2.0M. https://www.openwall.com/lists/oss-security/2026/12/13/2",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 4. bölüm Güvenlik: kaynaktaki bütün etkilenen koşullar yazılır; GOREV.md 3. adımdaki güvenlik karşılaştırması kısalara uygulanmadı.",
+   "not": ""
+  },
+  {
+   "id": "b5",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "ai-2 · başlık: OpenAI'ın Riemann makalesi Lean testlerinden geçti, okuması zor",
+   "sorun": "Başlık makalenin testlerden geçtiğini söylüyor. Sutherland'in çekincesine göre testler yalnızca Lean ifadelerini kapsıyor, makalelerdeki iddiaların bu ifadelerle tam örtüştüğünü göstermiyor. Metin çekinceyi veriyor, başlık ise onu aşıyor.",
+   "kanit": "The Decoder: testler Lean'de yazılan ifadeleri kontrol ediyor, OpenAI'ın makalelerde iddia ettiğiyle birebir örtüşüp örtüşmediğini değil. https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b6",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "briefs[0] · Güvenlik · PostHog",
+   "sorun": "Okurun ne yapması gerektiği eksik. PostHog trace'lerden sızan çıkarım anahtarlarını sağlayıcılarla birlikte iptal etti. AI Observability ayarlarında saklanan anahtarları (şifreli de olsa açığa çıkmış sayılıyor) ise iptal edemiyor; bunları sahipleri değiştirmeli. Webhook header'ı gibi düz hedef alanlarındaki secret'lar ve ABD kullanıcılarının oturum ve bağlı uygulama token'ları da etkilendi.",
+   "kanit": "PostHog: 'It cannot revoke keys stored in AI Observability settings, so those owners must replace them'; 2.365 sahip ve yöneticiye e-posta gönderildi. https://posthog.com/blog/posthog-attack-dec-2026",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 4. bölüm: Kısa Kısa'da kimin etkilendiği ve ne yapılacağı; PostHog'un iptal edemediği anahtar sınıfı atlandı.",
+   "not": ""
+  },
+  {
+   "id": "b7",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "briefs[3] · Açık kaynak · Cloudflare",
+   "sorun": "Kaynaktaki 'en fazla' çekincesi düşmüş. %44, yüksek eşzamanlılık düzeylerinde ulaşılan en yüksek fark ('up to ~44%'), ortalama değil. Ölçüm 8x H200 makinelerde yapıldı; decode tarafındaki fark yaklaşık %14.",
+   "kanit": "'Focusing on higher concurrency levels, Infire achieved up to ~44% faster prefill.' https://blog.cloudflare.com/open-sourcing-infire/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b8",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "briefs[4] · Politika · Kaliforniya",
+   "sorun": "Kararnamede 72 saatlik süre, Teknoloji Dairesi'nin kurumlara zayıf algoritmaları bırakma talimatı vermesi için. Kurumların bu sürede algoritmaları bırakması istenmiyor.",
+   "kanit": "'Within 72 hours of this order, the California Department of Technology shall ... direct state entities to retire known and suspected weak encryption protocols and algorithms' (Executive Order N-16-26, madde 3b).",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b9",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "briefs[1] · Dropbear · `--enable-bundled-libtom`",
+   "sorun": "Duyuru `--enable-bundled-libtom` seçeneğinden hiç söz etmiyor. Seçenek gerçek ama bu ayrıntı kaynakta yok; yalnızca 'non-bundled libtomcrypt kullanan derlemelerin yamalı sistem kütüphanesine ihtiyacı var' yazıyor.",
+   "kanit": "https://www.openwall.com/lists/oss-security/2026/12/13/2",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm: kaynakta olmayan ayrıntı yazılmaz; doğru ama kaynaksız configure seçeneği eklendi.",
+   "not": ""
+  },
+  {
+   "id": "b10",
+   "kategori": "atolye",
+   "onem": "kucuk",
+   "konum": "atolye.steps[4] · 'yazarın kendi küçük ölçekli denemesi' / steps[2] test sorusu",
+   "sorun": "Shapiro denemeyi 'küçük ölçekli' diye nitelemiyor ('In tests, it dropped smuggling from 42/131 queries to 0/190'); bu nitelendirme yazarın. Ayrıca adım 3'teki '274 dolar / 447 dolar' rakamlarının neyi ölçtüğü yazılmamış: Seattle bölgesinde terapistlerin saatlik ücretinin 95. yüzdeliği.",
+   "kanit": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b11",
+   "kategori": "eksik-bilgi",
+   "onem": "kucuk",
+   "konum": "calendar[3] · 2026-12-31 Gemini 3.7 Flash'ın tanıtım fiyatı bitiyor",
+   "sorun": "Aynı changelog'un 8 Ekim kaydına göre 3.7 Flash kullanımdan kaldırıldı ve istekler `gemini-3.8-flash`'a yönleniyor. Tanıtım fiyatının bitişi okur için pratikte anlamsız olabilir; takvim maddesi bu bağlamı vermiyor.",
+   "kanit": "13 Ağustos kaydı: tanıtım fiyatı 'through December 31, 2026'. 8 Ekim kaydı: 3.7 Flash deprecated, 3.8 Flash'a yönleniyor. https://aistudio.google.com/docs/changelog",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Takvim maddesi çıkarıldı."
+  },
+  {
+   "id": "b12",
+   "kategori": "editoryal",
+   "onem": "kucuk",
+   "konum": "lead.box[1] · Persistent mode maddesi",
+   "sorun": "Madde token uyarısını animasyon örneğinin süresine bağlıyor ('7 dakika yerine 25 dakika'). Belge bu örnekte süreyi veriyor; token ya da kullanım farkını vermiyor. Süre farkı, kullanım limitinin kanıtı gibi sunulmuş.",
+   "kanit": "Belge: 'Persistent mode can use substantially more tokens on some tasks'. Animasyon örneği yalnızca süre veriyor (yaklaşık 25 ve 7 dakika). https://learn.chatgpt.com/docs/long-running-work?surface=app",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b13",
+   "kategori": "kaynak",
+   "onem": "kucuk",
+   "konum": "ai-2 · kaynak: Abhishek Saha'nın X paylaşımı",
+   "sorun": "X bağlantısı iki denemede açılmadı (HTTP 402). Saha'nın sözü The Decoder'da doğrulandı ('bearing little resemblance to recognisable human mathematics').",
+   "kanit": "https://x.com/ObhishekSaha/status/2132028542888071474",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "X bağlantısı bot korumalı; söz The Decoder'da doğrulandı, link birincil kaynak olarak kaldı."
+  },
+  {
+   "id": "b14",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "briefs[2], briefs[3], briefs[4], briefs[5], briefs[0] · Kısa Kısa",
+   "sorun": "Kısa Kısa'nın altı haberinden beşi 48 saatlik pencerenin (12-14 Aralık) dışında. Gemini 4 önbellek fiyatı, Infire ve Newsom kararnamesi 11 Aralık; veri tedariki makalesi 9 Aralık'ta arXiv'de. PostHog duyurusu da yazarın notlarına göre 11 Aralık'ta (saldırı 6-8 Aralık). Pazartesi için ayrı bir pencere yok.",
+   "kanit": "Metinlerin kendisi: “Google 11 Aralık'taki duyuruda”, “Infire'ı 11 Aralık'ta”, “Newsom'ın 11 Aralık'ta imzaladığı”, “9 Aralık'ta arXiv'e koyduğu”. /tmp/dc/notlar.md: “PostHog 11 Ara”. KURALLAR.md §3: pencere en fazla 48 saat, Pazartesi dahil.",
+   "durum": "birakildi",
+   "kok": "belirsiz",
+   "kural": "KURALLAR.md 3. bölüm 48 saatlik pencere ile 7. bölümdeki Kısa Kısa en az 6 (kontrol.py HATA) hafta sonundan sonraki Pazartesi çelişiyor; pencere içinde 6 uygun kısa yoktu.",
+   "not": "12-14 Aralık penceresinde bulunan kısa adayları (shot-scraper video Haziran sürümü, XML::Parser düşük önem, TeleAgent ayrıntısız) zayıftı; en makul yorum olarak 11 Aralık tarihli dört güçlü kısa ve 9 Aralık makalesi tutuldu, bildirimde belirtildi."
+  },
+  {
+   "id": "b15",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "sections[ai] · Yapay Zekâ & LLM",
+   "sorun": "Yapay Zekâ'da yalnızca iki haber var (kural 6-8). İkisi de olayla değil, kişilerin denemeleri ya da tepkileriyle ilgili. ai-1 (Willison'ın video denemesi), manşetle aynı modelin ikinci uygulamalı denemesi ve okurun bir kararını etkilemiyor. Bulgu kaydında `aday` alanının dolması gerekiyor. Notlarda ise elenme gerekçesi yazılmamış adaylar duruyor.",
+   "kanit": "/tmp/dc/notlar.md: “GitHub changelog 12 Ara: … GPT-6.3 Astra Copilot” (yazılmamış), Tracebit agents-play-games (TechCrunch 13 Ara; GPT-6 Astra ve GPT-5.6 Cyber ölçümleri, çekinceleri notta). ALTIN.md: okurun kararını etkilemeyen haber “Kısa Kısa'ya giderdi”.",
+   "durum": "reddedildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Copilot'ta GPT-6.3 Astra 12 Aralık sayısında işlendi (Editörün önerileri ve manşet), tekrar; Tracebit çalışması 11 Aralık'ta Help Net Security'de yayımlandı, pencere dışı. Elenenler `aday` alanında."
+  },
+  {
+   "id": "b16",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "gelistirme-1 · Nanolize: agent'lar repoyu sıfırdan yazdı",
+   "sorun": "Geliştirme & Araçlar'da tek yazı bir okuma yazısı. Oysa pencere içinde geliştiricinin araç kararını etkileyen bir haber var: GitHub changelog'una 12 Aralık'ta giren GPT-6.3 Astra'nın Copilot'a gelmesi. Okuma yazısı yalnızca haber yokken konur. Nanolize yazısı ayrıca 7 Aralık tarihli bir araştırma; yeri daha çok Yapay Zekâ bölümü.",
+   "kanit": "KURALLAR.md §4 Geliştirme: “Böyle haber yoksa … en fazla 1 ‘Okuma · Konu’ yazısı”. /tmp/dc/notlar.md: “GitHub changelog 12 Ara: … GPT-6.3 Astra Copilot”.",
+   "durum": "reddedildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Önerilen Copilot haberi 12 Aralık sayısında işlendi; pencere içinde başka geliştirme haberi yok, okuma yazısı kurala uygun."
+  },
+  {
+   "id": "b17",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "lead · Bir tarihçi Astra'ya mikrofilm taratıyor",
+   "sorun": "Manşetin başlığı ve ilk iki paragrafı tek bir tarihçinin anekdotu. Okurdan eylem bekleyen kısım (Persistent mode'un token tüketimi, /goal'un sandbox ve onay politikasını genişletmemesi) üçüncü ve dördüncü paragraflarda kalıyor. Editörün önerilerinin ilk ikisi de bu kısma dayanıyor. Aynı model iki gün önce de manşetteydi (12 Aralık). Bu kurala aykırı değil, ama okur aynı modeli üçüncü kez öne çıkmış görüyor.",
+   "kanit": "previous_headlines.txt: “#2026-12-12-manset … GPT-6.3 Astra aynı fiyatla API'de”. ALTIN.md: “İlk cümle sonucu söyler … Okur ilk cümleden sonra bıraksa bile en önemli bilgiyi almış olur.”",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Deck eyleme dönük iki uyarıyla yeniden yazıldı; başlık tarihli olgu olarak Humphries denemesinde kaldı."
+  },
+  {
+   "id": "b18",
+   "kategori": "dil",
+   "onem": "onemli",
+   "konum": "lead.paragraphs[2]",
+   "sorun": "“Codex ‘Resting’ durumunda kontroller arasında model token'ı harcamıyor, ama bazı işlerde çok daha fazla token kullanıp kullanım limitine erken ulaşabiliyor.” Cümlenin ikinci yarısı da Codex'e ya da Resting durumuna bağlanıyor. Kaynakta çok daha fazla token harcayan Persistent mode. Paragrafın başındaki “iki yol tarif ediyor” sözü de kaynakta yok ve iki yolun ne olduğu metinde söylenmiyor. Kaynakta desteklenen modellerde `/goal` da Persistent mode'u açıyor; metin ikisini ayrı yollar gibi anlatıyor.",
+   "kanit": "learn.chatgpt.com/docs/long-running-work?surface=app: “When the app shows Resting, Codex is waiting between checks and uses no model tokens.”; “Persistent mode can use substantially more tokens on some tasks.”; “On supported models, /persistent and /goal both turn on Persistent mode … If Persistent mode isn't available, enter /goal to start Goal mode.”",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm; kaynakta Persistent mode'a ait uyarı Resting durumuna bağlandı.",
+   "not": ""
+  },
+  {
+   "id": "b19",
+   "kategori": "editoryal",
+   "onem": "onemli",
+   "konum": "lead.box.items[1]",
+   "sorun": "Madde, kullanım limitine bakma uyarısını “animasyon işi Ultra mode'daki 7 dakika yerine 25 dakika sürdü” rakamıyla gerekçelendiriyor. Ama süre token tüketimini ölçmüyor; kaynak bu karşılaştırmayı token ya da limitle ilişkilendirmiyor. Okur 25 dakikayı daha çok token diye okuyor.",
+   "kanit": "Manşet p3 ve kaynak: süre karşılaştırması (“about 25 minutes in Persistent mode … 7 minutes in Ultra mode”) ile token uyarısı ayrı cümleler; Ultra mode belgede tanımlanmıyor.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 6. bölüm: editoryal alan yeni olgu ya da ilişki kurmaz.",
+   "not": "Doğruluk editörünün aynı bulgusuyla birleştirildi."
+  },
+  {
+   "id": "b20",
+   "kategori": "editoryal",
+   "onem": "onemli",
+   "konum": "ai-2 · OpenAI'ın Riemann makalesi Lean testlerinden geçti, okuması zor",
+   "sorun": "Başlık ispatın doğrulandığı izlenimini veriyor. Metne göre ise testler makalelerin iddialarını değil, yalnızca Lean ifadelerini kapsıyor. Başlıktaki “okuması zor” da Saha'nın sözünün (“tanınabilir insan matematiğine pek benzemiyor”) yorumu. “Lean” de açıklanmamış (ispat asistanı).",
+   "kanit": "ai-2 metni: “Sutherland testlerin makalelerdeki iddiaları değil yalnızca Lean ifadelerini kapsadığını belirtiyor.”",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Doğruluk editörünün başlık bulgusuyla birleştirildi."
+  },
+  {
+   "id": "b21",
+   "kategori": "atolye",
+   "onem": "onemli",
+   "konum": "atolye.steps[2]",
+   "sorun": "“Testteki soruda ortalama cevap 274 dolar çıktı, Medicare verisindeki 95. yüzdelik ise 447 dolar.” Sorunun neyin fiyatını sorduğu yazmıyor. Ortalama cevabın neden 95. yüzdelikle karşılaştırıldığı da yazmıyor. Okur iki rakamı yorumlayamıyor; kural, ölçeği bir cümleyle anlatılamayan rakamın yazılmamasını istiyor.",
+   "kanit": "ATOLYE.md §2: “Rakam okurun yorumlayabileceği biçimde yazılır: neyin, hangi ölçekte ölçüldüğü söylenir … Ölçeği … bir cümleyle anlatılamıyorsa rakamı yazma, yalnızca yönünü … söyle.”",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Doğruluk editörünün aynı bulgusuyla birleştirildi."
+  },
+  {
+   "id": "b22",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "gelistirme-1.paragraphs[1]",
+   "sorun": "“temel koşusunun”, “temel koşu”: sözlükte İngilizce kalan baseline Türkçeleştirilmiş.",
+   "kanit": "TERIMLER.md, İngilizce kalır: “baseline”.",
+   "durum": "duzeltildi",
+   "kok": "denetlenebilir",
+   "kural": "TERIMLER.md'de baseline İngilizce kalır ama `temel koşu` yasak çeviri tablosunda yok; kalıp eklenebilir.",
+   "not": ""
+  },
+  {
+   "id": "b23",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "atolye.when, atolye.steps[0], atolye.steps[2]",
+   "sorun": "ChatGPT'nin özellik adı deep research çevrilmiş: “OpenAI'ın derin araştırma belgesi”, “ChatGPT'nin derin araştırma raporları”, “derin araştırma yerine normal aramayı”. Aynı yazıda Sites menüsü ve ayar adı İngilizce bırakılmış; tutarsız.",
+   "kanit": "TERIMLER.md: “Şirket, ürün, özellik, plan, rol ve ayar adları kaynaktaki gibi yazılır, çevrilmez.”",
+   "durum": "duzeltildi",
+   "kok": "belirsiz",
+   "kural": "TERIMLER.md ürün özelliği adı kuralı var, ama genel kavram (derin araştırma) ile ChatGPT özelliği (deep research) ayrımı yazılı değil.",
+   "not": ""
+  },
+  {
+   "id": "b24",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[3], lead.box.items[0]",
+   "sorun": "“onay politikası”: Codex'in approval policy ayarı (yapılandırmada `approval_policy`) çevrilmiş. Okur ayarı bu adla arayamaz.",
+   "kanit": "TERIMLER.md: ayar adları çevrilmez.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "TERIMLER.md: ayar adları çevrilmez.",
+   "not": ""
+  },
+  {
+   "id": "b25",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "java-1.paragraphs[1]",
+   "sorun": "“kendi kapısı düzeltilmiş agent'a karşı birkaç kez kırıldı”: CI'daki quality gate için “kapı” çeviri kokuyor; yazılımcı “gate” der.",
+   "kanit": "TERIMLER.md genel ölçüt: ekibin Slack'te kullandığı kelime.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de quality gate için terim yok.",
+   "not": ""
+  },
+  {
+   "id": "b26",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "briefs[1] · Dropbear",
+   "sorun": "“bir zamanlama farkını kapattı”: timing side channel için yerleşik olmayan bir karşılık; okur bunu açık türü olarak tanımayabilir.",
+   "kanit": "TERIMLER.md: Türkçesi yerleşik değilse İngilizce kalır.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de timing/side channel terimi yok.",
+   "not": ""
+  },
+  {
+   "id": "b27",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "repos.items[4] · thesysdev/openui (why, cat, meta)",
+   "sorun": "“Üretken arayüz (generative UI)”: yazılımcının İngilizce kullandığı kavram Türkçeleştirilmiş; `cat` ve `meta`'da parantez de yok.",
+   "kanit": "TERIMLER.md genel ölçüt.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de generative UI terimi yok.",
+   "not": ""
+  },
+  {
+   "id": "b28",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[1]",
+   "sorun": "“Bu, aylık 100 dolarlık ChatGPT planında makara başına yaklaşık 50 sent …”: “Bu” bir önceki cümledeki 5 milyon token'a bağlanıyor. Okur 5 milyon token'dan 50 sente nasıl varıldığını göremiyor; hesap aslında 100 doların ayda 200 makaraya bölünmesi.",
+   "kanit": "lead p2.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b29",
+   "kategori": "editoryal",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[3] (son cümle)",
+   "sorun": "Manşet “Belge … söylemiyor” cümlesiyle bitiyor ve eksikliğin okura sonucu yazılmamış.",
+   "kanit": "KURALLAR.md §2 ve §4: haberi “açıklanmadı / belirtmiyor” cümlesiyle bitirme; kararı etkileyen eksiklik sonucuyla birlikte söylenir.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b30",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "gelistirme-1.paragraphs[1]",
+   "sorun": "“Süresi de çok daha kısaydı” rakamsız bir sıfat; yarı maliyet rakamla verilmişken süre verilmemiş. Son cümledeki “özellik seçilen repolarda küçülmenin bir kısmı” da %45,3'ün bu repoları kapsayıp kapsamadığını belirsiz bırakıyor; rakam “tam yeniden yazım” içindi.",
+   "kanit": "KURALLAR.md §2 eşit muamele, rakamsız karşılaştırma; §5 belirsiz gönderim.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b31",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "java-1.paragraphs[1]",
+   "sorun": "“yaklaşık bir gün sonra iki hata oranı karşılaştırılıyor”: hangi iki oranın karşılaştırıldığı yazmıyor.",
+   "kanit": "java-1 p2.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b32",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[2], ai-1, repos.items[1]",
+   "sorun": "Açıklanmamış jargon: “Ultra mode” (manşet ve ai-1; okur Persistent mode'dan farkını bilmiyor), “DFlash2” (unsloth).",
+   "kanit": "KURALLAR.md §5 Jargon.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Ultra mode ayar adı olarak kaldı (Willison'ın kullandığı mod); manşetteki Ultra mode karşılaştırması çıkarıldı, DFlash2 çıkarıldı."
+  },
+  {
+   "id": "b33",
+   "kategori": "editoryal",
+   "onem": "kucuk",
+   "konum": "ai-1.paragraphs[0] (ilk cümle)",
+   "sorun": "“GPT-6.3 Astra, video istendiğinde görüntüyü kendi yazdığı kodla üretiyor.” Tek bir denemeden çıkan sonuç, modelin genel davranışıymış gibi haber cümlesi kipinde yazılmış.",
+   "kanit": "ai-1: tek kişinin iki denemesi.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b34",
+   "kategori": "atolye",
+   "onem": "kucuk",
+   "konum": "atolye.steps[3], atolye.steps[1]",
+   "sorun": "Dördüncü adımın buyruğu (“yüksek reasoning seviyesine dikkat edin”) uygulanabilir bir eylem değil. İkinci adım yalnızca ChatGPT'yi anlatıyor; öteki derin araştırma araçlarında kaynak sınırlamanın karşılığı anılmıyor.",
+   "kanit": "ATOLYE.md §4: adımın ilk cümlesi kısa bir buyruk ve tek bir eylem; §3: öteki yaygın araçlarda karşılığı varsa tek cümleyle an.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Buyruk 'en yüksek reasoning seviyesini varsayılan yapmayın' oldu; öteki araçlarda kaynak sınırlamasının karşılığı için okunmuş kaynak yok, eklenmedi."
+  },
+  {
+   "id": "b35",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "briefs[2] · Gemini, briefs[4] · Kaliforniya",
+   "sorun": "“Önbellekten okumadaki %95 indirim için varsayılan en az 5 dakikalık TTL geliyor”: TTL'in indirimin şartı mı, yeni varsayılan mı olduğu anlaşılmıyor. “Kararname Meclis'teki tasarılar yasalaşınca uygulanacak hazırlığı başlatıyor” cümlesi de çeviri kokuyor.",
+   "kanit": "briefs[2], briefs[4].",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b36",
+   "kategori": "editoryal",
+   "onem": "kucuk",
+   "konum": "lead.box.items[2]",
+   "sorun": "Maddenin son cümlesi (“ilk çıktıları elle kontrol edin”) her habere uyan genel bir tavsiye. Maddenin ilk kısmı da tek bir anekdottan yöntem çıkarıyor.",
+   "kanit": "KURALLAR.md §6: her habere uyan genel madde yazılmaz.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b37",
+   "kategori": "teknik",
+   "onem": "onemli",
+   "konum": "guvenlik-2 · Araştırmacı: MediaTek Wi-Fi sürücüsünde WPA3 doğrulaması atlanıyor",
+   "sorun": "Telefon dikey ekranda başlık 'MediaTek Wi-' / 'Fi sürücüsünde' diye kırılıyor; ad tireden bölünüyor ve ikinci satır tek başına 'Fi' ile başlıyor. TASARIM.md: kod, kimlik ve sürümlü ad satır sonunda bölünmez; Wi-Fi gibi tireli kısa adlar da aynı sınıfta. ekran.py yalnızca kod ve kimlikleri ölçtüğü için bunu yakalamadı.",
+   "kanit": "/tmp/dc/ekran/telefon-sec-guvenlik.png (başlığın ilk iki satırı); tablet ve yatayda başlık tek satır, sorun yok.",
+   "durum": "duzeltildi",
+   "kok": "kod",
+   "kural": "build.py tireli kısa adları (Wi-Fi, TP-Link) bölünmez tireye çevirmiyor; ekran.py de yakalamıyor.",
+   "not": "Başlık 'erişim noktası sürücüsünde' olarak değiştirildi; kalıcı çözüm kodda."
+  },
+  {
+   "id": "b38",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "atolye.steps[4] · Prompt'a tahmini aramaya koymama talimatı ekleyin",
+   "sorun": "Adım 'aşağıdaki örnek' diyor, ama masaüstünde örnek prompt bloğu adımların altında değil, sağ sütunun en üstünde, adımların yanında duruyor. Okur aşağıda bir örnek arıyor ve bulamıyor; telefon, yatay ve tablette ise ifade doğru.",
+   "kanit": "/tmp/dc/ekran/masaustu-sec-atolye.png (örnek blok sağ sütunda, 05 adımının yukarısında); /tmp/dc/ekran/yatay-sec-atolye.png (blok adımların altında).",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b39",
+   "kategori": "teknik",
+   "onem": "kucuk",
+   "konum": "atolye.example · Örnek prompt: rakam toplama görevi (telefon yatay)",
+   "sorun": "Yatay telefonda (844 px) örnek kod bloğu sayfanın tam genişliğine yayılıyor; altındaki 'Sık yapılan hata' paragrafı ve üstteki metin sütunlarından belirgin biçimde geniş, ilk satırı yaklaşık 88 karakter. TASARIM.md: liste, kutu ve tablo metin sütunundan geniş olmaz; satır yaklaşık 80 karakteri geçmez. 95 karakter eşiğinin altında kaldığı için ekran.py yakalamadı.",
+   "kanit": "/tmp/dc/ekran/yatay-sec-atolye.png (kod bloğu tam genişlikte, 'Sık yapılan hata' paragrafı yaklaşık üçte iki genişlikte).",
+   "durum": "oneri",
+   "kok": "kod",
+   "kural": "style.css Atölye örnek bloğu yatay telefonda metin sütunundan geniş; ekran.py eşiği 95 karakter.",
+   "not": ""
+  },
+  {
+   "id": "b40",
+   "kategori": "teknik",
+   "onem": "kucuk",
+   "konum": "guvenlik",
+   "sorun": "Güvenlik bölümünde 2 haber var (3-4 beklenir).",
+   "kanit": "tools/kontrol.py UYARI",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Pencere içindeki iki uygun açık oss-security'den; aynı listeden üçüncüsü bölüme alınamıyor (KURALLAR.md 4. bölüm), KEV'de 11 Aralık'tan sonra ekleme yok."
+  },
+  {
+   "id": "b41",
+   "kategori": "teknik",
+   "onem": "kucuk",
+   "konum": "repos",
+   "sorun": "Repolarda JVM reposu yok.",
+   "kanit": "tools/kontrol.py UYARI",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Günlük ve haftalık trending listelerinde olayı olan JVM reposu görülmedi."
+  }
+ ],
+ "aday": {
+  "ai": {
+   "bulunan": 5,
+   "ek_arama": 6,
+   "elenen": [
+    {
+     "baslik": "Tracebit: saldırgan AI agent'ları oyun tuzağına takılıyor",
+     "neden": "pencere dışı (11 Aralık)"
+    },
+    {
+     "baslik": "Anthropic Institute: 490 bin kişilik görüşme analizi",
+     "neden": "pencere dışı (10 Aralık)"
+    },
+    {
+     "baslik": "Nanolize: agent'larla kod tabanını küçültmek",
+     "neden": "pencere dışı (7 Aralık); Geliştirme'de okuma yazısı oldu"
+    },
+    {
+     "baslik": "LLM veri tedarik ağı çalışması",
+     "neden": "pencere dışı (9 Aralık); Kısa Kısa'ya"
+    },
+    {
+     "baslik": "Copilot'ta GPT-6.3 Astra",
+     "neden": "tekrar (12 Aralık sayısı)"
+    },
+    {
+     "baslik": "Molmo 3",
+     "neden": "tekrar (5 Aralık sayısı)"
+    },
+    {
+     "baslik": "Meta Muse Ember 1.1",
+     "neden": "pencere dışı (8 Aralık)"
+    },
+    {
+     "baslik": "Zyphra ZAYA1.5-8B-Diffusion",
+     "neden": "pencere dışı (10 Aralık)"
+    },
+    {
+     "baslik": "Agent Management Science (Stanford, Northeastern)",
+     "neden": "pencere dışı (1 Aralık)"
+    },
+    {
+     "baslik": "NSPM-19: federal kurumlara AI ile siber savunma",
+     "neden": "pencere dışı (11 Aralık)"
+    },
+    {
+     "baslik": "China Telecom TeleAgent skill derleyicisi",
+     "neden": "kaynak tarihsiz ve ayrıntısız"
+    },
+    {
+     "baslik": "Baidu'nun B300 GPU iddiası",
+     "neden": "kaynak metni açılmadı"
+    },
+    {
+     "baslik": "Microsoft'un neuralese uyarısı",
+     "neden": "tekrar (9 Aralık sayısı)"
+    }
+   ]
+  }
+ }
+}
