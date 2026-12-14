@@ -10,7 +10,7 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 
 ### Logo
 - Yeni logo A2: yarım boy “The” D'nin omzunda, “Daily Compiler” sıkı dizimde. Her harf bir öncekinden kâğıt boşluğuyla ısırık alır; DC monogramındaki hareket bütün logoya yayılır. Yazı tipi aynı (Fraunces italik).
-- Masthead ve paylaşım kartlarında A2, altbilgide de (220 px) A2; yalnızca 200 px altındaki yapışan menüde tam boy “The” ile A1. Bütün paylaşım kartları yeniden üretildi.
+- A2 masthead'de, altbilgide, geniş ekranda yapışan menüde ve paylaşım kartlarında; dar ekranda menüde mühür. Ara sürüm (tam boy “The”) kaldırıldı. Bütün paylaşım kartları yeniden üretildi.
 - DC monogramı ısırıklı mühür oldu: tek renk, kare D'yi taşır, C kareyi ısırır. Telefonda yapışan menü, favicon, iPhone (açık, koyu, renklendirilmiş) ve Android simgeleri yenilendi.
 - Logo kuralları `kurallar/LOGO.md`; logo, kimlik ve renk kararları için kalıcı marka danışmanı ajanı `.claude/agents/marka-danismani.md`.
 

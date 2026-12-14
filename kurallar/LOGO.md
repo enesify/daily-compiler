@@ -6,14 +6,13 @@ Logo Fraunces italik harf yollarından çizilmiştir; yazı tipi yüklenmez. Yol
 
 | Anahtar | Ne | Nerede |
 |---|---|---|
-| `a2` | Yarım boy “The” (0,52 ölçek, büyük harf yüksekliği D'ye hizalı, D'nin omzunda), sıkı dizim | Masthead (telefonda 290 px, masaüstünde 240–433 px), altbilgi (220 px), paylaşım kartları (800 px) |
-| `full` | Aynı sıkı dizim, tam boy “The” | 200 px altı: masaüstünde yapışan menü (23 px yükseklik) |
-| `MONO_DC` | Isırıklı mühür (aşağıda) | Telefonda yapışan menü; aynı çizim favicon ve bütün uygulama simgelerinde |
+| `a2` | Yarım boy “The” (0,52 ölçek, büyük harf yüksekliği D'ye hizalı, D'nin omzunda), sıkı dizim | Masthead (telefonda 290 px, masaüstünde 240–433 px), altbilgi (220 px), geniş ekranda yapışan menü (30 px yükseklik, yaklaşık 194 px), paylaşım kartları (800 px) |
+| `MONO_DC` | Isırıklı mühür (aşağıda) | Dar ekranda (560 px ve altı) yapışan menü; aynı çizim favicon ve bütün uygulama simgelerinde |
 
 ## Dizimin kuralı: ısırık
 
 - Harf aralığı −40, sözcük aralığı −60 birimdir; harfler birbirine biner.
-- Her harf bir öncekinin önündedir. Öndeki harf, arkadakinden kendi çevresinde bir kâğıt boşluğu kadar ısırık alır. `a2`'de bu boşluk 22 birimdir; DC monogramında C'nin D'den aldığı boşlukla aynıdır. `full`'da küçük boy için 40 birimdir.
+- Her harf bir öncekinin önündedir. Öndeki harf, arkadakinden kendi çevresinde bir kâğıt boşluğu kadar ısırık alır. `a2`'de bu boşluk 22 birimdir; DC monogramında C'nin D'den aldığı boşlukla aynıdır. 
 - Bu ısırıklar kimliğin özüdür. Monogramdaki hareket bütün logoya yayılır. İnce giriş çizgilerinin uçlarında oluşan küçük yuvarlak çentikler de bu hareketin parçasıdır, pürüz değildir.
 - Isırık, harfleri ayıran sabit bir açıklıkla değiştirilmez. Bu, logoyu genişletir ve sıradan bir dizime çevirir. Aralık açılmaz ya da daraltılmaz.
 
@@ -31,7 +30,7 @@ Logo Fraunces italik harf yollarından çizilmiştir; yazı tipi yüklenmez. Yol
 - Logo ve monogram tek renktir: açık zeminde mürekkep, koyu zeminde kâğıt rengi. Harf renklendirilmez (petrol C dahil); kırmızı hiçbir zaman logo rengi olmaz.
 - İç kontur, gölge, gradyan ya da kabartma eklenmez.
 - “The”nin boyu ve yeri değiştirilmez. Logo sıkıştırılmaz, genişletilmez, yazı tipiyle yeniden dizilmez.
-- `a2` 200 px'in altında, `full` masthead'de kullanılmaz.
+- Sitede yalnızca iki işaret vardır: `a2` ve mühür. Tam boy “The”li ya da başka bir ara sürüm kullanılmaz (Aralık 2026'da kaldırıldı: okur onu “üçüncü bir logo” gibi gördü). `a2` 190 px'in altına küçültülmez; o boyda mühür kullanılır.
 - Logonun çevresinde en az bir x-yüksekliği kadar boşluk kalır.
 
 ## Yeniden üretim
