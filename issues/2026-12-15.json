@@ -1,0 +1,571 @@
+{
+  "date": "2026-12-15",
+  "number": 43,
+  "dateLabel": "Salı, 15 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "CISA'nın PAN-OS SAML açığı için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342"
+    },
+    {
+      "date": "2027-01-09",
+      "text": "Google AI Ultra'nın kodlama agent'ları pilotu bitiyor",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma 1,25 kat fiyata çıkıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Model sürümü · DeepSeek",
+    "alert": false,
+    "headline": "DeepSeek'in `deepseek-flash` adı aynı fiyatla V4.1-Flash-1214'e geçti",
+    "deck": "API çağrısı değişmeden arkadaki model değişti; desteği biten `deepseek-v4-flash` adları da yeni sürüme gidiyor. Ağırlıklar MIT lisansıyla Hugging Face'te. Paralel araç çağrısı ve computer use'taki ilerleme iddiaları DeepSeek'in kendi ölçümlerine dayanıyor.",
+    "paragraphs": [
+      "DeepSeek'in API'sinde `deepseek-flash` adıyla çağrılan model 14 Aralık'ta V4.1-Flash-1214 oldu. Web, uygulama ve API birlikte güncellendi; çağrı biçimi ve fiyat aynı kaldı. Desteği biten `deepseek-v4-flash` ve `deepseek-v4-flash-vision-exp` adları da Flash fiyatıyla bu sürüme yönleniyor. Bu adları çağıran uygulamalarda fark kodda değil, ancak çıktılarda görünüyor.",
+      "Ana yenilik paralel araç çağrısı: model birden çok aracı sırayla değil aynı anda çağırıyor. DeepSeek'e göre çıktı uzunluğu önceki sürüme yakın kalırken bekleme ve toplam görev süresi kısalıyor; computer use ve uzun görevlerde de ilerleme var. Kodlama agent'ı ölçümleri Claude Code harness'ıyla yapıldı. Tabloya göre model kodlama agent'ı ve computer use testlerinde rakiplerine yakın, bilim ve matematik testlerinde GPT-6.2 Sol ile Claude Opus 5.5'in belirgin biçimde gerisinde.",
+      "Rakamların hepsi DeepSeek'in; The Decoder'ın haberi de bağımsız bir ölçüm aktarmıyor. Artificial Analysis'in tablosunda 15 Aralık sabahı yalnızca önceki 1017 sürümü vardı, zekâ endeksi 32. THU-ResearchMath, Tsinghua'nın 65 soruluk özel bir testi; OSWorld skorları internet erişimi olmayan 82 görevlik resmi alt kümeden. DeepSeek modelin kernel geliştirmede ilerlediğini de söylüyor; bu iddia doğrulanmamış iki iç benchmark'a dayanıyor.",
+      "DeepSeek'in kendi API'sinde fiyat saate bağlı: yoğun olmayan saatlerde milyon token başına önbelleksiz girdi 0,15, çıktı 0,60 dolar, yoğun saatlerde iki katı. Model 763 milyar parametreli; model kartı 1M token context window, temperature ve top_p için 1,0 ve en az 256 bin `max_tokens` öneriyor. OpenRouter'da modeli 20 sağlayıcı farklı fiyatlarla sunuyor; bu model için AB içinde yönlendirme seçeneği yok."
+    ],
+    "table": {
+      "title": "DeepSeek'in model kartındaki karşılaştırma",
+      "cols": [
+        "Model",
+        "Terminal-Bench 4.1",
+        "Terminal-Bench Science",
+        "OSWorld 2.1",
+        "THU-ResearchMath"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "V4.1-Flash-1214",
+            "61,1",
+            "46,5",
+            "83,3",
+            "65,7"
+          ],
+          "highlight": true
+        },
+        [
+          "V4.1-Flash-1017",
+          "39,2",
+          "11,3",
+          "74,9",
+          "42,7"
+        ],
+        [
+          "MiniMax M4",
+          "56,6",
+          "42,9",
+          "80,0",
+          "44,3"
+        ],
+        [
+          "Kimi K3.1 Pro",
+          "68,2",
+          "38,1",
+          "79,6",
+          "53,9"
+        ],
+        [
+          "GPT-6.2 Sol",
+          "61,5",
+          "67,1",
+          "75,5",
+          "86,2"
+        ],
+        [
+          "Claude Opus 5.5",
+          "66,4",
+          "63,3",
+          "87,2",
+          "81,3"
+        ]
+      ],
+      "note": "Şirket ölçümü. Kodlama agent'ı testleri Claude Code harness'ıyla, OSWorld 82 görevlik çevrimdışı alt kümede."
+    },
+    "sources": [
+      {
+        "label": "DeepSeek API değişiklik günlüğü",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+      },
+      {
+        "label": "Hugging Face: DeepSeek-V4.1-Flash-1214 model kartı",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      },
+      {
+        "label": "The Decoder: V4.1-Flash-1214 paralel araç çağrısı getiriyor",
+        "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+      },
+      {
+        "label": "OpenRouter: DeepSeek V4.1 Flash 1214",
+        "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+      }
+    ],
+    "box": {
+      "items": [
+        "`deepseek-flash` ya da eski `deepseek-v4-flash` adlarını çağıran bir uygulamanız varsa kendi değerlendirme setinizi bugün yeniden koşturun. Sonucu GPT-6.2 Sol ya da Claude Opus 5.5 ile yan yana koyun. Tablodaki rakamlar DeepSeek'in, THU-ResearchMath da özel bir test.",
+        "`deepseek-v4-flash-vision-exp` adını kullanıyorsanız görsel girdili isteklerinizi ayrıca deneyin; desteği biten bu ad da artık V4.1-Flash-1214'e gidiyor.",
+        "Yeni sürümü denerken model kartının önerdiği ayarlarla başlayın: temperature ve top_p 1,0, `max_tokens` en az 256 bin.",
+        "Trafiğiniz yoğun saatlere denk geliyorsa DeepSeek'in iki kat fiyatını OpenRouter'daki sağlayıcılarla karşılaştırın; verinin AB içinde kalması gerekiyorsa OpenRouter bu model için bölge içi yönlendirme sunmuyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Ürün · OpenAI",
+          "headline": "OpenAI'ın Skydive'ı Mac'i canlı ekran videosuyla kullanıyor",
+          "paragraphs": [
+            "ChatGPT'nin macOS uygulamasına gelen Skydive, ekranı tek tek görüntülerle değil canlı bir video akışıyla izliyor; sesi de audio token olarak işliyor. Sesle ya da yazıyla verilen işte tıklıyor, yazıyor, uygulamalar arasında geziyor; kullanıcı izleyip yönünü değiştirebiliyor. OpenAI'ın 14 Aralık'taki duyurusuna göre Skydive, Avrupa Ekonomik Alanı (AEA), İsviçre ve Birleşik Krallık dışında Pro'ya, dünya genelinde Business Premium'a açılıyor; Windows sürümü sonra gelecek. Kullanım ChatGPT ve Codex kotasından düşüyor.",
+            "OpenAI'a göre Skydive, GPT-6.1 Terra'lı mevcut computer use'tan Default hızda 17, Fastest'ta 26 kat hızlı yanıt veriyor. OSWorld 2.1'de doğruluk benzer kalırken görev başına süre yaklaşık 11 dakikadan 2 dakikaya indi. Fare hareket ettirildiğinde kontrol kullanıcıya geçiyor; mesaj gönderme ya da dosyayı kalıcı silme gibi işlerden önce Skydive birkaç saniye bekliyor. Görüntü, video ve ses saklanmıyor; güvenlik kontrolü bir sorun işaretlerse prompt ya da konuşma transcript'i, ekranın metin özeti ve eylem kaydı tutulabiliyor.",
+            "The Decoder'ın 14 Aralık'ta aktardığına göre OpenAI, ChatGPT'deki ayrı Work sekmesini de kaldırıyor. Agent özellikleri normal sohbette çalışıyor; sohbet karmaşık işte kendiliğinden daha yüksek reasoning seviyesine geçebiliyor. Settings → General'daki “Automatic Higher Intelligence” kapatılırsa ChatGPT işi yalnızca öneriyor. Codex, masaüstü uygulamasında ayrı ortam olarak kalıyor."
+          ],
+          "table": {
+            "title": "Bütün kota Skydive'a harcanırsa haftalık kullanım",
+            "cols": [
+              "Plan",
+              "Saat / hafta"
+            ],
+            "rows": [
+              [
+                "Pro 100",
+                "5"
+              ],
+              [
+                "Pro 200",
+                "10"
+              ],
+              [
+                "Pro 500 (Default hız)",
+                "25"
+              ],
+              [
+                "Pro 500 (Fastest hız)",
+                "2,7"
+              ],
+              [
+                "Business Premium",
+                "5"
+              ]
+            ],
+            "note": "OpenAI'ın duyurusu. Kota ChatGPT ve Codex ile ortak; lansmanda bütün planlar Default hızda, Fastest yalnızca Pro 500'de."
+          },
+          "why": "Codex'i yoğun kullanan Pro abonesi, Skydive'a ayırdığı her saatin aynı haftalık kotadan düştüğünü hesaba katmalı.",
+          "sources": [
+            {
+              "label": "OpenAI: Meet Skydive",
+              "url": "https://openai.com/index/meet-skydive/"
+            },
+            {
+              "label": "The Decoder: Skydive canlı videoyla bilgisayarı kontrol ediyor",
+              "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/"
+            },
+            {
+              "label": "The Decoder: Work modu normal sohbete taşınıyor",
+              "url": "https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Ürün · Google",
+          "headline": "Gemini agent dört ülkede kişisel hesaplara ücretsiz",
+          "paragraphs": [
+            "Gemini agent artık ABD, Kanada, Avustralya ve Güney Kore'de 18 yaş üstü kişisel hesaplarda ücretsiz; Google onu 9 Aralık'ta şirketlere açmıştı. Agent tek ve sürekli bir sohbette çalışıyor; arka plandaki web işlerini Google Cloud'un Agent Compute Engine'indeki izole sanal makinelerde yapıyor. Gmail, Takvim ve Drive'a ayrı oturum açmadan erişiyor. Mesaj göndermeden, takvimi değiştirmeden ve ödemeden önce onay istiyor; ABD, Kanada ve Avustralya'da işletmeleri telefonla arayabiliyor, ABD'de Google Pay ile bütçe sınırlı alışveriş yapabiliyor. 9to5Google'ın 14 Aralık'taki haberine göre agent diğer ülkelere gelecek yılın başında açılacak."
+          ],
+          "sources": [
+            {
+              "label": "9to5Google: Gemini agent kişisel hesaplarda",
+              "url": "https://9to5google.com/2026/12/14/gemini-app-agent/"
+            },
+            {
+              "label": "Google: Gemini agent",
+              "url": "https://gemini.google/overview/agent/"
+            },
+            {
+              "label": "10 Aralık sayısı: Gemini agent şirketlere açıldı",
+              "url": "#2026-12-10-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · Claude",
+          "headline": "MIT'den Sutherland: Alpöge ve Claude'un 41 ifadesi Lean'den geçti",
+          "paragraphs": [
+            "Anthropic matematikçisi Levent Alpöge'nin adı açıklanmayan bir ortak yazar ve Claude ile 7 Aralık'ta yayımladığı 41 teorem ifadesi Lean'den geçti. MIT'den Andrew Sutherland'in tamamlanan bütün kontrolleri olumlu. Aralarında abc eşitsizliği, Extended Riemann Hipotezi ve Szpiro sanısı var. Sutherland 12 Aralık'ta aldığı 15 Lean projesini (yaklaşık 14,6 milyon satır) Claude Code ile sandbox'ta derledi. Teoremleri yayımlanan ifadelerle karşılaştırıp birkaç bağımsız proof checker'la denetletti. İspatlar yalnızca Lean'in üç standart aksiyomuna dayanıyor. Bazı checker'lar kendi sınırlarına takıldığı için her hedef her araçla tam denetlenemedi. Sayfaya göre Lean'deki ifadelerin bu sanıları doğru biçimde temsil edip etmediği ayrı ve henüz çözülmemiş bir soru."
+          ],
+          "sources": [
+            {
+              "label": "Andrew Sutherland (MIT): Alpöge–Anonymous–Claude Lean ispatlarının doğrulanması",
+              "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html"
+            },
+            {
+              "label": "9 Aralık sayısı: Alpöge'nin Claude ile çalışması",
+              "url": "#2026-12-09-kisa-3"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Tracebit",
+          "headline": "Tracebit: oyun yemi saldırgan agent'ları yavaşlatıyor, durdurmuyor",
+          "paragraphs": [
+            "Bilerek açık bırakılmış bir AWS ortamına konan çözülemez bir NetHack seviyesi, saldırgan AI agent'larının doğruladığı hedef sayısını değerlendirme başına 2,29'dan 1,81'e, yani %21 düşürdü. Tracebit'in deneyinde toplam süre 27,6 dakikadan 74,2 dakikaya çıktı, agent'ların bildirdiği model harcaması ikiye katlandı. Oyunlar bir erişim anahtarı vaat ediyordu; anahtar bir canary credential'dı ve kullanılınca alarm çaldı. Yedi modelin test edildiği denemede agent'lar oyun botu yazdı, ele geçirdikleri hesabın izinleriyle oyun kodunu inceledi. Tracebit gruplar rastgele seçilmediği ve birçok hücrede koşu az olduğu için sonuçları gösterge sayıyor; vaat edilen ödülü tespit noktası olarak kullanmayı öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "Tracebit: Agents Play Games",
+              "url": "https://agentic.tracebit.com/agents-play-games/"
+            },
+            {
+              "label": "The Decoder: oyun tuzakları AI saldırganlarını geciktiriyor",
+              "url": "https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "title": "Şirketler & Altyapı",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Anlaşma · Cloudflare",
+          "headline": "Cloudflare, bir AI şirketine 8,6 milyar dolarlık CPU altyapısı kuracak",
+          "paragraphs": [
+            "ABD merkezli, adı açıklanmayan bir AI şirketi Cloudflare'le yedi yıllık, 8,6 milyar doları aşan bir anlaşma imzaladı. Bunun 7,9 milyar doları CPU altyapısı için; Cloudflare bu kapasitenin AI destekli workflow'ları ve agent'ları ölçekli çalıştıracağını söylüyor. Kalanı, müşterinin mevcut taahhüdünü 750 milyon doları aşan bulut hizmetiyle genişletiyor. Kapasitenin yaklaşık %45'i 2027 mali yılının ikinci çeyreği sonunda, tamamı yıl sonunda devreye girecek. Şirket yaklaşık 2,3 milyar dolarlık ek yatırımı kendi bilançosundan karşılayabileceğini yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Cloudflare basın bülteni: 8,6 milyar dolarlık anlaşma",
+              "url": "https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Bilanço · Oracle",
+          "headline": "Oracle'da bulut geliri %80 arttı, sipariş birikimi geriledi",
+          "paragraphs": [
+            "Oracle'ın 2027 mali yılının ikinci çeyreğinde geliri %38 artışla 22,1 milyar dolara, bulut geliri %80 artışla 14,3 milyar dolara çıktı. Henüz gelire dönüşmemiş sözleşmeler (RPO) ise 664 milyar dolardan 638 milyar dolara indi ve beklentinin altında kaldı. Çeyrekte Google, Meta ve diğerlerinden toplam 42 milyar dolarlık yeni bulut altyapısı sözleşmesi geldi. CNBC'ye göre Microsoft bir GPU anlaşmasını yenilemedi; Oracle'ın CEO'su o cluster'ı %12 primle yeniden kiraladıklarını söyledi. Borç 135 milyar dolara yaklaşıyor; serbest nakit akışının 2028 mali yılının ikinci yarısında pozitife dönmesi bekleniyor."
+          ],
+          "sources": [
+            {
+              "label": "CNBC: Oracle ikinci çeyrek sonuçları",
+              "url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.347'de `CLAUDE_CONFIG_DIR` davranışı değişti",
+          "paragraphs": [
+            "Claude Code 2.1.347'de `CLAUDE_CONFIG_DIR` ayarlıysa `~/.claude` altındaki talimatlar artık yüklenmiyor. Korumak için `CLAUDE_CONFIG_DIR` klasöründeki `CLAUDE.md` dosyasına `@~/.claude/CLAUDE.md` eklemek ve o klasörün `rules`'unu `~/.claude/rules`'a bağlamak gerekiyor. `Bash(rm *)` gibi allow kuralları, komutu `xargs` çalıştırdığında geçerli değil: onay soruluyor, `claude -p`'de reddediliyor. Ev dizinini, bütün diski ya da üst düzey sistem klasörünü hedefleyen `rm` script içinde bile reddediliyor; self-hosted runner'larda ve geçici config klasörüyle bu koruma yok. Ücretli planlarda beta olan `/eval-builder`, bir `REVIEW.md` değişikliğinin `/code-review`'a yarayıp yaramadığını geçmiş pull request'lerle test ediyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Claude Code sürüm notları",
+              "url": "https://github.com/anthropics/claude-code/releases"
+            },
+            {
+              "label": "12 Aralık sayısı: Claude Code 2.1.346",
+              "url": "#2026-12-12-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yayım · npm",
+          "headline": "npm'de 2FA'yı atlayan token'larla yayım 28 Şubat'ta bitiyor",
+          "paragraphs": [
+            "Bypass-2FA token'larla, yani 2FA'yı atlayan GAT'larla doğrudan yayım 28 Şubat 2027'de bitiyor. npm o gün doğrudan yayım yetkisi olan bütün bypass-2FA token'ların süresini otomatik olarak dolduracak. CI'dan doğrudan yayımlamaya devam etmek isteyenler trusted publishing'e geçmeli. Diğer yol, yeni bir bypass-2FA token'la staged publishing: her sürümü bir maintainer 2FA ile onaylıyor. 2FA ile doğrudan yayımlama sürüyor. GitHub bu değişikliği 14 Aralık'ta duyurdu. Staged paketlerin tek 2FA onayıyla toplu yayımlanabildiğini 1 Aralık'ta yazmıştık."
+          ],
+          "sources": [
+            {
+              "label": "GitHub Changelog: npm, bypass-2FA token'larla doğrudan yayımı bitiriyor",
+              "url": "https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/"
+            },
+            {
+              "label": "1 Aralık sayısı: npm'de staged paketler",
+              "url": "#2026-12-01-gelistirme-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Platform · macOS",
+          "headline": "macOS 27.3'te Accessibility izni hedef uygulama başına",
+          "paragraphs": [
+            "macOS 27.3'te bir uygulamanın başka uygulamaların arayüzünü okuyup kontrol etmesine tek Accessibility izni yetmiyor; sürüm 14 Aralık'ta çıktı. Kullanıcı her hedef uygulamayı System & App Protection Override altında “Ask First” ya da “At Any Time” ile ayrı ayrı yetkilendiriyor. Geniş erişim veren “Bypass System Protections” parola istiyor. Masaüstü kayıt SDK'sı satan Recall.ai'ın testlerine göre pencere yöneticileri, otomasyon araçları, AI masaüstü agent'ları ve toplantı kaydediciler etkileniyor. Eski izinler taşındığı için sorun yeni kurulumlarda görünüyor; Recall.ai testleri izin verilmemiş bir makinede yapmayı öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "Recall.ai: macOS 27.3'ün yeni Accessibility izni",
+              "url": "https://www.recall.ai/blog/ax-app-access"
+            },
+            {
+              "label": "Apple Destek: System & App Protection Override",
+              "url": "https://support.apple.com/en-us/149699"
+            },
+            {
+              "label": "MacRumors: macOS 27.3 yayımlandı",
+              "url": "https://www.macrumors.com/2026/12/14/apple-releases-macos-27-3/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Netflix ja",
+          "headline": "Netflix ja: proje tanımı `module-info.java`, agent'lara JSON çıktı",
+          "paragraphs": [
+            "Netflix'in preview aşamasındaki ja aracı, bir modül projesini yalnızca `module-info.java` ile derleyip test edip dağıtabiliyor. Bağımlılık sürümleri `requires` satırlarının sonundaki yorumlara (`// @1.13.1`), ana sınıf `@mainClass` etiketine yazılıyor. Araç Maven ve Gradle projelerinde de çalışıyor. Altında dört ayrı araç var: modül çözümleme ve derleme için jig, biçimlendirme için jfmt, sembol ve kaynak arama için jist, yerel API belgeleri için jdocserver. Çözülen bağımlılıkların hash'i `module-info.hash` dosyasına yazılıyor ve sonradan değişen artifact reddediliyor. JDK 25 ya da sonrası gerekiyor; lisans Apache 2.0.",
+            "Netflix aracı kodlama agent'larını da düşünerek tasarladığını, agent'ların bağımlılıkları, belgeleri ve kaynakları bulmakta zorlandığını söylüyor. `ja describe` ve `ja find` JSON çıktı verebiliyor, `ja skill ja` agent'lar için gezinme kılavuzunu yazdırıyor; jist'in aramasında bulanık sıralama ya da yazım düzeltmesi yok. Maven Central'daki en popüler 1.000 artifact'ın 232'si açık modül tanımı taşıyor, 520'sinde ne modül tanımı ne otomatik modül adı var. Netflix kütüphane yazarlarından split package'tan kaçınmalarını ve açık modül yayımlamalarını istiyor. InfoQ'nun 14 Aralık'taki yazısı, Netflix'in 18 Eylül'de duyurduğu preview sürümünü ayrıntılı anlatıyor."
+          ],
+          "sources": [
+            {
+              "label": "InfoQ: Netflix'in ja preview'ı",
+              "url": "https://www.infoq.com/news/2026/12/netflix-ja-java-module-toolchain/"
+            },
+            {
+              "label": "GitHub: Netflix/ja",
+              "url": "https://github.com/Netflix/ja"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Güvenlik sürümü · MIT Kerberos",
+          "headline": "MIT Kerberos 1.22.4, KDC ve kadmind'de yedi açığı kapattı",
+          "paragraphs": [
+            "MIT Kerberos 1.22.4, bilet dağıtım sunucusu KDC'de istemcilerin TGS checksum'ını atlamasına izin veren açığı (CVE-2026-131918) kapatıyor. Hesap kilitlemeyi atlatma ve yönetim servisi kadmind'in incremental propagation servisine yetkisiz erişim de düzeltildi. Bağlı bir realm'deki sahte KDC'nin auth_to_local eşleştirme hatasıyla kimlik taklit edebildiği açık da düzeltildi; üçü hizmet dışı bırakma. Sürüm notları önem derecesi ve etkilenen sürüm aralığı vermiyor; 21 CVE'yi kapatan 1.22.3'ü kuranların da yükseltmesi gerekiyor. 14 Aralık'taki duyuruya göre açıklar yine büyük dil modellerinin yardımıyla bulundu."
+          ],
+          "sources": [
+            {
+              "label": "MIT Kerberos: krb5-1.22 sürüm notları",
+              "url": "https://web.mit.edu/kerberos/krb5-1.22/"
+            },
+            {
+              "label": "oss-security: krb5-1.22.4 duyurusu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/14/20"
+            },
+            {
+              "label": "10 Kasım sayısı: MIT Kerberos 1.22.3",
+              "url": "#2026-11-10-guvenlik-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Güvenlik sürümü · Apache Airflow",
+          "headline": "Apache Airflow 3.4.1 dokuz açığı kapattı",
+          "paragraphs": [
+            "Airflow 3.4.1 öncesindeki en önemli açık CVE-2026-101030 (Important). Connection okuma izni olan kullanıcı `kube_config`, `keytab`, `certificate` gibi provider secret'larını düz metin görebiliyor; maskeleme listesi bu alanları kaçırıyordu. CVE-2026-25219 ve CVE-2026-45192 için yükseltenler de yeniden yükseltmeli. 3.0.0'dan beri deferred task'ların trigger argümanları, belgelerin aksine Fernet ile şifrelenmeden metadata veritabanına yazılıyor (CVE-2026-146862). 3.4.1'de eski satırlar triggerer onları alınca ya da `airflow rotate-fernet-key` çalıştırılınca şifreleniyor; yükseltmeden önceki yedekler düz metin kalıyor. 14 Aralık'taki dokuz duyurunun kalanı düşük ve orta önemde."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-101030 Apache Airflow",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/14/3"
+            },
+            {
+              "label": "oss-security: CVE-2026-146862 Apache Airflow",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/14/11"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Bellek açığı · rsyslog",
+          "headline": "rsyslog'da pmdb2diag ve mmanon birlikteyse heap taşıyor",
+          "paragraphs": [
+            "rsyslog 8.1904.0-8.2612.12'de pmdb2diag parser'ı ve mmanon modülü aynı ruleset'te kullanılıyorsa heap'te sınır dışı okuma ve yazma oluşabiliyor (GHSA-5ffx-w6g8-6wqj). Bunun için ağdan ya da yerel log soketinden satır göndermek yetiyor. Sonuç rsyslogd'nin çökmesi, heap belleğinin loglara sızması ya da IP adreslerinin anonimleştirilmeden çıkması olabiliyor. TLS ve kimlik doğrulama korumuyor; varsayılan kurulum etkilenmiyor. Düzeltme 8.2612.13'te; geçici çözüm mmanon'u başka ruleset'e taşımak ya da pmdb2diag'ı yalnızca imfile arkasında kullanmak."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: rsyslog GHSA-5ffx-w6g8-6wqj",
+              "url": "https://github.com/rsyslog/rsyslog/security/advisories/GHSA-5ffx-w6g8-6wqj"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 15 Aralık",
+    "items": [
+      {
+        "name": "heygen-com/hyperframes",
+        "url": "https://github.com/heygen-com/hyperframes",
+        "stars": "104.709",
+        "starsValue": 104709,
+        "lang": "TypeScript",
+        "cat": "AI video düzenleme",
+        "why": "Kendi görüntülerinizi düzenleyen ya da AI kodlama araçlarıyla video üretip MP4'e çeviren açık kaynak video editörü. 14 Aralık'taki v0.10.44 topluluk skill'lerini istek üzerine kuruyor; v0.10.43'te `init` kuracağı AI skill'lerini listeleyip önce soruyor.",
+        "meta": "TypeScript · AI video düzenleme"
+      },
+      {
+        "name": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "stars": "24.814",
+        "starsValue": 24814,
+        "lang": "Python",
+        "cat": "Sohbet uygulamalarında agent",
+        "why": "AI agent'larını birçok mesajlaşma servisinde çalıştıran platform. 12 Aralık'taki v4.12.2'de runner'lar Codex, Claude Code ve ACP ile dosya alışverişi yapabiliyor; sürüm veritabanı migration'ları içerdiği için önce `data/` yedeklenmeli.",
+        "meta": "Python · Sohbet uygulamalarında agent"
+      },
+      {
+        "name": "wangrongding/SuperHive",
+        "url": "https://github.com/wangrongding/SuperHive",
+        "stars": "982",
+        "starsValue": 982,
+        "cat": "İnsan ve agent ortak çalışma alanı",
+        "why": "İnsanlar ve AI kodlama agent'ları için kendi bilgisayarınızda ya da sunucuda çalışan AGPL lisanslı ortak çalışma alanı. 14 Aralık'taki v0.9.6 misafirlerin başkalarını davet etmesini ve kendi pi kodlama agent'ınızı bağlamayı ekledi.",
+        "meta": "İnsan ve agent ortak çalışma alanı"
+      },
+      {
+        "name": "Niko1221/Strata",
+        "url": "https://github.com/Niko1221/Strata",
+        "stars": "63.638",
+        "starsValue": 63638,
+        "lang": "C++",
+        "cat": "Yerel model kurulumu",
+        "why": "Büyük AI modellerini tüketici donanımında tek tıkla kurup çalıştıran araç. 14 Aralık'taki 0.2.31, 256 MB üstü paketleri 16 bağlantıyla indiriyor ve Qwen4-35B-A3B için ModelScope'u ikinci kaynak olarak ekledi.",
+        "meta": "C++ · Yerel model kurulumu"
+      },
+      {
+        "name": "Genymobile/scrcpy",
+        "url": "https://github.com/Genymobile/scrcpy",
+        "stars": "157.915",
+        "starsValue": 157915,
+        "lang": "C",
+        "cat": "Android ekran yansıtma",
+        "why": "Android cihazları bilgisayardan gösterip kontrol eden araç. 11 Aralık'taki 5.1, sanal ekrana ad veren `--vd-name` seçeneğini ekledi ve Android 17'de yeni ekranlarda uygulama açmayı düzeltti.",
+        "meta": "C · Android ekran yansıtma"
+      },
+      {
+        "name": "halo-dev/halo",
+        "url": "https://github.com/halo-dev/halo",
+        "stars": "40.687",
+        "starsValue": 40687,
+        "lang": "Java",
+        "cat": "Site kurucu",
+        "why": "Blog, bilgi bankası ve kurumsal site için açık kaynak site kurucu. 11 Aralık'taki 2.28.0-beta.3 yönetim konsoluna tema ayarları ve JSON ile tema içe/dışa aktarmayı ekledi; 2.28 serisi Spring Boot 4.2.0'a geçiyor.",
+        "meta": "Java · Site kurucu"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "ekip-yazisma",
+    "kicker": "Ekip ve süreç",
+    "title": "Tasarım belgesi ve inceleme yorumunda LLM: okutun, düzelttirin, kendiniz yazın",
+    "intro": "LLM'le yazılmış bir RFC ya da inceleme yorumu hızlı çıkıyor, ama yazarın sorumluluğunu ve okuyanın güvenini zayıflatabiliyor. Oxide'ın iki iç belgesi, ekip yazışmasında LLM'in nerede işe yarayıp nerede durması gerektiğini somut kurallarla ayırıyor.",
+    "when": "Yöntem, ekipte RFC, tasarım belgesi ve inceleme yorumunun çok olduğu, LLM kullanımının serbest ama kuralsız olduğu durumlarda işe yarar. Sistem belgesi gibi operasyonel yazılarda Oxide LLM'e daha geniş yer açıyor; orada da doğruluk yazarın sorumluluğunda.",
+    "steps": [
+      "LLM'i okumak için kullanın. Oxide'ın RFD 576'sı LLM'leri anlama ve özetlemede güçlü buluyor; yazıda ise varsayılan LLM kullanmamak. Barındırılan bir modele belge yüklemeden önce sağlayıcının o veriyle model eğitmeyeceğinden emin olun.",
+      "Yazı türüne göre kural koyun. RFD 576 üç tür ayırıyor. Blog, basın bülteni ve herkese açık RFD gibi genel yazılar LLM'le yazılmıyor. Sohbet, e-posta ve inceleme yorumu gibi kişisel yazıları LLM bilgilendirebilir ya da düzeltebilir, ama yazmaz. Sistem belgesi gibi operasyonel yazıda LLM kullanılabilir; doğruluğu yazar doğrular.",
+      "Düzeltmeyi sona bırakın. RFD 576'ya göre LLM, son haline yakın bir belgede en çok işe yarıyor. Erken aşamada yazarı övüp metni başka bir yöne çekebiliyor ve yazar kendi sesini kaybedebiliyor.",
+      "İncelemeye göndermeden önce kendiniz okuyun. RFD 801, LLM yardımıyla üretilen kodun incelemeye çıkmadan önce bir insan tarafından okunmasını şart koşuyor. Self-review sırasında LLM'e güvenlik açığı ya da anti-pattern gibi belirli bir sorun sınıfını aratmayı teşvik ediyor. LLM hem kodu hem testini yazdıysa ortak bir yanlış anlama testleri yanıltıcı yapabilir.",
+      "LLM'in yorumunu kendi yorumunuz gibi yapıştırmayın. RFD 801, LLM'in inceleme bulgularını doğrulayıp kendi cümlelerinizle yazmanızı istiyor; kod yorumlarını ve inceleme yorumlarına verilen cevapları LLM'e yazdırmayı da kaçınılacak davranışlar arasında sayıyor.",
+      "İnceleyeni yönlendirin. LLM'ler daha büyük değişiklikler ürettiği için RFD 801 bu yönlendirmeyi daha da önemli buluyor. Yazar inceleyene en riskli bölgeleri, açık soruları, yapılmış incelemeyi ve istediği ayrıntı düzeyini gösteriyor."
+    ],
+    "example": {
+      "label": "Örnek inceleme notu: pull request açıklamasına eklenecek bölüm",
+      "lang": "markdown",
+      "code": "## İnceleme notu\n\n- Okuma: LLM'in yazdığı kod ve testler incelemeye çıkmadan satır satır okundu.\n- En riskli bölge: `retry` mantığı; zaman aşımında aynı kayıt iki kez yazılabilir.\n- Açık soru: kuyruk dolunca istek reddedilsin mi, bekletilsin mi?\n- Yapılmış inceleme: LLM'e yalnızca SQL injection aratıldı, iki bulgu elle doğrulandı.\n- İstenen ayrıntı: tasarım düzeyinde yorum yeterli; biçim ve isimlendirme için değil."
+    },
+    "pitfall": "LLM hem kodu hem testlerini yazdığında testlerin geçmesi kodun doğru olduğunu göstermeyebilir: RFD 801, ortak bir yanlış anlamanın doğrulamayı göstermelik hale getirebileceğini yazıyor. RFD 576 da LLM incelemesinin insan incelemesinin yerine kabul edilmemesi gerektiğini söylüyor.",
+    "sources": [
+      {
+        "label": "Oxide RFD 576: LLMs at Oxide",
+        "url": "https://rfd.shared.oxide.computer/rfd/0576"
+      },
+      {
+        "label": "Oxide RFD 801: Technical Review at Oxide",
+        "url": "https://rfd.shared.oxide.computer/rfd/0801"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · HashiCorp",
+      "text": "HashiCorp, beş gündür askıda olan HCP Terraform'un 14 Aralık'ta ABD Doğu saatiyle 20.00'de dönmesini bekliyordu; durum sayfası 15 Aralık sabahı olayı hâlâ “Investigating” gösteriyordu. Servis döndüğünde her müşteri kendi tenant'ında işlemleri yeniden açacak; HashiCorp bunu müşterinin kontrolüne bırakan bir özellik ekliyor.",
+      "url": "https://status.hashicorp.com",
+      "ref": "#2026-12-13-guvenlik-2"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub'ın package firewall'u npm'den sonra PyPI'dan çekilen Python paketlerini de kurulumdan önce kurumsal politikaya göre denetliyor. Zararlı yazılım uyarılı paketler ve belli önem derecesi üstünde açığı olanlar, asgari paket yaşı şartı konabiliyor, daha önce attestation'ı olan paketin attestation'sız sürümü de engellenebiliyor. Python desteği GitHub Enterprise Cloud'da public preview ve bu süre boyunca ücretsiz.",
+      "url": "https://github.blog/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/"
+    },
+    {
+      "tag": "Hata · Antigravity CLI",
+      "text": "Google'ın Antigravity CLI'ı (agy), her saniye durum satırı basan bir arka plan komutunun log dosyasını her seferinde baştan yazıyor. Hatayı bildiren kullanıcı 25 MB'lık bir log için yaklaşık 3,5 saatte 287 GB disk yazımı ölçtü. Hata 1.5.11'den 1.5.30'a kadar Linux, macOS ve Windows'ta görüldü; 14 Aralık'ta bir geliştiriciye atandı, düzeltme sürümü ve log yazımını sınırlayan bir ayar yok.",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+    },
+    {
+      "tag": "Araç · DeepSeek",
+      "text": "DeepSeek, Rust ile yazılan ve Python binding'i olan DeepSeek-recipe kütüphanelerini GitHub'da açtı. Kütüphaneler Messages, Chat Completions ve Responses API isteklerini DeepSeek'in iç konuşma biçimine çeviriyor. Yanıttaki reasoning adımlarını ve araç çağrılarını da parse ediyor; modeli ve araçları çalıştırmak uygulamaya kalıyor.",
+      "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+    },
+    {
+      "tag": "Politika · Güney Kore",
+      "text": "Güney Kore'nin yalnızca yerli modellerle çalışan ücretsiz devlet destekli AI servisi “AI for All”, 15-30 Aralık'ta herkese açık test ediliyor. The Decoder'ın Reuters'a dayandırdığı habere göre Artificial Analysis bu modellere zekâ endeksinde 8-11 puan veriyor; Anthropic'in en iyi modeli 65 puanda.",
+      "url": "https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/"
+    },
+    {
+      "tag": "Model · ByteDance",
+      "text": "ByteDance'in Seed3D 3.0'ı 4K geometri ve 8K dokuyla 3D nesne üretiyor. Karmaşık nesneleri watertight mesh'lerden oluşan parçalara ayırdığı için agent'lar robot testi için simülasyon modeli kurabiliyor. Jimeng'de denenebiliyor, Volcengine API'sinin tarihi ve fiyatı yok; ByteDance yüzlerde ve çok küçük yazılarda zorlandığını yazıyor.",
+      "url": "https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/"
+    }
+  ]
+}

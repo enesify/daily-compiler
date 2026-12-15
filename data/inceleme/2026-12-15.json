@@ -1,0 +1,539 @@
+{
+  "tarih": "2026-12-15",
+  "sayi": 43,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 7.5,
+    "dil": 7.5,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet kurala uyuyor ve şirket ölçümünü açıkça ayırıyor, ama metin tablodan DeepSeek'in lehine rakamları seçiyor; Alpöge'nin Anthropic bağı yazılmamış, bölüm dışında iki güvenlik temalı haber var ve Kısa Kısa'da tüketici ürünü var.",
+    "dogruluk": "Rakamların, tarihlerin ve Takvim'in büyük çoğunluğu kaynakla tutuyor, Atölye kaynaklara sadık. Ama Claude Code haberinde talimatın yanlış dosyaya yönlendirilmesi ve Kısa Kısa'da kaynaksız 'ücretsiz' iki kritik hata. Manşet tablosunda kaynaktaki iki rakip modelin seçici biçimde çıkarılması da metnin söylediğini çarpıtıyor.",
+    "dil": "Cümleler kısa ve çoğunlukla Türkçe akıyor; birkaç terim tutarsızlığı (OSWorld 2.1/V2.1, 2FA'yı atlayan/bypass-2FA token), çeviri kokan ifadeler (prompt dökümü, su geçirmez yüzey, cilalanmış belge) ve açıklanmamış jargon (KDC, AEA, pi agent) kalmış.",
+    "tasarim": "Sayfa sakin ve tutarlı, kutu, numara ve ok bileşenleri doğru. Ama manşetin kendi konusu olan V4.1-Flash-1214 adı başlıkta, metinde, tablo başlığında ve kaynak bağlantısında tireden bölünüyor."
+  },
+  "dogrulanan": 23,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "gelistirme-1 · Claude Code 2.1.347'de `CLAUDE_CONFIG_DIR` davranışı değişti",
+      "sorun": "Metin, talimatları korumak için `@~/.claude/CLAUDE.md` satırının 'projenin `CLAUDE.md` dosyasına' eklenmesini söylüyor. Sürüm notu bu satırın `CLAUDE_CONFIG_DIR` klasöründeki `CLAUDE.md` dosyasına eklenmesini istiyor. Metindeki talimatı uygulayan okur yanlış dosyayı değiştirir.",
+      "kanit": "v2.1.347: \"when it's set, `~/.claude` instructions stop loading. To keep them, add `@~/.claude/CLAUDE.md` to its `CLAUDE.md` and link its `rules` to `~/.claude/rules`\"; notun örneği: \"# $CLAUDE_CONFIG_DIR/CLAUDE.md\". https://github.com/anthropics/claude-code/releases",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[5] · Model · ByteDance (Seed3D 3.0)",
+      "sorun": "Metin modelin 'Jimeng'de ücretsiz denenebiliyor' olduğunu söylüyor. Kaynakta yalnızca Jimeng'de denenebildiği yazıyor; ücretsiz olduğu yazmıyor.",
+      "kanit": "The Decoder: \"It can be tried on Jimeng. ByteDance has announced an API through Volcengine but hasn't given a launch date or pricing.\" https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2: 'Kaynakta yazmayan yazılmaz' açık; kısa haberde fiyat nitelendirmesi kaynak kontrolünden kaçtı",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "lead.table ve lead.paragraphs[1] · DeepSeek V4.1-Flash-1214",
+      "sorun": "Model kartındaki tabloda Minimax M4 ve Kimi K3.1 Pro sütunları da var; taslak ikisini de çıkarmış. Kimi K3.1 Pro, Terminal-Bench 4.1'de 68,2 ile Claude Opus 5.5'i (66,4) geçiyor. Metindeki 'Claude Opus 5.5'in gerisinde' cümlesi bu yüzden Opus'u tablonun en iyisi gibi gösteriyor. Rakip seçimi kaynaktaki karşılaştırmayı daraltıyor; bu açık modellerin karşısında DeepSeek'in yeri görünmüyor.",
+      "kanit": "HF model kartı: \"Terminal-Bench 4.1 | 61.1 | 39.2 | 56.6 (Minimax M4) | 68.2 (Kimi K3.1 Pro) | 61.5 | 66.4\"; SWE-sweep'te Minimax 3.9, Kimi 2.9. https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 6 (Tablo): kaynaktaki karşılaştırmadan sütun seçerken rakiplerin seçici çıkarılmaması gerektiği yazmıyor; 'kaynaktaki bütün karşılaştırılanlar ya da seçim notu' kuralı eklenebilir",
+      "not": "Tablo model satırlı hale getirildi, MiniMax M4 ve Kimi K3.1 Pro eklendi"
+    },
+    {
+      "id": "b4",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "is-2 · Oracle'da bulut geliri %80 arttı",
+      "sorun": "Cluster'ın %12 primle yeniden kiralandığı bilgisi 'CNBC'ye göre' diye bağımsız bir olgu gibi veriliyor. CNBC bunu Oracle CEO'sunun açıklaması olarak aktarıyor.",
+      "kanit": "CNBC: Microsoft GPU anlaşmasını yenilemedi; CEO, Oracle'ın o cluster'ı Microsoft'un ödediğinden %12 primle yeniden sattığını söyledi. https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2 (Etiketler): şirketin kendi hakkındaki beyanı şirkete atfedilir; bilanço haberinde CEO sözü haberciye atfedildi",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-2 · Gemini agent dört ülkede kişisel hesaplara ücretsiz",
+      "sorun": "Metin işletmeleri telefonla aramayı yalnızca ABD'ye bağlıyor. Google'ın sayfasına göre arama ABD, Kanada ve Avustralya'da var; ABD'ye özgü olan Google Pay ödemesi. 'Gmail, Takvim ve Drive'a ayrı oturum açmadan erişiyor' ifadesi de kaynakta yok: Google 'üçüncü taraf kurulum gerekmiyor' diyor.",
+      "kanit": "gemini.google/overview/agent: \"can call local businesses in the U.S., Canada, and Australia\"; \"Checkout with Google Pay is available only in the U.S.\"; \"no third-party setup required\". https://gemini.google/overview/agent/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Arama ülkeleri düzeltildi. 'Ayrı oturum açmadan' 9to5Google'da yazıyor (no separate sign-in); o kısım korundu"
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Apache Airflow 3.4.1 dokuz açığı kapattı",
+      "sorun": "'3.4.1 bu satırları şifreliyor' cümlesi eksik. Duyuruya göre mevcut düz metin satırlar ancak bir triggerer onları aldığında ya da `airflow rotate-fernet-key` çalıştırıldığında şifreleniyor. Okurun bugün yapabileceği adım (anahtar rotasyonu) metne girmemiş.",
+      "kanit": "CVE-2026-146862: \"Existing plaintext rows are encrypted when a triggerer picks them up or when `airflow rotate-fernet-key` runs.\" https://www.openwall.com/lists/oss-security/2026/12/14/11",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3: güvenlik haberinde kontrol yöntemi kaynakla karşılaştırılır; rotate-fernet-key adımı gözden kaçtı",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Claude Code 2.1.347 · rm koruması",
+      "sorun": "rm korumasının kaynakta yazan sınırları metne girmemiş: koruma macOS, Linux ve WSL'de geçerli, self-hosted runner'larda ve geçici config klasörüyle çalışmıyor. Okur korumanın CI'da da geçerli olduğunu sanabilir.",
+      "kanit": "\"Added a check on macOS, Linux and WSL that refuses to `rm` your home folder, the whole disk or a top-level system folder, even in a script; not on self-hosted runners or with a temporary config folder\". https://github.com/anthropics/claude-code/releases",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[2] · kendi kendini geliştirme iddiası",
+      "sorun": "'yalnızca iç benchmark'ları gösteren bir grafiğe dayanıyor' ifadesindeki 'grafik' doğrulanamadı. The Decoder iki iç benchmark (Internal-RSI-Infra-Bench, Internal-Ascend-Kernel-Bench) adlandırıyor; model kartında bu iddia hiç yok.",
+      "kanit": "The Decoder: \"The announcement gives no details ... two internal benchmarks, Internal-RSI-Infra-Bench and Internal-Ascend-Kernel-Bench ... Both are internal and unverified.\" https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-3 · MIT'den Sutherland: Alpöge ve Claude'un 41 ifadesi Lean'den geçti",
+      "sorun": "Haber, Levent Alpöge'nin Anthropic'te çalıştığını söylemiyor. Claude'u öne çıkaran bir sonuçta yazarın Claude'u yapan şirketten olduğu okur için önemli bir bağlam. OpenAI'ın benzer matematik haberi 13 Aralık'ta “Şirket beyanı · OpenAI” etiketiyle ve şirket bağı açıkça yazılarak verilmişti. Bu fark eşit muamele ilkesine aykırı.",
+      "kanit": "Arşiv: #2026-12-13-ai-1 “Anthropic'ten Levent Alpöge'nin Claude ile bulduğu Riemann ispatı…”, #2026-12-09-kisa-3 “Anthropic matematikçisi Levent Alpöge…”. Taslakta Anthropic adı ai-3'te hiç geçmiyor.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 2 (Eşit muamele): Claude'un katkıda bulunduğu bir sonuçta yazarın Anthropic bağının yazılması gerektiği açıkça yazmıyor",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "lead.paragraphs[1] · son cümle",
+      "sorun": "Tabloya taşınan rakamlar metinde seçilerek yeniden sayılıyor ve seçim tek yönlü: Terminal-Bench 4.1'de “başa baş”, SWE-sweep'te “tablonun en yükseği” deniyor. Terminal-Bench Science (46,5'e karşı 67,1/63,3) ve THU-ResearchMath (65,7'ye karşı 86,2/81,3) atlanıyor. Okur, şirket ölçümünün en iyi yanını haber cümlesi olarak okuyor.",
+      "kanit": "Tablo satırları taslakta; KURALLAR 5. bölüm “grafikteki rakamları metinde tek tek sıralama”, ALTIN “karşılaştırmalı rakamlar tablodadır, metinde yargı kalır”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 5 (Rakam seç) ve ALTIN.md: tabloya taşınan rakamlarda metinde dengeli tek yargı bırakılır",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-4 (Tracebit) ve gelistirme-2 (kicker “Tedarik zinciri · npm”)",
+      "sorun": "Güvenlik bölümü dışında en fazla 1 haber güvenlik temalı olabilir. Tracebit (saldırgan agent'lar, canary credential tuzağı) ve kicker'ı güvenlik konusu taşıyan npm haberi birlikte sınırı aşıyor. Kısa Kısa'da da iki güvenlik temalı kısa var (HashiCorp ihlal takibi, package firewall); kısa sınırı dolu.",
+      "kanit": "KURALLAR 4. bölüm, Güvenlik: “bölüm dışında bir sayıda en fazla 1 haber ve 2 kısa haber güvenlik temalı olabilir… kicker'ı güvenlik konusu taşıyan haber bu sayıya girer.”",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4 (Güvenlik): kicker'ı güvenlik konusu taşıyan haber sayılıyor; 'Tedarik zinciri' kicker'ının politika haberinde de sayılacağı açık değil",
+      "not": "npm kicker'ı 'Yayım · npm' oldu"
+    },
+    {
+      "id": "b12",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "briefs[3] · Ürün · Claude (ana ekran widget'ları)",
+      "sorun": "Kısa Kısa'ya tüketici ürünü konmaz. Yazarın aday kaydı da bu haberi “tüketici ürünü” diye AI bölümünden elemiş, ama kural Kısa Kısa için de aynı. Haber okurun bir geliştirme kararını etkilemiyor. Claude haberi olduğu için ayrıca eşit muamele açısından da dikkat çekiyor.",
+      "kanit": "KURALLAR 4. bölüm, Kısa Kısa: “Tüketici ürünü, magazin ve dolgu haberi koyma.” Aday notu: “Claude ana ekran widget'ları (tüketici ürünü; Kısa Kısa'ya alındı)”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4 (Kısa Kısa): tüketici ürünü konmaz",
+      "not": "Claude widget kısası çıkarıldı, yerine DeepSeek-recipe kısası"
+    },
+    {
+      "id": "b13",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · why",
+      "sorun": "why'daki nedensellik yanlış kurulmuş: Pro 100'de 5 saat, bütün kota Skydive'a harcandığında çıkan sayı. Kotanın Codex'le paylaşılması bu sayıyı açıklamıyor, aksine Codex kullanan için daha da azaltıyor. Ayrıca cümle tablodaki rakamı tekrar ediyor.",
+      "kanit": "Tablo başlığı: “Bütün kota Skydive'a harcanırsa haftalık kullanım”; Pro 100 = 5.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Apache Airflow 3.4.1 · “Önceki iki CVE için yükseltenler yeniden yükseltmeli.”",
+      "sorun": "Belirsiz gönderim: hangi iki CVE, hangi sürüm? Okur bu cümleyle kendisinin etkilenip etkilenmediğini anlayamıyor, oysa eylem içeren tek cümle bu.",
+      "kanit": "Taslakta önceki CVE'ler ya da sürümleri adlandırılmıyor; arşivde iç atıf da yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[0] ve items[2]",
+      "sorun": "İki madde aynı eylemi istiyor: kendi değerlendirme setinizi koşturun / kendi görevlerinizde yan yana deneyin. 3. madde ayrıca “dışarıdan tekrarlanamayan” nitelendirmesini getiriyor; metinde yalnızca “özel bir test” yazıyor.",
+      "kanit": "Madde 1: “değerlendirme setinizi bugün yeniden koşturun”; madde 3: “Kendi görevlerinizde … yan yana deneyin”. lead.p3: “Tsinghua'nın 65 soruluk özel bir testi”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[2] · “Kendi kendini geliştirme iddiası…”",
+      "sorun": "Belirsiz gönderim: bu iddia deck'te ya da önceki paragrafta hiç anılmadığı halde bilinen bir şeymiş gibi geçiyor. Terim de belirsiz: kastedilen recursive self-improvement ise sözlükte İngilizce kalıyor.",
+      "kanit": "lead.deck ve lead.p1'de böyle bir iddia geçmiyor. TERIMLER: “recursive self-improvement” İngilizce kalır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.headline ve lead.paragraphs[0]",
+      "sorun": "Başlıktaki “aynı ad ve fiyatla … taşıdı” fazlalık içeriyor: taşınan şey zaten ad. İlk paragraf da aynı olguyu iki kez söylüyor (“çağrı biçimi ve fiyat aynı kaldı” ve son cümle “kodunda hiçbir şey değişmeden”).",
+      "kanit": "lead.p0 cümle 2 ve 4.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "lead.table (“OSWorld V2.1”) ve ai-1.p1 (“OSWorld 2.1”)",
+      "sorun": "Aynı benchmark sayı içinde iki farklı adla geçiyor.",
+      "kanit": "lead.table.rows[3]: “OSWorld V2.1”; ai-1 paragraf 2: “OSWorld 2.1'de”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "OSWorld 2.1 yazımına indirildi"
+    },
+    {
+      "id": "b19",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-1.p1 · “prompt dökümü, ekranın metin özeti ve eylem kaydı”",
+      "sorun": "“Döküm”, sözlükte İngilizce kalan transcript'in çevirisi.",
+      "kanit": "TERIMLER, İngilizce kalır: “transcript (agent ya da sohbet dökümü)”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1.p0 · “AEA, İsviçre ve Birleşik Krallık dışındaki”",
+      "sorun": "AEA kısaltması açıklanmamış; okurların çoğu bunu tanımaz.",
+      "kanit": "KURALLAR 5. bölüm, Jargon.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-1.table",
+      "sorun": "Hız yalnızca Pro 500 satırlarında belirtilmiş. Pro 100, Pro 200 ve Business Premium satırlarının hangi hızla hesaplandığı belli değil. Pro 500'de Fastest'ın neden on kat az saat verdiğini de okur kendisi çıkarmak zorunda.",
+      "kanit": "rows: “Pro 100 | 5”, “Pro 500 (Default hız) | 25”, “Pro 500 (Fastest hız) | 2,7”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3.p0 · “41 ifadenin hepsi … Aralarında abc eşitsizliği, Extended Riemann Hipotezi ve Szpiro sanısı var.”",
+      "sorun": "“İfade” (statement) okura neyin doğrulandığını tam söylemiyor: teorem ifadesi mi, ispat mı? Bu da “ifadelerin amaçlanan şeyi söyleyip söylemediği” çekincesinin önemini bulanıklaştırıyor.",
+      "kanit": "Aynı paragrafta hem “ispatlar yalnızca … aksiyomlara dayanıyor” hem “ifadelerin amaçlanan şeyi söyleyip söylemediği … çözülmemiş” deniyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[3] · “Ağırlıklar 763 milyar parametreli”",
+      "sorun": "Parametre sayısı ağırlıkların değil modelin özelliği; cümle çeviri kokuyor.",
+      "kanit": "lead.p3.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · npm",
+      "sorun": "Aynı kavram iki terimle geçiyor: “2FA'yı atlayan granular access token” ve “bypass-2FA token”. Ayrıca “iyileştirmelerin hâlâ planlandığını yazıyor” cümlesi içerik taşımayan bir dolgu.",
+      "kanit": "gelistirme-2 cümle 1 ve 4; cümle 6.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Planlanan iyileştirmeler cümlesi çıkarıldı, ilk geçişte terim açıklandı"
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Claude Code 2.1.347",
+      "sorun": "“ev dizinine, bütün diske ya da üst düzey sistem klasörüne `rm`'i … reddediyor” cümlesinin ekleri bozuk. “`rules` klasörünü `~/.claude/rules`'a bağlamak” belirsiz: symlink mi, ayar mı?",
+      "kanit": "gelistirme-1 cümle 1 ve 3.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kaynak 'link' diyor; 'bağlamak' bırakıldı"
+    },
+    {
+      "id": "b26",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · MIT Kerberos",
+      "sorun": "KDC ve kadmind açıklanmamış. Kerberos kullanmayan okur için ikisi de anlaşılmıyor, KURALLAR jargon örneği de tam bu terimi veriyor.",
+      "kanit": "KURALLAR 5. bölüm: “Kerberos'un bilet dağıtım sunucusu KDC”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · rsyslog · ilk cümle ve kicker",
+      "sorun": "“… aynı ruleset'te olabilir. O zaman …” koşulu bir olasılık cümlesi gibi kuruyor ve çeviri kokuyor. Kicker'daki “Güvenlik ·”, Güvenlik bölümünde bilgi taşımıyor.",
+      "kanit": "guvenlik-3 cümle 1-2; kicker “Güvenlik · rsyslog”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · Tracebit · “Açıklı bir AWS ortamına”",
+      "sorun": "“Açıklı” doğal bir Türkçe kullanım değil.",
+      "kanit": "ai-4 ilk cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "calendar · 2026-12-30 “Güney Kore'nin AI for All açık testi bitiyor”",
+      "sorun": "Tüketiciye yönelik bir devlet servisinin test bitişi okurun takvimi için dolgu. Özet çıktısı ise 11 Aralık'ta aktif istismarla yazılan PAN-OS SAML açığı için “bazı build'ler 16 Aralık'ta gelecek” tarihini Takvim'e alınmamış ileri tarih olarak gösteriyor.",
+      "kanit": "tools/ozet.py: “2026-12-16 | 2026-12-11: … bazı build'ler 16 Aralık'ta gelecek”; #2026-12-11-guvenlik-2.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "AI for All takvimden çıktı. PAN-OS 16 Aralık build'i eklenmedi: Palo Alto advisory'si 14 Aralık'ta kalan sürümlerin ETA'sını kaldırdı"
+    },
+    {
+      "id": "b30",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Seed3D · “su geçirmez yüzeyli parçalar”",
+      "sorun": "3D modellemedeki “watertight mesh” teriminin düz çevirisi; yazılımcı İngilizcesini kullanır.",
+      "kanit": "briefs[5] cümle 2.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[1] · package firewall · “attestation düşürme engellenebiliyor”",
+      "sorun": "“Attestation downgrade”in düz çevirisi anlaşılmıyor (neyin düşürüldüğü belli değil).",
+      "kanit": "briefs[1] cümle 2.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[0] · Takip · HashiCorp · “durum sayfası bu sayı hazırlanırken…”",
+      "sorun": "Gazetenin iç sürecine gönderme yapıyor ve okura zaman bilgisi vermiyor.",
+      "kanit": "briefs[0] cümle 1.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.pitfall ve steps[4]; steps[2], steps[3]",
+      "sorun": "Pitfall, 5. adımı (LLM yorumunu doğrulamadan yapıştırmamak) neredeyse aynı cümleyle tekrar ediyor. Terim: “Öz inceleme” yazılımcının kullandığı self-review değil. “Cilalanmış bir belge” de “polished”ın düz çevirisi.",
+      "kanit": "steps[4]: “LLM'in yorumunu kendi yorumunuz gibi yapıştırmayın…”; pitfall: “En sık hata, LLM'in inceleme bulgusunu doğrulamadan yorum olarak yapıştırmak.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "repos · wangrongding/SuperHive · “kendi pi agent'ınızı”",
+      "sorun": "“pi agent” açıklanmamış; okurların çoğu bunun bir kodlama agent'ı olduğunu bilmez.",
+      "kanit": "repos.items[2].why.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-2 · Gemini agent · son cümle",
+      "sorun": "“başka ülkeler gelecek yılın başında geliyor” cümlesi devrik ve özensiz.",
+      "kanit": "ai-2 son cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "manşet · başlık, p1, tablo sütun başlıkları, kaynak satırı (build.py keep_ids)",
+      "sorun": "\"V4.1-Flash-1214\" sürümlü adı satır sonunda tireden bölünüyor. Telefon dikeyde başlık \"…fiyatla V4.1-\" | \"Flash-1214’e taşıdı\" diye kırılıyor. Tablonun iki sütun başlığı üç satıra iniyor (\"V4.1-\" | \"Flash-\" | \"1214\", \"V4.1-\" | \"Flash-\" | \"1017\"). The Decoder kaynak bağlantısı \"V4.1-Flash-\" | \"1214\" diye bölünüyor. Masaüstünde p1 \"14 Aralık’ta V4.1-\" | \"Flash-1214 oldu\" diye kırılıyor. Kökü build.py’deki keep_ids: tireden sonra rakam gelen kalıp ([\\w.]+-\\d…) ilk tireden sonra harf gelen çok parçalı adları yakalamıyor. HTML’de bu adın hiçbir geçişi <span class=\"nw\"> içinde değil. tools/ekran.py’nin bölünen kimlik denetimi de bunu yakalamadı.",
+      "kanit": "/tmp/dc/ekran/telefon-lead.png (başlık, tablo başlığı, kaynak satırı); /tmp/dc/ekran/masaustu-lead.png (p1 sol sütun); sayi/2026-12-15.html’de \"V4.1-Flash-1214\" geçişlerinin hiçbiri nw span içinde değil",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py keep_ids: ilk tireden sonra harfle devam eden sürümlü adları (V4.1-Flash-1214) tek parça tutmuyor; tools/ekran.py bölünme denetimi de bu kalıbı kapsamıyor",
+      "not": "Tablo model satırlı yapıldı; başlık ve metindeki bölünme kod düzelene kadar sürüyor"
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "manşet · table (DeepSeek’in model kartındaki karşılaştırma) · highlight satırı",
+      "sorun": "highlight bir benchmark satırına (Terminal-Bench 4.1) verilmiş. Satırda dört modelin dördü de kalın basılıyor ve haberin öznesi olan V4.1-Flash-1214 sütunu öne çıkmıyor. Altın sayılarda ve KURALLAR.md’de highlight haberin öznesini işaret ediyor; burada aynı bileşen başka bir anlam taşıyor. Kalın satır en yüksek değeri de göstermiyor (66,4 Claude Opus 5.5).",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png, /tmp/dc/ekran/telefon-lead.png; kurallar/altin/2026-11-18.json (vurgulanan satır modelin kendi satırı)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Tablo model satırlı oldu, highlight V4.1-Flash-1214 satırında"
+    },
+    {
+      "id": "b38",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "manşet · Editörün önerileri kutusu (tablet 820 px)",
+      "sorun": "Tablette manşet metni iki sütun halinde tam genişliğe (yaklaşık 727 px) yayılıyor. Editörün önerileri kutusu ise yaklaşık 580 px’te bitiyor ve sağında yaklaşık 150 px boşluk kalıyor. TASARIM.md’ye göre kutunun yanında boşluk bırakılmaz. Kutu, üstündeki tablo ve listelerden de biraz geniş olduğu için sağ kenar hiçbir öğeyle hizalanmıyor.",
+      "kanit": "/tmp/dc/ekran/tablet-lead.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: tablette Editörün önerileri kutusu içerik genişliğine yayılmıyor",
+      "not": ""
+    },
+    {
+      "id": "b39",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "repos · wangrongding/SuperHive",
+      "sorun": "Repo etiket satırı diğer beş repoda \"DİL · konu\" biçiminde (TYPESCRIPT · AI VİDEO DÜZENLEME). SuperHive’da yalnızca konu var (\"İNSAN VE AGENT ORTAK ÇALIŞMA ALANI\"). Aynı bileşen bir satırda farklı görünüyor ve okur dilin eksik mi yoksa bilinmiyor mu olduğunu ayıramıyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-repolar.png, /tmp/dc/ekran/masaustu-sec-repolar.png",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Repo sayfasında dil görünmüyor; uydurulmadı"
+    },
+    {
+      "id": "b40",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "java-1 · Netflix ja",
+      "sorun": "kontrol.py UYARI: küçük haber 2 paragraf (tek paragraf olmalı)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4: tek okuma yazısı size 12 ve iki sütun; kontrol.py bunu küçük haber sayıp tek paragraf istiyor",
+      "not": "Önceki size 12 okuma yazıları da 2 paragraf"
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 10,
+      "ek_arama": 3,
+      "elenen": [
+        {
+          "baslik": "ByteDance Seed3D 3.0",
+          "neden": "zayıf: şirketin kendi değerlendirmesi, 3D üretim; Kısa Kısa'ya alındı"
+        },
+        {
+          "baslik": "Güney Kore AI for All",
+          "neden": "konu dışı: tüketici/politika; Kısa Kısa'ya alındı"
+        },
+        {
+          "baslik": "Claude ana ekran widget'ları",
+          "neden": "konu dışı: tüketici ürünü"
+        },
+        {
+          "baslik": "TRACE Act (H.R. 11301)",
+          "neden": "pencere dışı: 9 Aralık"
+        },
+        {
+          "baslik": "Paul Grubbs: kriptografi kısıtlamaları",
+          "neden": "tekrar: 9 Aralık manşeti"
+        },
+        {
+          "baslik": "Meta'nın kitap tarayıcıları",
+          "neden": "konu dışı: eski mahkeme belgeleri"
+        },
+        {
+          "baslik": "Gemini 4 Live agent özellikleri",
+          "neden": "tekrar: Gemini agent haberiyle birleştirildi"
+        },
+        {
+          "baslik": "DeepSeek V4.1-Flash-1214",
+          "neden": "manşete alındı"
+        }
+      ]
+    }
+  }
+}
