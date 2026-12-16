@@ -16,4 +16,5 @@
 - Bölümler JSON'daki `sections` dizisinden gelir; menü bu diziden kendiliğinden oluşur.
 - `build.py` metne tipografik düzeltme uygular (kesme işareti ’, sayı aralıklarında kısa çizgi –); JSON'da düz `'` ve `-` yazılır.
 - Sayfalar `assets/style.css` ve `assets/site.js` dosyalarını içerik özetiyle (`?v=...`) çağırır; bu dosyalar değişmedikçe özet de değişmez.
+- Her sayfa Cloudflare Web Analytics betiğini (`CF_BEACON`, build.py) yükler: çerezsiz ziyaret sayacı; panel Cloudflare hesabında. Siteye başka bir dış betik eklenmez.
 - Yazı tipleri (Newsreader, IBM Plex Sans Condensed, IBM Plex Mono) `assets/fonts/` altından sunulur; dış yazı tipi servisine istek yoktur. Lisansları aynı klasördedir (SIL OFL).
