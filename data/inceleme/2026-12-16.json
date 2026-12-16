@@ -1,0 +1,579 @@
+{
+  "tarih": "2026-12-16",
+  "sayi": 44,
+  "puan": {
+    "icerik": 7.5,
+    "dogruluk": 7.0,
+    "dil": 7.5,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Manşet altın sayı düzeyinde: okurun durumuna göre ayrım yapıyor, kutusu somut. Ama bölüm dışındaki güvenlik sınırı aşılmış, ai-6 modelleri rakamsız sıfatlarla karşılaştırıyor, Atölye'de kaynağı aşan bir çıkarım var.",
+    "dogruluk": "Manşet, Takvim, Acil önlemler ve rakamların çoğu kaynakla birebir tutuyor; ancak Tomcat haberinde aynı sürümlerin kapattığı Critical açık yok sayılıp 'en ciddileri important' deniyor, Atölye LLVM politikasının tarihini yanlış veriyor ve sahte evren çalışması hakemsiz diye geçiyor.",
+    "dil": "Cümleler genelde kısa ve terimler büyük ölçüde doğru. Yine de aynı kavram için iki-üç farklı terim, çevrilmiş bölge adı, 'açıklanmadı' cümleleriyle biten haberler ve yasak açılış kalıbı var.",
+    "tasarim": "Dört ekranda taşma ya da bozulma yok, kutular, numaralar ve kaynak satırları tutarlı. Puanı tablolardaki tutarsız sütun hizası, sürüm aralıklarındaki boşluklu düz tire, düz '^' ile yazılmış üs ve telefonda satırları kırılan commit örneği düşürüyor."
+  },
+  "dogrulanan": 25,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "java-1 · Tomcat 11.0.30, 10.1.63 ve 9.0.125'in kapattığı 17 açık duyuruldu",
+      "sorun": "Metin 'En ciddileri important düzeyinde' ve 'Geçici çözüm verilmedi; tek yol yükseltmek' diyor. Oysa aynı sürümler (11.0.30, 10.1.63) Critical düzeyde CVE-2026-133325'i de kapatıyor: TLS 1.3 ile TLS-PSK kullanan cluster'larda karşı taraf doğrulanmıyor, kimliği doğrulanmamış bir node cluster'a katılabiliyor. Açık 19 Kasım'da kamuya açıldı ve yükseltene kadar TLS 1.2'ye geçmek geçici çözüm olarak veriliyor. Güvenlik sayfaları 11.0.30 ve 10.1.63 için 18'er CVE sayıyor; 17 sayısı yalnızca 15 Aralık'ta oss-security'ye gönderilen duyurular. Başlıktaki 'kapattığı 17 açık' ifadesi de bu yüzden eksik.",
+      "kanit": "tomcat.apache.org/security-11.html: 11.0.30 bölümünde 18 CVE (1 Critical, 9 Important, 2 Moderate, 6 Low); CVE-2026-133325 Critical, etkilenen sürümler 11.0.28-11.0.29, 'Until 11.0.30 is available, users are recommended to switch the cluster to TLS 1.2'. security-10.html: 10.1.63'te de 18 CVE, CVE-2026-133325 10.1.62'yi etkiliyor ve 19 Kasım 2026'da kamuya açılmış. oss-security 2026/12/15 dizininde 17 Tomcat iletisi var.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım güvenlik sürümü karşılaştırması: aynı sürümün kapattığı daha önce duyurulmuş açıklar da kontrol edilmeli; kural yalnızca kaynağın 'Affected versions' bölümünü söylüyor, sürümün bütün CVE listesini değil",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "atolye",
+      "onem": "kritik",
+      "konum": "atolye.intro",
+      "sorun": "'Go ve LLVM bu hafta AI ile hazırlanan katkılar için kurallarını yazdı' cümlesi LLVM için yanlış. LLVM'in AI Tool Use Policy'si Ocak 2026'da kabul edildi. Sayfanın 15 Aralık tarihli 'Last updated' damgası politikanın yeni olduğunu göstermez. Bu hafta yayımlanan yalnızca Go'nun politikası (14 Aralık).",
+      "kanit": "llvm.org/docs/AIToolPolicy.html sayfası kabul tarihi vermiyor, altbilgide yalnızca 'Last updated on 2026-12-15' yazıyor. Phoronix 20 Ocak 2026'da LLVM'in 'human in the loop' politikasını kabul ettiğini yazdı (phoronix.com/news/llvm-human-in-the-loop); RFC: discourse.llvm.org/t/rfc-llvm-ai-tool-policy-human-in-the-loop/89159. go.dev/blog/llm-era: 14 Aralık 2026.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "LLVM sayfasındaki 'Last updated' damgası politikanın tarihi sanıldı"
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-6 · Sahte evren testi: güçlü modeller kendi hipotezini çürütmeye çalışıyor",
+      "sorun": "'Çalışma hakemli değil, bir preprint' deniyor. Simons Foundation yazısı hakem durumundan söz etmiyor. arXiv kaydında ise çalışma NeurIPS 2026 Evaluations and Datasets track'inde, yani hakemli bir konferans programında yer alıyor; Simons da çalışmanın NeurIPS'te poster olarak sunulduğunu yazıyor. Kaynakta yazmayan bir nitelendirme eklenmiş ve bu nitelendirme kaynakla çelişiyor.",
+      "kanit": "arxiv.org/abs/2605.26087 (v3, 10 Aralık 2026), Comment alanı: 'NeurIPS 2026 Evaluations and Datasets track'. simonsfoundation.org: 'presented as a poster at NeurIPS 2026 on December 10'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Haber okur bulgusuyla (eşit muamele) birlikte çıkarıldı"
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-4 · Voyage'ın ilogs'u agent loglarını LLM ile kayıpsız sıkıştırıyor",
+      "sorun": "Başlık agent loglarından söz ediyor, ama metindeki 12,6 kat Wikipedia (8,2 kat) ve agent loglarından (14,5 kat) oluşan karma değerlendirme setinin genel oranı. Rakamlar ayrıca yaklaşık 1 MB'lık 14 parçalık küçük bir setten 1 GB'a ekstrapole edilmiş. Kaynağın bu çekincesi habere girmemiş; GB başına süre ve oranlar ölçülmüş değerler gibi okunuyor.",
+      "kanit": "blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/: '12.6x overall at 8K segments: 8.2x on Wikipedia and 14.5x on agent logs'. Set PairLogs'tan 6 kodlama oturumu ve enwik8'den 8 dilimden oluşuyor (~1 MB her biri), 'results are extrapolated to 1 GB'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Grails'te şifreli JWT açığı (GORM for MongoDB cümlesi)",
+      "sorun": "GORM for MongoDB açığı yalnızca 'sorgunun anlamını değiştiren operator injection' diye geçiyor. Kaynak, açığı kimliği doğrulanmamış uzak bir saldırganın kullanabildiğini, kimlik doğrulama ve yetkilendirme için yapılan eşitlik aramalarını atlatabildiğini ve `$regex` ile saklı değerleri çıkarabildiğini söylüyor. Apache dışında dağıtılan eski GORM for MongoDB sürümlerinin yama almayacağı da yazmıyor. Okur etkiyi tartamıyor. JWT açığında da iki eksik var: yükseltmeden sonra eski token'lar reddedildiği için kullanıcıların yeniden giriş yapması gerekiyor, ve yama almayacak eski artifact'in sürüm aralığı (1.5.0.M3-7.0.0-M3) verilmemiş.",
+      "kanit": "openwall.com/lists/oss-security/2026/12/15/17: 'An unauthenticated remote attacker can exploit it to bypass equality lookups used for authentication or authorization, or to infer stored values using operators such as $regex'; eski sürümler 'will not receive a fix'. /2026/12/15/24: 'Tokens issued before the upgrade are rejected'; eski artifact 1.5.0.M3 through 7.0.0-M3, 'no fix will be released'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "java-2 · Grails ('11 Grails açığının en ciddisi')",
+      "sorun": "11 Grails açığından 7'si aynı 'important' düzeyinde. 'En ciddisi' Apache'nin değil yazarın yargısı; metinde öyle görünmüyor.",
+      "kanit": "oss-security 2026/12/15 iletileri 17-27: 93663, 113467, 113635, 113636, 129108, 129701 ve 138232 'Severity: important'; diğerleri 'moderate'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "'En ciddisi' ifadesi kaldırıldı; habere yedi important açık değil, iki açığın etkisi yazıldı"
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "briefs[3] · Apache Wicket",
+      "sorun": "'En ciddisi DiskPageStore' deniyor, ama duyuruda HIGH düzeyde üç açık var (DiskPageStore, CSS class XSS'i, `signIn(boolean)`'da session id'nin yenilenmemesi). Kod çalıştırma da kaynakta kesin değil, uygun bir gadget chain varsa mümkün diye yazıyor.",
+      "kanit": "openwall.com/lists/oss-security/2026/12/15/47: CVE-2026-145855, CVE-2026-123778 ve CVE-2026-135192 HIGH. DiskPageStore için 'could lead to code execution with a suitable gadget chain'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "manşet · box[0] ve paragraf 1",
+      "sorun": "Kaynağa göre seviyeyi belirleyen ayarlar kişisel, repo, organizasyon ve enterprise ayarları, o inceleme için seçilen seviye ve PR'ın önceki incelemesinin seviyesi. Öneri maddesi yalnızca 'enterprise, organizasyon ya da repo düzeyini' sayıyor; kişisel ayar ve önceki incelemenin seviyesi eksik. Deck'teki 'bugünden geçerli' ifadesi de değişikliğin 15 Aralık'ta, yani dün yürürlüğe girdiğini karşılamıyor.",
+      "kanit": "blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/: 'the level chosen for that review, the level of the pull request's previous review, or a level saved in personal, repository, organization, or enterprise settings'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "briefs[2] · Takip · HashiCorp",
+      "sorun": "Audit log saklama süresinin uzatılması yalnızca Standard ve Premium katmandaki müşteriler için geçerli; erişim Audit trails API üzerinden. Metin uzatmayı herkese geçerliymiş gibi yazıyor.",
+      "kanit": "status.hashicorp.com: 'Extended for Standard and Premium Tier customers to include logs back to and including November 26, 2026 … through the Audit trails API … expires December 28, 2026'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "atolye",
+      "onem": "kritik",
+      "konum": "atolye.steps[2] · AI kullanımını projenin istediği biçimde belirtin",
+      "sorun": "'Yani bir projede beklenen satır ötekinde kurala aykırı olabilir' cümlesi kaynakların söylemediği bir çıkarım. Go AI araçlarının co-author olarak yazılmasını yasaklıyor; LLVM'in istediği `Assisted-by:` satırı co-author satırı değil. Go'nun bu satırı yasakladığına dair bir şey yok. Okur, örnek bloktaki `Assisted-by:` satırını Go'ya gönderemeyeceğini sanabilir.",
+      "kanit": "Go blogunda yalnızca 'AI tools must not be listed as co-authors' yazıyor; 'Assisted-by' ya da Co-authored-by trailer'ı anılmıyor (https://go.dev/blog/llm-era). Bu sayfayı adımla örnek blok arasındaki çelişki yüzünden açtım.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm 'her öneri bir kaynağa dayanır' açık; iki kaynağı karşılaştıran çıkarım cümlesi kaynak sayıldı",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "java-1 ve java-2 (Tomcat, Grails) · bölüm dışı güvenlik sınırı",
+      "sorun": "Güvenlik bölümü dışında en fazla 1 güvenlik haberi olabilir. Java & Spring'deki iki haberin ikisinin de ana konusu açık: Tomcat'te 17 açık, Grails'te şifreli JWT. Kısa Kısa'da da iki güvenlik temalı kısa var (Wicket, HashiCorp Takip), yani kısa sınırı da dolu. ai-2'deki kötüye kullanım raporu da IOC ve YARA kuralıyla güvenliğe yakın.",
+      "kanit": "KURALLAR.md 4. bölüm, Güvenlik: 'bölüm dışında bir sayıda en fazla 1 haber ve 2 kısa haber güvenlik temalı olabilir… (Java & Spring'e giren açık…) bu sayıya girer.'",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm: Java & Spring her sayıda zorunlu, haber varken okuma yazısı yasak ve bölüm dışı güvenlik haberi en fazla 1; pencere içinde güvenlik dışı JVM haberi yokken üç kural birlikte uygulanamıyor",
+      "not": "Pencere içinde güvenlik dışı JVM haberi bulunamadı (Spring blog, InfoQ, inside.java, foojay tarandı); bölümün zorunlu olması ve okuma yasağı nedeniyle iki JVM açığı Java'da kaldı. Tomcat büyük haber, Grails 4 kolon yapıldı."
+    },
+    {
+      "id": "b12",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-6 · Sahte evren testi: güçlü modeller kendi hipotezini çürütmeye çalışıyor",
+      "sorun": "16 modelden yalnızca Claude Fable 5 ve Claude Opus 5.5 adıyla ve rakamla geçiyor ('dörtte üç'). Ötekiler adsız ve rakamsız: 'geride kalan modeller', 'güçlü modeller'. Başlık da sıfatla kuruluyor. Bu eşit muamele ihlali; çıkar çatışması açıklanmış olsa bile karşılaştırma tek taraflı kalıyor. Pencere de şüpheli: sonuçlar 10 Aralık'ta NeurIPS'te sunuldu, arXiv numarası da Mayıs 2026'ya (2605) ait.",
+      "kanit": "KURALLAR.md 2. bölüm, Eşit muamele: 'her birine aynı rakamı ver; hiçbirini (Claude dahil) rakamsız… geçme.' 3. bölüm: pencere en fazla 48 saat.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm eşit muamele: kaynak yalnızca Claude modellerinin rakamını veriyorsa haber alınmamalı; bu durum kuralda açıkça yazmıyor",
+      "not": "Kaynak öteki modellerin güncel rakamını vermediği için haber çıkarıldı; ai bölümü 5 habere indi"
+    },
+    {
+      "id": "b13",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik.patch[1] · ONLYOFFICE Workspace",
+      "sorun": "Madde etkilenen ve düzeltilmiş sürümü vermiyor. 'Üreticinin güncellemesini kurun' demek okura hangi sürüme geçeceğini söylemiyor. Açık sayının başka bir yerinde geçmediği için okurun başvurabileceği tek bilgi bu satır.",
+      "kanit": "KURALLAR.md 4. bölüm, Acil önlemler: 'Her madde tek satır: ürün ve etkilenen sürüm, ne yapılacağı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Etkilenen sürüm (12.8 ve öncesi, Mono) eklendi; düzeltilmiş sürüm birincil kaynakta doğrulanamadığı için yazılmadı"
+    },
+    {
+      "id": "b14",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-4 · Voyage'ın ilogs'u … (son cümle) ve is-2 · GitHub'ın veri yerleşimli bulutu … (son cümle)",
+      "sorun": "İki haber de 'açıklanmadı' türü bir cümleyle bitiyor: 'lisans belirtilmemiş' ve 'taşımanın yolu duyuruda anlatılmıyor'. Lisans eksikliği okurun kararını etkiliyor ama sonucu söylenmemiş. is-2'deki eksiklik ise sonucu yazılmadan haberin sonuna bırakılmış.",
+      "kanit": "KURALLAR.md 4. bölüm: 'haberi “açıklanmadı / belirtmiyor” cümlesiyle bitirme'; eksiklik ancak sonucuyla birlikte yazılır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-4 · başlık",
+      "sorun": "Başlık 'agent loglarını' sıkıştırdığını söylüyor ama metin agent loglarından hiç söz etmiyor. Metin genel olarak 'metni' sıkıştıran bir araç anlatıyor ve sayısal sistem loglarında özel sıkıştırıcıların önde olduğunu yazıyor. Başlıkla metin birbirini tutmuyor.",
+      "kanit": "Taslak, ai-4 başlığı ve paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-3 başlığı ('salt okunur cache') ve repos[4].why ('cache-hit metrikleri')",
+      "sorun": "TERIMLER.md 'önbellek'i Türkçesi yerleşik terimler arasında sayıyor. Başlıktaki çıplak 'cache' ürün adı değil.",
+      "kanit": "TERIMLER.md, 'Türkçesi yerleşik, Türkçe yazılır': önbellek.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "is-1 · başlık 'Batı Avrupa'da' / metin 'West Europe'ta'",
+      "sorun": "Azure bölge adı başlıkta çevrilmiş, metinde özgün haliyle duruyor. Ürün ve bölge adı çevrilmez; aynı şey iki farklı biçimde yazılmış oluyor.",
+      "kanit": "TERIMLER.md: şirket, ürün, özellik… adları kaynaktaki gibi yazılır.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-5 · başlık 'denetçi', metin 'bağımsız doğrulama kuruluşları (IVO)', kaynak etiketi 'değerlendiriciler'",
+      "sorun": "Aynı kavram aynı haberde üç farklı terimle yazılmış.",
+      "kanit": "KURALLAR.md 5. bölüm, Terim: 'Bir kavrama sayı boyunca tek terim.'",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manşet box[1] 'maksimum seviye' / paragraf 1 'üst sınır'",
+      "sorun": "Aynı ayar manşette 'üst sınır', kutuda 'maksimum seviye' diye geçiyor. Bu GitHub'daki bir ayarın adıysa çevrilmemeli.",
+      "kanit": "TERIMLER.md: ayar adları kaynaktaki gibi yazılır.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "is-2 · 'çok kiracılı', 'veri yerleşimli bulut'",
+      "sorun": "Yazılımcılar 'multi-tenant' ve 'data residency' der. Türkçe karşılıklar yerleşik değil; ürünün adı da 'with data residency'.",
+      "kanit": "TERIMLER.md giriş: Türkçesi yerleşik değilse İngilizce kalır.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-1 · 'karar modeli' (12-13 gelistirme-1'de 'decision models') ve why'daki 'yönlendirme'",
+      "sorun": "Aynı ürün kategorisi 13 Aralık sayısında İngilizce 'decision models', bugün 'karar modeli' diye yazılmış. why'daki 'yönlendirme' de büyük olasılıkla 'routing' karşılığı; yazılımcılar bunu İngilizce kullanır. Emin değilim, o yüzden küçük bulgu.",
+      "kanit": "previous_headlines.txt: 'Copilot'ta decision models: 32 soruya…'",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": "'karar modeli' yerine 'decision model', why'da 'routing' yazıldı; sözlüğe eklenmesi önerilir"
+    },
+    {
+      "id": "b22",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[6] · 'teknik preview'; lead.sources[3] etiketi 'kod incelemesi'",
+      "sorun": "'Teknik preview' yarı Türkçe yarı İngilizce bir melez. 18 Kasım iç atıf etiketinde de 'kod incelemesi' yazıyor; sayının geri kalanında aynı ürün için 'code review' kullanılıyor.",
+      "kanit": "Taslak.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de bu terim (önbellek/cache, data residency, multi-tenant, decision model, technical preview) için açık kayıt yok ya da ürün adıyla çakışıyor",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 başlığı, metni ve bölüm alt başlığı · 'Copilot'ın'",
+      "sorun": "Sayıda üç kez 'Copilot'ın', bir kez 'Copilot'un' geçiyor. Arşiv tutarlı biçimde 'Copilot'un' kullanıyor; okunuşa uyan ek de bu.",
+      "kanit": "Taslakta 3 'Copilot'ın' ve 1 'Copilot'un' var. Altın sayılarda ve son sayılarda yalnızca 'Copilot'un' geçiyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[0] · Model · GitHub Copilot",
+      "sorun": "İlk cümle 39 kelime, iki uzun liste art arda geliyor. 'GitHub, … kaldırdı' ile de yasak açılış kalıbına giriyor; briefs[2]'deki 'HashiCorp, … duyurdu' ve guvenlik-1'deki 'CISA, … 15 Aralık'ta … ekledi' de aynı kalıpta.",
+      "kanit": "KURALLAR.md 5. bölüm: 25 kelimeyi aşan cümleyi böl; '“X şirketi … duyurdu” kalıbıyla açma'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet paragraf 2 ve tablo notu; ai-1 why ve paragraf 3",
+      "sorun": "Aynı olgu iki kez söyleniyor. Manşette 'yeni push'la gelen otomatik inceleme yeniden kredi düşüyor' hem paragrafta hem tablo notunda var; 'yaklaşık yedi kat' da tablodaki rakamlardan türetilmiş bir tekrar. ai-1'de 'maliyet medyanın iki katından fazla' hem paragraf 3'te hem why'da geçiyor; why haberin cümlesini tekrarlamış oluyor.",
+      "kanit": "KURALLAR.md 5. bölüm: 'Aynı olguyu bir haberde iki kez söyleme'; 6. bölüm, why: bu okuyucu için sonuç.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-1 paragraf 1 · 'Google zirvede berabere olduğunu yazıyor'",
+      "sorun": "Aynı paragrafta '34 model arasında ikinci' ve 'zirvede berabere' yan yana duruyor. Birinci model ve puanı verilmediği için okur iki ifadeyi bağdaştıramıyor.",
+      "kanit": "Artificial Analysis sayfası 79 puan ve 34 modelden ikincilik veriyor; birinciyi ya da bir beraberliği anmıyor (https://artificialanalysis.ai/decision-models/gemini-decision-2). Sayfayı bu çelişki yüzünden açtım.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet paragraf 3 · taramalar",
+      "sorun": "Taramalar 'tarama ayarları' diye tanıtılmadan önce geçiyor, ardından 'Üç tarama da' deniyor. Okur bunların hangileri olduğunu henüz bilmiyor. Ayrıca 'üçüncüsü lisansları tarıyor' cümlesinden hemen sonra 'Lisans taraması' adı geliyor; 'beklenenden çok' da 'beklenenden fazla' olmalı.",
+      "kanit": "Taslak.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet deck · 'Seviyeyi başka bir ayar belirlemiyorsa', 'bugünden geçerli'",
+      "sorun": "'Başka bir ayar' belirsiz; kutu bunun enterprise, organizasyon ya da repo düzeyindeki açık seçim olduğunu söylüyor. 'Bugünden geçerli' de doğru değil: değişiklik 15 Aralık'ta genel kullanıma açılmayla başladı, sayının tarihi 16 Aralık.",
+      "kanit": "Taslak, deck, paragraf 2-3 ve box[0].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-2 başlığı · 'her kullanıcı olunuyor'",
+      "sorun": "Türkçe olarak tuhaf duruyor, çeviri kokuyor.",
+      "kanit": "Taslak.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[2] · Takip · HashiCorp",
+      "sorun": "'Audit log saklama süresi 26 Kasım'a kadar geriye uzatıldı' belirsiz: neyin, hangi tarihten itibaren saklandığı anlaşılmıyor. Ayrıca ref en son Takip'e değil iki gün önceki habere gidiyor; 15 Aralık sayısında da HashiCorp Takip kısası var.",
+      "kanit": "previous_headlines.txt: 2026-12-15 '(kısa) Takip · HashiCorp'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "açıklanmamış jargon: is-1 'RDAgent', guvenlik-1 başlığı 'vmdir', gelistirme-1 'CL'",
+      "sorun": "Üç kısaltma ya da ad, ilk geçtikleri yerde açıklanmamış. 'vmdir' metinde 'VMware Directory Service' olarak geçiyor ama ikisinin aynı şey olduğu söylenmiyor.",
+      "kanit": "KURALLAR.md 5. bölüm, Jargon.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 başlığı ve ai-6 başlığı",
+      "sorun": "ai-3 başlığı noktalı virgülle iki ayrı olgu taşıyor. ai-6 başlığında 'Sahte evren' yazıyor, metinde 'simüle evren'; aynı şey iki terimle anılıyor.",
+      "kanit": "KURALLAR.md 5. bölüm: 'Başlık haberin tek ana olgusunu söyler.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · genel",
+      "sorun": "Yazı iki projenin politikasını özetliyor ama okura kendi hedef projesinin kuralını nasıl bulacağını söyleyen bir adım yok (CONTRIBUTING, AI politikası sayfası). steps[4]'teki 'extractive' tanımı uygulamaya bir şey katmıyor. Konu, dünkü Atölye'yle ('Tasarım belgesi ve inceleme yorumunda LLM: … kendiniz yazın') aynı çizgide; 'kendiniz yazın' mesajı art arda iki gün tekrarlanıyor.",
+      "kanit": "ATOLYE.md 4. bölüm: her adım uygulanabilir tek eylem. previous_headlines / arşiv: 2026-12-15 atolye ekip-yazisma.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "'Projenin politikasını bulun' adımı için kaynak yok; extractive tanımı pitfall'a taşındı, ilk adım değiştirilmedi"
+    },
+    {
+      "id": "b34",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "ai-1 · Artificial Analysis Decision Index tablosu; java-1 · AJP request smuggling tablosu (build.py tablo sütun hizası)",
+      "sorun": "Aynı tablodaki sayısal sütunların hizası farklı. Gemini tablosunda 'Endeks puanı' ve 'Görev başına süre' sağa, 'Milyon görev maliyeti' (341 dolar) sola yaslı. Tomcat tablosunda 'Etkilenen' sağa, aynı türden sürüm bilgisi taşıyan 'Düzeltilmiş' sola yaslı. Sağa yaslı uzun aralık ('8.5.0 - 8.5.100, 7.0.55 - 7.0.109') sütunun ortasında asılı kalıyor; iki sürüm sütunu ayrı bileşenler gibi duruyor (Tutarlılık).",
+      "kanit": "masaustu-sec-ai.png, tablet-sec-ai.png, masaustu-sec-java.png, telefon-sec-java.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py tablo hücre hizası hücre başına veriliyor; sütun başına verilmeli",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · table.rows[*][1] (Etkilenen sütunu)",
+      "sorun": "Sürüm aralıkları boşluklu düz tireyle yazılmış ('11.0.0-M1 - 11.0.29', '8.5.0 - 8.5.100, 7.0.55 - 7.0.109'). Build, M1 son ekli ve boşluklu aralığı kısa çizgiye çevirmiyor. Sürüm adının kendi tiresi (11.0.0-M1) ile aralık tiresi aynı karakter olunca nerede bölündüğü belirsizleşiyor (yanlış kısa çizgi).",
+      "kanit": "telefon-sec-java.png, tablet-sec-java.png, masaustu-sec-java.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "ai-5 · Anthropic, AI şirketlerine gömülü bağımsız denetçi yasası istiyor · p1",
+      "sorun": "'Kapsam 10^25 FLOP'tan fazla' ifadesi düz şapka işaretiyle basılıyor. Gazete metninde kod gösterimi gibi duruyor, tipografik üs değil.",
+      "kanit": "telefon-sec-ai.png, tablet-sec-ai.png, masaustu-sec-ai.png; sayi/2026-12-16.html: 'Kapsam 10^25 FLOP’tan'",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py düz '^' ile yazılmış üssü yakalayabilir; ekran.py '10²⁵' bölünmesini yakaladı, metin '10 üzeri 25' yapıldı",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.example.code",
+      "sorun": "Telefon dikeyde commit örneğinin 42–44 karakterlik satırları ikinci satıra sarıyor ('with a parse error instead of being' | 'skipped.', 'The old behavior hid typos in config' | 'files.'). Satır sonunun anlam taşıdığı bir commit mesajı örneğinde okur, sarılmış satırı gerçek satır sonu sanabilir.",
+      "kanit": "telefon-sec-atolye.png (örnek blok)",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "ATOLYE.md: kod satırı en fazla 55 karakter; telefonda sarmayı önlemek için commit mesajı gibi satır sonu anlamlı bloklarda daha kısa sınır gerekebilir",
+      "not": ""
+    },
+    {
+      "id": "b38",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "briefs (Kısa Kısa, 7 madde) · masaüstü",
+      "sorun": "Masaüstündeki üç sütunlu ızgarada yedinci madde (GitHub Noodles) son satırda tek başına kalıyor. Sağındaki iki sütun boş, bölüm dengesiz bitiyor.",
+      "kanit": "masaustu-sec-kisa.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "ChatGPT dot kısası çıkarıldı; 6 kısa"
+    },
+    {
+      "id": "b39",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "atolye · masaüstü yerleşimi",
+      "sorun": "Masaüstünde sağ sütunun (örnek blok, Sık yapılan hata, kaynaklar) içeriği yaklaşık 510 px'te bitiyor. Sol sütundaki altı adım ise 1210 px'e iniyor, sağda yaklaşık 700 px boş kalıyor. Bölümün alt yarısı tek sütunlu ve dengesiz görünüyor.",
+      "kanit": "masaustu-sec-atolye.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css Atölye masaüstü yerleşimi: sağ sütun kısa kalınca boşluk oluşuyor",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "java-1",
+      "sorun": "1. paragrafta 15 rakam (kontrol.py UYARI)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Güvenlik haberinde sürüm hatları ve CVE kapsamı; sürüm aralıkları tabloya taşındı, kalan rakamlar okurun etkilenip etkilenmediğini belirliyor"
+    },
+    {
+      "id": "b41",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "guvenlik-3",
+      "sorun": "1. paragrafta 11 rakam (kontrol.py UYARI)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Düzeltilmiş shadow-utils sürümleri her hat için gerekli"
+    },
+    {
+      "id": "b42",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[0]",
+      "sorun": "38 kelimelik cümle (kontrol.py UYARI)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Cümlenin çoğu model adı eşleşmesi; bölmek eşleşmeyi koparıyor"
+    },
+    {
+      "id": "b43",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-5",
+      "sorun": "27 kelimelik cümle (kontrol.py UYARI)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "'10 üzeri 25' yazımı kelime sayısını artırdı"
+    },
+    {
+      "id": "b44",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai",
+      "sorun": "Yapay Zekâ bölümünde 5 haber (kontrol.py UYARI)",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "aday alanında belgelendi"
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 10,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "Sahte evren testi (Simons Foundation, arXiv 2605.26087)",
+          "neden": "zayıf: kaynak yalnızca Claude modellerinin güncel sırasını veriyor, eşit muamele sağlanamadı"
+        },
+        {
+          "baslik": "Nemotron 3.5 Decision açık modeli",
+          "neden": "birincil kaynak yok; model kartı açılmadı, yayımlandığı doğrulanamadı"
+        },
+        {
+          "baslik": "ChatGPT ve Codex ortak kullanım hakkı",
+          "neden": "tekrar: 15 Aralık sayısında geçti"
+        },
+        {
+          "baslik": "TRACE Act'e karşı açık modeller mektubu",
+          "neden": "kaynak tarihsiz"
+        },
+        {
+          "baslik": "Claude Enterprise Auto yönlendiricisi",
+          "neden": "yalnızca toplayıcı kaynak; birincil duyuru bulunamadı"
+        },
+        {
+          "baslik": "ChatGPT dot'a e-posta adresi",
+          "neden": "zayıf: tüketici özelliği, önce kısaya alındı sonra çıkarıldı"
+        }
+      ]
+    }
+  }
+}

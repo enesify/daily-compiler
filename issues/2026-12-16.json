@@ -1,0 +1,615 @@
+{
+  "date": "2026-12-16",
+  "number": 44,
+  "dateLabel": "Çarşamba, 16 Aralık 2026",
+  "readingMinutes": 15,
+  "calendar": [
+    {
+      "date": "2026-12-18",
+      "text": "CISA'nın vCenter açığı için son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "Kimi K3, GitHub Copilot'tan kaldırılıyor",
+      "ref": "kisa-1"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot'ta Adaptive otomatik incelemede %30 indirim bitiyor",
+      "ref": "manset"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "ref": "manset"
+    }
+  ],
+  "lead": {
+    "kicker": "Varsayılan değişikliği · GitHub Copilot",
+    "alert": false,
+    "headline": "Copilot code review 14 Ocak'ta varsayılan olarak Adaptive'e geçiyor",
+    "deck": "Seviye kişisel, repo, organizasyon ya da enterprise ayarlarında açıkça seçilmemişse incelemeler Balanced yerine Adaptive ile yapılacak; Adaptive, izin verilen yerde inceleme başına ortalama 10 dolarlık Max'i de seçebiliyor. Preview'da kaydedilmiş Max ve Adaptive ayarları ise 15 Aralık'tan beri uygulanıyor.",
+    "paragraphs": [
+      "Copilot code review'da GitHub'ın yerleşik varsayılan seviyesi 14 Ocak 2027'de Balanced'tan Adaptive'e geçiyor. Değişiklik, seviye o inceleme için seçilmemişse, PR'ın önceki incelemesinden gelmiyorsa ve kişisel, repo, organizasyon ya da enterprise ayarlarında kayıtlı değilse geçerli. Adaptive her pull request'in karmaşıklığına ve riskine bakıp Lite, Balanced ya da Max'i seçiyor; enterprise, organizasyon ya da repo için tanımlı üst sınırı aşmıyor. GitHub 15 Aralık'taki duyurusunda bunun daha fazla AI kredisi harcatabileceğini yazıyor; Balanced'ta kalmak isteyenler seviyeyi açıkça seçmeli.",
+      "Max ve Adaptive aynı gün genel kullanıma açıldı. Max, farklı sağlayıcıların modelleriyle birbirinden bağımsız inceleme geçişleri yapıp bulguları tek incelemede birleştiriyor. Yeni push'larla tetiklenen otomatik incelemeler dahil her ek inceleme yeniden kredi düşüyor.",
+      "Preview sırasında kaydedilen Max, Adaptive ve tarama ayarları, preview özelliklerini kapatmış organizasyonlarda da artık uygulanıyor; bu organizasyonlarda incelemeler beklenenden fazla kredi harcayabilir. Secret Protection AI Scan, bağımlılık taraması ve lisans taraması da genel kullanıma açıldı; üçü de varsayılan olarak kapalı. Bağımlılık taraması eklenen paketleri Advisory Database'e karşı denetliyor. Lisans taraması ise kurumun kendi lisans politikasını değil, yerleşik bir izinli açık kaynak lisans listesini kullanıyor.",
+      "GitHub, 15-31 Aralık arasında (Pasifik saati) Adaptive seviyesinde gönderilen otomatik incelemelere %30 indirim uyguluyor. Elle istenen incelemeler ve Lite, Balanced ya da Max'teki otomatik incelemeler indirim dışında. Faturalama ayarı seçilmemiş organizasyonlarda code review faturası da 30 Aralık'ta üyeden organizasyona geçiyor. Adaptive, 17 Kasım'dan beri preview olarak deneniyordu."
+    ],
+    "table": {
+      "title": "Copilot code review: inceleme başına tahmini ortalama maliyet",
+      "cols": [
+        "Seviye",
+        "AI kredisi karşılığı"
+      ],
+      "rows": [
+        [
+          "Lite",
+          "0,25 dolar"
+        ],
+        [
+          "Balanced (14 Ocak'a kadar varsayılan)",
+          "1,50 dolar"
+        ],
+        {
+          "cells": [
+            "Max",
+            "10 dolar"
+          ],
+          "highlight": true
+        }
+      ],
+      "note": "GitHub'ın tahmini. Adaptive bu üç seviyeden birini seçer."
+    },
+    "sources": [
+      {
+        "label": "GitHub changelog: code review Max, Adaptive ve taramalar genel kullanımda",
+        "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      },
+      {
+        "label": "GitHub changelog: Adaptive ve secret taraması preview'da (17 Kasım)",
+        "url": "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more"
+      },
+      {
+        "label": "26 Kasım sayısı: code review faturası organizasyona geçiyor",
+        "url": "#2026-11-26-manset"
+      },
+      {
+        "label": "18 Kasım sayısı: Copilot code review seviyesini kendi seçiyor",
+        "url": "#2026-11-18-gelistirme-1"
+      }
+    ],
+    "box": {
+      "items": [
+        "Copilot code review seviyesini kişisel, repo, organizasyon ya da enterprise ayarlarında açıkça seçmediyseniz 14 Ocak'tan önce seçin; Balanced'ta kalmak için Balanced'ı açıkça işaretleyin.",
+        "Adaptive'e geçecekseniz önce enterprise, organizasyon ya da repo için üst sınırı belirleyin. Üst sınır Balanced'ta kalırsa Adaptive inceleme başına ortalama 10 dolarlık Max'i seçemez; Max'i yalnızca gereken repolarda açın.",
+        "Preview'da Max ya da Adaptive denediyseniz organizasyon ayarlarında kayıtlı seviyeye ve taramalara bugün bakın; preview özellikleri kapalı olsa da artık uygulanıyorlar.",
+        "Lisans taramasını açarsanız yorumlarını kendi lisans politikanızla karşılaştırın; tarama kurumun politikasını değil, GitHub'ın yerleşik izinli lisans listesini kullanıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Google'ın yeni decision model'i ve müzik modeli, Anthropic'in kötüye kullanım raporu ve denetim önerisi, LLM ile metin sıkıştırma",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Model sürümü · Google",
+          "headline": "Gemini Decision 2 bağımsız endekste 79 puan aldı, fiyatı değişmedi",
+          "paragraphs": [
+            "Google'ın decision model'i Gemini Decision 2, Artificial Analysis'in Decision Index'inde 79 puanla 34 model arasında ikinci sırada; önceki sürüm Decision 1 aynı endekste 66 puanda. Fiyat aynı: milyon girdi token'ı 0,10 dolar, çıktı token'ı ücretsiz. Model 15 Aralık'ta `gemini-decision-2` adıyla Gemini Decisions API'de ve AI Studio'da açıldı; Google Cloud'daki Gemini for business'ta public preview.",
+            "Decision model'ler metin üretmiyor; bir girdiye karşı sabit evet/hayır, çoktan seçmeli ya da puanlama sorularına tek adımda olasılık döndürüyor. Ortak girdi, soru sayısından bağımsız olarak istek başına bir kez faturalanıyor. Google uçtan uca gecikmenin 120-170 ms'ye indiğini, en büyük kazancın çok adımlı reasoning, uzun bağlam ve rubrik puanlamada olduğunu yazıyor; bağlam sınırı 256 bin token. Şirkete göre API'de geçen ayki lansmandan bu yana 30 milyardan fazla karar puanlandı; YouTube ve Google Shopping de modeli kullanıyor.",
+            "Bağımsız ölçümde görev başına süre medyanın altında, maliyet ise iki katından fazla. Decision 1 kullananlar model adını değiştirip Google'ın kalibrasyon geçiş rehberini izlemeli. Model OpenRouter, LangChain, LiteLLM, Pydantic AI ve OpenCode üzerinden de çağrılabiliyor."
+          ],
+          "table": {
+            "title": "Artificial Analysis Decision Index: puan, süre ve maliyet",
+            "cols": [
+              "Model",
+              "Endeks puanı",
+              "Görev başına süre",
+              "Milyon görev maliyeti"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Gemini Decision 2",
+                  "79",
+                  "123 ms",
+                  "341 dolar"
+                ],
+                "highlight": true
+              },
+              [
+                "Gemini Decision 1",
+                "66",
+                "211 ms",
+                "345 dolar"
+              ],
+              [
+                "34 decision model'in medyanı",
+                "68",
+                "199 ms",
+                "137 dolar"
+              ]
+            ],
+            "note": "Artificial Analysis'in ölçümü."
+          },
+          "why": "Routing ve guardrail için decision model kullanan ekipler aynı girdi fiyatına daha isabetli karar alıyor; yüksek hacimde maliyeti görev başı rakam belirler.",
+          "sources": [
+            {
+              "label": "Google blog: Gemini Decision 2",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            },
+            {
+              "label": "Artificial Analysis: Gemini Decision 2",
+              "url": "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+            },
+            {
+              "label": "Artificial Analysis: Gemini Decision 1",
+              "url": "https://artificialanalysis.ai/decision-models/gemini-decision-1"
+            },
+            {
+              "label": "12 Kasım sayısı: Gemini Decisions API",
+              "url": "#2026-11-12-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Anthropic",
+          "headline": "Anthropic: Claude, Rus ordusuna işe alımın arka ofisiydi",
+          "paragraphs": [
+            "Anthropic'e göre Moskova'daki paravan şirket Skala Technologies, yabancıları sivil iş vaadiyle bir yıllık Rus ordusu sözleşmelerine çeken bir operasyonda Claude'u arka ofis olarak kullandı. Claude işe alınanları izleyen CRM'i kurdu, üç dilde işe alım metinleri yazdı ve sınırda anlatılacak hikâyeleri prova etti. Sahte banka ekstresi gibi istekleri ise reddetti. Rapora göre Eylül'de yaklaşık 190 kişi sürece girdi, en az 15'i Rusya'ya ulaştı. Tek tek prompt'lar sıradan görünüyordu; örüntü hesaplara bütün olarak bakınca ortaya çıktı. Anthropic hesapları kapattı, IOC'leri ve bir YARA kuralını yayımladı."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: aldatıcı işe alım operasyonu",
+              "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Google DeepMind",
+          "headline": "Lyria 4 Gemini API'de istek başına 0,10 dolar",
+          "paragraphs": [
+            "Google DeepMind'ın müzik modeli Lyria 4, Gemini API'de `lyria-4` adıyla yalnızca ücretli katmanda genel kullanıma açıldı; düzenleme turları dahil her istek 0,10 dolar. Model 45 saniye ile 5 dakika arası, 48 kHz stereo şarkı üretiyor; şarkının bir bölümünü ya da tek bir enstrüman kanalını (stem) baştan üretmeden düzenleyebiliyor. API'ye yalnızca enstrümantal ses yüklenebiliyor ve her çıktıya SynthID ile C2PA kaynak bilgisi ekleniyor. Aynı gün `lyria-realtime-exp` ve Live Music API kapandı; bu istekler başka modele yönlendirilmiyor. Google, yoğun bir miksteki kısa düzenlemeleri ve bazı dillerde söz telaffuzunu hâlâ geliştirdiğini yazıyor."
+          ],
+          "sources": [
+            {
+              "label": "Google blog: Lyria 4",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+            },
+            {
+              "label": "Gemini API changelog",
+              "url": "https://aistudio.google.com/docs/changelog"
+            },
+            {
+              "label": "9 Aralık sayısı: Live Music API 15 Aralık'ta kapanıyor",
+              "url": "#2026-12-09-kisa-5"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Voyage AI",
+          "headline": "Voyage'ın ilogs'u metni LLM ile kayıpsız sıkıştırıyor",
+          "paragraphs": [
+            "`ilogs`, metni küçük bir dil modeliyle kayıpsız sıkıştıran bir Python paketi ve komut satırı aracı; Voyage AI onu 15 Aralık'ta GitHub'da açtı. Şirketin kendi değerlendirmesinde Wikipedia ve agent loglarından oluşan set yaklaşık 12,6 kat (agent loglarında 14,5 kat) küçülüyor; sıkıştırıp açmak GB başına 19,2 dakika sürüyor. En iyi rakip paq8px 8,7 katta kalıp yaklaşık 8,1 saat harcıyor. Rakamlar 14 parçalık küçük bir setten 1 GB'a ekstrapole edildi; yaklaşık 400 MB'lık model oranlara dahil değil. Araç gzip'ten hâlâ çok yavaş. Duyuruda lisans yok; lisans netleşmeden aracı şirket içinde dağıtmak hukuken belirsiz."
+          ],
+          "sources": [
+            {
+              "label": "Voyage AI blog: LLM ile hızlı kayıpsız sıkıştırma",
+              "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic, frontier şirketlerine gömülü IVO yasası istiyor",
+          "paragraphs": [
+            "Anthropic, frontier model geliştiren şirketlerin içine yerleşen bağımsız doğrulama kuruluşlarını (IVO) zorunlu kılan yasaların 2027'de çıkarılmasını önerdi. Kapsam, eğitiminde 10 üzeri 25 FLOP'tan fazla compute kullanılan modeller ve belirli bir gelir ya da harcama eşiğini aşan geliştiriciler; Anthropic FLOP ölçüsünü kusurlu bulduğunu da yazıyor. IVO'lar iç güvenlik ekiplerine yakın erişim alacak: iç modeller, compute, kayıtlar ve çalışan yazışmaları. Raporlar kamuya açık olacak, geliştirici yalnızca tanımlı gerekçelerle redaksiyon yapabilecek. Öncelikli riskler kontrol kaybı ve otomatik AI Ar-Ge. Sorun düzeltilmezse hükümet para cezası ya da mahkeme kararı isteyebilecek."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: gömülü IVO'lar için politika ilkeleri",
+              "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "title": "Şirketler & Altyapı",
+      "subtitle": "Azure'da art arda iki kesinti; GitHub'ın data residency seçeneği iki yeni ülkede",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kesinti · Azure",
+          "headline": "Azure'da iki kesinti: Storage 11 saat, West Europe'ta DNS 5 saat",
+          "paragraphs": [
+            "Azure Storage'da birden çok bölgedeki bir grup storage cluster'ı, 13 Aralık'ta UTC 17.20 civarından 14 Aralık 04.30'a kadar istekleri karşılayamadı. Sanal makineler ve veritabanı servisleri de etkilendi. Microsoft'un ön bulgusuna göre storage sunucularındaki host agent'ı RDAgent sonlanıyor ya da başlamıyordu. Agent'ta bellek bozulması belirtileri görüldü; tetikleyen değişiklik hâlâ araştırılıyor, siber saldırı belirtisi yok. 14 Aralık'ta 10.55-16.00 arasında ise ağırlıkla West Europe'ta DNS resolver node'ları sorguları düşürdü; Front Door, Entra ID, managed identities ve Databricks etkilendi. Storage olayının ön değerlendirme raporu 72 saat içinde bekleniyor."
+          ],
+          "sources": [
+            {
+              "label": "Azure status: olay geçmişi (YG6T-SK8, JR7S-M18)",
+              "url": "https://azure.status.microsoft/en-us/status/history/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Altyapı · GitHub",
+          "headline": "GitHub'ın data residency seçeneği Hindistan ve Brezilya'da açıldı",
+          "paragraphs": [
+            "Veriyi seçilen bölgede tutan GitHub Enterprise Cloud with data residency, 15 Aralık'ta Hindistan ve Brezilya'da genel kullanıma açıldı. Seçenekler böylece AB, ABD, Avustralya ve Japonya ile birlikte altı bölgeye çıktı. Hizmet Microsoft Azure üzerinde multi-tenant çalışıyor; GitHub bazı verilerin seçilen bölgenin dışında işlenebileceğini belirtiyor. Copilot'un bölge içinde işlem yapması iki yeni bölgede henüz yok; Codespaces de Brezilya'ya daha sonra gelecek. Bu yüzden Copilot verisinin de ülkede kalmasını şart koşan ekipler için yeni bölgeler şimdilik eksik. Erişim GitHub'ın satış ekibi üzerinden açılıyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Hindistan ve Brezilya'da veri yerleşimi",
+              "url": "https://github.blog/changelog/2026-12-15-github-enterprise-cloud-with-data-residency-in-brazil-is-generally-available/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "Go'nun LLM politikası, Copilot'un bulut oturumları, GitHub Enterprise Server 3.23",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Politika · Go",
+          "headline": "Go'ya katkıda LLM serbest, ama her satırı açıklamak şart",
+          "paragraphs": [
+            "Go'ya katkıda LLM kullanmak serbest, ama katkı sahibi değişikliğini kendisi incelemiş ve anlamış olmalı: değişen her satırı açıklayabilmeli. Ekip bu politikayı 14 Aralık'ta yayımladı. Değişiklik önerisinin (Go'da CL) başındaki özet tercihen elle yazılmalı; incelenmemiş taslaklar “WIP” ya da “unreviewed LLM draft” diye işaretlenmeli. AI araçları co-author olarak yazılamıyor. Ekibe göre son üç ayda CL sayısı geçen yılın aynı dönemine göre iki katından fazla arttı. Ara sıra katkı verenlerin CL'leri üç katına çıktı, kabul oranları ise yarıya, %30'a indi. Uymayan katkılar incelenmeden kapatılabilecek."
+          ],
+          "sources": [
+            {
+              "label": "Go blog: LLM çağında Go'ya katkı",
+              "url": "https://go.dev/blog/llm-era"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Agent · GitHub Copilot",
+          "headline": "Copilot'un bulut oturumlarına terminal, port ve Tailscale",
+          "paragraphs": [
+            "Copilot'un bulut sandbox'ında çalışan oturumlarda dosya tarayıcısı, terminal, port yönlendirme ve Tailscale bağlantısı 15 Aralık'ta genel kullanıma açıldı. Yönlendirilen portun adresi özel ve GitHub hesabıyla giriş istiyor; port yönlendirme Aralık boyunca aşamalı açılıyor. Tailscale için repoya ya da organizasyona `COPILOT_TAILSCALE_AUTH_KEY` adlı bir Agents secret'ı ekleniyor; agent böylece özel paket registry'lerine ve staging ortamlarına ulaşabiliyor. GitHub erişimi Tailscale grants ile sınırlamayı öneriyor. Copilot aynı gün bulutta computer use da kazandı: masaüstü uygulamalarını ve sandbox'taki tarayıcıyı kullanıp ekran görüntüsü ve video paylaşıyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot bulut oturumlarında yeni araçlar",
+              "url": "https://github.blog/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+            },
+            {
+              "label": "GitHub changelog: Copilot bulutta computer use",
+              "url": "https://github.blog/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · GitHub Enterprise Server",
+          "headline": "GHES 3.23: güvenilmeyen event'lere salt okunur Actions cache",
+          "paragraphs": [
+            "GitHub Enterprise Server 3.23 genel kullanıma açıldı. `pull_request_target`, `issue_comment` ve fork'tan gelen `workflow_run` gibi güvenilmeyen event'lerle tetiklenen workflow'lar, default branch'ten çalışırken Actions cache'ine yalnızca okuma erişimi alıyor. Dependabot'un sürüm güncelleme PR'ları yeni sürüm çıktıktan üç gün sonra açılıyor; güvenlik güncellemeleri beklemiyor. Advisory Database npm'e ek olarak PyPI, Maven, RubyGems, NuGet, Go, Rust ve Composer'daki bilinen kötü amaçlı paketleri de işaretliyor. Preview'daki sekiz saatlik OAuth token süresi zorunlu kılınırsa refresh token'ı desteklemeyen istemcilerde giriş bozuluyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: GitHub Enterprise Server 3.23",
+              "url": "https://github.blog/changelog/2026-12-15-github-enterprise-server-3-23-ga/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Tomcat'in üç hattında 17 açık daha duyuruldu; Grails'te şifreli JWT açığı",
+      "articles": [
+        {
+          "size": 8,
+          "kicker": "Güvenlik sürümü · Apache Tomcat",
+          "headline": "Tomcat 11.0.30, 10.1.63 ve 9.0.125'te 17 açık daha duyuruldu",
+          "paragraphs": [
+            "Tomcat 11.0.30, 10.1.63 ve 9.0.125'in kapattığı 18 açıktan 17'si 15 Aralık'ta duyuruldu; sürümler 8-9 Aralık'ta çıkmıştı. Aynı sürümlerdeki tek kritik açık 19 Kasım'da açıklanmıştı: TLS 1.3 ve TLS-PSK ile korunan bir cluster'a kimliği doğrulanmamış bir node katılabiliyor. Bu açık 11.0.28-11.0.29, 10.1.62 ve 9.0.124'ü etkiliyor; yükseltemeyenlere cluster'ı TLS 1.2'ye geçirmeleri öneriliyor.",
+            "Yeni duyurulanların en ciddileri “important” düzeyinde. AJP connector'da request smuggling var; büyük bir yanıt da istekler arasında bölünüp veri sızdırabiliyor. HTTP/2'de bellek ve bağlantı tüketen DoS'lar ve async işlemde istek-yanıt karışması da listede. TLS şifreleme ve multicast membership ile kurulmuş cluster'lar şifresiz mesajları da işliyordu. Desteği biten 8.5 ve 7.0 hatları AJP smuggling'den etkileniyor ama yama almayacak; AJP açıkları için geçici çözüm verilmedi.",
+            "Düşük önemdeki açıklar arasında WebDAV'da sondaki eğik çizgiyle yol kısıtlarının atlatılması ve LockOutRealm'in kullanıcı adının başına ya da sonuna eklenen boşlukla atlatılması var. Bare LF ile request smuggling ise 11.0.0-M20, 10.1.24 ve 9.0.89'dan itibaren etkiliyor; 8.5.100 ve öncesi etkilenmiyor. HTTP/2 tarafında h2c bağlantısının başlangıcını beklerken zaman aşımı olmaması ve sendfile kullanılırken açık kalan bağlantılar da DoS'a yol açıyor."
+          ],
+          "sources": [
+            {
+              "label": "Apache Tomcat 11 güvenlik sayfası",
+              "url": "https://tomcat.apache.org/security-11.html"
+            },
+            {
+              "label": "oss-security: Tomcat AJP request smuggling",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/34"
+            },
+            {
+              "label": "oss-security: Tomcat cluster mesaj bütünlüğü",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/44"
+            }
+          ],
+          "table": {
+            "title": "AJP request smuggling (CVE-2026-135329): etkilenen ve düzeltilmiş sürümler",
+            "cols": [
+              "Hat",
+              "Etkilenen",
+              "Düzeltilmiş"
+            ],
+            "rows": [
+              [
+                "11.0",
+                "11.0.0-M1 ile 11.0.29 arası",
+                "11.0.30"
+              ],
+              [
+                "10.1",
+                "10.1.0-M1 ile 10.1.62 arası",
+                "10.1.63"
+              ],
+              [
+                "9.0",
+                "9.0.0.M1 ile 9.0.124 arası",
+                "9.0.125"
+              ],
+              [
+                "8.5 ve 7.0",
+                "8.5.0 ile 8.5.100, 7.0.55 ile 7.0.109 arası",
+                "yama yok"
+              ]
+            ]
+          },
+          "big": true,
+          "why": "Spring Boot ve başka framework'lerle gelen gömülü Tomcat sürümünü kontrol etmeyen ekipler, AJP ya da HTTP/2 açıksa bu açıklara maruz kalıyor."
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulama · Apache Grails",
+          "headline": "Grails'te şifreli JWT açıkken imzasız token kabul ediliyor",
+          "paragraphs": [
+            "Grails'in Spring Security REST plugin'i, `useEncryptedJwt` ayarı açıksa imzasız şifreli JWT'leri kabul ediyor. RSA public key'e sahip, kimliği doğrulanmamış bir saldırgan herhangi bir kullanıcı olarak girebiliyor; classpath'te uygun sınıf varsa kod da çalıştırabiliyor. Varsayılan imzalı JWT etkilenmiyor. Düzeltme 7.0.18, 7.1.8, 7.2.5 ve 8.0.1'de; yükseltmeden sonra kullanıcılar yeniden giriş yapmalı. 1.5.0.M3-7.0.0-M3 arasındaki eski `org.grails.plugins` artifact'i yama almayacak. GORM for MongoDB'de kimliği doğrulanmamış saldırgan `?token.$ne=x` gibi parametrelerle kimlik doğrulama sorgularını atlatabiliyordu; düzeltme 7.0.17, 7.1.7, 7.2.4 ve 8.0.0'da."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Grails Spring Security REST şifreli JWT",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/24"
+            },
+            {
+              "label": "oss-security: GORM for MongoDB operator injection",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "CISA listesine giren vCenter açığı, Plone'da anonim silme, masaüstü Linux'ta root",
+      "patch": [
+        {
+          "text": "VMware vCenter 8.0, VCF 9.x ve 5.x: 8.0 U3m, 9.1.2, 9.0.2.0300 ya da 5.2.5'e yükseltin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "ONLYOFFICE Workspace 12.8 ve öncesi (Mono): CVE-2026-142119 istismar ediliyor; üretici güncellemesini kurun",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Aktif istismar · VMware vCenter",
+          "headline": "vCenter'da ikinci Directory Service açığı da istismarda",
+          "paragraphs": [
+            "VMware vCenter'daki kimlik doğrulama atlatma açığı (CVE-2026-123903) aktif istismar ediliyor: CISA onu 15 Aralık'ta listesine ekledi, federal kurumlar için son tarih 18 Aralık. VMware Directory Service'teki (vmdir) açık ağdan, kimlik doğrulaması olmadan istismar edilebiliyor ve PoC'si yayımlı. Düzeltme vCenter 8.0 U3m, VCF 9.1.2, 9.0.2.0300 ve 5.2.5'te; geçici çözüm yok. 21 Kasım'da yazdığımız CVE-2026-123890 için 8.0 U3m'i kurduysanız ek güncelleme gerekmiyor. vCenter 7.0 için Broadcom desteğine başvurmak gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "CISA: KEV kataloğuna iki açık eklendi",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "Rapid7: CVE-2026-123903",
+              "url": "https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter"
+            },
+            {
+              "label": "21 Kasım sayısı: vCenter'daki yönetici erişimi açığı",
+              "url": "#2026-11-21-guvenlik-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulama · Plone",
+          "headline": "Plone'da anonim ziyaretçi bütün bir siteyi silebiliyor",
+          "paragraphs": [
+            "Anonim bir ziyaretçinin portal araçlarını, Zope kök nesnelerini ve bütün siteleri silip yeniden adlandırabildiği kritik açık, Plone'un 15 Aralık'taki hotfix'iyle kapandı. İkinci kritik açıkta anonim ziyaretçilerin de kaydedebildiği diff alanları üzerinden kısıtlı kod sandbox'tan çıkabiliyor. Desteklenen 6.0, 6.1 ve 6.2 ile 4.3'e kadar eski sürümler etkileniyor. `Products.PloneHotfix20261215`'i kurup bütün Zope instance'larını yeniden başlatın ya da 6.2.4, 6.1.7 veya 6.0.17'ye geçin; bazı düzeltmeler yalnızca yeni paket sürümlerinde."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Plone Security Hotfix 20261215",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/50"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki yükseltme · shadow-utils",
+          "headline": "shadow-utils açığı masaüstü Linux'ta root yetkisi veriyor",
+          "paragraphs": [
+            "AccountsService çalışan sistemlerde parolası tanımlı herhangi bir yerel kullanıcı, shadow-utils'in `--prefix` işlemesindeki bir race condition'la root olabiliyor (CVE-2026-150246). GitHub'daki exploit `/etc/passwd`'yi değiştirip saldırganın hesabına uid 0 veriyor. Bildiren açığı Ubuntu 26.04 ve Debian 13 (GNOME) dahil dört dağıtımda denedi; hata on yıllardır var. Düzeltme 4.20.5, 4.19.5, 4.18.1, 4.17.5, 4.16.1, 4.15.4, 4.14.9 ve 4.13.1'de; geçici çözüm yok, dağıtımınızın güncellemesini kurun."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: AccountsService ve shadow-utils ile root",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/15/1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "sdlc-pr-aciklamasi",
+    "kicker": "SDLC, test ve kod incelemesi",
+    "title": "AI ile hazırlanan katkıyı açık kaynak projesine göndermek",
+    "intro": "Go bu hafta AI ile hazırlanan katkılar için kurallarını yazdı; LLVM'in Ocak'tan beri yürürlükte olan politikası da aynı yönde. İkisi de LLM kullanımını yasaklamıyor, ama inceleme yükünü katkı sahibine geri veriyor; aşağıdaki adımlar bu iki politikadan çıkıyor.",
+    "when": "Başkasının bakımını yaptığı bir repoya agent ya da sohbet aracıyla hazırladığınız kod, issue ya da açıklama göndereceğiniz zaman işe yarar. Her projenin kuralı farklı olabilir; bu adımlar projenin kendi politikasının yerini tutmaz, onu okumayı hızlandırır.",
+    "steps": [
+      "Göndermeden önce her satırı kendiniz inceleyin. Go, katkı sahibinin değişikliği incelemiş ve tamamen anlamış olmasını, değişen her satırı açıklayabilmesini istiyor. LLVM de AI'ın ürettiği her kodu ve metni bir insanın incelemesini, sorumluluğunu almasını ve incelemedeki sorulara cevap verebilmesini şart koşuyor.",
+      "PR açıklamasını kendiniz yazın. LLVM, PR açıklamalarının insan tarafından yazılmasını zorunlu tutuyor; Go ise CL açıklamasının başındaki kısa özetin tercihen elle yazılmasını istiyor. Go, hata düzeltmelerinde değişikliğin neden önemli olduğunun ve etki alanının da yazılmasını bekliyor.",
+      "AI kullanımını projenin istediği biçimde belirtin. LLVM, araç kullanımının PR açıklamasında, commit mesajında ya da `Assisted-by:` gibi bir satırda açıklanmasını istiyor. Go ise AI araçlarının co-author olarak yazılmasını kabul etmiyor. Göndereceğiniz projenin hangi biçimi istediğine bakın.",
+      "İncelenmemiş taslağı açıkça işaretleyin. Go, kaba ya da incelenmemiş taslakların “WIP” ya da “unreviewed LLM draft” gibi bir ifadeyle işaretlenmesini istiyor. LLVM de AI ile ciddi ölçüde yazılmış issue ve yorumların etiketlenmesini ve insan metninden ayrı tutulmasını şart koşuyor.",
+      "Küçük başlayın; yeni gelenlere ayrılmış işlere AI ile dokunmayın. LLVM, yeni katkı sahiplerine tamamen anladıkları küçük katkılarla başlamayı öneriyor ve “good first issue” etiketli işlerin AI ile çözülmesini açıkça yasaklıyor.",
+      "Agent'ın proje alanında onaysız iş yapmasına izin vermeyin. LLVM, insan onayı olmadan proje alanında işlem yapan agent'ları yasaklıyor. İnsan incelemesi olmadan yorum gönderen otomatik inceleme araçları da yasak; human-in-the-loop çalışan isteğe bağlı araçlara izin var."
+    ],
+    "example": {
+      "label": "Örnek commit mesajı: elle yazılmış özet ve açıklama satırı",
+      "lang": "text",
+      "code": "parser: reject empty section names\n\nFiles with an empty section name\nnow fail with a parse error\ninstead of being skipped. The old\nbehavior hid typos in config\nfiles.\n\nTested with the existing parser\nsuite plus two new cases for\nempty names.\n\nAssisted-by: <tool name>"
+    },
+    "pitfall": "LLVM, incelemesi için harcanan bakımcı zamanından daha az değer katan katkılara “extractive” diyor; bakımcılar bu tür PR'ları böyle etiketleyip konuşmayı kilitletebiliyor. Go da uymayan katkıları incelemeden kapatabileceğini, kuralı tekrar tekrar çiğneyenlerin katkı yapmasını yasaklayabileceğini yazıyor.",
+    "sources": [
+      {
+        "label": "Go blog: LLM çağında Go'ya katkı",
+        "url": "https://go.dev/blog/llm-era"
+      },
+      {
+        "label": "LLVM: AI Tool Use Policy",
+        "url": "https://llvm.org/docs/AIToolPolicy.html"
+      },
+      {
+        "label": "Phoronix: LLVM human-in-the-loop politikasını kabul etti",
+        "url": "https://www.phoronix.com/news/llvm-human-in-the-loop"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 16 Aralık",
+    "items": [
+      {
+        "name": "commaai/openpilot",
+        "url": "https://github.com/commaai/openpilot",
+        "stars": "64,6 bin",
+        "starsValue": 64600,
+        "cat": "Sürüş asistanı",
+        "why": "Desteklenen 335 araçta sürüş asistanını yükselten MIT lisanslı açık kaynak sistem. 15 Aralık'taki 1.0 sürümünde direksiyon, gaz ve fren ilk kez insan sürüş verisiyle uçtan uca eğitilmiş tek bir modelden geliyor.",
+        "meta": "Sürüş asistanı"
+      },
+      {
+        "name": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers",
+        "stars": "338.625",
+        "starsValue": 338625,
+        "lang": "Shell",
+        "cat": "Agent skill'leri",
+        "why": "Kodlama agent'ları için skill'ler ve bir geliştirme yöntemi sunan framework. 12 Aralık'taki 7.1.0'da küçük değişikliklerde düzeltme tek mesajda onaya geliyor; plan yürütme artık izin almadan `main`'e commit etmiyor.",
+        "meta": "Shell · Agent skill'leri"
+      },
+      {
+        "name": "walidboulanouar/freefall",
+        "url": "https://github.com/walidboulanouar/freefall",
+        "stars": "8,7 bin",
+        "starsValue": 8700,
+        "cat": "Masaüstü agent'ı",
+        "why": "macOS'ta sesle ve ekranı görerek çalışan, istenen modelle kullanılabilen MIT lisanslı agent. 15 Aralık'taki 0.2.0 ekrana kutu ve ok çizen Guide modunu ve Windows ile Linux preview'larını getirdi; Mac uygulaması henüz imzasız.",
+        "meta": "Masaüstü agent'ı"
+      },
+      {
+        "name": "danieldaeschle/rusty-teams",
+        "url": "https://github.com/danieldaeschle/rusty-teams",
+        "stars": "1.964",
+        "starsValue": 1964,
+        "lang": "Rust",
+        "cat": "Masaüstü istemcisi",
+        "why": "Microsoft Teams için Rust ile yazılmış, resmi olmayan native istemci; Teams web uygulamasının API'lerini kullandığı için değişikliklerden etkilenebiliyor. 15 Aralık'taki 0.10.0 yeniden başlatmadan misafir organizasyona geçişi ve başka takvimleri gösterme özelliğini ekledi.",
+        "meta": "Rust · Masaüstü istemcisi"
+      },
+      {
+        "name": "comet-ml/opik",
+        "url": "https://github.com/comet-ml/opik",
+        "stars": "23.635",
+        "starsValue": 23635,
+        "lang": "Java",
+        "cat": "LLM gözlemlenebilirliği",
+        "why": "LLM uygulamalarını ve agent workflow'larını izleyip değerlendiren platform. 15 Aralık'taki 2.4.22-2.4.24 sürümleri fiyat sorgusu ve önbellek isabeti metrikleri, guardrail model yönetimi ekledi ve judge talimatlarını değerlendirilen veriden ayırdı.",
+        "meta": "Java · LLM gözlemlenebilirliği"
+      },
+      {
+        "name": "opendataloader-project/opendataloader-pdf",
+        "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+        "stars": "30.461",
+        "starsValue": 30461,
+        "lang": "Java",
+        "cat": "PDF parser",
+        "why": "PDF'leri AI'a hazır veriye çeviren açık kaynak parser; Python ve Node paketleri Java çekirdeği sarıyor. 10 Aralık'taki 2.6.0 breaking change içeriyor: tagged PDF çıktısı OpenDataLoader Accessure'a taşındı.",
+        "meta": "Java · PDF parser"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Model · GitHub Copilot",
+      "text": "Copilot'ta 14 Aralık'tan itibaren Fable 5 yerine Fable 5.2, Haiku 4.5 yerine Haiku 5.5, Gemini 3.8 Flash yerine Gemini 4 Hydrogen, Gemini 4 Argon yerine Gemini 4 Carbon, Grok 4.6 yerine Grok 4.7 kullanılmalı; eski beş model kaldırıldı. Haiku 4.5 yıllık bireysel planlarda kalıyor, Kimi K3 ise 18 Aralık'ta kaldırılacak.",
+      "url": "https://github.blog/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+    },
+    {
+      "tag": "Model · GitHub Copilot",
+      "text": "Moonshot AI'ın açık ağırlıklı modeli Kimi K3.1 Pro, Fireworks AI'da barındırılarak Copilot'ta genel kullanıma açıldı; kullanım Moonshot'ın token başına liste fiyatıyla AI kredisinden düşüyor. Business ve Enterprise'da varsayılan olarak kapalı; GitHub açmadan önce modelin kurumun güvenlik ve veri yönetimi şartlarına göre değerlendirilmesini öneriyor.",
+      "url": "https://github.blog/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/",
+      "ref": "#2026-12-10-manset"
+    },
+    {
+      "tag": "Takip · HashiCorp",
+      "text": "HCP Terraform tamamen geri döndü ve müşteriler işlemlere devam edebiliyor; bütün run ve workspace'lerde kapatılan auto-apply'ı her müşteri hazır olduğunda kendisi açmalı. Standard ve Premium müşterileri 26 Kasım'a kadar geriye giden audit log'lara Audit trails API üzerinden 28 Aralık'a kadar erişebiliyor.",
+      "url": "https://status.hashicorp.com",
+      "ref": "#2026-12-15-kisa-1"
+    },
+    {
+      "tag": "Güvenlik · Apache Wicket",
+      "text": "Apache Wicket 10.13.0 ve 11.1.0 on açığı kapattı. HIGH düzeyindeki üçünden biri DiskPageStore indeksinin sınırsız deserialization'ı: page store şifrelemesi atlatılabiliyor, uygun gadget chain varsa kod çalıştırılabiliyor. 10.0.0-10.12.x ve 11.0.0 kullananlar yükseltmeli; desteği biten 9.x ve öncesi yama almayacak.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/15/47"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "Pull request'lere Markdown ya da HTML ek koyan Artifacts sekmesi public preview'da; ekler belirli bir commit'e bağlanabiliyor, agent'lar da okuyup yazabiliyor. Ekler REST API, `gh pr-artifact` extension'ı ya da 2.3.0 ve sonrasındaki GitHub MCP Server ile yayımlanıyor; özellik Feature Preview'dan açılıyor.",
+      "url": "https://github.blog/changelog/2026-12-15-pull-request-artifacts-public-preview/"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub Noodles adlı yeni çalışma alanı davetle technical preview'da: kararları sahibi, son tarihi ve gerekçesiyle kaydediyor, tıklanabilir HTML prototipler ve whiteboard'lar barındırıyor. Yerel kodlama agent'ları bir MCP sunucusuyla bağlanıp görev alabiliyor; Copilot özellikleri AI kredisi harcıyor.",
+      "url": "https://github.blog/changelog/2026-12-15-github-noodles-in-technical-preview/"
+    }
+  ]
+}
