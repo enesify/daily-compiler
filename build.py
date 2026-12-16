@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -278,6 +279,7 @@ class Ctx:
         self.models = models
         self.by_date = {i["date"]: i for i in issues}
         self.pre = "../" * depth if depth else ""
+        self.cur_date = None   # render_issue sırasında sayının tarihi (paylaş düğmesi için)
 
     def href(self, path):
         return self.pre + path
@@ -526,11 +528,59 @@ def kicker(text, alert=False, default=None):
     return f'<span class="kicker{" alert" if alert else ""}">{caps_rich(rest) if rest else ""}{prov}</span>'
 
 
+# Paylaş / bitiş işareti (kurallar/TASARIM.md): haberin akan metninin sonunda mürekkep kare, içinden çıkan ok kareyi ısırır.
+# Kutu yalnızca kareyi kapsar (viewBox 0 4 20 16); ok kutudan taşar, satır yüksekliği değişmez. Kaynak çizim: assets/icon-src/paylas.svg
+TOMB_D = "M1.6 4H3.39Q3.45 4.11 3.52 4.22Q3.69 4.48 3.91 4.69Q4.12 4.91 4.38 5.08Q4.63 5.25 4.91 5.36Q5.2 5.48 5.5 5.54Q5.79 5.6 6.1 5.6Q6.41 5.6 6.7 5.54Q6.8 5.52 6.9 5.5V11Q6.9 11.31 6.96 11.6Q7.02 11.9 7.14 12.19Q7.25 12.47 7.42 12.72Q7.59 12.98 7.81 13.19Q8.02 13.41 8.28 13.58Q8.53 13.75 8.81 13.86Q9.1 13.98 9.4 14.04Q9.69 14.1 10 14.1Q10.31 14.1 10.6 14.04Q10.9 13.98 11.19 13.86Q11.47 13.75 11.72 13.58Q11.98 13.41 12.19 13.19Q12.41 12.98 12.58 12.72Q12.75 12.47 12.86 12.19Q12.98 11.9 13.04 11.6Q13.1 11.31 13.1 11V5.5Q13.2 5.52 13.3 5.54Q13.59 5.6 13.9 5.6Q14.21 5.6 14.5 5.54Q14.8 5.48 15.09 5.36Q15.37 5.25 15.62 5.08Q15.88 4.91 16.09 4.69Q16.31 4.48 16.48 4.22Q16.55 4.11 16.61 4H18.4C19.28 4 20 4.72 20 5.6V18.4C20 19.28 19.28 20 18.4 20H1.6C0.72 20 0 19.28 0 18.4V5.6C0 4.72 0.72 4 1.6 4ZM8.8 11V1.5L6.95 3.35Q6.78 3.52 6.56 3.61Q6.34 3.7 6.1 3.7Q5.86 3.7 5.64 3.61Q5.42 3.52 5.25 3.35Q5.08 3.18 4.99 2.96Q4.9 2.74 4.9 2.5Q4.9 2.26 4.99 2.04Q5.08 1.82 5.25 1.65L9.15 -2.25Q9.32 -2.42 9.54 -2.51Q9.76 -2.6 10 -2.6Q10.01 -2.6 10.03 -2.6Q10.25 -2.59 10.46 -2.51Q10.68 -2.42 10.85 -2.25L14.75 1.65Q14.92 1.82 15.01 2.04Q15.1 2.26 15.1 2.5Q15.1 2.74 15.01 2.96Q14.92 3.18 14.75 3.35Q14.58 3.52 14.36 3.61Q14.14 3.7 13.9 3.7Q13.66 3.7 13.44 3.61Q13.22 3.52 13.05 3.35L11.2 1.5V11Q11.2 11.24 11.11 11.46Q11.02 11.68 10.85 11.85Q10.68 12.02 10.46 12.11Q10.24 12.2 10 12.2Q9.76 12.2 9.54 12.11Q9.32 12.02 9.15 11.85Q8.98 11.68 8.89 11.46Q8.8 11.24 8.8 11Z"
+TOMB_OK = '<svg class="ok" viewBox="0 4 20 16" aria-hidden="true"><rect x="0" y="4" width="20" height="16" rx="1.6"/><path d="M5.6 12.2l3 3 5.8-6" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def tomb(ctx, date, aid, head):
+    """Haberin paylaşım düğmesi: paylaşılan adres haberin kendi sayfasıdır (h/<tarih>/<kimlik>.html). Betik açmazsa görünmez."""
+    t = plain(head)
+    return (f'<button class="tomb" type="button" data-share="{esc(ctx.href(f"h/{date}/{aid}.html"))}" data-title="{esc(t)}" '
+            f'aria-label="Haberi paylaş: {esc(t)}" title="Bağlantıyı kopyala" hidden>'
+            f'<svg class="sh" viewBox="0 4 20 16" aria-hidden="true"><path d="{TOMB_D}"/></svg>{TOMB_OK}</button>')
+
+
+def end_mark(p, btn):
+    """İşareti paragrafın son sözcüğüne yapışık ekler: son sözcük + işaret satır sonunda ayrılmasın diye tek bir nowrap span'e alınır.
+    Son sözcük bir etiketin (bağlantı, kod) içindeyse span o etiketin başından başlar."""
+    m = re.match(r"(?s)(<p[^>]*>)(.*)(</p>)$", p)
+    if not m:
+        return p
+    head, inner, tail = m.groups()
+    def balanced(t):
+        st = []
+        for tag in re.findall(r"<(/?)([a-zA-Z0-9]+)[^>]*?(/?)>", t):
+            if tag[2]: continue
+            if tag[0]:
+                if not st or st[-1] != tag[1]: return False
+                st.pop()
+            else:
+                st.append(tag[1])
+        return not st
+    i = len(inner)
+    while True:
+        k = max(inner.rfind(" ", 0, i), -1)
+        while k >= 0 and inner.count("<", 0, k) != inner.count(">", 0, k):   # etiketin içindeki boşluk değil
+            k = inner.rfind(" ", 0, k)
+        if balanced(inner[k + 1:]):
+            break
+        i = k
+        if k < 0:
+            k = -1
+            break
+    return f'{head}{inner[:k + 1]}<span class="tw">{inner[k + 1:]}{btn}</span>{tail}'
+
+
 def article(ctx, a, aid):
     cls = f"s{a.get('size') or 4}" + (" big" if a.get("big") else "")
     k = kicker(a.get("kicker"), a.get("alert"))
     pill = f'<span class="pill">{caps_rich(a.get("pill"))}</span>' if a.get("pill") else ""
-    body = "".join(f"<p>{rich(p)}</p>" for p in a.get("paragraphs") or [])
+    ps = [f"<p>{rich(p)}</p>" for p in a.get("paragraphs") or []]
+    if ps and ctx.cur_date:
+        ps[-1] = end_mark(ps[-1], tomb(ctx, ctx.cur_date, aid, a.get("headline")))
+    body = "".join(ps)
     # stat: büyük haberlerde isteğe bağlı tek iri rakam {n, l}; grafik varsa basılmaz
     st = a.get("stat")
     stat = ""
@@ -588,12 +638,25 @@ def atolye(ctx, A):
                f'<button class="at-copy" type="button" aria-label="Örneği kopyala" title="Kopyala" hidden>{COPY_ICO}</button></figcaption>')
         code = f'<figure class="at-ex">{lab}<pre><code>{code_lines(ex["code"])}</code></pre></figure>'
     pit = f'<p class="at-pit"><b>{esc(caps("Sık yapılan hata"))}</b>{rich(A.get("pitfall"))}</p>' if A.get("pitfall") else ""
+    if ctx.cur_date and A.get("title"):
+        mark = tomb(ctx, ctx.cur_date, "atolye", A.get("title"))
+        if pit:
+            pit = end_mark(pit, mark)
+        else:
+            body = re.sub(r"(?s)(<p>(?:(?!<p>).)*</p>)$", lambda m: end_mark(m.group(1), mark), body)
     more = '<button class="more" type="button" aria-expanded="false" hidden>Devamı</button>'
     k = kicker(A.get("kicker"), default="Atölye")
     return (f'<section class="sec" id="sec-atolye"><div class="sec-h"><h2>Atölye</h2></div>'
             f'<article class="atolye big" id="a-atolye"><div class="at-main">{k}<h3>{rich(A["title"])}</h3>'
             f'<div class="body">{body}</div></div>'
             f'<div class="at-side">{code}{pit}{sources(ctx, A.get("sources"))}</div>{more}</article></section>')
+
+
+def lead_ps(ctx, L):
+    ps = [f"<p>{rich(p)}</p>" for p in L.get("paragraphs") or []]
+    if ps and ctx.cur_date and L.get("headline"):
+        ps[-1] = end_mark(ps[-1], tomb(ctx, ctx.cur_date, "manset", L.get("headline")))
+    return ps
 
 
 def art_id(s, i, a):
@@ -848,6 +911,7 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
 
 
 def render_issue(ctx, cur):
+    ctx.cur_date = cur.get("date")
     secs = cur.get("sections") or []
     nav_items = [("manset", "Manşet")] + [(s.get("id"), s.get("title")) for s in secs]
     if (cur.get("atolye") or {}).get("title"):
@@ -927,7 +991,7 @@ def render_issue(ctx, cur):
             f'{kicker(L.get("kicker"), L.get("alert"), "Manşet")}'
             f'<h2>{rich(L.get("headline"))}</h2>'
             + (f'<p class="deck">{rich(L.get("deck"))}</p>' if L.get("deck") else "")
-            + '<div class="cols">' + "".join(f"<p>{rich(p)}</p>" for p in L.get("paragraphs") or []) + "</div>"
+            + '<div class="cols">' + "".join(lead_ps(ctx, L)) + "</div>"
             + lc("lc-main") + '<button class="more" type="button" aria-expanded="false" hidden>Devamı</button>'
             + sources(ctx, L.get("sources")) + '</div>'
             # Editörün önerileri manşetin altında, ana sütunda: yan kolon “Bu sayıda” + Takvim ile kısa kalır, iki sütun dengeli biter
@@ -1188,6 +1252,54 @@ def render_feed(issues, base):
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122.2 -1107.6 1505.2 1505.2"><style>.bg{fill:#EEF0EC}.fg{fill:#18222B}@media (prefers-color-scheme:dark){.bg{fill:#151B20}.fg{fill:#E6E9E4}}</style><rect class="bg" x="-122.2" y="-1107.6" width="1505.2" height="1505.2" rx="282.2"/><path class="fg" d="M-77.03823852539062 -770.0H874.681640625V-749.5858154296875Q816.5494384765625 -720.1834716796875 766.3055419921875 -674.9915161132812Q725.3285522460938 -638.1272583007812 692.1865234375 -592.74755859375Q687.9884643554688 -598.2467651367188 683.4617309570312 -603.5Q642.9617309570312 -650.5 580.1617431640625 -675.2000122070312Q517.4617309570312 -700.0 436.9617614746094 -700.0H141.46176147460938Q118.96175384521484 -700.0 106.96175384521484 -689.5Q94.96175384521484 -679.0 94.96175384521484 -661.5Q94.96175384521484 -650.5 100.96175384521484 -643.5Q106.96175384521484 -636.5 117.46175384521484 -631.5L138.46176147460938 -624.0Q148.46176147460938 -620.5 151.46176147460938 -613.0Q154.46176147460938 -605.5 150.96176147460938 -591.5Q148.96176147460938 -583.0 143.16175842285156 -559.5Q137.46176147460938 -536.0 129.16175842285156 -502.79998779296875Q120.96175384521484 -469.5 110.76175689697266 -430.0Q100.46175384521484 -390.5 89.96175384521484 -349.20001220703125Q79.46175384521484 -308.0 69.16175842285156 -269.0Q58.96175765991211 -230.0 49.96175765991211 -197.5Q40.96175765991211 -165.0 34.96175765991211 -143.5Q27.46175765991211 -119.0 22.46175765991211 -105.80000305175781Q17.46175765991211 -92.5 12.161757469177246 -86.5Q6.961757659912109 -80.5 -1.0382424592971802 -77.5L-23.53824234008789 -70.5Q-36.03824234008789 -65.5 -44.03824234008789 -55.20000076293945Q-52.03824234008789 -45.0 -52.03824234008789 -32.5Q-52.03824234008789 -18.5 -44.03824234008789 -9.199999809265137Q-36.03824234008789 0.0 -12.53824234008789 0.0H304.4617614746094Q381.9617614746094 0.0 451.9617614746094 -21.799999237060547Q521.9617309570312 -43.5 579.7617797851562 -86.0Q593.15673828125 -95.86631774902344 605.6136474609375 -106.86406707763672Q645.5420532226562 -8.022164344787598 733.3851318359375 44.94387435913086Q746.87646484375 53.09861755371094 761.0272827148438 60.0H-77.03823852539062ZM1237.854736328125 -239.5Q1249.854736328125 -235.0 1254.5548095703125 -219.1999969482422Q1259.354736328125 -203.5 1241.354736328125 -172.5Q1214.854736328125 -114.0 1169.354736328125 -72.5Q1123.854736328125 -31.0 1064.5548095703125 -9.0Q1005.354736328125 13.0 936.854736328125 13.0Q844.854736328125 13.0 777.354736328125 -27.799999237060547Q709.854736328125 -68.5 680.854736328125 -148.0Q651.854736328125 -227.5 674.854736328125 -343.5Q691.354736328125 -426.5 729.854736328125 -494.5Q768.354736328125 -562.5 823.15478515625 -611.7999877929688Q877.854736328125 -661.0 943.354736328125 -687.5Q1008.854736328125 -714.0 1078.854736328125 -714.0Q1111.854736328125 -714.0 1134.854736328125 -707.5Q1157.854736328125 -701.0 1173.354736328125 -692.2000122070312Q1188.854736328125 -683.5 1199.854736328125 -677.0Q1210.854736328125 -670.5 1220.354736328125 -670.5Q1229.854736328125 -670.5 1240.15478515625 -677.0Q1250.354736328125 -683.5 1260.5548095703125 -691.7999877929688Q1270.854736328125 -700.0 1281.354736328125 -706.5Q1291.854736328125 -713.0 1302.354736328125 -713.0Q1318.354736328125 -713.0 1328.354736328125 -703.7999877929688Q1338.354736328125 -694.5 1337.854736328125 -678.0L1328.354736328125 -480.5Q1327.854736328125 -462.0 1316.5548095703125 -453.5Q1305.354736328125 -445.0 1289.354736328125 -445.0Q1257.854736328125 -445.0 1246.354736328125 -479.5L1237.854736328125 -508.5Q1219.354736328125 -577.5 1189.854736328125 -606.2000122070312Q1160.354736328125 -635.0 1117.354736328125 -635.0Q1086.854736328125 -635.0 1057.854736328125 -617.7999877929688Q1028.854736328125 -600.5 1003.854736328125 -567.0Q978.854736328125 -533.5 958.854736328125 -484.5Q938.854736328125 -435.5 925.854736328125 -372.5Q904.854736328125 -271.0 913.354736328125 -211.8000030517578Q921.854736328125 -152.5 951.15478515625 -127.19999694824219Q980.354736328125 -102.0 1021.354736328125 -102.0Q1047.354736328125 -102.0 1073.5548095703125 -113.19999694824219Q1099.854736328125 -124.5 1125.854736328125 -148.8000030517578Q1151.854736328125 -173.0 1175.854736328125 -211.0Q1195.354736328125 -230.5 1209.5548095703125 -237.8000030517578Q1223.854736328125 -245.0 1237.854736328125 -239.5ZM314.4617614746094 -73.0H301.4617614746094Q272.9617614746094 -73.0 261.9617614746094 -92.19999694824219Q250.96176147460938 -111.5 258.4617614746094 -152.5Q261.4617614746094 -169.0 267.7617492675781 -196.1999969482422Q273.9617614746094 -223.5 282.4617614746094 -257.5Q290.9617614746094 -291.5 300.4617614746094 -328.5Q309.9617614746094 -365.5 319.7617492675781 -401.5Q329.4617614746094 -437.5 337.9617614746094 -469.0Q346.4617614746094 -500.5 352.9617614746094 -523.7999877929688Q359.4617614746094 -547.0 362.9617614746094 -557.5Q375.4617614746094 -596.0 391.7617492675781 -612.0Q407.9617614746094 -628.0 430.9617614746094 -628.0H438.4617614746094Q461.4617614746094 -628.0 479.7617492675781 -611.5Q497.9617614746094 -595.0 508.1617431640625 -560.5Q518.4617309570312 -526.0 516.7617797851562 -471.79998779296875Q514.9617309570312 -417.5 497.4617614746094 -341.5Q480.9617614746094 -266.5 459.7617492675781 -215.1999969482422Q438.4617614746094 -164.0 414.4617614746094 -132.5Q390.4617614746094 -101.0 364.9617614746094 -87.0Q339.4617614746094 -73.0 314.4617614746094 -73.0Z"/></svg>"""
 
 
+def share_items(it):
+    """Paylaşılabilen haberler: (kimlik, başlık, ilk paragraf). Manşet, bölüm haberleri ve Atölye; Kısa Kısa yok."""
+    out = []
+    L = it.get("lead") or {}
+    if L.get("headline"):
+        out.append(("manset", L.get("headline"), (L.get("paragraphs") or [L.get("deck")])[0]))
+    for s in it.get("sections") or []:
+        for i, a in enumerate(s.get("articles") or []):
+            if a.get("headline"):
+                out.append((art_id(s, i, a), a.get("headline"), (a.get("paragraphs") or [""])[0]))
+    A = it.get("atolye") or {}
+    if A.get("title"):
+        out.append(("atolye", A.get("title"), (A.get("paragraphs") or [""])[0]))
+    return out
+
+
+def first_sentence(text, limit=200):
+    t = plain(text or "").strip()
+    m = re.search(r"^(.{40,}?[.!?])(\s|$)", t)
+    t = m.group(1) if m else t
+    return t if len(t) <= limit else t[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def share_page(it, aid, head, para, base):
+    """h/<tarih>/<kimlik>.html: haberin kendi önizleme kartı (başlık + ilk cümle + sayının kartı); okuru sayının içindeki habere gönderir."""
+    d = it["date"]
+    target = f"../../{issue_path(d)}#a-{aid}"
+    title = f"{plain(head)} · {SITE_NAME}"
+    desc = first_sentence(para)
+    img = f"assets/og/{d}.png" if os.path.exists(os.path.join(ROOT, "assets", "og", f"{d}.png")) else "assets/og.png"
+    og = ""
+    if base:
+        og = (f'<link rel="canonical" href="{esc(base + issue_path(d))}#a-{esc(aid)}">\n'
+              f'<meta property="og:url" content="{esc(base)}h/{d}/{esc(aid)}.html">\n'
+              f'<meta property="og:image" content="{esc(base)}{img}">\n'
+              '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+              '<meta name="twitter:card" content="summary_large_image">\n')
+    return (f'<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<title>{esc(title)}</title>\n'
+            f'<meta name="robots" content="noindex">\n<meta name="description" content="{esc(desc)}">\n'
+            f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="{esc(SITE_NAME)}">\n'
+            f'<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="{esc(plain(head))}">\n'
+            f'<meta property="og:description" content="{esc(desc)}">\n'
+            f'<meta property="article:published_time" content="{d}T07:11:00+03:00">\n{og}'
+            f'<meta http-equiv="refresh" content="1; url={esc(target)}">\n{CF_BEACON}\n'
+            f'<script>setTimeout(function(){{location.replace({json.dumps(target)})}},150)</script>\n</head>\n'
+            f'<body><p><a href="{esc(target)}">{esc(plain(head))}</a></p></body>\n</html>\n')
+
+
 def write(rel, content):
     p = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -1206,6 +1318,7 @@ def main():
     # eski sayfaları temizle (silinmiş bir JSON'un sayfası kalmasın)
     for f in glob.glob(os.path.join(ROOT, "sayi", "*.html")):
         os.remove(f)
+    shutil.rmtree(os.path.join(ROOT, "h"), ignore_errors=True)   # paylaşım sayfaları her build'de baştan yazılır
     for it in issues:
         ctx = Ctx(issues, 1, models)
         L = it.get("lead") or {}
@@ -1217,6 +1330,8 @@ def main():
         write(issue_path(it["date"]), page(ctx, title, desc, render_issue(ctx, it),
                                            base + issue_path(it["date"]) if base else None,
                                            og_title=head or title, base=base, published=f"{it['date']}T07:11:00+03:00", cur=it))
+        for aid, h, para in share_items(it):
+            write(f"h/{it['date']}/{aid}.html", share_page(it, aid, h, para, base))
     latest = issues[0]
     ctx = Ctx(issues, 0, models)
     L = latest.get("lead") or {}

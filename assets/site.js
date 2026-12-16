@@ -252,6 +252,24 @@
     });
   });
 
+  // Paylaş / bitiş işareti: dokunmatik ekranda cihazın paylaşım menüsü, değilse bağlantı panoya kopyalanır.
+  // İkisi de yoksa düğme görünmez. Paylaşılan adres haberin kendi sayfası (h/<tarih>/<kimlik>.html): önizlemede haberin başlığı çıkar.
+  var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  var canShare = touch && navigator.share, canCopy = !!navigator.clipboard;
+  if (canShare || canCopy) Array.prototype.forEach.call(document.querySelectorAll('.tomb'), function (b) {
+    b.hidden = false;
+    if (canShare) b.title = 'Paylaş';
+    b.addEventListener('click', function () {
+      var url = new URL(b.getAttribute('data-share'), location.href).href;
+      if (canShare) { navigator.share({ title: b.getAttribute('data-title'), url: url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(url).then(function () {
+        var lab = b.getAttribute('aria-label');
+        b.classList.add('done'); b.setAttribute('aria-label', 'Bağlantı kopyalandı'); b.title = 'Bağlantı kopyalandı';
+        setTimeout(function () { b.classList.remove('done'); b.setAttribute('aria-label', lab); b.title = 'Bağlantıyı kopyala'; }, 1500);
+      });
+    });
+  });
+
   // Arşiv araması: sayıların haber başlıklarında, kısa haberlerde ve repo adlarında
   // Veri ay ay ayrı dosyalarda (arama/YYYY-MM.json); okur ilk kez yazınca bir kez yüklenir.
   var box = document.querySelector('.arc-search');
