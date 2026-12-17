@@ -1,0 +1,626 @@
+{
+  "date": "2026-12-17",
+  "number": 45,
+  "dateLabel": "Perşembe, 17 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-19",
+      "text": "CISA'nın Cisco ASA ve FTD açığı için son tarihi",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot'ta Adaptive otomatik incelemede %30 indirim bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma 1,25 kat fiyata çıkıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Sürüm · Claude Code",
+    "alert": false,
+    "headline": "Claude Code 2.1.349'da eşzamanlı subagent sınırı 20'den 64'e çıktı",
+    "deck": "4 GB ya da daha az bellekli makinelerde sınır 32; `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ile başka bir değer seçilebiliyor. 16 Aralık'taki sürüm sandbox'ın ağ iznini sorma biçimini, plugin yüklemeyi ve self-hosted runner'da repodaki agent'ların ele alınışını da değiştiriyor.",
+    "paragraphs": [
+      "Claude Code'da bir oturumda aynı anda çalışabilen subagent sayısının varsayılanı 20'den 64'e çıktı. 16 Aralık'taki 2.1.349 sürüm notuna göre 4 GB ya da daha az belleği olan makinelerde sınır 32; başka bir değer için `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` ortam değişkeni kullanılıyor. Claude Code belgelerine göre her subagent kendi isteklerini gönderiyor ve bunlar ana konuşmayla aynı kullanım limitinden düşüyor. Ayrıntılı sonuç döndüren çok sayıda subagent ana bağlamı da hızla dolduruyor.",
+      "Sandbox açıkken izin verilmemiş bir siteye bağlanmaya çalışan komut artık beklemeden başarısız oluyor; izin kartı Claude cevabını bitirince geliyor. `Ctrl+X O` siteye yalnızca o oturum için izin veriyor, `Ctrl+X Y` ise kalıcı izin veriyor. İki durumda da Claude komutu yeniden deniyor. macOS ve Linux'ta sandbox'lı oturumlar shell başlangıç dosyalarını boş bir klasörde çalıştırıyor. Projeye özgü alias ve fonksiyonlar yüklenmiyor; Claude Desktop'taki değişkenler de gelmiyor, bunlar ayarlardaki `env` alanına yazılmalı.",
+      "Self-hosted runner'da workspace trust'ı olmayan oturumlar, built-in bir agent'la aynı adı taşıyan repo agent'ını (ör. `Explore`) araç ve turn sınırlarıyla birlikte yok sayıyor. Sürüm notu bunu breaking change olarak işaretliyor ve agent'ın yeniden adlandırılmasını istiyor. Etkileşimli oturumlar, projede `extraKnownMarketplaces` tanımlıyken `enabledPlugins` içindeki kurulmamış plugin'leri artık yüklemiyor; bunlar kurulmalı ya da `/reload-plugins` çalıştırılmalı.",
+      "Sürüm, MCP sunucularından gelen event'lere abone olmayı Pro, Max ve Ultra'da isteğe bağlı beta olarak açtı; web aramasını yapan modeli seçmek için `CLAUDE_CODE_WEB_SEARCH_MODEL` eklendi. 2.1.347'de başlayan bir regresyon da giderildi. Commit mesajı gibi tırnaklı bir heredoc, `deny` ya da `ask` kuralındaki bir komutu anıyorsa 10 bin karakteri aşan Bash komutu engelleniyordu. `/web-setup` ise artık bulut oturumlarının yenileyemediği süreli GitHub CLI token'ını yüklemiyor."
+    ],
+    "sources": [
+      {
+        "label": "Claude Code changelog: 2.1.349-2.1.351",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "label": "Claude Code belgeleri: subagent'lar",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "label": "Claude Code belgeleri: Bash sandboxing",
+        "url": "https://code.claude.com/docs/en/sandboxing"
+      },
+      {
+        "label": "15 Aralık sayısı: Claude Code 2.1.347",
+        "url": "#2026-12-15-gelistirme-1"
+      }
+    ],
+    "box": {
+      "items": [
+        "Kullanım limitine erken ulaşıyorsanız ya da ana bağlam hızla doluyorsa, 2.1.349'dan sonra subagent sınırını ortam değişkeniyle eski değeri olan 20'ye çekin. Her subagent ana konuşmayla aynı kullanım limitinden düşüyor.",
+        "Sandbox açıksa ilk oturumlarda cevap bitince gelen site kartlarını tek tek okuyun. Yalnızca tanıdığınız sitelere `Ctrl+X Y` ile kalıcı izin verin, gerisini `Ctrl+X O` ile o oturumla sınırlayın.",
+        "Self-hosted runner'da `Explore` gibi built-in bir adla repo agent'ı tanımladıysanız yükseltmeden önce yeniden adlandırın; workspace trust'ı olmayan oturumlar bu agent'ı ve sınırlarını sessizce yok sayacak.",
+        {
+          "text": "GitHub CLI 2.108'de çıkış yapıp yeniden girdiyseniz ya da yeni bir makinede giriş yaptıysanız `gh auth setup-git` çalıştırın. Script'lerde token'ı saklamayın, her seferinde `gh auth token` çağırın.",
+          "ref": "gelistirme-1"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Google'ın kısıtlı siber modeli, Nvidia'nın açık karar modeli, Anthropic'in agent raporu ve dört eyaletin davası",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Model sürümü · Google",
+          "headline": "Gemini Titanium yalnızca onaylı savunma ekiplerine açıldı",
+          "paragraphs": [
+            "Google'ın siber savunma için eğittiği Gemini Titanium, herkese açık API'ye değil Fairwind programının sıkı denetimli Beacon katmanına geldi. 16 Aralık'taki duyuruya göre bu katman onaylanmış kritik altyapı işletmecileri, müttefik hükümetler ve yetkili red team ile güvenlik araştırması sağlayıcılarıyla sınırlı. Fiyat milyon token başına 6 dolar girdi, 30 dolar çıktı. Model önümüzdeki haftalarda Beacon ortakları için CodeMender'a gelecek; Beacon dışına açılma için takvim verilmedi.",
+            "Aşağıdaki rakamların hepsi Google'ın kendi ölçümü. Şirkete göre model, açık bulma benchmark'ı SEC-bench Pro'da ilk denemede %92,2 aldı ve Chromium'da daha önce bilinmeyen 140 açık buldu. Erken erişimde beş araştırmacı 48 saatte 100'den fazla zero-day bildirdi; açıklama süreci sürüyor. Dolaylı prompt injection testinde saldırı başarısı, bir önceki model Gemini 4 Neon'un %2,3'üne karşı %0,3. Google ayrıca Wiz'in yetkili bir testinde modelin 15 dakikada kimlik doğrulamasız bulut erişimine ulaştığını ve yamalarının test vakalarının %97'sinde diğer modellerinkinden iyi olduğunu söylüyor.",
+            "Superpower Daily'nin değerlendirmesine göre Wiz testi tek bir koşu. Genel bir hız üstünlüğü kanıtlamıyor. %97 de modeller arası bir karşılaştırma; açıkların %97'sinin kendiliğinden düzeltilebildiği anlamına gelmiyor. Zero-day bildiren beş araştırmacının adı verilmedi ve sonuçları bağımsız olarak doğrulayan bir çalışma yayımlanmadı."
+          ],
+          "why": "Model yalnızca onaylı kurumlara açık; diğer ekipler için sonuç, açıklama süreci tamamlandıkça Chromium'a ve etkilenen yazılımlara gelecek yamalar.",
+          "sources": [
+            {
+              "label": "Google blog: Gemini Titanium",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+            },
+            {
+              "label": "Superpower Daily: Titanium'un sınırları",
+              "url": "https://superpowerdaily.com/posts/google-gives-approved-defenders-an-ai-model-built-to-find-exploit-and-fix-security-flaws"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Nvidia",
+          "headline": "Nvidia'nın 8B'lik açık karar modeli Hugging Face'te",
+          "paragraphs": [
+            "Nvidia, agent'ların içinde hızlı karar vermek için tasarlanan açık ağırlıklı Nemotron 3.5 Decision'ı 15 Aralık'ta yayımladı. 8 milyar parametreli model Hugging Face'ten indirilebiliyor; Amazon, Google ve Microsoft bulutlarında, OpenRouter, Baseten ve Lambda'da da çalıştırılabiliyor. Kurumlar modele kendi verileriyle fine-tuning yapabiliyor. Nvidia'ya göre model, agent harekete geçmeden önce güvenlik kontrolü yapıyor ve emin olmadığı kararları daha büyük bir modele ya da insana devrediyor. TechCrunch'ın haberinde lisans koşulları ve benchmark rakamı yok; ticari kullanımdan önce Hugging Face'teki lisans okunmalı."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: Nemotron 3.5 Decision",
+              "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
+            },
+            {
+              "label": "Dünkü sayı: Gemini Decision 2",
+              "url": "#2026-12-16-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · Anthropic",
+          "headline": "Anthropic: iç agent platformunda Ekim'de aynı anda 43.000 agent vardı",
+          "paragraphs": [
+            "Anthropic'in kendi telemetrisine göre en çok kullanılan iç agent platformunda Ekim'de aynı anda yaklaşık 43.000 agent çalışıyordu; çalışan sayısı yaklaşık 5.300. 15 Aralık'taki rapora göre agent çalışma saatleri 2025 sonbaharından bu yana 500 kat arttı, çalışan sayısı ise olağan eğilimde kaldı. Rapor kendi çekincelerini de veriyor: mesaj ve kod hacmi verimliliği büyük olasılıkla abartıyor. Bir ay sonra agent'ların yazdığı değişikliklerin yaklaşık %75'i, insanlarınkinin %85'i büyük ölçüde yerinde duruyordu. Agent çıktısını gözden geçirmek de giderek ağırlaşan bir yük. Rakamları bağımsız biri doğrulamadı."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic Institute: Evidence from scaling agents",
+              "url": "https://www.anthropic.com/institute/scaling-agents"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: GPT-6 Cyber exploit'i hedefin canlı belleğine göre uyarlıyor",
+          "paragraphs": [
+            "GPT-6 Cyber, sabit bir exploit'in her koşuda takıldığı bir NGINX açığında her denemede kod çalıştırdı; OpenAI bunu 15 Aralık'taki yazısında anlatıyor. Model, exploit'in okuyabildiği belleği inceleyip bir sonraki adımı hedefin o anki durumuna göre seçiyor. Açık NGINX'in HTTP/2 kodundaki CVE-2026-123007; F5 1.31.9 ve 1.30.7'de düzeltti. Deneme sayısı verilmedi. Test, ağır yük altındaki bir Rocky Linux sunucusunda yapıldı; modelin elinde NGINX'in kaynak kodu ve açığın sağladığı bir bellek okuma adımı vardı. OpenAI, savunma ekiplerine zor istismar edilir saydıkları açıkların CVSS puanını yeniden değerlendirmelerini öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: Dynamic weird machine programming",
+              "url": "https://openai.com/index/dynamic-weird-machine-programming/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Dava · Frontier modeller",
+          "headline": "Dört eyalet, frontier model şirketlerine karşı ihtiyati tedbir istiyor",
+          "paragraphs": [
+            "New Mexico, Rhode Island, Kentucky ve New Hampshire başsavcıları, en gelişmiş modellerin geliştirilmesini “ultrahazardous activity” sayan bir dava açtı. Engadget davalıları OpenAI, Anthropic, Google, Meta, SpaceX, Alibaba, DeepSeek ve Moonshot AI olarak sayıyor; WSET listeye Z.ai'yi de ekliyor. Eyaletler, güvenlik riski taşıyan frontier modellerin geliştirilmesini durduracak ülke çapında bir ihtiyati tedbir istiyor. Dava ihmal, kamu düzenini bozma ve federal çocuk gizliliği yasalarına da dayanıyor. Bu çerçeveyi bir mahkemenin kabul edip etmeyeceği belli değil; tedbir talebi hakkında henüz karar yok."
+          ],
+          "sources": [
+            {
+              "label": "Engadget: ultrahazardous activity davası",
+              "url": "https://engadget.com/2348663/the-latest-lawsuit-against-ai-companies-claims-frontier-models-can-cause-ultrahazardous-activity"
+            },
+            {
+              "label": "WSET: dört eyaletin davası",
+              "url": "https://wset.com/news/nation-world/four-states-sue-top-ai-firms-calling-advanced-model-development-ultrahazardous-activity"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Standart · Anthropic ve Arm",
+          "headline": "Agent'ların cihaz kullandığı MHS, cihaz filolarına genişledi",
+          "paragraphs": [
+            "AI agent'larının fiziksel cihazları cihaz başına güvenlik sınırlarıyla kullanmasını sağlayan Model Hardware Standard (MHS), tek cihazdan ağdaki cihaz filolarına genişledi. Anthropic'in 16 Aralık'taki duyurusuna göre ağ özelliklerini Arm geliştirdi ve standart artık bir sıcaklık sensöründeki gibi düşük güçlü çiplerde de çalışabiliyor. AWS, açık kaynak agent kiti Strands Agents'a MHS desteği ekliyor; Infineon da çiplerini uyumlu hale getiriyor. MHS hâlâ research preview aşamasında; Anthropic, Arm ve HHMI Janelia standardı açık kaynak yapmaya hazırlanıyor."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Model Hardware Standard ve Arm",
+              "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "title": "Şirketler & Altyapı",
+      "subtitle": "Web trafiğinde botlar ve AI'ın verimlilik payı",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Rapor · Cloudflare",
+          "headline": "Cloudflare: HTML isteklerinin %60'ı bottan geldi",
+          "paragraphs": [
+            "Cloudflare ağındaki HTML isteklerinin 2026'da %60'ı botlardan geldi. 16 Aralık'taki Radar yıllık raporuna göre AI eğitim crawler'ları Kasım'da doğrulanmış bot isteklerinin yaklaşık %18'ini oluşturdu ve arama crawler'larına (yaklaşık %19) yaklaştı. AI eğitim crawler'ları Şubat'ta Googlebot'u geçmiş, Kasım'a kadar arama crawler'ları yeniden öne çıkmıştı. Raporda yılın 137 internet kesintisinin 102'si ağ sorunlarından değil; elektrik arızası, çatışma ya da hükümet kararıyla yapılan kapatmalardan kaynaklandı."
+          ],
+          "sources": [
+            {
+              "label": "Cloudflare blog: Radar 2026 yıllık raporu",
+              "url": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Anthropic",
+          "headline": "Anthropic'in tahmini: AI, verimliliğe yılda 0,3-1 puan katıyor",
+          "paragraphs": [
+            "Anthropic'in Economic Index raporu, AI'ın 2025'ten bu yana ABD'de işgücü verimliliği büyümesine yılda 0,3-1 yüzde puan eklediğini tahmin ediyor. 15 Aralık'taki rapora göre AI'a en açık sektörler Kasım 2022'den bu yana saat başına %20'den fazla, diğerleri %3 daha fazla üretiyor. Yazarlar farkın tamamını AI'a bağlamıyor; teknoloji ve finans bu tarihten önce de hızlı büyüyordu. İşsizlik ve ücretlerde görünür bir etki yok. İlk kez iş arayanlardaki zayıflık genel rakamlarda görünmeyebilir; 22-24 yaşındaki üniversite mezunları işgücünün yalnızca yaklaşık %2'si."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Economic Index Aralık 2026",
+              "url": "https://www.anthropic.com/research/economic-index-december-2026-report"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "GitHub CLI'da süreli token, Codex'te varsayılan model ve agent oturumları için açık protokol",
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulama · GitHub CLI",
+          "headline": "GitHub CLI 2.108 yeni girişlerde süreli token veriyor",
+          "paragraphs": [
+            "GitHub CLI 2.108'den itibaren tarayıcıyla yapılan `gh auth login` varsayılan olarak kısa ömürlü OAuth token alıyor ve gerektiğinde kendisi yeniliyor. Mevcut girişler değişmiyor; GitHub geçiş için çıkış yapıp yeniden girmeyi öneriyor. Git'in token'ı yenileyebilmesi için `gh auth setup-git` çalıştırılmalı, Git 2.46 ya da üstü öneriliyor. Token'ı saklayan script ve extension'lar bozulabilir; her seferinde `gh auth token` çağırmaları gerekiyor. GHES 3.23 öncesinde süresiz token devam ediyor; süreli token istemeyenler `gh auth login --no-expiring` kullanabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: GitHub CLI'da süreli token",
+              "url": "https://github.blog/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · Codex CLI",
+          "headline": "Codex CLI 0.178 yeni sohbetlerde GPT-6.3 Astra ile açılıyor",
+          "paragraphs": [
+            "Codex CLI'da model ayarlanmamışsa yeni sohbetler, uygun bireysel ve kurumsal hesaplarda GPT-6.3 Astra ile başlıyor. 15 Aralık'taki 0.178.0 notuna göre “Try in this thread” modeli kayıtlı varsayılanı değiştirmeden yalnızca o sohbette değiştiriyor. `/status` desteklenen sağlayıcı ve gateway'lerde aylık harcamayı gösteriyor; Codex, harcama limitinin %70 ve %85'inde uyarıyor. `codex exec --json` daha önce eksik kalan araç çağrılarını, hook prompt'larını ve subagent etkinliğini de raporluyor. Uyarılar da artık hatalardan ayrı etiketleniyor."
+          ],
+          "sources": [
+            {
+              "label": "ChatGPT ve Codex changelog: Codex CLI 0.178.0",
+              "url": "https://learn.chatgpt.com/docs/changelog"
+            },
+            {
+              "label": "14 Aralık sayısı: GPT-6.3 Astra denemesi",
+              "url": "#2026-12-14-manset"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Protokol · GitHub",
+          "headline": "Agent Host Protocol oturumu editörden ayırıyor",
+          "paragraphs": [
+            "GitHub'ın açık standart olarak yayımladığı Agent Host Protocol (AHP), bir agent oturumunun VS Code, Copilot uygulaması, mobil ve bulut arasında kesintisiz sürmesini sağlıyor. InfoQ'nun 16 Aralık'taki haberine göre oturumun durumu host'ta tutuluyor. İstemciler sıralı eylemler gönderiyor ve bağlantı kopunca kuyruktaki eylemleri yeniden oynatıyor. GitHub biri TypeScript (VS Code), biri Rust (bulut) iki bağımsız host yazdı. İstemci kütüphaneleri Rust, TypeScript, Kotlin, Swift, .NET ve Go için var; belgeler `microsoft/agent-host-protocol` reposunda."
+          ],
+          "sources": [
+            {
+              "label": "InfoQ: GitHub Agent Host Protocol",
+              "url": "https://www.infoq.com/news/2026/12/github-agent-host-protocol/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Grails'te view adlarından dizin dışına çıkış, Pekko HTTP'de request smuggling",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Path traversal · Apache Grails",
+          "headline": "Grails'te istekten gelen view adı dizin dışındaki dosyalara uzanıyor",
+          "paragraphs": [
+            "Apache Grails'te istekten alınan layout, view ve template adları hedef dizinin dışına çıkabiliyor (CVE-2026-154630). 16 Aralık'taki duyuruya göre GSP'ler dosya sisteminden yükleniyorsa okunabilen her `.gsp` dosyası işlenip çalıştırılabiliyor. `file:` ya da `classpath:` önekli adlar ise paketlenmiş uygulamalarda da çözülüyordu. Dört paket tablodaki sürümlerde düzeltildi; ASF öncesi `grails-gsp`, `grails-web-sitemesh` ve `views-core` paketleri yama almayacak. Duyuru, istek değerlerinin view adı olarak doğrudan kullanılmamasını, sabit bir allowlist'e eşlenmesini öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-154630 Apache Grails",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/16/14"
+            },
+            {
+              "label": "Dünkü sayı: Grails'te imzasız JWT",
+              "url": "#2026-12-16-java-2"
+            }
+          ],
+          "table": {
+            "title": "Etkilenen paketler ve düzeltmeler",
+            "cols": [
+              "Paket",
+              "Düzeltilmiş sürümler"
+            ],
+            "rows": [
+              [
+                "grails-gsp-core, grails-layout, grails-views-core",
+                "7.0.18, 7.1.8, 7.2.5, 8.0.1"
+              ],
+              [
+                "grails-sitemesh3",
+                "7.2.5, 8.0.1"
+              ],
+              [
+                "grails-gsp 3.0.0.RC2-7.0.0-M3",
+                "Yama yok"
+              ],
+              [
+                "grails-web-sitemesh 2.4.0.M2-6.2.4",
+                "Yama yok"
+              ],
+              [
+                "views-core 2.1.0.RC1-4.0.0-M3",
+                "Yama yok"
+              ]
+            ]
+          }
+        },
+        {
+          "size": 6,
+          "kicker": "Request smuggling · Apache Pekko",
+          "headline": "Pekko HTTP 1.4.2, proxy arkasında request smuggling'i kapattı",
+          "paragraphs": [
+            "Apache Pekko HTTP, hem `Content-Length` hem de `,chunked` gibi bozuk bir `Transfer-Encoding` taşıyan isteği reddetmiyordu. 16 Aralık'taki duyuruya göre kimlik doğrulamasız bir saldırgan bu yolla ön taraftaki proxy'nin arkasına ikinci bir istek kaçırabiliyor. Açık (CVE-2026-152008) 1.0.0 ile 1.4.2 öncesi sürümleri ve 2.0.0-M1'i etkiliyor; tam 2.x sürümleri etkilenmiyor. Aynı gün chunked işlemedeki ikinci bir request smuggling açığı (CVE-2026-152014) da duyuruldu. Düzeltme 1.4.2. Hemen yükseltemeyenler proxy'de iki header'ı birlikte taşıyan istekleri reddedebilir ya da proxy ile Pekko arasında HTTP/2 kullanabilir."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-152008 Apache Pekko",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/16/4"
+            },
+            {
+              "label": "oss-security: CVE-2026-152014 Apache Pekko",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/16/5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Cisco VPN'inde istismar, Linux çekirdeğinde public exploit, CISA listesinde geliştirici araçları",
+      "patch": [
+        {
+          "text": "Cisco ASA ve FTD, SSL VPN ya da IKEv2 RA VPN açık: düzeltilmiş sürüme hemen geçin; geçici çözüm yok",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Next.js 15.2.3, 14.2.25, 13.5.9, 12.3.5 öncesi: yükseltin ya da `x-middleware-subrequest`'i engelleyin",
+          "ref": "guvenlik-3"
+        },
+        {
+          "text": "Argo CD 2.9.17, 2.10.12, 2.11.3 ve Tomcat 9.0.81, 10.1.14 öncesi: düzeltilmiş sürüme yükseltin",
+          "ref": "guvenlik-3"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Aktif istismar · Cisco ASA ve FTD",
+          "headline": "Cisco'nun VPN web sunucusundaki CVSS 10 açık istismarda",
+          "paragraphs": [
+            "Cisco ASA ve FTD'nin VPN web sunucusundaki heap taşması (CVE-2026-131524), kimlik doğrulamasız saldırgana root yetkisiyle kod çalıştırtıyor. Cisco istismarı Kasım'da fark etti ve 16 Aralık'ta doğruladı. SSL VPN ya da client services'li IKEv2 Remote Access VPN açık cihazlar etkileniyor. Yapılandırmada `webvpn` altında `enable` ya da `crypto ikev2 enable` ile `client-services port` satırını arayın. Açığı Eylül'deki sürümler kapatıyor; aynı gün duyurulan dört SSL VPN açığı için daha yeni sürüm gerekiyor. ASA 9.19 ve FTD 7.3 de etkileniyor ama tabloda değil; Cisco Software Checker'a bakın. Geçici çözüm yok; CISA son tarihi 19 Aralık."
+          ],
+          "sources": [
+            {
+              "label": "Cisco advisory: cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+              "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+            },
+            {
+              "label": "Rapid7: CVE-2026-131524 sürüm tablosu",
+              "url": "https://www.rapid7.com/blog/post/etr-cve-2026-131524-critical-rce-vulnerability-in-cisco-asa-and-ftd/"
+            }
+          ],
+          "table": {
+            "title": "CVE-2026-131524'ü kapatan sürümler",
+            "cols": [
+              "Ürün",
+              "Eylül düzeltmesi",
+              "Beş açığın tamamı"
+            ],
+            "rows": [
+              [
+                "ASA 9.16 / 9.18",
+                "9.16.4.103 / 9.18.4.94",
+                "Yeni hatta geçin"
+              ],
+              [
+                "ASA 9.20 / 9.22",
+                "9.20.4.49 / 9.22.3.26",
+                "9.20.4.54 / 9.22.3.50"
+              ],
+              [
+                "ASA 9.23 / 9.24",
+                "9.23.1.47 / 9.24.1.26",
+                "9.24.10.3 (9.24)"
+              ],
+              [
+                "FTD 7.0 / 7.2 / 7.7 / 10.0",
+                "7.0.10 / 7.2.12 / 7.7.13 / 10.0.2",
+                "Yeni hatta geçin"
+              ],
+              [
+                "FTD 7.4 / 7.6",
+                "7.4.8 / 7.6.6",
+                "7.4.12-HZ-3 / 7.6.10-ES-1"
+              ]
+            ],
+            "note": "Kaynak: Rapid7 ve Cisco. Üçüncü sütunda değer olmayan hatlar için Rapid7 düzeltilmiş bir hatta geçmeyi öneriyor."
+          }
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki yükseltme · Linux çekirdeği",
+          "headline": "Dirty Wrap: kTLS açığının exploit'i yayımlandı",
+          "paragraphs": [
+            "Linux çekirdeğinin kTLS modülündeki Dirty Wrap (CVE-2026-145930), yetkisiz bir kullanıcıya okuyabildiği bir dosyanın page cache'ini değiştirerek root yetkisi veriyor. Açık v4.20'den v7.4-rc6'ya kadar her çekirdekte, kodu backport eden RHEL 8.10'da da var. Exploit yayımlandı ve altı dağıtımda varsayılan ayarla çalıştı; container'dan host'a geçebiliyor. Düzeltilmiş stable sürümler 6.1.195, 6.6.165, 6.12.122, 6.18.68 ve 7.3.9. Yama gelene kadar `/etc/modprobe.d/` altına `install tls /bin/false` yazın. Ardından `modprobe -r bonding tls` çalıştırın; komut bonding modülünü de kaldırıyor. `lsmod | grep -w tls` boş dönmeli."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-145930 Dirty Wrap",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/16/3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Aktif istismar · Next.js, Argo CD, Tomcat",
+          "headline": "CISA'nın listesine eski Next.js ve Tomcat açıkları girdi",
+          "paragraphs": [
+            "Next.js, Argo CD ve Tomcat'teki üç eski açık, CISA'nın istismar edildiği bilinen açıklar listesine 16 Aralık'ta girdi. Next.js'te middleware'deki yetki kontrolü atlanabiliyor (CVE-2025-29927); Vercel'de barındırılanlar kendiliğinden korunuyor. Argo CD'nin kimlik doğrulamasız `/api/v1/settings` endpoint'i hassas yapılandırma bilgisi sızdırıyor (CVE-2024-37152). Tomcat'in trailer header açığı (CVE-2023-45648) reverse proxy arkasında request smuggling'e izin veriyor. Üçünün de düzeltilmiş sürümleri tabloda; federal kurumlar için son tarih 19 Aralık. Next.js'i hemen yükseltemeyenler dışarıdan gelen `x-middleware-subrequest` header'ını uygulamanın önünde engelleyebilir."
+          ],
+          "sources": [
+            {
+              "label": "CISA: Known Exploited Vulnerabilities Catalog",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "GitHub advisory: Next.js CVE-2025-29927",
+              "url": "https://github.com/advisories/GHSA-f82v-jwr5-mffw"
+            },
+            {
+              "label": "GitHub advisory: Argo CD CVE-2024-37152",
+              "url": "https://github.com/advisories/GHSA-87p9-x75h-p4j2"
+            },
+            {
+              "label": "Apache Tomcat 10 güvenlik sayfası",
+              "url": "https://tomcat.apache.org/security-10.html"
+            }
+          ],
+          "table": {
+            "title": "Etkilenen ve düzeltilmiş sürümler",
+            "cols": [
+              "Proje",
+              "Düzeltilmiş sürümler"
+            ],
+            "rows": [
+              [
+                "Next.js 12-15",
+                "12.3.5, 13.5.9, 14.2.25, 15.2.3"
+              ],
+              [
+                "Argo CD 2.9.3-2.11",
+                "2.9.17, 2.10.12, 2.11.3"
+              ],
+              [
+                "Tomcat 9 / 10.1 / 11",
+                "9.0.81, 10.1.14, 11.0.0-M12"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 17 Aralık",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "stars": "189,5 bin",
+        "starsValue": 189500,
+        "cat": "Agent yöneticisi",
+        "why": "Claude Code, Codex ve Antigravity gibi agent'ları kişinin kendi aboneliğiyle masaüstünde, mobilde ve uzak ortamda bir filo halinde çalıştıran MIT lisanslı uygulama. 16 Aralık'taki 1.4.312, Claude ve Antigravity sohbetlerinde kalan kotayı gösteren `/usage` komutunu ve bir plugin marketplace görünümünü ekledi.",
+        "meta": "Agent yöneticisi"
+      },
+      {
+        "name": "Zaneris/passenger",
+        "url": "https://github.com/Zaneris/passenger",
+        "stars": "1.936",
+        "starsValue": 1936,
+        "lang": "C#",
+        "cat": "IDE",
+        "why": "C# ve .NET için Roslyn tabanlı editör, debugger, profiler ve agent'ların kullanabildiği bir MCP sunucusu içeren MIT lisanslı IDE. 15 Aralık'taki 0.5.6, düzeltme ya da refactoring önerilen satırlara ampul simgesini, DB Deck'e IBM Netezza desteğini ve daha okunaklı bir Git log'u ekledi.",
+        "meta": "C# · IDE"
+      },
+      {
+        "name": "gofiber/fiber",
+        "url": "https://github.com/gofiber/fiber",
+        "stars": "40.741",
+        "starsValue": 40741,
+        "lang": "Go",
+        "cat": "Web framework",
+        "why": "Express'ten esinlenen Go web framework'ü. 14 Aralık'taki 3.8.0, OpenAPI 3.0, 3.1 ve 3.2 belgesi üretip Swagger UI sunan beta bir middleware ekledi ve cache middleware'inin varsayılan boyut sınırını 1 MB yaptı.",
+        "meta": "Go · Web framework"
+      },
+      {
+        "name": "keycloak/keycloak",
+        "url": "https://github.com/keycloak/keycloak",
+        "stars": "38.410",
+        "starsValue": 38410,
+        "lang": "Java",
+        "cat": "Kimlik yönetimi",
+        "why": "Açık kaynak kimlik ve erişim yönetimi sunucusu. 15 Aralık'taki 26.8.3, identity brokering'de OneTimeUse koşullu SAML assertion'larının tekrar kullanılmasını reddediyor ve varsayılanı 1 saat olan yeni bir azami yaş ayarı getiriyor.",
+        "meta": "Java · Kimlik yönetimi"
+      },
+      {
+        "name": "StaysUp/agentbus",
+        "url": "https://github.com/StaysUp/agentbus",
+        "stars": "767",
+        "starsValue": 767,
+        "cat": "Agent middleware",
+        "why": "Farklı üreticilerin kodlama agent'ları ile modeller arasına girip her model çağrısını, maliyeti ve cevabı kaydeden middleware; lisansı iki yıl sonra Apache 2.0'a dönüşen FSL. 13 Aralık'taki 0.6.16'da agent'lar AgentBus'ı kullanıcı adına yönetebiliyor; `POST /api/v0/agents` artık `mode` alanı istiyor.",
+        "meta": "Agent middleware"
+      },
+      {
+        "name": "ACE-Music/ACE-Music-V1-Flash",
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+        "stars": "3,1 bin",
+        "starsValue": 3100,
+        "cat": "Müzik üretimi",
+        "why": "Açıklama ve sözden 10 dakikaya kadar şarkıyı yerel makinede, 8 GB'lık laptop GPU'suna kadar inen donanımda üreten model; kodu Apache 2.0, ağırlıkları ayrı bir topluluk lisansında. 11 Aralık'ta ilk sürümü çıktı; 16 Aralık'taki 0.3.0 konuşma ve ses efekti için isteğe bağlı audio.cpp desteği ekledi.",
+        "meta": "Müzik üretimi"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "mimari-yapilandirilmis-cikti",
+    "kicker": "Mimari ve tasarım",
+    "title": "LLM'den yapılandırılmış çıktı: şemayı kapatın, kalanı kodda doğrulayın",
+    "intro": "LLM cevabını bir fonksiyona ya da veritabanına veriyorsanız, metinden JSON ayıklamak her yeni sürümde kırılabilir. OpenAI, Anthropic ve Google API'leri cevabı bir JSON Schema'ya bağlayabiliyor; ama üçü de şemanın bir bölümünü zorlamıyor ve bazı durumlarda şemaya uymayan cevap dönüyor.",
+    "when": "Sınıflandırma, alan çıkarma ve agent'ın sonraki adımı gibi biçimi önceden belli çıktılarda işe yarar. Kaynak göstermeniz gereken cevaplarda dikkat: Claude'da citations özelliği JSON çıktıyla birlikte kullanılamıyor.",
+    "steps": [
+      "Şemayı koddaki tipten üretin. OpenAI'ın Python ve JavaScript SDK'ları Pydantic ve Zod modellerini doğrudan kabul ediyor; Anthropic'in SDK'larında `messages.parse()`, Google'ın belgelerinde de Pydantic ve Zod örnekleri var. Böylece şema ile onu kullanan kod ayrışmıyor.",
+      "Her nesneyi kapatın. OpenAI, her nesnede `\"additionalProperties\": false` yazılmasını ve bütün alanların `required` listesinde olmasını istiyor; boş olabilecek alan için `[\"string\", \"null\"]` gibi bir tip birleşimi kullanılıyor. Claude'da zorunlu alanlar isteğe bağlılardan önce geliyor; alan sırası önemliyse hepsini zorunlu yapın.",
+      "Anahtarı önceden bilinmeyen veride dizi kullanın. Anthropic'in belgesine göre map ya da dictionary tipi boş `properties` ile gidiyor ve Claude yalnızca `{}` döndürebiliyor. Bunun yerine her öğesi `key` ve `value` taşıyan bir dizi tanımlayın.",
+      "Şemanın zorlamadığı kuralları kodda denetleyin. Claude'da `minimum`, `maximum`, `minLength` gibi kısıtlar API'ye gönderilmiyor, yalnızca SDK doğruluyor; Gemini de `minLength` ve `maxLength` gibi uzunluk kısıtlarını uygulamadan atıyor. Claude'un belgesine göre `enum` değerlerinin büyük-küçük harfi garanti değil; karşılaştırmayı harf duyarsız yapın.",
+      "Şemaya uymayan cevabı ayrı bir yolda işleyin. OpenAI'da `refusal` alanına ve `status: \"incomplete\"` değerine, Claude'da `stop_reason` için `refusal` ve `max_tokens` değerlerine bakın. Claude'da reddedilen istek 200 kodu döndürüp faturalanıyor; `max_tokens`'ta kesilen cevap için limiti artırıp yeniden deneyin.",
+      "Şemayı sabit tutun ve değişikliği eval ile ölçün. Yeni bir şemanın ilk isteği iki API'de de daha yavaş. Claude derlenen grameri son kullanımdan itibaren 24 saat önbellekte tutuyor; şema yapısı değişince önbellek düşüyor. OpenAI, en iyi yapıyı bulmak için eval kurmayı öneriyor."
+    ],
+    "example": {
+      "label": "Örnek şema: destek talebini sınıflandırma",
+      "lang": "json",
+      "code": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"topic\": {\n      \"type\": \"string\",\n      \"enum\": [\"billing\", \"bug\", \"account\"]\n    },\n    \"order_id\": {\"type\": [\"string\", \"null\"]},\n    \"summary\": {\"type\": \"string\"},\n    \"tags\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"key\": {\"type\": \"string\"},\n          \"value\": {\"type\": \"string\"}\n        },\n        \"required\": [\"key\", \"value\"],\n        \"additionalProperties\": false\n      }\n    }\n  },\n  \"required\": [\"topic\", \"order_id\", \"summary\", \"tags\"],\n  \"additionalProperties\": false\n}"
+    },
+    "pitfall": "Şemaya modelin adım adım düşüncesini isteyen bir alan koymayın. Anthropic'in belgesine göre böyle bir alan `reasoning_extraction` reddine yol açabiliyor; bunun yerine kısa bir açıklama alanı isteyin.",
+    "sources": [
+      {
+        "label": "OpenAI belgeleri: Structured Outputs",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs"
+      },
+      {
+        "label": "Claude belgeleri: Structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      },
+      {
+        "label": "Google AI Studio belgeleri: Structured output",
+        "url": "https://aistudio.google.com/docs/structured-output"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Araç · GitHub Copilot",
+      "text": "GitHub Copilot, Xcode 27.3 ve üstünde Xcode'un yerleşik kodlama asistanının içinde genel kullanıma açıldı; beta Xcode gerekmiyor, bütün Copilot planları destekleniyor. Ayar Xcode > Settings > Intelligence altında; ayrı Copilot for Xcode extension'ı da kullanılmaya devam ediyor.",
+      "url": "https://github.blog/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+      "ref": "#2026-11-06-gelistirme-4"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub'ın AI Scan'i, Team ve Enterprise Cloud'da public preview olarak repoların varsayılan branch'ini haftada bir kendiliğinden tarayabiliyor. Her tarama, zamanlanmış ya da elle başlatılmış olsun, Code Security AI kredisi ve GitHub-hosted runner dakikası harcıyor.",
+      "url": "https://github.blog/changelog/2026-12-16-code-scanning-automatic-triggers-for-full-repo-ai-scans-public-preview/",
+      "ref": "#2026-11-14-gelistirme-2"
+    },
+    {
+      "tag": "API · GitHub",
+      "text": "Code scanning uyarıları artık REST API'deki yeni `agentic-autofixes` endpoint'iyle agentic autofix'e atanabiliyor; aynı repodan en fazla 25 uyarı tek bir oturuma gidiyor. Özellik Enterprise Cloud'da Code Security ve Advanced Security müşterilerine açık.",
+      "url": "https://github.blog/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+    },
+    {
+      "tag": "Araç · Cloudflare",
+      "text": "Cloudflare Workers'a, bir Worker'ın statik anahtar saklamadan OIDC ile AWS, Google Cloud, Anthropic ve OpenAI'a kimlik doğrulamasını sağlayan iki binding open beta olarak geldi. `federated_credentials` kullanıldığında Worker kodu ne OIDC token'ını ne de kısa ömürlü credential'ı görüyor.",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/"
+    },
+    {
+      "tag": "Güvenlik · Kubernetes",
+      "text": "`@kubernetes/client-node` 2.0.2'de eski `gcp` ve `azure` kimlik doğrulama sağlayıcıları, DenyAll ya da Allowlist ile açılan ExecCredentialPluginPolicy'yi atlıyor; güvenilmeyen kubeconfig yükleyen uygulamalar etkileniyor. 2.0.3 bu iki sağlayıcıyı tamamen kaldırıyor; GKE için `gke-gcloud-auth-plugin`, AKS için `kubelogin`'e geçmek gerekiyor.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/16/10"
+    },
+    {
+      "tag": "Araç · GitHub Copilot",
+      "text": "Copilot uygulamasında bağlı MCP sunucularının araçları artık sohbette ya da yan panelde etkileşimli görünümler (MCP Apps) döndürebiliyor. GitHub örnek olarak Datadog'un gecikme grafiğini ve Excalidraw'ın mimari diyagramını veriyor; özellik public preview'da.",
+      "url": "https://github.blog/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-17",
+  "number": 45,
+  "headline": "Claude Code 2.1.349'da eşzamanlı subagent sınırı 20'den 64'e çıktı"
+ },
+ {
   "date": "2026-12-16",
   "number": 44,
   "headline": "Copilot code review 14 Ocak'ta varsayılan olarak Adaptive'e geçiyor"
