@@ -421,8 +421,8 @@
       "bulan": "kullanıcı",
       "kategori": "kod",
       "sorun": "Paylaşım bağlantısı (h/2026-12-17/guvenlik-1) telefonda açılınca habere değil sayfanın sonuna (Benchmark bandı) gidiyordu.",
-      "neden": "Tarayıcı habere sayfa yüklenirken kaydırıyor; telefonda haberler sonradan katlandığı ve yazı tipleri geç yüklendiği için yerleşim kayıyor. Yerel denemede yazı tipleri anında yüklendiğinden hata görünmedi; ekran.py hash'li adresle gelişi denemiyor.",
-      "cozum": "site.js: hash'li gelişte haber açılır, yerleşim oturunca (katlama, fonts.ready, load) habere yeniden gidilir; okur kendisi kaydırdıysa dokunulmaz. Yavaş yazı tipiyle sınandı."
+      "neden": "olcum-yok",
+      "cozum": "Tarayıcı habere sayfa yüklenirken kaydırıyor; telefonda haberler sonradan katlandığı ve yazı tipleri geç yüklendiği için yerleşim kayıyordu. Yerel denemede yazı tipleri anında yüklendiğinden görünmedi; ekran.py hash'li gelişi denemiyor. site.js: hash'li gelişte haber açılır, yerleşim oturunca (katlama, fonts.ready, load) habere yeniden gidilir; okur kendisi kaydırdıysa dokunulmaz. Yavaş yazı tipiyle sınandı."
     }
   ]
 }
