@@ -683,11 +683,16 @@ a[aria-label="Haber"]>.xc{margin-left:0}
 .tomb{display:inline-block;width:.882em;height:.706em;margin-left:.3em;vertical-align:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;line-height:0;cursor:pointer;position:relative}
 .tomb[hidden]{display:none}
 .tomb svg{display:block;width:100%;height:100%;overflow:visible;fill:currentColor}
-.tomb .ok{position:absolute;inset:0;visibility:hidden}
+.tomb .f{fill-opacity:.28}
+:root[data-theme="dark"] .tomb .f{fill-opacity:.2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tomb .f{fill-opacity:.2}}
+.tomb .ok{position:absolute;inset:0;visibility:hidden;overflow:visible}
 .tomb.done .sh{visibility:hidden}
 .tomb.done .ok{visibility:visible}
 .tomb.done{color:var(--accent)}
 @media (hover:hover){.tomb:hover{color:var(--accent)}}
 .tomb::after{content:"";position:absolute;left:50%;top:30%;width:44px;height:44px;transform:translate(-50%,-50%)}
-.tomb:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.tomb:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:3px}
 .clamp .tomb{display:none}
+
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

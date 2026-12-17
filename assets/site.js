@@ -238,6 +238,9 @@
   window.addEventListener('hashchange', flash);
   flash();
 
+  // Ekran okuyucuya kısa duyuru (kopyalandı vb.): sayfadaki tek aria-live alanı
+  function say(t) { var d = document.getElementById('duyuru'); if (!d) return; d.textContent = ''; setTimeout(function () { d.textContent = t; }, 50); }
+
   // Atölye örnek bloğu: panoya kopyalama (pano erişimi yoksa düğme görünmez)
   Array.prototype.forEach.call(document.querySelectorAll('.at-copy'), function (b) {
     if (!navigator.clipboard) return;
@@ -246,8 +249,8 @@
       var code = b.closest('figure').querySelector('code'), ls = code.querySelectorAll('.l');
       var text = ls.length ? Array.prototype.map.call(ls, function (l) { return l.textContent; }).join('\n') : code.textContent;
       navigator.clipboard.writeText(text).then(function () {
-        b.classList.add('done'); b.setAttribute('aria-label', 'Kopyalandı'); b.title = 'Kopyalandı';
-        setTimeout(function () { b.classList.remove('done'); b.setAttribute('aria-label', 'Örneği kopyala'); b.title = 'Kopyala'; }, 1500);
+        b.classList.add('done'); b.title = 'Kopyalandı'; say('Örnek kopyalandı');
+        setTimeout(function () { b.classList.remove('done'); b.title = 'Kopyala'; }, 1500);
       });
     });
   });
@@ -263,9 +266,8 @@
       var url = new URL(b.getAttribute('data-share'), location.href).href;
       if (canShare) { navigator.share({ title: b.getAttribute('data-title'), url: url }).catch(function () {}); return; }
       navigator.clipboard.writeText(url).then(function () {
-        var lab = b.getAttribute('aria-label');
-        b.classList.add('done'); b.setAttribute('aria-label', 'Bağlantı kopyalandı'); b.title = 'Bağlantı kopyalandı';
-        setTimeout(function () { b.classList.remove('done'); b.setAttribute('aria-label', lab); b.title = 'Bağlantıyı kopyala'; }, 1500);
+        b.classList.add('done'); b.title = 'Bağlantı kopyalandı'; say('Bağlantı kopyalandı');
+        setTimeout(function () { b.classList.remove('done'); b.title = 'Bağlantıyı kopyala'; }, 1500);
       });
     });
   });

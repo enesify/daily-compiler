@@ -532,8 +532,8 @@ def kicker(text, alert=False, default=None):
 # Kutu yalnızca kareyi kapsar (viewBox 0 4 20 16); ok kutudan taşar, satır yüksekliği değişmez. Kaynak çizim: assets/icon-src/paylas.svg
 TOMB_FILL = "M1.9 5.5H4.98Q5.54 5.79 6.1 5.79Q6.5 5.79 6.9 5.64V14Q6.9 17.1 10 17.1Q13.1 17.1 13.1 14V5.64Q13.5 5.79 13.9 5.79Q14.46 5.79 15.02 5.5H18.1C18.32 5.5 18.5 5.68 18.5 5.9V18.1C18.5 18.32 18.32 18.5 18.1 18.5H1.9C1.68 18.5 1.5 18.32 1.5 18.1V5.9C1.5 5.68 1.68 5.5 1.9 5.5Z"
 TOMB_LINE = "M1.6 4H3.33Q3.56 4.35 3.91 4.69Q4.44 5.23 4.98 5.5H1.9C1.68 5.5 1.5 5.68 1.5 5.9V18.1C1.5 18.32 1.68 18.5 1.9 18.5H18.1C18.32 18.5 18.5 18.32 18.5 18.1V5.9C18.5 5.68 18.32 5.5 18.1 5.5H15.02Q15.56 5.23 16.09 4.69Q16.44 4.35 16.67 4H18.4C19.28 4 20 4.72 20 5.6V18.4C20 19.28 19.28 20 18.4 20H1.6C0.72 20 0 19.28 0 18.4V5.6C0 4.72 0.72 4 1.6 4ZM8.8 14V1.5L6.95 3.35Q6.1 4.2 5.25 3.35Q4.4 2.5 5.25 1.65L8.9 -2Q9.07 -2.41 9.53 -2.54Q9.76 -2.67 10 -2.67Q10.24 -2.67 10.47 -2.54Q10.93 -2.41 11.1 -2L14.75 1.65Q15.6 2.5 14.75 3.35Q14.32 3.77 13.9 3.77Q13.48 3.77 13.05 3.35L11.2 1.5V14Q11.2 15.2 10 15.2Q8.8 15.2 8.8 14Z"
-TOMB_OK = ('<svg class="ok" viewBox="0 4 20 16" aria-hidden="true"><rect x=".75" y="4.75" width="18.5" height="14.5" rx="1.2" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.5"/>'
-           '<path d="M5.6 12.2l3 3 5.8-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+TOMB_OK = ('<svg class="ok" viewBox="0 4 20 16" aria-hidden="true"><path d="M3.5 12.6l4.2 4 8.8-10" fill="none" stroke="currentColor" '
+           'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def tomb(ctx, date, aid, head):
@@ -541,7 +541,7 @@ def tomb(ctx, date, aid, head):
     t = plain(head)
     return (f'<button class="tomb" type="button" data-share="{esc(ctx.href(f"h/{date}/{aid}.html"))}" data-title="{esc(t)}" '
             f'aria-label="Haberi paylaş: {esc(t)}" title="Bağlantıyı kopyala" hidden>'
-            f'<svg class="sh" viewBox="0 4 20 16" aria-hidden="true"><path fill-opacity=".28" d="{TOMB_FILL}"/><path d="{TOMB_LINE}"/></svg>{TOMB_OK}</button>')
+            f'<svg class="sh" viewBox="0 4 20 16" aria-hidden="true"><path class="f" d="{TOMB_FILL}"/><path d="{TOMB_LINE}"/></svg>{TOMB_OK}</button>')
 
 
 def end_mark(p, btn):
@@ -899,6 +899,7 @@ def page(ctx, title, desc, body, canonical=None, og_title=None, og_url=None, bas
 <link rel="stylesheet" href="{esc(asset(ctx, 'assets/style.css'))}">
 </head>
 <body>
+<p id="duyuru" class="vh" aria-live="polite"></p>
 <a class="skip" href="#issue">İçeriğe geç</a>
 <div class="wrap" lang="tr">
 {masthead(ctx, cur, title)}
@@ -1298,7 +1299,8 @@ def share_page(it, aid, head, para, base):
     st = ("html{background:#EEF0EC;color:#18222B}body{margin:0;min-height:100vh;display:grid;place-items:center;"
           "text-align:center;padding:24px;box-sizing:border-box}a{opacity:0;transition:opacity .15s}.on a{opacity:1}"
           ".logo{display:block;width:240px;max-width:70vw;height:auto;margin:0 auto}"
-          "a{color:inherit;text-decoration:none}small{display:block;margin-top:14px;font:500 13px system-ui,sans-serif;"
+          "@font-face{font-family:Plex;font-weight:500;font-display:optional;src:url(../../assets/fonts/ibm-plex-sans-condensed-latin-ext-500-normal.woff2) format(\"woff2\")}"
+          "a{color:inherit;text-decoration:none}small{display:block;margin-top:14px;font:500 14px Plex,system-ui,sans-serif;"
           "letter-spacing:.04em;color:#4A5560}@media (prefers-color-scheme:dark){html{background:#151B20;color:#E6E9E4}small{color:#A5AEB3}}")
     return (f'<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
             
@@ -1311,7 +1313,7 @@ def share_page(it, aid, head, para, base):
             f'<meta http-equiv="refresh" content="2; url={esc(target)}">\n<style>{st}</style>\n<noscript><style>a{{opacity:1}}</style></noscript>\n'
             f'<script>var g=0;function go(){{if(!g){{g=1;location.replace({json.dumps(target)})}}}}setTimeout(go,900)</script>\n'
             f'{CF_BEACON.replace("<script ", "<script onload=\"setTimeout(go,60)\" ", 1)}\n</head>\n'
-            f'<body><a href="{esc(target)}" aria-label="{esc(plain(head))}"><img class="logo" src="../../assets/logo.svg" alt="{esc(SITE_NAME)}" width="240" height="37" onload="document.body.className=\'on\'"><small>Haber açılıyor</small></a></body>\n</html>\n')
+            f'<body><a href="{esc(target)}"><img class="logo" src="../../assets/logo.svg" alt="{esc(SITE_NAME)}" width="240" height="37" onload="document.body.className=\'on\'"><small>{'Atölye' if aid == 'atolye' else 'Haber'} açılıyor</small></a></body>\n</html>\n')
 
 
 def write(rel, content):
