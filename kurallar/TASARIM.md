@@ -42,9 +42,9 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 
 ## Paylaş: bitiş işareti
 
-- Haberin akan metninin son sözcüğünün hemen ardında mürekkep renkli dolu kare; içinden çıkan ok kareyi kâğıt boşluğuyla ısırır (logodaki ve mühürdeki ısırık hareketi). Dergilerdeki bitiş işaretinin paylaş düğmesine dönüşmüş hali: okuma bitince paylaşılır.
+- Haberin akan metninin son sözcüğünün hemen ardında açık ton zeminli (%28), mürekkep çerçeveli kare; içinden çıkan ok kareyi (zemini ve çerçeveyi) kâğıt boşluğuyla ısırır (logodaki ve mühürdeki ısırık hareketi). Dergilerdeki bitiş işaretinin paylaş düğmesine dönüşmüş hali: okuma bitince paylaşılır.
 - Yalnızca manşette, bölüm haberlerinde ve Atölye'de; Kısa Kısa'da yok. Telefonda katlı haberde görünmez, "Devamı" ile açılınca görünür.
-- Renk mürekkep (koyu temada kâğıt); petrol yalnızca fareyle üstüne gelince ve "kopyalandı" anında. Yeni renk, ikinci simge ya da etiket eklenmez.
+- Renk mürekkep (koyu temada kâğıt); dolu mürekkep kare metinde fazla ağır durduğu için kullanılmaz. Petrol yalnızca fareyle üstüne gelince ve "kopyalandı" anında. Yeni renk, ikinci simge ya da etiket eklenmez.
 - Karenin alt kenarı taban çizgisinde (0,882em × 0,706em); ok kutudan taşar, satır yüksekliği değişmez. Son sözcükle birlikte satır sonunda bölünmez.
 
 ## Ekranlar

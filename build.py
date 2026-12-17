@@ -528,10 +528,12 @@ def kicker(text, alert=False, default=None):
     return f'<span class="kicker{" alert" if alert else ""}">{caps_rich(rest) if rest else ""}{prov}</span>'
 
 
-# Paylaş / bitiş işareti (kurallar/TASARIM.md): haberin akan metninin sonunda mürekkep kare, içinden çıkan ok kareyi ısırır.
+# Paylaş / bitiş işareti (kurallar/TASARIM.md): haberin akan metninin sonunda açık ton zeminli, mürekkep çerçeveli kare; içinden çıkan ok kareyi ısırır.
 # Kutu yalnızca kareyi kapsar (viewBox 0 4 20 16); ok kutudan taşar, satır yüksekliği değişmez. Kaynak çizim: assets/icon-src/paylas.svg
-TOMB_D = "M1.6 4H3.39Q3.45 4.11 3.52 4.22Q3.69 4.48 3.91 4.69Q4.12 4.91 4.38 5.08Q4.63 5.25 4.91 5.36Q5.2 5.48 5.5 5.54Q5.79 5.6 6.1 5.6Q6.41 5.6 6.7 5.54Q6.8 5.52 6.9 5.5V11Q6.9 11.31 6.96 11.6Q7.02 11.9 7.14 12.19Q7.25 12.47 7.42 12.72Q7.59 12.98 7.81 13.19Q8.02 13.41 8.28 13.58Q8.53 13.75 8.81 13.86Q9.1 13.98 9.4 14.04Q9.69 14.1 10 14.1Q10.31 14.1 10.6 14.04Q10.9 13.98 11.19 13.86Q11.47 13.75 11.72 13.58Q11.98 13.41 12.19 13.19Q12.41 12.98 12.58 12.72Q12.75 12.47 12.86 12.19Q12.98 11.9 13.04 11.6Q13.1 11.31 13.1 11V5.5Q13.2 5.52 13.3 5.54Q13.59 5.6 13.9 5.6Q14.21 5.6 14.5 5.54Q14.8 5.48 15.09 5.36Q15.37 5.25 15.62 5.08Q15.88 4.91 16.09 4.69Q16.31 4.48 16.48 4.22Q16.55 4.11 16.61 4H18.4C19.28 4 20 4.72 20 5.6V18.4C20 19.28 19.28 20 18.4 20H1.6C0.72 20 0 19.28 0 18.4V5.6C0 4.72 0.72 4 1.6 4ZM8.8 11V1.5L6.95 3.35Q6.78 3.52 6.56 3.61Q6.34 3.7 6.1 3.7Q5.86 3.7 5.64 3.61Q5.42 3.52 5.25 3.35Q5.08 3.18 4.99 2.96Q4.9 2.74 4.9 2.5Q4.9 2.26 4.99 2.04Q5.08 1.82 5.25 1.65L9.15 -2.25Q9.32 -2.42 9.54 -2.51Q9.76 -2.6 10 -2.6Q10.01 -2.6 10.03 -2.6Q10.25 -2.59 10.46 -2.51Q10.68 -2.42 10.85 -2.25L14.75 1.65Q14.92 1.82 15.01 2.04Q15.1 2.26 15.1 2.5Q15.1 2.74 15.01 2.96Q14.92 3.18 14.75 3.35Q14.58 3.52 14.36 3.61Q14.14 3.7 13.9 3.7Q13.66 3.7 13.44 3.61Q13.22 3.52 13.05 3.35L11.2 1.5V11Q11.2 11.24 11.11 11.46Q11.02 11.68 10.85 11.85Q10.68 12.02 10.46 12.11Q10.24 12.2 10 12.2Q9.76 12.2 9.54 12.11Q9.32 12.02 9.15 11.85Q8.98 11.68 8.89 11.46Q8.8 11.24 8.8 11Z"
-TOMB_OK = '<svg class="ok" viewBox="0 4 20 16" aria-hidden="true"><rect x="0" y="4" width="20" height="16" rx="1.6"/><path d="M5.6 12.2l3 3 5.8-6" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+TOMB_FILL = "M1.9 5.5H4.98Q5.54 5.79 6.1 5.79Q6.5 5.79 6.9 5.64V14Q6.9 17.1 10 17.1Q13.1 17.1 13.1 14V5.64Q13.5 5.79 13.9 5.79Q14.46 5.79 15.02 5.5H18.1C18.32 5.5 18.5 5.68 18.5 5.9V18.1C18.5 18.32 18.32 18.5 18.1 18.5H1.9C1.68 18.5 1.5 18.32 1.5 18.1V5.9C1.5 5.68 1.68 5.5 1.9 5.5Z"
+TOMB_LINE = "M1.6 4H3.33Q3.56 4.35 3.91 4.69Q4.44 5.23 4.98 5.5H1.9C1.68 5.5 1.5 5.68 1.5 5.9V18.1C1.5 18.32 1.68 18.5 1.9 18.5H18.1C18.32 18.5 18.5 18.32 18.5 18.1V5.9C18.5 5.68 18.32 5.5 18.1 5.5H15.02Q15.56 5.23 16.09 4.69Q16.44 4.35 16.67 4H18.4C19.28 4 20 4.72 20 5.6V18.4C20 19.28 19.28 20 18.4 20H1.6C0.72 20 0 19.28 0 18.4V5.6C0 4.72 0.72 4 1.6 4ZM8.8 14V1.5L6.95 3.35Q6.1 4.2 5.25 3.35Q4.4 2.5 5.25 1.65L8.9 -2Q9.07 -2.41 9.53 -2.54Q9.76 -2.67 10 -2.67Q10.24 -2.67 10.47 -2.54Q10.93 -2.41 11.1 -2L14.75 1.65Q15.6 2.5 14.75 3.35Q14.32 3.77 13.9 3.77Q13.48 3.77 13.05 3.35L11.2 1.5V14Q11.2 15.2 10 15.2Q8.8 15.2 8.8 14Z"
+TOMB_OK = ('<svg class="ok" viewBox="0 4 20 16" aria-hidden="true"><rect x=".75" y="4.75" width="18.5" height="14.5" rx="1.2" fill="currentColor" fill-opacity=".28" stroke="currentColor" stroke-width="1.5"/>'
+           '<path d="M5.6 12.2l3 3 5.8-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
 def tomb(ctx, date, aid, head):
@@ -539,7 +541,7 @@ def tomb(ctx, date, aid, head):
     t = plain(head)
     return (f'<button class="tomb" type="button" data-share="{esc(ctx.href(f"h/{date}/{aid}.html"))}" data-title="{esc(t)}" '
             f'aria-label="Haberi paylaş: {esc(t)}" title="Bağlantıyı kopyala" hidden>'
-            f'<svg class="sh" viewBox="0 4 20 16" aria-hidden="true"><path d="{TOMB_D}"/></svg>{TOMB_OK}</button>')
+            f'<svg class="sh" viewBox="0 4 20 16" aria-hidden="true"><path fill-opacity=".28" d="{TOMB_FILL}"/><path d="{TOMB_LINE}"/></svg>{TOMB_OK}</button>')
 
 
 def end_mark(p, btn):
