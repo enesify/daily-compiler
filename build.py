@@ -1295,8 +1295,8 @@ def share_page(it, aid, head, para, base):
     # bu kısa anda süssüz bir bağlantı değil, sitenin zemininde haberin başlığı görünür. Paylaşılan bağlantıların açılması
     # Cloudflare panelinde h/<tarih>/<kimlik> adresleriyle sayılır.
     st = ("html{background:#EEF0EC;color:#18222B}body{margin:0;min-height:100vh;display:grid;place-items:center;"
-          "font:600 21px/1.35 Newsreader,Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}"
-          "a{color:inherit;text-decoration:none}small{display:block;margin-top:10px;font:500 13px system-ui,sans-serif;"
+          "text-align:center;padding:24px;box-sizing:border-box}.logo{display:block;width:240px;max-width:70vw;height:auto;margin:0 auto}"
+          "a{color:inherit;text-decoration:none}small{display:block;margin-top:14px;font:500 13px system-ui,sans-serif;"
           "letter-spacing:.04em;color:#4A5560}@media (prefers-color-scheme:dark){html{background:#151B20;color:#E6E9E4}small{color:#A5AEB3}}")
     return (f'<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
             
@@ -1309,7 +1309,7 @@ def share_page(it, aid, head, para, base):
             f'<meta http-equiv="refresh" content="2; url={esc(target)}">\n<style>{st}</style>\n'
             f'<script>var g=0;function go(){{if(!g){{g=1;location.replace({json.dumps(target)})}}}}setTimeout(go,900)</script>\n'
             f'{CF_BEACON.replace("<script ", "<script onload=\"setTimeout(go,60)\" ", 1)}\n</head>\n'
-            f'<body><a href="{esc(target)}">{esc(plain(head))}<small>{esc(SITE_NAME)}</small></a></body>\n</html>\n')
+            f'<body><a href="{esc(target)}" aria-label="{esc(plain(head))}"><img class="logo" src="../../assets/logo.svg" alt="{esc(SITE_NAME)}" width="240" height="37"><small>Haber açılıyor</small></a></body>\n</html>\n')
 
 
 def write(rel, content):
