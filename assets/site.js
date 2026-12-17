@@ -227,16 +227,29 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { clampAll(true); });
   if (phone && phone.addEventListener) phone.addEventListener('change', function () { clampAll(false); });
 
-  function flash() {
+  // Habere doğrudan bağlantıyla gelindiğinde (paylaşım, iç atıf) tarayıcı habere sayfa yüklenirken kaydırır;
+  // telefonda haberler sonradan katlandığı ve yazı tipleri geç yüklendiği için o konum kayar. Bu yüzden haber açılır
+  // ve yerleşim oturunca (katlama, yazı tipleri, sayfa yükü) yeniden habere gidilir; okur kendisi kaydırmışsa dokunulmaz.
+  var moved = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(function (e) { window.addEventListener(e, function () { moved = true; }, { passive: true, once: true }); });
+  function target() {
     var id = decodeURIComponent((location.hash || '').slice(1));
-    if (!/^a-/.test(id)) return;
-    var t = document.getElementById(id);
+    return /^a-/.test(id) ? document.getElementById(id) : null;
+  }
+  function settle() { var t = target(); if (t && !moved) t.scrollIntoView({ block: 'start' }); }
+  function flash() {
+    var t = target();
     if (!t) return;
     if (t.classList.contains('clamp')) setOpen(t, true);
     t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
   }
   window.addEventListener('hashchange', flash);
   flash();
+  if (target()) {
+    settle();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settle, 0); });
+    window.addEventListener('load', function () { setTimeout(settle, 0); });
+  }
 
   // Ekran okuyucuya kısa duyuru (kopyalandı vb.): sayfadaki tek aria-live alanı
   function say(t) { var d = document.getElementById('duyuru'); if (!d) return; d.textContent = ''; setTimeout(function () { d.textContent = t; }, 50); }
