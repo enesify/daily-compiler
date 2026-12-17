@@ -1291,21 +1291,24 @@ def share_page(it, aid, head, para, base):
               f'<meta property="og:image" content="{esc(base)}{img}">\n'
               '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
               '<meta name="twitter:card" content="summary_large_image">\n')
-    # Yönlendirme sayfa çizilmeden, <head> içinde başlar; tarayıcı yeni sayfa gelene kadar bu sayfayı gösterirse
-    # okur süssüz bir bağlantı değil, sitenin zemininde haberin başlığını görür.
+    # Sayaç betiği yüklenince (en geç 0,9 sn sonra; betik yoksa 2 sn'lik meta yenilemeyle) okur sayıdaki habere geçer;
+    # bu kısa anda süssüz bir bağlantı değil, sitenin zemininde haberin başlığı görünür. Paylaşılan bağlantıların açılması
+    # Cloudflare panelinde h/<tarih>/<kimlik> adresleriyle sayılır.
     st = ("html{background:#EEF0EC;color:#18222B}body{margin:0;min-height:100vh;display:grid;place-items:center;"
           "font:600 21px/1.35 Newsreader,Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}"
           "a{color:inherit;text-decoration:none}small{display:block;margin-top:10px;font:500 13px system-ui,sans-serif;"
           "letter-spacing:.04em;color:#4A5560}@media (prefers-color-scheme:dark){html{background:#151B20;color:#E6E9E4}small{color:#A5AEB3}}")
     return (f'<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
-            f'<script>location.replace({json.dumps(target)})</script>\n'
+            
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{esc(title)}</title>\n'
             f'<meta name="robots" content="noindex">\n<meta name="description" content="{esc(desc)}">\n'
             f'<meta property="og:type" content="article">\n<meta property="og:site_name" content="{esc(SITE_NAME)}">\n'
             f'<meta property="og:locale" content="tr_TR">\n<meta property="og:title" content="{esc(plain(head))}">\n'
             f'<meta property="og:description" content="{esc(desc)}">\n'
             f'<meta property="article:published_time" content="{d}T07:11:00+03:00">\n{og}'
-            f'<meta http-equiv="refresh" content="0; url={esc(target)}">\n<style>{st}</style>\n</head>\n'
+            f'<meta http-equiv="refresh" content="2; url={esc(target)}">\n<style>{st}</style>\n'
+            f'<script>var g=0;function go(){{if(!g){{g=1;location.replace({json.dumps(target)})}}}}setTimeout(go,900)</script>\n'
+            f'{CF_BEACON.replace("<script ", "<script onload=\"setTimeout(go,60)\" ", 1)}\n</head>\n'
             f'<body><a href="{esc(target)}">{esc(plain(head))}<small>{esc(SITE_NAME)}</small></a></body>\n</html>\n')
 
 
