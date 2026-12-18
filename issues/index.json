@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-18",
+  "number": 46,
+  "headline": "Mistral 5 Flash açık ağırlıklı geldi: milyon girdi token'ı 0,21 dolar"
+ },
+ {
   "date": "2026-12-17",
   "number": 45,
   "headline": "Claude Code 2.1.349'da eşzamanlı subagent sınırı 20'den 64'e çıktı"

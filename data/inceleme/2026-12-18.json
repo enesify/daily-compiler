@@ -1,0 +1,519 @@
+{
+  "tarih": "2026-12-18",
+  "sayi": 46,
+  "puan": {
+    "icerik": 7.5,
+    "dogruluk": 7.0,
+    "dil": 7.5,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet seçimi ve Editörün önerilerinin lisans maddesi güçlü, Güvenlik eyleme dönük. Ama Yapay Zekâ'da iki Anthropic haberi (dikte, biyoloji hipotezleri) geliştiricinin kararına az dokunuyor ve manşet tablosundaki karşılaştırma metinde yargıya dönüşmüyor.",
+    "dogruluk": "Rakamların çoğu kaynakla tutuyor; ama Node.js exploit'inin kimin elinden çıktığı, Muse sıralamasında atlanan model, manşetteki 40,4'ün kaynağı ve Atölye'deki Optiver örneğinin çerçevesi yanlış, 27 alfa için verilen yama yanlış.",
+    "dil": "Cümleler genelde kısa ve terimler doğru. Yine de header/başlık, breaking change, coding agent/kodlama agent'ı ve RCE/uzaktan kod çalıştırma sayı içinde ikişer biçimde yazılmış, birkaç cümle de çeviri kokuyor.",
+    "tasarim": "Dört ekranda taşma, üst üste binme ya da kırık bileşen yok. Kutular, numaralar, oklar ve bitiş işaretleri tutarlı. Puanı düşürenler: telefonda Atölye örneğinin tanımlayıcıların ortasından kırılması ve manşet tablosunun dar ekranda boş hücreli, iki satıra kırılan görünümü."
+  },
+  "dogrulanan": 23,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-1 · Node.js 26'da JSON.parse açığı uzaktan kod çalıştırıyor",
+      "sorun": "“Node.js ekibi resmi 26.15.0 binary'sine çalışan bir RCE exploit'i üretti” yanlış: exploit'i bildiren araştırmacı yazdı, Node.js güvenlik ekibi yeniden üretti (reproduced). Exploit'in koşullarından yalnızca nginx yazılmış; parse edilen JSON'u cevapta geri döndüren endpoint ve tek bir binary'ye özel olması eksik.",
+      "kanit": "“a working exploit against the official Node.js 26.15.0 binary ... was reported to the project and reproduced by the Node.js security team” (Tyler Nighswander, Claude ve Anthropic Research ile); koşullar: endpoint parse edilen JSON'u cevapta döndürüyor, exploit tek bir binary için yazılmış, önünde reverse proxy yok. https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability ; https://www.openwall.com/lists/oss-security/2026/12/17/13",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Meta'nın sesli agent modeli API'de (2. paragraf ve grafik)",
+      "sorun": "“iki Gemini Live modeli ve Phonic 1.1 önde” eksik ve yanıltıcı: Meta'nın aynı tablosunda Phonic 1 (High) 89 puanla da Muse'un (87) önünde. Grafik de bu modeli atlıyor, Muse'u gerçekte olduğundan üst sırada gösteriyor.",
+      "kanit": "Meta tablosu (16 Aralık): Gemini Live Duplex 1 (Medium) 91, Phonic 1.1 (High) 90, Gemini Live 1 (High) 90, Phonic 1 (High) 89, Gemini 4 Live (High) 87, Muse Realtime Voice 87, Grok Voice 3.0 86. https://research.meta.ai/blog/muse-realtime-voice",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6. bölüm Grafik: kaynak tablosundaki karşılaştırmada araya giren model atlanmaması açıkça yazmıyor; seçilen çubukların sırayı bozmaması kuralı eksik",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "lead · 2. paragraf: “Mistral'in model kartındaki 40,4'e yakın”",
+      "sorun": "40 ile 40,4 iki ayrı ölçüm değil: 40,4, Artificial Analysis'in aynı skorunun yuvarlanmamış hali ve Mistral blogunda da Artificial Analysis skoru diye veriliyor. Metin bunu bağımsız ölçümün şirket ölçümünü doğruladığı gibi sunuyor.",
+      "kanit": "VentureBeat: “Flash (max): 40 (40.4 unrounded)”; Mistral blogu: “Artificial Analysis Intelligence Index: Flash scores 40.4”. https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu ; https://mistral.ai/news/mistral-5/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "atolye",
+      "onem": "kritik",
+      "konum": "atolye.steps[3] · “Modelden önce testi şüpheye alın”",
+      "sorun": "Optiver örneği bozuk test örneği olarak verilmiş ama kaynakta öyle değil. Zaman damgalarını float'a çevirip yuvarlayanlar insanlar ve modellerdi. Test bu tuzağı yakalamak için tasarlanmıştı; Opus 5.5 kendi hesabındaki fazla düzenli deseni fark edip tam hassasiyetle yeniden hesapladı. Adımın iddiasını (önce testi şüpheye alın) bu örnek desteklemiyor.",
+      "kanit": "“Humans and models alike often convert those timestamps to standard floating-point data types, which rounds them and distorts the downstream analysis with a timing pattern that isn't real. Opus 5.5 noticed that its first calculation produced an unusually regular pattern...” https://claude.com/resources/articles/how-teams-evaluate-new-models",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md 2. bölüm: her adım kaynağa dayanır; örneğin kaynaktaki bağlamıyla (neyi gösterdiği) kullanılması gerektiği açık değil",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik.patch[0] ve guvenlik-1",
+      "sorun": "27 alfa kullananlara da 26.15.1'e geçmeleri söyleniyor. Alfa hattının düzeltilmiş sürümü 27.0.0-alpha.0.4.0 metinde de Acil önlemler'de de yok. 26.15.1'in 12 Aralık'ta çıktığı da yazmıyor; 12 Aralık'tan sonra güncelleyen okur etkilenmediğini bundan anlardı.",
+      "kanit": "“Fixed versions: Node.js 26.15.1 (for 26.x), Node.js 27.0.0-alpha.0.4.0 (for 27 alpha)”; “The fix shipped in the regular 26.15.1 release on December 12.” https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım: güvenlik haberinde düzeltilmiş sürümler tek tek karşılaştırılır; Acil önlemler maddesi için ayrı hat (alfa) kontrolü atlandı",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · PHP'de eski karakter setleri shell kaçışını delip geçiyor",
+      "sorun": "Kaynakta yazan iki şey metne girmemiş. (1) Kaynağa göre kod PHP 5.2.6'dan beri var ve 8.2.37'nin altındaki her sürüm etkileniyor; yani yaması olmayan 8.1 ve öncesi de açık, metin bunu söylemiyor. (2) Kaynağın çekincesi yok: PHP ile shell'in locale'i uyuşmuyorsa ya da EUC gibi bir locale varsa sistem düzeltmeden sonra da tam korunmuyor. Bunlara ek küçük bir hata var: PHP tarafında tetik `setlocale()`, ortam değişkenleri `/bin/sh` içindir; “PHP'nin ... ortam değişkenleriyle” yazmak yanlış.",
+      "kanit": "Affected: “Below 8.2.37 ... The code dates to the multibyte handling added for CVE-2008-2051, first released in PHP 5.2.6”; “Mismatched charsets, or a locale-aware shell in an EUC or similar locale that differs from PHP's, are not fully protected even after the fix”; tetik: “The application selects such a locale with setlocale()”. https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: etkilenen ve yaması olmayan sürümler yazılır; GOREV.md sürüm karşılaştırması 'yaması olmayan eski hat' için ayrı satır içermiyor",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "lead · Mistral 5 (2. paragraf, kutu 3. madde)",
+      "sorun": "Kodlama agent endeksinde yalnızca Flash'ın rakamı var. Aynı kaynakta Nano'nun 31 puanla Mistral Large 4'ün 10 puan gerisinde olduğu yazıyor. Kutu Nano'yu kendi sunucusunda denemeyi önerirken bu bağımsız zayıflık okura söylenmiyor; okur Mistral'in kendi testindeki “Nano Large 4'ü geçiyor” izlenimiyle kalıyor. Nano'nun ilk cevap token'ına kadar geçen süre de (21,1 sn, sınıf medyanı 5,1 sn) yazılmamış.",
+      "kanit": "VentureBeat: “Nano: 31, which is 10 points below Large 4” (Coding Agent Index v2.1); “Nano's time to first answer token is 21.10 seconds vs. a 5.11-second class median.” https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · Spring, sahte Forwarded başlığına karşı tek format seçtiriyor",
+      "sorun": "Değişikliğin backport edildiği 6.2.20 ve 6.1.29 sürümleri (enterprise) yazılmamış. 6.x kullanan okur kendisini etkileyip etkilemediğini bilemiyor.",
+      "kanit": "“Spring Framework (7.1; backported to 7.0.9 and enterprise 6.2.20 and 6.1.29)”. https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Okur editörü de aynı eksikliği buldu (birleştirildi)."
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-3 · Anthropic, Claude agent'larının biyoloji hipotezlerini yayımladı",
+      "sorun": "Hibe şartları arasında akademik ya da kâr amacı gütmeyen kuruma bağlılık yazılmış. Kaynaktaki öteki şart, Claude Enterprise ya da Team planına erişim, yazılmamış; başvurmayı düşünen okur için bu belirleyici. Kurumun onayı gerektiği de eksik. Anthropic dışı haberlerde aynı tür şartlar yazılıyor; eşit muamele açısından da yazılmalı.",
+      "kanit": "“Applicants must be affiliated with an academic or nonprofit institution and have its approval. Applicants must have access to Claude Enterprise or the Team Plan.” https://www.anthropic.com/conjectures",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm Eşit muamele: Anthropic haberinde şartların aynı ölçütle yazılması; erişim şartı atlandı",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-5 · LiteRT'ye Gemma 4 için Nvidia, Apple ve Intel hızlandırıcıları geldi",
+      "sorun": "M4 Pro karşılaştırması rakam yerine sıfatla (“daha hızlı ve çok daha az enerji”) verilmiş. Kaynakta 1,5 kat ve 13,2 kat yazıyor, ölçülen model de E2B (26B-A4B değil). RTX ölçümünün 64k bağlamda yapıldığı da yazmıyor.",
+      "kanit": "“On a MacBook Pro with M4 Pro, summarizing a ~16,000-token document ... finishes 1.5x faster and uses 13.2x less energy than LiteRT's default GPU (Metal) backend” (Gemma 4 E2B); RTX 5080 ölçümü “at 64k context”. https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "etiket",
+      "onem": "kucuk",
+      "konum": "ai-6 · IBM'in Granite Switch'i",
+      "sorun": "Karşılaştırmadaki model “Claude çağrısı” diye geçiyor, sürüm yazılmamış. Kaynakta Claude Sonnet 5 yazıyor. Karşılaştırılan model adıyla verilmeli.",
+      "kanit": "“The routing call to Claude Sonnet 5 takes 8.5 seconds at the median.” https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "is-2 · Lutnick (1. cümle)",
+      "sorun": "Lutnick “önümüzdeki bir ay içinde” dedi; metindeki “önümüzdeki ay” takvim ayı (Ocak) gibi okunuyor. Başlıktaki “bir ay içinde” doğru.",
+      "kanit": "“I think you'll see that over the next month.” https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[1] ve table",
+      "sorun": "Tabloda Kimi K3.1 Pro (47 puan, görev başına 3,68 $) var ama metin bu karşılaştırmayı hiç anmıyor. Okur, Flash'ın tablodaki rakipten zayıf mı yoksa ucuz mu olduğu yargısını kendisi çıkarmak zorunda kalıyor. Paragraf ise 40/36/40,4, 113 bin/82 bin, “iki puan önünde”, “altı puan gerisinde”, 200 PR ve %77 rakamlarını art arda sıralıyor. Kodlama agent endeksindeki iki kıyas rakamsız (yalnızca puan farkı) ve endeksin kime ait olduğu yazılmıyor. Kimi satırında fiyat ve parametre de “–”.",
+      "kanit": "Altın sayı 18 Kasım: “paragraf ‘asıl kazanç maliyette’ der, rakamları saymaz”. KURALLAR 5: “grafikteki rakamları metinde tek tek sıralama”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kimi satırı tablodan çıkarıldı, metne tek cümlelik yargı ve tablo notuna Kimi rakamları kondu."
+    },
+    {
+      "id": "b14",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-4 · Claude'un masaüstü uygulaması her uygulamaya dikte ettiriyor; ai-3 · Claude Conjectures",
+      "sorun": "Yapay Zekâ'nın 6 haberinden ikisi Anthropic'in ve ikisi de geliştiricinin bir kararına zayıf dokunuyor. Quick write, sohbet uygulamasına eklenen bir tüketici dikte özelliği; terminalde çalışmıyor, Team ve Enterprise'da da yok. Biyoloji hipotezleri ve akademik hibe de yazılımcı okurun işine değmiyor. Gazeteyi Claude yazdığı için, başka bir şirketin benzer bir dikte özelliğinin 6 kolon alıp almayacağı sorusu eşit muamele açısından önemli. Bu arada Takvim'deki Gemini 4 önbellek yazma fiyatı (12 Ocak) ve Google AI Ultra kodlama agent'ları pilotu yalnızca dış linkle duruyor.",
+      "kanit": "KURALLAR 4, Kısa Kısa: “Tüketici ürünü … haberi koyma”. KURALLAR 2: eşit muamele. ALTIN, Örnek alınmayacaklar: okurun kararını etkilemeyen haber Kısa Kısa'ya giderdi.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Yapay Zekâ: geliştirici kararına dokunmayan tüketici ürün özelliğinin bölümde kalıp kalmayacağı tanımsız",
+      "not": "Quick write Kısa Kısa'ya indirildi; Conjectures 4 kolonda kaldı (AI ajan ölçeğinde yeni bir kullanım ve açık hibe). Yapay Zekâ 5 habere düştü, aday kaydı yazıldı."
+    },
+    {
+      "id": "b15",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · box.items[0] ve box.items[3]",
+      "sorun": "Birinci ve dördüncü madde aynı eylemi istiyor: kendi görevlerinizde reasoning seviyelerini karşılaştırın. Dördüncüsü yalnızca “beş kez” ve “en kötü sonuç” ekliyor. Birinci maddenin “kendi görev setinizde karşılaştırın” kalıbı 15 Aralık kutusundaki “kendi değerlendirme setinizi bugün yeniden koşturun” maddesine de çok yakın.",
+      "kanit": "KURALLAR 6: önceki üç sayının maddelerini tekrar eden madde yazılmaz. 2026-12-15 lead.box.items[0].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye · steps ve sources",
+      "sorun": "Atölye, Mistral haberine bağlı bir “yeni model çıkınca” yazısı. Ama altı ekibin bütün ölçümleri, Anthropic'in kendi blogundaki Claude müşteri vakalarından geliyor. İki kaynağın ikisi de Anthropic. Okura “Opus 5.5 medium, Opus 5'in extra-high sonucunu %53 daha az token'la geçti” gibi tek yönlü bir Claude rakamı veriliyor ve başka araç ya da model ailesinden örnek yok. Çekince yazılmış, ancak araç tarafsızlığı ve eşit muamele açısından zayıf.",
+      "kanit": "ATOLYE 3: örnekleri farklı araçlara yay; Claude ile ilgili yazılarda sınırları yaz. Kaynaklar: claude.com/resources/articles/how-teams-evaluate-new-models, anthropic.com/engineering/demystifying-evals-for-ai-agents.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "ATOLYE.md 3. bölüm Araç tarafsızlığı: tek şirketin müşteri vakalarına dayanan yazıda bağımsız kaynak zorunluluğu yok",
+      "not": "OpenAI eval rehberi eklendi ve iki adıma dayanak yapıldı."
+    },
+    {
+      "id": "b17",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-1 başlık ve metin; java alt başlığı",
+      "sorun": "“Forwarded başlığı”, “iki başlığı”, “sahte proxy başlıklarına”: HTTP header için Türkçe “başlık” kullanılmış. Sözlükte “header (HTTP ve protokol başlığı)” İngilizce kalır.",
+      "kanit": "TERIMLER, İngilizce kalır: header.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md: 'başlık' (HTTP header) yasak kalıp tablosunda yok; `\\bForwarded başlı\\w*|\\bheader yerine başlık` gibi bir kalıp eklenebilir",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-1, gelistirme-2, kisa-1",
+      "sorun": "Aynı kavram üç biçimde yazılmış: “breaking change'ler” (OpenCode), “Breaking değişiklikler” (Go), “breaking biçimde değiştiği” (Claude Code kısası).",
+      "kanit": "TERIMLER: breaking change İngilizce kalır; bir kavram sayı boyunca tek terimle yazılır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos (gemini-skills, jetbrains-cc-gui, mattpocock/skills); is-1; calendar[3]; manset paragraphs[1]",
+      "sorun": "Repolarda “coding agent'ları”, haberlerde ve Takvim'de “kodlama agent'ı / kodlama agent'ları”, manşette “kodlama agent endeksi” yazılmış. Aynı kavram için iki terim var.",
+      "kanit": "TERIMLER: bir kavram sayı boyunca tek terimle yazılır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · Node.js 26'da JSON.parse açığı",
+      "sorun": "Başlıkta “uzaktan kod çalıştırıyor”, metinde “RCE exploit'i” yazılmış. Sözlükte uzaktan kod çalıştırma Türkçesi yerleşik terim.",
+      "kanit": "TERIMLER, Türkçesi yerleşik: uzaktan kod çalıştırma.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[1]",
+      "sorun": "“Mistral'in 200 PR'lık kendi kodlama testindeki %77 başarı, şirketin kendi monoreposundan.” cümlesinde “kendi” iki kez geçiyor ve yüklemsiz kalıp okunmuyor. Aynı paragrafta “Zekâ endeksi” cümle ortasında büyük harfle yazılmış.",
+      "kanit": "KURALLAR 5: “yapay zekâ, zekâ endeksi”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · deck",
+      "sorun": "İkinci cümle 27 kelime ve noktalı virgülle ilgisiz iki olguyu (bağımsız puan ve lisans şartı) birleştiriyor.",
+      "kanit": "KURALLAR 5: 25 kelimeyi aşan cümleyi böl.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · OpenCode 2.6",
+      "sorun": "“432 bin token'ı aşan Claude modelleri 432.000 token'da sınırlanıyor” ifadesi belirsiz: aşan modeller mi, aşan istekler mi? Aynı rakam iki biçimde yazılmış. Başlık yalnızca Claude'u söylüyor, oysa sınır GPT-6.1 Sol ve Terra'ya da geliyor.",
+      "kanit": "Metin: “… GPT-6.1 ve sonrasının Sol ve Terra modellerinde sınır 500 bin girdi token'ı”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · PHP",
+      "sorun": "“C ya da UTF-8 locale'de gösterilen tetik yok” çeviri kokuyor (“no demonstrated trigger”). “o zamana kadar” ifadesi de belirsiz, çünkü düzeltilmiş sürümler zaten çıkmış.",
+      "kanit": "Metin cümleleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch[0]",
+      "sorun": "“27 alfa 0.3.0 ve öncesi” anlaşılmıyor; haberde sürüm “27.0.0-alpha.0.3.0”. Alfa kullananların neye geçeceği de yazılmıyor.",
+      "kanit": "guvenlik-1: “27.0.0-alpha.0.3.0'a kadar alfa sürümler etkileniyor”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · 1Password",
+      "sorun": "Araştırmacı “Terra” diye anılıyor. Aynı sayıda “Terra” GPT-6.1'in bir modelinin adı (gelistirme-1), bu yüzden okur karıştırabilir. Kaynak listesindeki 26 Kasım iç atfı ise metinde anılan bir olguya bağlı değil.",
+      "kanit": "gelistirme-1: “Sol ve Terra modellerinde”. guvenlik-3 sources[1].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-1 · Meta'nın sesli agent modeli",
+      "sorun": "Haber “Duyuru rate limit ve oturum sınırları için rakam vermiyor …” cümlesiyle bitiyor. Sonuç söylenmiş, ama kural haberin böyle bitmemesini istiyor. Aynı paragrafta “bu, Meta'nın Muse modeli …” gönderimi belirsiz.",
+      "kanit": "KURALLAR 4, Güvenlik: haberi “açıklanmadı / belirtmiyor” cümlesiyle bitirme (okur editörü maddesi: haber böyle bir cümleyle mi bitiyor).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-1 chart ve ai-2 · Inkling Interaction",
+      "sorun": "İki haber aynı endeksi (Artificial Analysis Speech to Speech) kullanıyor: Muse 87, Inkling 86,9. Ama grafikte Inkling yok. ai-2 “Gemini 4 Live”, grafik ise “Gemini Live 1” ve “Gemini Live Duplex 1” diyor; okur bunların aynı model olup olmadığını anlayamıyor.",
+      "kanit": "ai-1 chart.items; ai-2: “86,9 aldı; … Gemini 4 Live'da 0,41”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Inkling haberine Muse ile karşılaştırma eklendi; Gemini adları kaynaklardaki gibi bırakıldı (farklı modeller)."
+    },
+    {
+      "id": "b29",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "is-1 · Cognition, Zellic'i alıyor",
+      "sorun": "Son cümle (“önümüzdeki 6-12 ayda her şirketin en acil tehdidinin siber güvenlik olacağını söylüyor”) şirketin pazarlama öngörüsü; okura bilgi katmıyor.",
+      "kanit": "KURALLAR 5: dolgu yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pazarlama cümlesi çıkarıldı, Zellic ekibinin yetkinliği eklendi."
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-5 · LiteRT; ai-6 · Granite Switch",
+      "sorun": "LiteRT'de “MTP drafter” açıklanmadan bırakılmış. “çok daha az enerji harcıyor” rakamsız bir karşılaştırma. Granite'te “aynı yönlendirmeyi yapan Claude çağrısı” hangi Claude modeli olduğunu söylemiyor, okur kıyası tartamıyor. “cevaplanabilirlik kontrolü” de zorlama bir çeviri.",
+      "kanit": "KURALLAR 5, Jargon; KURALLAR 2: modeli rakamsız ya da belirsiz geçme.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "kisa-6 · Mistral borç finansmanı",
+      "sorun": "Mistral'in aynı günkü ikinci duyurusu ayrı kısa olarak yazılmış.",
+      "kanit": "KURALLAR 4, Yer dağılımı: bir şirketin aynı gündeki duyurularını tek haberde birleştir.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Mistral finansman kısası çıkarıldı."
+    },
+    {
+      "id": "b32",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · example ve lead.box.items[3]",
+      "sorun": "Manşet kutusu okuru Mistral'i denemek için Atölye'ye yönlendiriyor. Mistral'in seviyeleri low/high/max, örnekteki `EFFORTS` ise low/medium/high. Intro'daki “Anthropic'in derlediği altı ekip” de anlaşılmıyor.",
+      "kanit": "manset paragraphs[3]: “low, high ya da max”. Atölye example: EFFORTS = [\"low\", \"medium\", \"high\"].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "repos · openai/plugins, jetbrains-cc-gui, microsoft/Agensh",
+      "sorun": "openai/plugins'te “Daybreak” açıklanmıyor ve “neden şimdi” olarak 0.1.14/0.1.15 yama sürümleri sayılıyor. jetbrains-cc-gui'nin ikinci cümlesi ve Agensh'in ilk cümlesi 25 kelimeyi aşıyor.",
+      "kanit": "KURALLAR 4, Repolar: rutin sürüm olay değildir; KURALLAR 5: 25 kelime.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "kisa-3 · Lovable; kisa-4 · IoTDB",
+      "sorun": "“ilk mobil uygulamayı ekleyen mesaj 20 krediye kadar ücretsiz” ve “0.3.0 ve sonraki 0.4.0 öncesi sürümleri” cümleleri zor okunuyor.",
+      "kanit": "Metin cümleleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.example.code (telefon dikey)",
+      "sorun": "Telefonda örnek blok tanımlayıcıların ve string'lerin ortasından kırılıyor: 'statistics.mean(score' | 's),', 'statistics.mean(token' | 's)])', 'tokens.append(out.output_token' | 's)', '\"candidate-' | 'model\"]'. Devam satırı artık girintili, ama kelimenin ortasından kopan satır okunmuyor ve tek harflik satırlar (\"s),\") yeni bir ifade gibi duruyor. Kaynağı kod: `.at-ex pre code{overflow-wrap:anywhere}` boşluk varken de kelime içinden kırıyor. İçerik kurala uyuyor: satırlar en çok 52 karakter, sınır 55.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-atolye.png (örnek blok, def sweep gövdesi); assets/style.css:431",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: .at-ex pre code{overflow-wrap:anywhere} telefonda kod bloğunu tanımlayıcı ortasından kırıyor; break-word ya da yatay kaydırma gerekli",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table · Mistral 5 modelleri: boyut, fiyat ve bağımsız ölçüm (Kimi K3.1 Pro satırı)",
+      "sorun": "Başlık “Mistral 5 modelleri” diyor, ama üçüncü satır Kimi K3.1 Pro ve beş hücresinin ikisi “–”. Okur boş hücrenin anlamını çıkaramıyor: modelin fiyatı ve parametresi yok mu, bilinmiyor mu? Notta fiyatların “Mistral'in preview fiyatları” olduğu yazıyor; bu satır dolaylı bir eksik değer açıklaması oluyor. Kaynağı içerik.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png, /tmp/dc/ekran/telefon-lead.png (tablonun son satırı)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table (telefon dikey)",
+      "sorun": "390 px'te beş sütunlu tablo sıkışıyor. Fiyat hücreleri '0,21 /' | '0,60' ve '0,105 /' | '0,30' diye ikiye kırılıyor, satır başına düşen '/' iki değeri birbirinden koparıyor. Sütun başlıkları üç satıra çıkıyor ('Girdi /' | 'çıktı ($/M' | 'token)'). Son sütun ekranın sağ kenarına dayanıyor. Kaynağı içerik: tek hücreye iki değer sığdırılmış.",
+      "kanit": "/tmp/dc/ekran/telefon-lead.png (tablo, Mistral 5 Flash ve Nano satırları)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Parametre sütunu çıkarıldı, fiyat iki sütuna bölündü."
+    },
+    {
+      "id": "b38",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "ai-4 · LiteRT",
+      "sorun": "kontrol.py UYARI: 1. paragrafta 10 rakam",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "denetlenebilir",
+      "kural": "kontrol.py rakam sayacı sürüm adlarındaki rakamları (Gemma 4, 26B-A4B, RTX 5080, M4 Pro) da sayıyor",
+      "not": "Karşılaştırmalı rakam iki çift (1,6 kat; 1,5 ve 13,2 kat); diğerleri ürün adı."
+    },
+    {
+      "id": "b39",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "genel",
+      "sorun": "Okuma süresi yaklaşık 16 dakika (hedef 12-15)",
+      "kanit": "tools/kontrol.py: ~3141 kelime",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 7. bölüm: 'yaklaşık 12-15 dakika' sınırı kontrol.py'de uyarı üretmiyor; eşik belirsiz",
+      "not": "İki kısa çıkarıldı; kalan metin kurala uygun uzunluklarda."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 10,
+      "ek_arama": 5,
+      "elenen": [
+        {
+          "baslik": "Claude Quick write ve sesli mod dilleri",
+          "neden": "zayıf (okur editörü bulgusuyla Kısa Kısa'ya indi)"
+        },
+        {
+          "baslik": "GPT-6.3 Astra ile eliptik eğri ayrık logaritma preprint'i",
+          "neden": "kaynak doğrulanamadı (insan tarafından kontrol edilmemiş AI üretimi preprint)"
+        },
+        {
+          "baslik": "Physical Intelligence π1",
+          "neden": "birincil kaynak açılmadı (429), tek ikincil kaynak"
+        },
+        {
+          "baslik": "Transluce: AI chatbot'larının bağımsız testine engeller",
+          "neden": "pencere dışı (15 Aralık)"
+        },
+        {
+          "baslik": "Dört eyaletin frontier model davası",
+          "neden": "tekrar (17 Aralık sayısı)"
+        },
+        {
+          "baslik": "Devs.ai Superagents",
+          "neden": "konu dışı (tüketici ürünü)"
+        }
+      ]
+    }
+  }
+}

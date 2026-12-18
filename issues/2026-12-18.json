@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-18",
+  "number": 46,
+  "dateLabel": "Cuma, 18 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot'ta Adaptive otomatik incelemede %30 indirim bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Lovable'da ilk mobil uygulamanın ücretsiz dönemi bitiyor",
+      "ref": "kisa-4"
+    },
+    {
+      "date": "2027-01-09",
+      "text": "Google AI Ultra'nın kodlama agent'ları pilotu bitiyor",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma 1,25 kat fiyata çıkıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Mistral",
+    "alert": false,
+    "headline": "Mistral 5 Flash açık ağırlıklı geldi: milyon girdi token'ı 0,21 dolar",
+    "deck": "Mistral 5 Flash ve daha küçük Nano preview olarak Hugging Face'te, Mistral API'de ve OpenRouter'da. Artificial Analysis'in kendi ölçümünde Flash 40, Nano 36 puan aldı. Yıllık geliri 1 milyar doları aşan şirketler ve modeli API olarak sunanlar ayrı ticari lisans almak zorunda.",
+    "paragraphs": [
+      "Mistral'in iki yeni açık ağırlıklı modeli, milyon girdi token'ı başına Flash'ta 0,21, Nano'da 0,105 dolardan çalışıyor; çıktı token'ı 0,60 ve 0,30 dolar. Modeller 17 Aralık'ta preview olarak çıktı. API'deki adları `mistral-5-flash` ve `mistral-5-nano`, ağırlıklar Hugging Face'te. İkisi de MoE: Flash'ın 422 milyar parametresinin 24 milyarı, Nano'nun 95 milyarının 7 milyarı token başına çalışıyor. Pretraining Nvidia ile ortak yapıldı.",
+      "Artificial Analysis'in zekâ endeksinde Flash, açık modeller arasında önde olan Kimi K3.1 Pro'nun yedi puan gerisinde. Ama aynı ölçümde görev başına maliyeti onun dörtte birinden az. VentureBeat'in aktardığı ölçümlere göre Flash görev başına 113 bin çıktı token'ı harcıyor, sınıfının medyanı 82 bin. Kodlama agent endeksinde Flash 43 puanla Mistral Large 4'ün az önünde; Nano 31 puanla Large 4'ün 10 puan gerisinde. Mistral'in kendi monoreposundaki 200 PR'lık testte Flash %77 başarı gösterdi.",
+      "Lisans, Mistral'in “değiştirilmiş MIT” dediği Mistral 5 Ecosystem Open-Weight License. Akademi, startup'lar ve orta ölçekli şirketler modeli ücretsiz indirip fine-tuning yapabiliyor ve ticari olarak çalıştırabiliyor. Modeli üçüncü taraflara API olarak sunanlar ve yıllık geliri 1 milyar doları aşan kuruluşlar ayrı ticari lisans almak zorunda. VentureBeat'e göre bu eşik, şirket içi kullanımı muaf tutan Kimi K3.1 Pro ve Amazon Ergo lisanslarından sıkı; lisans OSI uyumlu açık kaynak sayılmıyor.",
+      "Kendi sunucunuzda Nano için en az bir H100 ya da H200, Flash için sekiz H100, dört H200 ya da iki B200 gerekiyor. Ağırlıklar MXFP4 biçiminde; Mistral bunun için bir vLLM fork'u veriyor. İki modelin context window'u 1 milyon token, reasoning seviyesi istek başına low, high ya da max seçilebiliyor. Mistral API'deki çağrılar 3 milyar parametreli bir güvenlik sınıflandırıcısından geçiyor."
+    ],
+    "table": {
+      "title": "Mistral 5 modelleri: fiyat ve bağımsız ölçüm",
+      "cols": [
+        "Model",
+        "Girdi ($/M token)",
+        "Çıktı ($/M token)",
+        "Zekâ endeksi",
+        "Görev başına maliyet ($)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Mistral 5 Flash",
+            "0,21",
+            "0,60",
+            "40",
+            "0,83"
+          ],
+          "highlight": true
+        },
+        [
+          "Mistral 5 Nano",
+          "0,105",
+          "0,30",
+          "36",
+          "0,48"
+        ]
+      ],
+      "note": "Zekâ endeksi ve görev başına maliyet Artificial Analysis'in ölçümü (Intelligence Index v5.0.2; Kimi K3.1 Pro'da 47 puan ve 3,68 dolar). Fiyatlar Mistral'in preview fiyatları."
+    },
+    "sources": [
+      {
+        "label": "Mistral: Mistral 5 Nano ve Flash",
+        "url": "https://mistral.ai/news/mistral-5/"
+      },
+      {
+        "label": "VentureBeat: lisans, donanım ve bağımsız ölçümler",
+        "url": "https://venturebeat.com/technology/mistral-5-surprises-with-nano-and-flash-models-that-outperform-its-prior-flagship-at-1-11-to-2-5-the-size-and-nano-runs-on-a-single-gpu"
+      },
+      {
+        "label": "TechCrunch: Mistral'in iki yeni modeli",
+        "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+      }
+    ],
+    "box": {
+      "items": [
+        {
+          "text": "`mistral-5-flash`'ı bugünkü açık modelinizle kendi görevlerinizde low, high ve max seviyelerinde, her birini en az beş kez koşturarak karşılaştırın. Flash sınıf medyanından fazla çıktı token'ı ürettiği için maliyeti token fiyatıyla değil, görev başına ölçün.",
+          "ref": "atolye"
+        },
+        "Yıllık geliriniz 1 milyar doları aşıyorsa ya da modeli müşterilere API olarak sunacaksanız, ağırlıkları production'a almadan önce Mistral'den ticari lisans isteyin. Ücretsiz kullanım bu iki durumu kapsamıyor.",
+        "Nano'yu kendi sunucunuzda deneyecekseniz en az bir H100 ya da H200 ayırın. MXFP4 ağırlıklar için Mistral'in vLLM fork'uyla başlayın; Flash için sekiz H100 ya da dört H200 gerekiyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Meta ve Thinking Machines'ten gerçek zamanlı ses modelleri, Claude'un biyoloji hipotezleri, Gemma 4 için yerel hızlandırıcılar ve IBM'in doğrulama araçları",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "API · Meta",
+          "headline": "Meta'nın sesli agent modeli API'de: girdi sesinin saati 1,41 dolar",
+          "paragraphs": [
+            "Muse asistanının sesli konuşmalarını yürüten speech-to-speech modeli Muse Realtime Voice, 17 Aralık'ta geliştiricilere açıldı. Model Meta Model API'de, ayrıca sesli agent framework'leri LiveKit ve Pipecat üzerinden kullanılabiliyor. Meta'nın aktardığı Artificial Analysis verisine göre bir saatlik girdi sesi 1,41 dolar: 1,20 doları ses, 0,21 doları arka plandaki Muse Ember 1.0 token'ları. Model zor işleri bir metin modeline devrediyor; devredilen model Meta'nın Muse modeli ya da geliştiricinin kendi agent'ı olabiliyor.",
+            "Artificial Analysis'in Speech to Speech endeksinde model 87 puan aldı; dört model önde: iki Gemini Live modeli, Phonic 1.1 ve Phonic 1. Endeks Big Bench Audio ve τ-Voice 2.0 dahil dört değerlendirmenin ortalaması. Hazır 200'den fazla ses var, kişilik ve konuşma tarzı ayarlanabiliyor. Geliştiriciler cevabın ne zaman başlayacağını endpointing ayarıyla değiştirebiliyor.",
+            "Duyuru rate limit ve oturum sınırları için rakam vermiyor; yüksek hacimli bir hizmet planlayanlar bunları Meta'dan öğrenmeden kapasite hesabı yapamaz. Model 70'ten fazla dilde eğitildi, ama Meta yalnızca 11'ini kapsamlı olarak doğruladı ve ilk sürümde bunlarla geliştirmeyi öneriyor. Listede İngilizce, İspanyolca, Fransızca, Almanca, Japonca, Korece ve Hintçe var; Türkçe yok."
+          ],
+          "why": "Sesli agent kuranlar için saatlik fiyatlı yeni bir API; Türkçe doğrulanmadığından Türkçe hizmette önce kendi kayıtlarınızla deneyin.",
+          "chart": {
+            "title": "Artificial Analysis Speech to Speech endeksi (puan)",
+            "note": "Meta'nın aktardığı 16 Aralık tablosu; Muse, Muse Ember 1.0 (Max) backend'iyle ölçüldü.",
+            "items": [
+              {
+                "label": "Gemini Live Duplex 1",
+                "value": 91,
+                "display": "91"
+              },
+              {
+                "label": "Phonic 1.1",
+                "value": 90,
+                "display": "90"
+              },
+              {
+                "label": "Gemini Live 1",
+                "value": 90,
+                "display": "90"
+              },
+              {
+                "label": "Phonic 1",
+                "value": 89,
+                "display": "89"
+              },
+              {
+                "label": "Muse Realtime Voice",
+                "value": 87,
+                "display": "87",
+                "highlight": true
+              }
+            ]
+          },
+          "sources": [
+            {
+              "label": "Meta: Muse Realtime Voice",
+              "url": "https://research.meta.ai/blog/muse-realtime-voice"
+            },
+            {
+              "label": "TechCrunch: Meta's Muse wants to be the voice of your app",
+              "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Thinking Machines",
+          "headline": "Thinking Machines'in gerçek zamanlı modeli preview'da",
+          "paragraphs": [
+            "Thinking Machines Lab'in sesi, videoyu ve ekran paylaşımını aynı anda işleyen Inkling Interaction modeli 17 Aralık'ta kısıtlı preview'a çıktı. Model dinlerken konuşabiliyor, ne zaman söz alacağına bağlamdan karar veriyor ve zor işleri arka plandaki agent'lara devrediyor. Artificial Analysis'in Speech to Speech endeksinde Muse'un 87'sine yakın, 86,9 aldı; ilk sese geçen süre 0,55 saniye, Google'ın Gemini 4 Live'ında 0,41. ABD'de 18 yaş üstüne ücretsiz bir playground var; API seçili ortaklara açık, diğerleri bekleme listesinde. Şirketin yazdığı sınır: model çoğu zaman kullanıcı susmadan araç çağırmıyor."
+          ],
+          "sources": [
+            {
+              "label": "Thinking Machines: Inkling Interaction",
+              "url": "https://thinkingmachines.ai/news/inkling-interaction/"
+            },
+            {
+              "label": "TechCrunch: kısıtlı preview",
+              "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Araştırma · Anthropic",
+          "headline": "Anthropic, Claude'un biyoloji hipotezlerini yayımladı",
+          "paragraphs": [
+            "Binlerce Claude agent'ının iki ayda kamuya açık genom ve protein yapısı verilerinden çıkardığı on binlerce adaydan seçilen birkaç yüz biyoloji hipotezi, Claude Conjectures adıyla yayımlandı. Her hipotez bilim insanlarının elinden geçmiş, kanıtı ve önerilen deneyleriyle veriliyor. Anthropic bazılarının yanlış çıkacağını, bazılarının zaten biliniyor olabileceğini yazıyor; dördü için ön laboratuvar desteği olduğunu söylüyor. Deneyler için toplam 100 milyon dolara kadar hibe var: proje başına 120 bin dolar nakit ve 100 bin dolar Claude kredisi. Başvuru için akademik ya da kâr amacı gütmeyen bir kurumun onayı ve Claude Enterprise ya da Team erişimi gerekiyor. Sonuçlar, olumsuzlar dahil, altı ay içinde paylaşılmalı."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Claude Conjectures",
+              "url": "https://www.anthropic.com/conjectures"
+            },
+            {
+              "label": "The Decoder: Anthropic'in biyoloji hipotezleri",
+              "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Google",
+          "headline": "LiteRT'ye Gemma 4 için Nvidia, Apple, Intel desteği",
+          "paragraphs": [
+            "Google'ın cihaz üzerinde çalışan runtime'ı LiteRT, Gemma 4'ü masaüstünde üç yeni backend'le çalıştırıyor. Bunlar Nvidia RTX için TensorRT RTX, Apple Neural Engine için Core AI ve Intel Core Ultra Series 3'ün NPU'su için OpenVINO. Google'ın kendi testinde RTX 5080'de, 64 bin token bağlamla Gemma 4 26B-A4B'nin prefill'i llama.cpp'den 1,6 kat hızlı. M4 Pro'da Gemma 4 E2B, Neural Engine'de Metal GPU backend'ine göre 1,5 kat hızlı ve 13,2 kat az enerji harcıyor. Testler, birden çok token'ı önceden tahmin eden MTP drafter olmadan yapıldı. Uzun bağlamda en az 20 GiB boş sistem belleği gerekiyor; dönüştürülmüş modeller Hugging Face'te."
+          ],
+          "sources": [
+            {
+              "label": "Google Developers Blog: LiteRT masaüstü hızlandırıcıları",
+              "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · IBM",
+          "headline": "IBM'in Granite Switch'i doğrulama adımlarını MCP'ye taşıyor",
+          "paragraphs": [
+            "IBM'in Granite Switch 4.1.2'si soru netleştirme, cevaplanabilirlik kontrolü, halüsinasyon tespiti ve kaynak gösterme işlevlerini bir MCP sunucusu olarak sunuyor. Araç çağırabilen her model bunları kullanabiliyor. Seçenekler arasında karar veren Decision adapter'ı Granite 4.1'in 8B ve 30B modelleri için yeniden eğitildi. IBM'in kendi destek asistanında üç adapter'lı bir tur medyanda 3,65 saniye sürdü; aynı yönlendirme kararını veren Claude Sonnet 5 çağrısı 8,5 saniyeydi. 507 konuşmalık testte belirsiz 78 konuşmanın 67'sinde netleştirme sorusu soruldu, Granite Switch olmadan 31'inde. Modeller Hugging Face'te, MCP sunucusu GitHub'da."
+          ],
+          "sources": [
+            {
+              "label": "IBM Granite, Hugging Face blog: Granite Switch 4.1.2",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "title": "Şirketler & Altyapı",
+      "subtitle": "Devin'in yapımcısından ikinci güvenlik alımı, kaçak çiplere uzaktan kapatma planı",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Satın alma · Cognition",
+          "headline": "Devin'in yapımcısı Cognition, güvenlik şirketi Zellic'i alıyor",
+          "paragraphs": [
+            "AI kodlama agent'ı Devin'i geliştiren Cognition, kripto projelerindeki güvenlik araştırmalarıyla bilinen Zellic'i ve onun otonom açık arama sistemi V12'yi satın alıyor; bedel açıklanmadı. Cognition'a göre V12, Devin Red Teaming dahil Devin Security'nin altyapısı olacak. Şirket V12'nin Microsoft'un Edge yorumlayıcısında 23 uzaktan kod çalıştırma hatası bulduğunu yazıyor. Bu, iki ayda ikinci güvenlik alımı: ilki, AI agent'larının yazdığı kodu güvenceye almaya odaklanan Corridor Security'ydi. Cognition, Zellic'in kurucularını dünyanın en iyi yarışmacı hacker'ları arasında sayıyor; ekip bu yıl DEF CON CTF'i kazandı."
+          ],
+          "sources": [
+            {
+              "label": "Cognition: Zellic ve V12",
+              "url": "https://cognition.com/blog/zellic-joining-cognition"
+            },
+            {
+              "label": "TechCrunch: Cognition acquires Zellic",
+              "url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Çip ihracatı",
+          "headline": "Lutnick: Çin'e kaçırılan çipleri kapatma şartı bir ay içinde gelebilir",
+          "paragraphs": [
+            "ABD Ticaret Bakanı Howard Lutnick, ihracatı kısıtlı çiplerin konumunu izleme ve Çin'e giren çipi devre dışı bırakma şartının bir ay içinde gelebileceğini söyledi. Senato Bankacılık Komitesi'nde Nvidia'nın en güçlü çiplerinin Çin'e nasıl ulaştığı sorulunca kaçakçılığın sürdüğünü ve bakanlığın kaynaklarının yetmediğini kabul etti. Kural yalnızca Nvidia'yı değil bütün çip üreticilerini kapsayacak. Nvidia geçen ay, ABD dışındaki neocloud sağlayıcılarından donanım konumunu izleyebilen Fleet Intelligence yazılımını kullanmalarını isteyeceğini açıklamıştı. TechCrunch, konumu doğrulamanın çipi kapatmaktan çok farklı olduğunu ve yanlış alarmın pahalıya patlayacağını not ediyor."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: Lutnick ve kaçak çipler",
+              "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "OpenCode'da Electron'suz masaüstü ve bağlam sınırları, Go 1.28'in ilk release candidate'i",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · OpenCode",
+          "headline": "OpenCode 2.6 Electron'u bıraktı, Claude ve GPT bağlamını sınırladı",
+          "paragraphs": [
+            "OpenCode 2.6.0'da masaüstü uygulaması ve gömülü web arayüzü Electron yerine Rust tabanlı Rune ile çalışıyor. Chromium paketlenmiyor, kurulum dosyaları %40'a kadar küçüldü ve 2.5.1 kurulumları kendiliğinden geçiyor. Sürümde breaking change'ler var. Context window'u 432 bin token'dan büyük Claude modellerinde bağlam 432 bin token'da kesiliyor. Doğrudan OpenAI anahtarıyla kullanılan GPT-6.1 ve sonrasının Sol ve Terra modellerinde sınır 500 bin girdi token'ı. Sınır `limit.context` ayarıyla ya da `plugins` listesindeki opt-out'la kaldırılabiliyor. GUI plugin'lerinin import yolu değişti, tarayıcı oturumları yeniden eşleştirilmeli ve web arayüzü güncel tarayıcı sürümleri istiyor. Subagent'lar artık iki kat iç içe çalışabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenCode changelog: v2.6.0",
+              "url": "https://opencode.ai/changelog/v2.6.0"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Release candidate · Go",
+          "headline": "Go 1.28'in ilk release candidate'i çıktı: build'ler yaklaşık %20 hızlı",
+          "paragraphs": [
+            "Go 1.28'in ilk release candidate'i 17 Aralık'ta yayımlandı; kararlı sürüm Şubat 2027'de bekleniyor. Taslak sürüm notlarına göre build'ler genelde yaklaşık %20 hızlı, object dosyaları yaklaşık %20 küçük. Dilde tip bağlamdan çıkarılabiliyorsa composite literal'da yazılmayabiliyor; `string(x)` artık yalnızca `byte`, `rune` ya da rune sabitiyle geçerli, `string(97)` derlenmiyor. Yeni `simd` paketi ve `sync.Counter` geliyor; `sum.golang.org` doğrulaması Ed25519'a ek olarak ML-DSA-44 imzası istiyor. Breaking change'ler arasında `Transport.CancelRequest`'in hiçbir şey yapmaması var. Go 1.28, macOS 13'ü destekleyen son sürüm."
+          ],
+          "sources": [
+            {
+              "label": "Go 1.28 sürüm notları (taslak)",
+              "url": "https://go.dev/doc/go1.28"
+            },
+            {
+              "label": "Go indirmeleri: go1.28rc1",
+              "url": "https://go.dev/dl/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Spring'de sahte proxy header'larına karşı tek format, Google'ın ADK'sında Java için graph workflow'lar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Güvenlik ayarı · Spring",
+          "headline": "Spring, sahte Forwarded header'ına karşı tek format seçtiriyor",
+          "paragraphs": [
+            "Spring uygulamasına istemcinin kendi gönderdiği bir `Forwarded` header'ı, uygulamanın gördüğü scheme, host ve port'u değiştirebiliyor; çünkü çoğu reverse proxy ve CDN yalnızca `X-Forwarded-*`'ı tanıyor. Spring blogunun 17 Aralık'ta anlattığı değişiklikle `ForwardedHeaderFilter` ve `ForwardedHeaderTransformer`'ın yeni constructor'ı iki formattan yalnızca birini işletiyor; `X-Forwarded-Prefix` bu constructor'da kapalı. Değişiklik Framework 7.1 ve 7.0.9'da, ücretli destekli 6.2.20 ve 6.1.29'da var. Spring Boot 4.2'de ayarlar `server.request.header.forwarded` altında, varsayılan `X-Forwarded-*`. Spring, edge proxy'nin iki header'ı da silmesini ya da üzerine yazmasını öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: X-Forwarded-* ve Forwarded",
+              "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults"
+            },
+            {
+              "label": "21 Kasım sayısı: Spring Boot 4.2 yayında",
+              "url": "#2026-11-21-java-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Google ADK",
+          "headline": "ADK for Java 2.0: agent, araç ve Java metotları aynı graph'ta",
+          "paragraphs": [
+            "Google'ın agent geliştirme kiti ADK'nın 16 Aralık'ta çıkan Java sürümü 2.0'da LLM agent'ları, Java metotları, araçlar ve alt workflow'lar aynı graph'ta birleşiyor. Düğümler Java sınıfları, record'lar ya da Jackson `TypeReference`'larıyla tipli port'lar kullanıyor; ADK graph'ı ve kenar tiplerini workflow kurulurken doğruluyor. Düğüm başına yeniden deneme ve zaman aşımı `NodeConfig` ile veriliyor, `FunctionNodes.requestInput(...)` workflow'u insan girdisi için durduruyor. `google-adk-spring-ai` modülü Spring AI modellerini ADK agent'larında, ADK agent'larını Spring Boot uygulamalarında kullandırıyor. Java 17 gerekiyor; Dev UI artık varsayılan olarak yalnızca localhost'a bağlanıyor."
+          ],
+          "sources": [
+            {
+              "label": "Google Developers Blog: ADK for Java 2.0",
+              "url": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Node.js 26'da uzaktan kod çalıştırma, PHP'de shell kaçışı, 1Password extension'ında sızıntı",
+      "patch": [
+        {
+          "text": "Node.js 26.15.0 ve öncesi: 26.15.1'e, 27 alfa hattı: alpha.0.4.0'a geçin; süreçleri yeniden başlatın",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Kimlik doğrulamasız · Node.js",
+          "headline": "Node.js 26'da JSON.parse açığı uzaktan kod çalıştırıyor",
+          "paragraphs": [
+            "Node.js 26'da `JSON.parse()`'a verilen bozuk ve derin iç içe JSON, V8 parser'ında belleği bozuyor (CVE-2026-143945). Çağrı `SyntaxError` atıyor ama süreç bozuk bellekle çalışmayı sürdürüyor; `try`/`catch` korumuyor. Bildirilen ve Node.js ekibinin yeniden ürettiği bir exploit, resmi 26.15.0 binary'sinde kod çalıştırdı. Uygulama parse edilen JSON'u cevapta döndürüyordu ve önünde proxy yoktu; nginx arkasında exploit işlemedi, ama çökertme yine mümkün. 24 ve 22 etkilenmiyor. `node --version` ile bakın; 26.x'te 12 Aralık'taki 26.15.1'e, 27 alfa hattında 27.0.0-alpha.0.4.0'a geçip bütün süreçleri yeniden başlatın."
+          ],
+          "sources": [
+            {
+              "label": "Node.js: Aralık 2026 JSON.parse açığı",
+              "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+            },
+            {
+              "label": "oss-security: Node.js 26 RCE",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/17/13"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Command injection · PHP",
+          "headline": "PHP'de eski karakter setleri shell kaçışını delip geçiyor",
+          "paragraphs": [
+            "PHP'nin `escapeshellcmd()` ve `escapeshellarg()` fonksiyonları ile `mail()`'in beşinci argümanı, çok baytlı bazı locale'lerde command injection'a açık (CVE-2026-128988, CVSS 9,2). Etkilenen karakter setleri GBK, GB18030, Big5, Shift_JIS ve EUC-TW. Koşul, istekten gelen verinin bu fonksiyonlara ulaşması ve uygulamanın `setlocale()` ile ya da `/bin/sh`'nin ortam değişkenleriyle böyle bir locale alması. Düzeltilmiş sürümler 8.2.37, 8.3.38, 8.4.29, 8.5.14 ve 8.6.1; açık PHP 5.2.6'dan beri var ve 8.1 ile öncesine yama yok. PHP ile shell'in locale'i uyuşmuyorsa düzeltme de tam korumuyor; ikisini de C ya da UTF-8'e alın."
+          ],
+          "sources": [
+            {
+              "label": "PHP advisory: GHSA-8w5p-3fr7-83xp",
+              "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Veri sızıntısı · 1Password",
+          "headline": "1Password extension'ı vault açıkken e-postayı sızdırıyor",
+          "paragraphs": [
+            "Terra Security'nin araştırmasına göre 1Password'ün tarayıcı extension'ı, vault açıkken herhangi bir web sayfasına kullanıcının adını okutuyordu. Kayıtlı kartların ilk ve son dört hanesi ile e-posta adresleri de okunabiliyordu. Sayfa gizli bir alana tahminler yazıp autofill menüsünün boyunun nasıl küçüldüğünü ölçüyor; kullanıcı etkileşimi gerekmiyor. Kart haneleri 8.12.48.25'te, ad 15 Aralık'taki 8.12.50.20'de kapatıldı; e-posta varsayılan ayarda hâlâ okunabiliyor. Extension'ı 8.12.50.20'ye güncelleyin ve Settings > Autofill & save > Suggestions altındaki “Show emails and usernames in autofill suggestions” ayarını kapatın."
+          ],
+          "sources": [
+            {
+              "label": "Terra Security: 1Password autofill sızıntısı",
+              "url": "https://www.terra.security/blog/1leak-1password-autofill-leak"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-model-secimi",
+    "kicker": "Agentic geliştirme",
+    "title": "Yeni model çıkınca: kendi görevlerinizde her reasoning seviyesini yeniden ölçün",
+    "intro": "Mistral 5 gibi yeni bir model çıktığında public benchmark'lar karar için yetmiyor. Anthropic'in blogunda anlatılan altı ekip, asıl sonucu kendi işlerinden kurdukları testlerde ve reasoning seviyesi taramasında buldu. Bu yöntemle hangi modelin hangi seviyede yettiğini kendi verinizle görürsünüz.",
+    "when": "Production'da bir agent ya da LLM özelliği çalıştırıyor ve model değiştirmeyi düşünüyorsanız işe yarar. Elinizde henüz test görevi yoksa önce onları toplayın: Anthropic'in eval rehberi, gerçek hatalardan çıkarılmış 20-50 basit görevle başlamayı öneriyor.",
+    "steps": [
+      "Testi gerçek işten kurun. Rogo, finans uzmanlarının yazdığı 928 açık uçlu araştırma göreviyle kendi testini kurdu; Walleye Capital agent'ı kendi kodunun gerçek bir checkout'unda, gerçek piyasa verisiyle deniyor. OpenAI'ın eval rehberi de production verisini uzmanların yazdığı örnekler ve geçmiş loglarla karıştırmayı, gerçek trafiği yansıtmayan veri setlerinden kaçınmayı öneriyor.",
+      "Her reasoning seviyesini yeniden tarayın. Optiver 88 soruluk bir sınavı her modele, her seviyede beşer kez ve araçsız verdi. Opus 5.5 medium seviyede, Opus 5'in extra-high sonucunu %53 daha az çıktı token'ıyla geçti. Factory ve Deloitte de yeni modelin daha düşük seviyede eskinin yüksek seviyesine yetiştiğini buldu. Bunlar müşterilerin, Anthropic'in blogunda aktarılan, Claude modelleri üzerindeki kendi ölçümleri; her yeni modelde varsayılan seviyeyi baştan seçin.",
+      "Geçti-kaldı'dan fazlasını ölçün. Box her koşuda token'ı, maliyeti, süreyi ve çağrılan araçları kaydediyor, aynı görevi tekrar koşturup tutarlılığa bakıyor. Deloitte kod incelemesinde yakalanan hatayı, kaçanı ve yanlış alarmı ayrı sayıyor; yalnızca yakalananı ölçmek her şeyi işaretleyen modeli ödüllendiriyor. Anthropic'in rehberi, tutarlılık önemliyse üç koşunun üçünde birden başarıyı (pass^k) ölçmeyi öneriyor. OpenAI'ın rehberi LLM judge kullanıyorsanız uzun cevapları kayırma eğilimini hesaba katmanızı söylüyor.",
+      "Modelden önce testi şüpheye alın. Anthropic'in rehberi %0 başarıyı önce bozuk görev işareti sayıyor. Rehbere göre transcript'leri okumadan değerlendiricinin doğru çalıştığından emin olamazsınız.",
+      "Herkesin geçtiği görevi çıkarın. Rogo her yeni ürün özelliği için görev ekliyor, bütün modellerin geçtiği görevleri setten çıkarıyor. Anthropic'in rehberine göre %100'deki bir test gerilemeyi yakalar ama ilerleme göstermez; olgunlaşan testleri sürekli koşan bir regresyon setine taşıyın."
+    ],
+    "example": {
+      "label": "Örnek Python: modelleri ve reasoning seviyelerini tekrarlı koşuyla karşılaştırmak",
+      "lang": "python",
+      "code": "# Örnek: model ve reasoning seviyesi taraması\nimport csv\nimport itertools\nimport statistics\n\nMODELS = [\"current-model\", \"candidate-model\"]\nEFFORTS = [\"low\", \"high\", \"max\"]  # aracın seviyeleri\nTRIALS = 5  # tutarlılık için aynı görevi tekrarla\n\n\ndef sweep(tasks, run_task, grade, path=\"sweep.csv\"):\n    rows = []\n    grid = itertools.product(MODELS, EFFORTS, tasks)\n    for model, effort, task in grid:\n        scores, tokens = [], []\n        for _ in range(TRIALS):\n            out = run_task(task, model, effort)\n            scores.append(grade(task, out.text))\n            tokens.append(out.output_tokens)\n        rows.append([model, effort, task.id,\n                     statistics.mean(scores),\n                     min(scores),  # en kötü koşu\n                     statistics.mean(tokens)])\n    with open(path, \"w\", newline=\"\") as f:\n        csv.writer(f).writerows(rows)"
+    },
+    "pitfall": "Deloitte'un uyarısı: ucuz görünen bir cevap yeniden koşturma ya da ağır düzeltme gerektiriyorsa toplamda daha pahalıya gelebilir. Çıktıyı gözden geçirip düzeltmeye harcanan insan zamanını da ölçün.",
+    "sources": [
+      {
+        "label": "Claude blog: altı ekip yeni modelleri nasıl değerlendiriyor",
+        "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+      },
+      {
+        "label": "Anthropic Engineering: Demystifying evals for AI agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+      },
+      {
+        "label": "OpenAI: Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 18 Aralık",
+    "items": [
+      {
+        "name": "openai/plugins",
+        "url": "https://github.com/openai/plugins",
+        "stars": "11.408",
+        "starsValue": 11408,
+        "lang": "JavaScript",
+        "cat": "Agent plugin'leri",
+        "why": "Codex için plugin örneklerinden oluşan küratörlü katalog; her plugin skill, MCP yapılandırması, hook ve komut taşıyabiliyor. 14 Aralık'ta Daybreak adlı güvenlik plugin'inin yerel güvenlik skill'leri API anahtarlı Codex kataloğuna eklendi.",
+        "meta": "JavaScript · Agent plugin'leri"
+      },
+      {
+        "name": "google-gemini/gemini-skills",
+        "url": "https://github.com/google-gemini/gemini-skills",
+        "stars": "6.092",
+        "starsValue": 6092,
+        "lang": "Python",
+        "cat": "Agent skill'leri",
+        "why": "Kodlama agent'larına Gemini API, SDK ve Live API için güncel bağlam veren skill kütüphanesi. 16 Aralık'taki 2.14.0 Live API belgelerini ve modellerini güncelledi, 17 Aralık'taki 2.15.0 Gemini embedding'leri ve File Search ile RAG kuran `gemini-embeddings-rag` skill'ini ekledi.",
+        "meta": "Python · Agent skill'leri"
+      },
+      {
+        "name": "zhukunpenglinyutong/jetbrains-cc-gui",
+        "url": "https://github.com/zhukunpenglinyutong/jetbrains-cc-gui",
+        "stars": "8.044",
+        "starsValue": 8044,
+        "lang": "Java",
+        "cat": "IDE plugin'i",
+        "why": "Claude Code, Codex ve başka kodlama agent'larını JetBrains IDE'lerinde grafik arayüzle kullandıran plugin. 16 Aralık'taki v0.7, çalışan bir tura sıradaki mesajları ekleyebiliyor. Codex'in Suggest modunda dosya değişikliği için elle onay istiyor ve IntelliJ IDEA 2023.3 ile 2024.2 uyumluluğunu geri getirdi.",
+        "meta": "Java · IDE plugin'i"
+      },
+      {
+        "name": "microsoft/Agensh",
+        "url": "https://github.com/microsoft/Agensh",
+        "stars": "1,2 bin",
+        "starsValue": 1200,
+        "cat": "Agent harness",
+        "why": "Merkezi bir orkestratör olmadan 1.024 agent'a kadar ölçeklenen, agent'ların alt görevleri kendilerinin üstlendiği MIT lisanslı harness. Copilot, Codex, Claude Code ve Pi'yi tek agent backend'i olarak kullanabiliyor; 15 Aralık'taki Agensh 1.5, tek agent'la maliyet-performans karşılaştırmasını ekledi.",
+        "meta": "Agent harness"
+      },
+      {
+        "name": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "stars": "351.046",
+        "starsValue": 351046,
+        "lang": "Shell",
+        "cat": "Agent skill'leri",
+        "why": "Claude Code, Codex ve Copilot gibi kodlama agent'ları için mühendislik ve verimlilik skill'leri. 14-17 Aralık'ta `code-review` skill'inde subagent raporlarındaki 400 kelime sınırı kalktı, `implement` oturumdaki bütün commit'leri incelemeye başladı ve chief-of-staff skill'inin adı `ea` oldu.",
+        "meta": "Shell · Agent skill'leri"
+      },
+      {
+        "name": "shanraisshan/claude-code-best-practice",
+        "url": "https://github.com/shanraisshan/claude-code-best-practice",
+        "stars": "72.686",
+        "starsValue": 72686,
+        "lang": "HTML",
+        "cat": "Kaynak listesi",
+        "why": "Claude Code'un komutlarını, kullanım pratiklerini ve sürüm değişikliklerini derleyen liste. 16 Aralık'ta Claude Code 2.1.348'e göre güncellenip `/buddy` komutunu ve `/review`, `/plan` açıklamalarındaki değişiklikleri ekledi.",
+        "meta": "HTML · Kaynak listesi"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java, günlük",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Araç · Claude Code",
+      "text": "Claude Code 2.1.352'de deny ve ask kuralları bir MCP aracının tek bir parametresini hedefleyebiliyor, örneğin `mcp__github__create_pull_request(repo:acme*)`. `/code-review --stack` bir branch'i üzerine kurulduğu branch'lerle birlikte inceliyor; self-hosted runner log metni değiştiği (breaking change) için bu loglara bağlı alarmlar güncellenmeli.",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "ref": "#2026-12-17-manset"
+    },
+    {
+      "tag": "Araç · GitHub Copilot",
+      "text": "Copilot'un bulut oturumları artık kişisel dotfiles reposundaki `.copilot` dizininden skill'leri, custom agent'ları ve talimatları okuyabiliyor. Ayar, Copilot in the cloud ayarlarındaki “Sync your customizations to the cloud” seçeneği; github.com ve GitHub Enterprise Cloud'da açık, GHES'e 3.25'te gelecek.",
+      "url": "https://github.blog/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+      "ref": "#2026-12-16-gelistirme-2"
+    },
+    {
+      "tag": "Ürün · Claude",
+      "text": "Claude'un masaüstü uygulamasındaki Quick write, beta olarak Mac, Windows ve Linux'ta hemen her uygulamaya bir kısayolla dikte ettiriyor. Free, Pro, Max ve Ultra'da var, Team ve Enterprise'da yok; terminallerde çalışmıyor. Dikte 60, sesli mod 50 dile çıktı.",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type"
+    },
+    {
+      "tag": "Araç · Lovable",
+      "text": "Lovable, Expo ve React Native ile tek kod tabanından yerel iOS ve Android uygulaması üretmeye başladı. Mağaza listesini hazırlıyor ve uygulamayı mağaza kurallarına göre denetliyor; başvuru kullanıcının kendi Apple ve Google Play hesabıyla yapılıyor. 31 Aralık'a kadar her hesabın ilk mobil uygulaması 20 krediye kadar ücretsiz.",
+      "url": "https://lovable.dev/mobile-apps"
+    },
+    {
+      "tag": "Güvenlik · MCP",
+      "text": "Apache IoTDB MCP Server'ın katı salt okunur modu `SELECT ... INTO` sorgusuyla veri yazılmasına izin veriyordu (CVE-2026-154815). 0.3.0 ile 0.4.0 arasındaki sürümleri kullananlar 0.4.0'a geçmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/17/4"
+    },
+    {
+      "tag": "Olay · Mercor",
+      "text": "AI şirketlerine veri hazırlayan Mercor'un CEO'su Brendan Foody, altyapının sınırlı bölümlerini etkileyen bir güvenlik olayından sonra birkaç müşterinin bazı projeleri durdurduğunu doğruladı. TechCrunch'ın aktardığı Forbes haberine göre Google ve Anthropic işi durdurdu; Anthropic, modellerinin ya da müşteri verisinin etkilendiğine dair kanıt olmadığını söyledi.",
+      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/"
+    }
+  ]
+}
