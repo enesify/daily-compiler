@@ -88,12 +88,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Bölüm menüsü: sayfa boyunca üstte kalır, bulunulan bölüm vurgulanır; sığmazsa yatay kayar */
 nav.index{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;align-items:center;white-space:nowrap;border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
 .nav-sentinel{height:0}
-/* Menü yapışıkken altında kısa bir geçiş: kayan metin menüye değmeden bulanıklaşıp solar */
-nav.index::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;opacity:0;transition:opacity .2s;
-  background:linear-gradient(var(--paper),color-mix(in srgb,var(--paper) 94%,transparent) 12%,color-mix(in srgb,var(--paper) 78%,transparent) 28%,color-mix(in srgb,var(--paper) 50%,transparent) 50%,color-mix(in srgb,var(--paper) 20%,transparent) 75%,transparent);
-  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
-  -webkit-mask-image:linear-gradient(#000,#000 30%,rgba(0,0,0,.5) 65%,transparent);mask-image:linear-gradient(#000,#000 30%,rgba(0,0,0,.5) 65%,transparent)}
-nav.index.stuck::after{opacity:1}
+/* Menü yapışıkken altında 56 px'lik geçiş: kayan metin eğrisel olarak solar; bulanıklık iki katmanda, menüye yaklaştıkça artar.
+   Bulanıklığı desteklemeyen tarayıcıda ve "saydamlığı azalt" tercihinde yalnızca renk solması kalır. */
+nav.index::before,nav.index::after{content:"";position:absolute;left:0;right:0;top:100%;pointer-events:none;opacity:0;transition:opacity .2s}
+nav.index::after{height:56px;background:linear-gradient(color-mix(in srgb,var(--paper) 100%,transparent) 0%,color-mix(in srgb,var(--paper) 97%,transparent) 11%,color-mix(in srgb,var(--paper) 87%,transparent) 22%,color-mix(in srgb,var(--paper) 74%,transparent) 33%,color-mix(in srgb,var(--paper) 58%,transparent) 44%,color-mix(in srgb,var(--paper) 42%,transparent) 56%,color-mix(in srgb,var(--paper) 26%,transparent) 67%,color-mix(in srgb,var(--paper) 13%,transparent) 78%,color-mix(in srgb,var(--paper) 3%,transparent) 89%,color-mix(in srgb,var(--paper) 0%,transparent) 100%);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  -webkit-mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.84) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.50) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.16) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0.00) 100%);mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.84) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.50) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.16) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0.00) 100%)}
+nav.index::before{height:30px;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+  -webkit-mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.86) 17%,rgba(0,0,0,0.55) 33%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0.07) 67%,rgba(0,0,0,0.01) 83%,rgba(0,0,0,0.00) 100%);mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.86) 17%,rgba(0,0,0,0.55) 33%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0.07) 67%,rgba(0,0,0,0.01) 83%,rgba(0,0,0,0.00) 100%)}
+nav.index.stuck::before,nav.index.stuck::after{opacity:1}
+@media (prefers-reduced-transparency:reduce){nav.index::before{display:none}nav.index::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* Yapışıkken alt çizgi kaybolur: kenarı geçiş çizer */
 nav.index{transition:border-color .2s}
 nav.index.stuck{border-bottom-color:transparent}
