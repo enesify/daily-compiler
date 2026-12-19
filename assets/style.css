@@ -125,7 +125,8 @@ nav.index.has-more .nav-links{padding-right:34px}
 .nav-brand .full{height:30px;width:auto}
 .nav-brand .mono{height:24px;width:auto}
 nav.index.stuck .nav-brand{max-width:230px;opacity:1;visibility:visible;margin-right:18px;padding-right:18px;border-right-color:var(--rule);transform:none;transition-delay:0s}
-@media (hover:hover){.nav-brand:hover{color:var(--accent)}.nav-brand:hover .mono{color:var(--ink)}}
+/* Logo hover'da renk değiştirmez (genel a:hover petrolünü ezer) */
+@media (hover:hover){.nav-brand:hover,footer .ft-logo:hover{color:var(--ink)}}
 /* Yapışık menüde tam logo; telefonda “DC” monogramı. Logoya yer açmak için etiketlerin ikinci kısmı gizlenir
    (“Yapay Zekâ & LLM” → “Yapay Zekâ”); yine sığmayan bölümlere sağdaki okla ulaşılır */
 nav.index.stuck .nx,nav.index:not(.stuck) .sx{display:none}
@@ -310,7 +311,6 @@ footer{margin-top:28px;border-top:3px solid var(--ink);padding:16px 0 4px;font-f
 footer .ft-logo{display:block;color:var(--ink);line-height:0}
 footer .ft-logo .logo{width:220px;height:auto}
 footer .ft-nav{margin:0}
-@media (hover:hover){footer .ft-logo:hover{color:var(--accent)}}
 
 @media (max-width:900px){
   .lead{grid-template-columns:minmax(0,1fr)}
