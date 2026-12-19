@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-19",
+  "number": 47,
+  "dateLabel": "Cumartesi, 19 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "text": "CISA'nın sekiz Mitel açığı için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot'ta Adaptive otomatik incelemede %30 indirim bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-08",
+      "text": "Claude Opus 4.1 Bedrock'ta kapanıyor",
+      "ref": "gelistirme-2"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Model sürümü · Google",
+    "alert": false,
+    "headline": "Gemini Helium, Hydrogen'in fiyatıyla geldi: 5 puanlık fark yalnızca xhigh'ta",
+    "deck": "Milyon girdi token'ı 1,50, çıktı token'ı 7,50 dolar; API'deki adı `gemini-helium`, GitHub Copilot'ta da genel kullanıma açılıyor. Artificial Analysis'in endeksinde Helium yalnızca en yüksek reasoning ayarında Hydrogen'i geçiyor; varsayılan ayarda puanları aynı.",
+    "paragraphs": [
+      "Google'ın yeni modeli Gemini Helium, Gemini 4 Hydrogen'in fiyatıyla çalışıyor: milyon girdi token'ı 1,50, çıktı token'ı 7,50 dolar. Model 18 Aralık'ta Gemini API'de `gemini-helium` adıyla ücretsiz ve ücretli katmanlarda açıldı; API changelog'u onu Hydrogen'in halefi olarak tanıtıyor. Context window 1 milyon token, reasoning seviyesi API'de minimal'e kadar indirilebiliyor. Model Google'ın agent tabanlı geliştirme ortamı Antigravity'de ve Gemini uygulamasında kademeli olarak açılıyor, yeni Gemini agent'ının da varsayılan modeli.",
+      "Bağımsız ölçüm, kazancın ayara bağlı olduğunu gösteriyor. Artificial Analysis'in Intelligence Index v5.1'inde Helium yalnızca xhigh ayarında Hydrogen'in önüne geçiyor; varsayılan high ayarında iki model aynı puanda. Aradaki farkın bedeli token: xhigh, high'a göre görev başına yaklaşık 1,7 kat çıktı token'ı harcıyor. Endeksin bu sürümünde Hydrogen'in puanı, önceki v5.0.2'deki 54'ten 50'ye indi. Google'ın duyurusunda Hydrogen için bir kapanış tarihi yok.",
+      "Google'ın kendi ölçümleri daha iyimser. Şirkete göre Helium varsayılan ayarda Hydrogen'in en yüksek puanına %40'tan fazla daha az çıktı token'ıyla ulaşıyor, medium ayarda kodlama maliyeti %20-30 düşüyor. Google'ın iç testlerinde geliştiriciler Helium'un düzenlemelerini %40 daha seyrek iptal etti ya da geri aldı, aynı dosyanın tekrar okunması %54 azaldı. CNBC'nin aktardığı gibi bu rakamlar Google'ın iç testlerinden; bağımsız olarak doğrulanmadı.",
+      "GitHub Copilot'ta Helium 18 Aralık'tan itibaren Pro, Pro+, Max, Business ve Enterprise planlarında kademeli olarak genel kullanıma açılıyor. VS Code, JetBrains IDE'leri, Copilot CLI ve cloud agent da buna dahil. Kullanım bazlı faturalamada sağlayıcının liste fiyatından ücretlendiriliyor; hâlâ premium request kullanan yıllık abonelikler modeli almıyor. Business ve Enterprise'da, yönetici Copilot politika ayarlarında yeni modellerin varsayılan olarak açılmasını kapatmadıysa Helium kendiliğinden açılıyor."
+    ],
+    "table": {
+      "title": "Gemini Helium ve Hydrogen: Artificial Analysis ölçümü",
+      "cols": [
+        "Model ve ayar",
+        "Zekâ endeksi",
+        "Görev başına süre (dk)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Helium xhigh",
+            "55",
+            "10,8"
+          ],
+          "highlight": true
+        },
+        [
+          "Helium high (varsayılan)",
+          "50",
+          "6,4"
+        ],
+        [
+          "Helium medium",
+          "40",
+          "2,9"
+        ],
+        [
+          "Gemini 4 Hydrogen xhigh",
+          "50",
+          "14,4"
+        ]
+      ],
+      "note": "Artificial Analysis, Intelligence Index v5.1. Görev başına çıktı token'ı Helium xhigh'ta 166 bin, high'ta 97 bin; görev başına maliyet xhigh'ta Helium 3,80, Hydrogen 3,61 dolar."
+    },
+    "sources": [
+      {
+        "label": "Google: Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      {
+        "label": "Artificial Analysis: Gemini Helium",
+        "url": "https://artificialanalysis.ai/models/gemini-helium"
+      },
+      {
+        "label": "GitHub changelog: Gemini Helium in GitHub Copilot",
+        "url": "https://github.blog/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+      },
+      {
+        "label": "CNBC: Google Gemini Helium",
+        "url": "https://www.cnbc.com/2026/12/18/google-gemini-helium-ai-model.html"
+      }
+    ],
+    "box": {
+      "items": [
+        "Hydrogen kullanan iş yüklerinde `gemini-helium`'u önce varsayılan high ayarıyla kendi görev setinizde deneyin: fiyat aynı, Artificial Analysis'te puan da aynı. Google'a göre fark harcanan token'da; bunu kendi ölçümünüzle doğrulayın.",
+        "xhigh'ı yalnızca 5 puanlık farkın işinize yaradığı görevlerde açın; Artificial Analysis'te xhigh, high'a göre yaklaşık 1,7 kat çıktı token'ı harcıyor.",
+        "Copilot Business ya da Enterprise yöneticisiyseniz politika ayarlarında yeni modellerin varsayılan olarak açılıp açılmadığına bakın; açıksa Helium üyelere kendiliğinden açılıyor ve liste fiyatından faturalanıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Sonraki Opus'ta LLM araştırması engeli, OpenAI'dan görüntülü ses modeli ve agent denetimi ölçümü, Meta'dan yerel açık model",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic'in sonraki Opus modeli LLM pretraining işlerini engelleyecek",
+          "paragraphs": [
+            "Anthropic'in bir sonraki Opus modeli, LLM pretraining verisi, tokenizer, model mimarisi, optimizer ve ölçekleme üzerine işleri her model boyutunda engelleyecek. Şirket bunu 18 Aralık'ta Responsible Scaling Officer Sam McCandlish imzalı yazıyla duyurdu. Engel herkese uygulanıyor, çünkü Anthropic isteği kimin yaptığını çoğu zaman bilemiyor. Claude uygulamasında engellenen iş otomatik olarak önceki bir Claude modeline düşüyor; API geliştiricileri bu yedeğe geçişi kendileri açabiliyor.",
+            "Finans modelleri, öneri sistemleri ve dolandırıcılık tespiti gibi LLM dışı ML işleri hedefte değil. RL ve kernel işlerinin çoğu da sonraki Opus'ta engellenmeyecek; ileride RL'nin de kapsama girebileceği yazılı. Ayrıca Fable 5.2'den bu yana yayımlanan modeller pretraining yöntemleri, mimariler ve kernel'lerde daha yavaş gelişecek şekilde eğitiliyor. Hedef, bu alanda Opus 5.5'in belirgin biçimde ötesine geçmemek. Şirketin iç araştırma modellerinde bu sınırlar yok.",
+            "Anthropic, Haziran'daki bir korumanın yanıtları kullanıcıya söylemeden zayıflattığını kabul ediyor. Fortune'a göre Fable 5'teki o koruma eleştiriler üzerine görünür hale getirilmişti; yeni engeller de görünür olacak. Şirket meşru araştırmaların engellenebileceğini, ilgisiz işlerin de zaman zaman işaretlenebileceğini ve doğruluğu artırmaya çalıştığını yazıyor."
+          ],
+          "why": "LLM eğitimi, tokenizer ya da mimari üzerinde Claude ile çalışan ekipler sonraki Opus'ta yedek modele düşmeyi ve yanlış işaretlemeyi hesaba katmalı.",
+          "sources": [
+            {
+              "label": "Anthropic: Expanding our safeguards on AI research",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            },
+            {
+              "label": "Fortune: Fable 5'in görünmeyen koruması",
+              "url": "https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · OpenAI",
+          "headline": "GPT-Live-1.2 sesli sohbette kamerayı ve ekranı da görüyor",
+          "paragraphs": [
+            "OpenAI'ın GPT-Live-1.2 modeli konuşurken aynı anda kameradaki ya da paylaşılan telefon ekranındaki görüntüyü de işliyor. Model 18 Aralık'ta ChatGPT'de Plus, Pro, Business ve Enterprise için varsayılan ses modeli oldu; Free ve Go kullanıcıları GPT-Live-1.2 Quip'i alıyor. API'de canlı video desteğiyle sunuluyor, yeni `speech_eagerness` parametresi modelin ne kadar çabuk cevap vereceğini ayarlıyor. ChatGPT'ye Türkçe dahil 15, API'ye Türkçe dahil 10 yeni ses geldi. OpenAI'ın yazdığı sınırlar: hızlı hareketi kaçırabiliyor, küçük yazıyı yanlış okuyabiliyor, atlanan bir adımı tamamlandı sanabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: Introducing GPT-Live-1.2",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · Meta",
+          "headline": "Muse Glimmer 1.5 Apache 2.0 lisansla yerelde çalışıyor",
+          "paragraphs": [
+            "Meta'nın Muse Glimmer 1.5 modeli Apache 2.0 lisansla Hugging Face'te ve Meta'nın geliştirici portalında. 30 milyar parametreli dense multimodal model, tek bir tüketici GPU'sunda ya da uyumlu Mac'lerde çalışacak şekilde tasarlandı; vLLM, llama.cpp ve ExecuTorch ile kullanılabiliyor. TestingCatalog'a göre 24 GiB'lık bir kart 512 bin token'lık context window taşıyor. Meta'nın kendi tablosunda model, kodlama agent'ı testi DeepSWE v1.1'de Qwen4-35B-A3B'yi yaklaşık 11 puan geçiyor. Artificial Analysis'in Intelligence Index v5.1'inde ise 31 puan alıyor."
+          ],
+          "sources": [
+            {
+              "label": "Meta: Muse Glimmer 1.5",
+              "url": "https://dev.meta.ai/models/muse-glimmer"
+            },
+            {
+              "label": "TestingCatalog: Muse Glimmer 1.5",
+              "url": "https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: araştırmacılar Codex'in kararlarını sık sık bilmiyor",
+          "paragraphs": [
+            "OpenAI'ın kendi araştırma ekibi üzerindeki ölçümüne göre Codex'in aldığı araştırma tasarım kararları Nisan'dan Kasım'a 16 kat arttı; Codex trafiği aynı dönemde yaklaşık 8 kat büyüdü. 94 araştırmacıya agent'larının ne yaptığı 540 çoktan seçmeli soruyla soruldu. Yanıtların %43'ünde emin olmadıklarını söylediler, cevapladıkları soruların %45'i doğruydu. En önemli kararlarda bile doğruluk %51 oldu; Codex bu kararların %60'ını kullanıcıya bildirmişti. Çalışma öz bildirime ve doğruluğu raporlanmayan bir sınıflandırıcıya dayanıyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: Measuring human oversight of agent-mediated AI research",
+              "url": "https://openai.com/index/human-oversight-of-ai-research/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenAI ve Etched",
+          "headline": "OpenAI: modelleri Etched çipine 28 saatte kernel yazdı",
+          "paragraphs": [
+            "Etched'in programlama modeli ve mimarisine dair belgeleri verilen OpenAI modelleri, bu ilk nesil sisteme eğitim verilerinde hiç görmedikleri halde kernel yazdı. OpenAI sonuçları “erken” diye niteliyor. Bunlara göre Kimi K3'ün attention katmanı Gated MLA'nın kernel'i 28 saatte sıfırdan yazıldı ve roofline'ın (donanımın teorik performans tavanı) %97'sine kadar optimize edildi. Uzman mühendislerin ve AI agent'larının optimize ettiği bir başlangıçtan yola çıkan modeller, 30 saatte Kimi K3'te çip başına prefill verimini %14,2 artırdı."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: Faster inference with Etched",
+              "url": "https://openai.com/index/faster-inference-with-etched/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "title": "Şirketler & Altyapı",
+      "subtitle": "Microsoft'un PQC takvimi iki yıl öne çekildi, Nvidia neocloud'lardan ihracat ihlali bildirimi istiyor",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kriptografi · Microsoft",
+          "headline": "Microsoft kritik ürünlerinde PQC geçişini 2027 sonuna çekti",
+          "paragraphs": [
+            "Microsoft, kritik ürün ve servislerini post-quantum kriptografiye taşıma hedefini 2029'dan 2027 sonuna çekti. Gerekçe: frontier AI laboratuvarları, AI'ın kriptografiye yeni matematiksel saldırılar bulabildiğini gösterdi. Windows, Azure Linux ve .NET'in kullandığı SymCrypt kütüphanesine PQC desteği eklendi; ayrıntılı yol haritası Ocak 2027'nin sonunda gelecek. Microsoft müşterilere bir kriptografik envanter çıkarmayı ve hibrit PQC'ye geçişe her ağda TLS 1.3 ile başlamayı öneriyor. Anthropic ve OpenAI de kendi geçişlerini 2027'nin ilk yarısına çekmişti."
+          ],
+          "sources": [
+            {
+              "label": "Microsoft Security blog: Accelerating the transition to stronger cryptography",
+              "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"
+            },
+            {
+              "label": "6 Aralık sayısı: Anthropic ve OpenAI PQC geçişini öne çekti",
+              "url": "#2026-12-06-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Çip ihracatı",
+          "headline": "Nvidia, neocloud'lardan ihracat ihlali bildirimi istiyor",
+          "paragraphs": [
+            "CNBC'nin incelediği uyum belgelerine göre Nvidia, GPU kiralayan bulut sağlayıcılarından (neocloud) ABD ihracat kontrollerinin bilinen ya da şüphelenilen ihlallerini doğrudan kendisine bildirmesini istiyor. Sağlayıcılar, doğrudan müşterileri üzerinden compute'a erişen şirketleri de taramalı ve bu kayıtları istendiğinde Nvidia'ya vermeli. Belgeler, Çin'in gelişmiş çiplere uzaktan erişimini sınırlayan ve BIS'in 19 Kasım'da duyurduğu kuralların ardından paylaşıldı. Singapurlu bayi SourceIT'e göre küçük bir rack cluster'ın tedariki artık 8 ila 12 ay sürüyor; bu süreye BIS lisansları dahil. İki kaynak ek kontrollerin bazı sevkiyatları geciktirmesini bekliyor."
+          ],
+          "sources": [
+            {
+              "label": "CNBC: Nvidia'nın neocloud uyum belgeleri",
+              "url": "https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html"
+            },
+            {
+              "label": "17 Kasım sayısı: ABD veri merkezlerini lisansa bağladı",
+              "url": "#2026-11-17-is-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "GitHub App token'ı için özel anahtarsız Actions, Claude Code'da MCP skill'leri ve tehlikeli `find` düzeltmesi",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Özellik · GitHub Actions",
+          "headline": "GitHub App token'ı artık Actions'ta private key'siz alınabiliyor",
+          "paragraphs": [
+            "GitHub Actions workflow'ları bir GitHub App'in installation token'ını artık secret'larda saklanan private key olmadan alabiliyor. 18 Aralık'ta public preview olarak açılan workload federation'da güvenilen workflow, çalışırken OIDC token'ını kısa ömürlü bir installation token'ıyla değiştiriyor. Organization owner ya da GitHub App manager, app üzerinde güvenilen workflow'u bir politikayla tanımlıyor: repo, workflow dosyası, branch ve event türleri. App başına en fazla 10 politika var. Workflow'da `actions/create-github-app-token` v3.5.0 ya da üstü, `private-key` girdisi olmadan ve `id-token: write` izniyle kullanılıyor. Şimdilik yalnızca sahibi olan organization'a kurulabilen private app'ler destekleniyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: GitHub Apps now trust Actions workflows as credentials",
+              "url": "https://github.blog/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Claude Code",
+          "headline": "Claude Code 2.1.353, budanan klasörü de silen `find` hatasını kapattı",
+          "paragraphs": [
+            "Claude Code'un Bash aracında hem `-prune` hem `-delete` kullanan `find` komutları, budanan klasördeki dosyaları da siliyordu. 18 Aralık'ta çıkan 2.1.353 bu tür komutları artık reddediyor; macOS ve Linux'ta eski sürüm kullananlar için yükseltme bu yüzden önemli. Sürümle, MCP sunucularının Claude Code'a sunduğu skill'ler de genel kullanıma açıldı. `/resume` sonrası `/rewind`'ın yalnızca önceki konuşmanın düzenlediği dosyaların üzerine yazması düzeltildi. Sürüm, Bedrock'ta 8 Ocak 2027'de kapanacak Claude Opus 4.1 için uyarı ekledi."
+          ],
+          "sources": [
+            {
+              "label": "Claude Code changelog: 2.1.353",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+            },
+            {
+              "label": "npm: @anthropic-ai/claude-code sürüm tarihleri",
+              "url": "https://www.npmjs.com/package/@anthropic-ai/claude-code?activeTab=versions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Spring Integration'da uzaktan kod çalıştırma ve Spring LDAP'ın açık test sunucusu, Spring AI'da varsayılan model değişikliği",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Spring",
+          "headline": "Spring Integration'ın REST Control Bus'ı uzaktan kod çalıştırıyor",
+          "paragraphs": [
+            "Spring Integration'da REST Control Bus'ı `@EnableControlBusController` ile açan uygulamalar, düşük yetkili bir saldırganın uzak bir XML bean tanımı yükletip kod çalıştırmasına açık (CVE-2026-59497, HIGH). Aynı sürümler iki deserialization açığını da kapatıyor; trusted package'lar artık tam adla eşleşiyor, alt paketler ayrıca listelenmeli. Kritik derecedeki Spring LDAP açığında (CVE-2026-59455) `spring-ldap-test`'in gömülü ApacheDS sunucusu bütün ağ arayüzlerinde kimlik doğrulamasız bağlantı kabul ediyor. Paylaşılan CI agent'ları risk altında; hemen yükseltemeyenler portu host firewall'uyla kapatabilir."
+          ],
+          "table": {
+            "title": "Etkilenen sürümler ve açık kaynak düzeltmeler",
+            "cols": [
+              "Proje",
+              "Etkilenen sürümler",
+              "Açık kaynak düzeltme"
+            ],
+            "rows": [
+              [
+                "Spring Integration",
+                "7.2.0, 7.1.0-7.1.3, 7.0.0-7.0.8, 6.5.0-6.5.12, 6.4.0-6.4.14",
+                "7.2.1, 7.1.4, 7.0.9"
+              ],
+              [
+                "Spring LDAP",
+                "4.2.0, 4.1.0-4.1.3, 4.0.0-4.0.7, 3.3.0-3.3.10, 3.2.0-3.2.20, 2.4.7 ve öncesi",
+                "4.2.1, 4.1.4, 4.0.8"
+              ]
+            ],
+            "note": "Spring Integration 6.5 ve 6.4 ile Spring LDAP 3.3, 3.2 ve 2.4 hatlarının düzeltmeleri yalnızca Enterprise Support'ta."
+          },
+          "sources": [
+            {
+              "label": "Spring: CVE-2026-59497",
+              "url": "https://spring.io/security/cve-2026-59497"
+            },
+            {
+              "label": "Spring: CVE-2026-59455",
+              "url": "https://spring.io/security/cve-2026-59455"
+            },
+            {
+              "label": "Spring blog: Spring Integration 7.2.1, 7.1.4 ve 7.0.9",
+              "url": "https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Spring AI",
+          "headline": "Spring AI'da varsayılan OpenAI sohbet modeli `gpt-5.4-mini` oldu",
+          "paragraphs": [
+            "Spring AI 2.1.1 ve 2.0.4'te varsayılan OpenAI sohbet modeli `gpt-5.4-mini`, görüntü üretim modeli `gpt-image-2.6-flare` oldu; önceki varsayılanlar Aralık'ta kapatıldı. Modeli açıkça seçmeyen uygulamalar yükseltmeyle başka bir modele geçiyor. İki sürümde de `RedisVectorStore.searchByText` filtre değerlerini kendisi escape ediyor; elle escape eden kod artık eşleşmiyor. Yalnızca 2.1.1'de Google GenAI Java SDK 2.x'e geçildi: uygulamanın kendi kurduğu `Client` varsayılan olarak function calling'i reddeden `v1` API'ye gidiyor. İki sürüm MCP sunucu starter'larındaki ve PDF okuyucusundaki üç açığı da kapatıyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring AI 2.1.1 ve 2.0.4",
+              "url": "https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "ServiceNow'da istismar edilen sandbox kaçışı, LiteLLM proxy'sinde anahtar sızdıran açık, Apache Druid'de okuma yetkisiyle kod çalıştırma",
+      "patch": [
+        {
+          "text": "ServiceNow AI Platform self-hosted: Zurich, Australia ve Brazil için KB3241765'teki yamayı hemen uygulayın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Mitel MiCollab ve MiVoice: KEV'e giren sekiz açık için üretici yamalarını 21 Aralık'tan önce uygulayın",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        },
+        {
+          "text": "Acronis Backup: istismar edilen iki yeni açık KEV'de; üretici güncellemesini 1 Ocak'tan önce uygulayın",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · ServiceNow",
+          "alert": true,
+          "headline": "ServiceNow'da kimlik doğrulamasız sandbox kaçışı istismarda",
+          "paragraphs": [
+            "ServiceNow AI Platform'daki CVE-2026-138442 (CVSS 9.3), kimlik doğrulaması olmayan bir kullanıcının script sandbox kısıtlarını aşıp instance üzerinde kod çalıştırmasına izin veriyor. ServiceNow yamadan önce “sınırlı istismar” tespit ettiğini ve etkilenen müşterileri bilgilendirdiğini söylüyor. IOC yayımlanmadı; ele geçirilip geçirilmediğinizi duyurudan anlayamazsınız. Barındırılan instance'lar güncellendi; self-hosted ve partner müşteriler yamayı kendileri uygulamalı: Zurich'te Patch 12 W46, Australia'da Patch 5a W46, Brazil'de Patch 2 W46 ya da sonrası."
+          ],
+          "sources": [
+            {
+              "label": "ServiceNow: KB3241765",
+              "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+            },
+            {
+              "label": "The Hacker News: ServiceNow AI Platform açığı",
+              "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki yükseltme · LiteLLM",
+          "headline": "LiteLLM'de sıradan bir virtual key master key'i okutuyor",
+          "paragraphs": [
+            "Tek modelle sınırlı da olsa geçerli herhangi bir virtual key, LiteLLM proxy'sinde büyük-küçük harf karışık yazılmış bir form Content-Type'ıyla gövde kontrollerini atlayabiliyor (CVSS 9.9). Saldırgan böylece sağlayıcı API anahtarlarını ve master key dahil ortam değişkenlerini okuyor. Eski sürümlerde key gerektirmeyen bir yol da var; 1.108.21 ve 1.111.1 yalnızca onu kapatıyor. Bütün açıkları kapatan sürümler 1.108.33, 1.112.9, 1.113.7 ve 1.114.1. Yükseltemeyenler küçük harf olmayan Content-Type'ları reverse proxy'de reddedebilir; şüphede master key ve sağlayıcı anahtarları rotate edilmeli."
+          ],
+          "sources": [
+            {
+              "label": "GitHub advisory: GHSA-6g5v-v6mm-qqfv",
+              "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+            },
+            {
+              "label": "GitHub advisory: GHSA-w3rf-r5cc-8jcg",
+              "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg"
+            },
+            {
+              "label": "The Hacker News: LiteLLM proxy açıkları",
+              "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+            },
+            {
+              "label": "19 Kasım sayısı: LiteLLM custom_code açığı",
+              "url": "#2026-11-19-kisa-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Yetki yükseltme · Apache Druid",
+          "headline": "Apache Druid'de okuma yetkisi kod çalıştırmaya yetiyor",
+          "paragraphs": [
+            "Apache Druid 37.0.0-38.0.0'da bir datasource'u okuma yetkisi olan kullanıcı, Druid süreci kullanıcısıyla kod çalıştırabiliyor (CVE-2026-111799). Saldırgan, MSQ görev motorunun query context parametrelerini worker görevlerine JVM seçeneği olarak geçirmesini kullanıyor. Düzeltme 39.0.0'da. Yükseltemeyenler Broker'larda `druid.auth.authorizeQueryContextParams` değerini `true` yapıp `druid.auth.unsecuredContextKeys` ile kısa bir allowlist tanımlamalı. `druid.indexer.runner.javaOpts`, `druid.indexer.runner.javaOptsArray` ve `druid.indexer.fork.property` önekli anahtarlar listeye girmemeli. Kaynağa göre yalnızca tam adla eşleşen `druid.auth.securedContextKeys` bu öneki engelleyemiyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-111799 Apache Druid",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/18/5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "arastirma-halusinasyon",
+    "kicker": "Araştırma ve analiz",
+    "title": "Belgeye dayalı analizde halüsinasyonu azaltmak: alıntı, kaynak ve “bilmiyorum”",
+    "intro": "Uzun bir raporu, politikayı ya da sözleşmeyi modele analiz ettirirken en pahalı hata, belgede olmayan bir iddianın güvenle yazılmasıdır. Birkaç prompt değişikliği bu hatayı azaltır ve kalanını denetlenebilir hale getirir.",
+    "when": "Cevabın verilen belgelere dayanması gereken işlerde işe yarar: uyumluluk incelemesi, rapor analizi, belgelerden duyuru taslağı. Anthropic'in belgesi bu tekniklerin halüsinasyonu azalttığını ama tamamen ortadan kaldırmadığını, kritik bilginin yine doğrulanması gerektiğini yazıyor.",
+    "steps": [
+      "“Bilmiyorum” demeye izin verin. Anthropic'in Claude belgeleri, modele belirsizliği kabul etme iznini açıkça vermenin yanlış bilgiyi ciddi ölçüde azaltabildiğini yazıyor. Örnek prompt, belge gereken bilgiyi içermiyorsa modelin bunu belirli bir cümleyle söylemesini istiyor. OpenAI'ın araştırması nedenini açıklıyor: yalnızca doğruluğu ölçen değerlendirmeler tahmin etmeyi ödüllendiriyor, “bilmiyorum” ise puan getirmiyor.",
+      "Önce birebir alıntı çıkartın. Anthropic, 20 bin token'dan uzun belgelerde modelin işe başlamadan önce ilgili kısımları kelimesi kelimesine alıntılamasını ve analizi yalnızca bu alıntılara dayandırmasını öneriyor. Alıntı bulunamazsa model bunu açıkça söylemeli; analizde alıntılara numarayla atıf yapılıyor.",
+      "Her iddiaya alıntı isteyin, bulunamayanı sildirin. Belgedeki öneri, model metni yazdıktan sonra her iddia için destekleyen bir alıntı aramasını ve bulamadığı iddiayı geri çekmesini istemek. Örnek prompt silinen iddianın yerini boş köşeli parantezle işaretletiyor; böylece neyin çıkarıldığı görülüyor.",
+      "Bilgiyi verilen belgelerle sınırlayın. Anthropic, modele genel bilgisini değil yalnızca verilen belgeleri kullanmasını açıkça söylemeyi öneriyor.",
+      "Aynı soruyu birkaç kez sorun. Anthropic'e göre aynı prompt'u birden çok kez çalıştırıp çıktıları karşılaştırmak, halüsinasyon işareti olabilecek tutarsızlıkları ortaya çıkarıyor. Bir çıktıyı sonraki prompt'ta modele doğrulatmak ya da genişletmek de tutarsızlıkları yakalamaya yarıyor."
+    ],
+    "example": {
+      "label": "Örnek prompt: alıntıya dayalı politika incelemesi",
+      "lang": "text",
+      "code": "Aşağıdaki erişim politikasını, ekte verilen denetim kontrol listesine göre incele.\n<policy>\n{{POLICY}}\n</policy>\n<checklist>\n{{CHECKLIST}}\n</checklist>\n1. Her kontrol maddesi için politikadan ilgili kısmı kelimesi kelimesine alıntıla ve alıntıları numarala. Uygun alıntı yoksa \"İlgili alıntı bulunamadı\" yaz.\n2. Değerlendirmeyi yalnızca bu alıntılara dayandır ve alıntılara numarayla atıf yap. Genel bilgini kullanma.\n3. Politika bir maddeyi değerlendirmeye yetmiyorsa \"Bu maddeyi değerlendirmek için yeterli bilgi yok\" yaz.\n4. Bitirdikten sonra her iddiayı tekrar kontrol et: destekleyen alıntı bulamadığın iddiayı sil ve yerine [] koy."
+    },
+    "pitfall": "Çekimser kalmanın bir bedeli var: OpenAI, kısa olgu sorularından oluşan SimpleQA testinde iki modelini karşılaştırdı. Soruların %52'sinde çekimser kalan model %26 hata yaptı, neredeyse hiç çekimser kalmayan model %75; ama doğru cevap oranları %22 ve %24'te birbirine yakındı. Daha az hata, daha çok cevapsız soru demek; cevapsız kalan maddeleri belgeye bakarak kendiniz tamamlamanız gerekir.",
+    "sources": [
+      {
+        "label": "Claude belgeleri: Reduce hallucinations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "label": "OpenAI: Why language models hallucinate",
+        "url": "https://openai.com/index/why-language-models-hallucinate/"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending ve Trendshift · yıldızlar 19 Aralık",
+    "items": [
+      {
+        "name": "anthropics/rattle",
+        "url": "https://github.com/anthropics/rattle",
+        "stars": "10,6 bin",
+        "starsValue": 10600,
+        "cat": "Doğrulanmış programlama",
+        "why": "Anthropic'in araştırma preview'ı olarak yayımladığı, Rust'a benzeyen ve dependent type'larla doğrulanmış programları x86-64 Linux çalıştırılabilir dosyalarına derleyen dil; repo bakım görmüyor ve katkı kabul etmiyor. 18 Aralık'ta yayımlandı; aynı gün bir geliştirici parser'da geçerli kodu reddeden üç hata bildirdi, README de kaynak kodu IR'a çeviren frontend'in doğrulanmadığını yazıyor.",
+        "meta": "Doğrulanmış programlama"
+      },
+      {
+        "name": "openhackai/OpenHack",
+        "url": "https://github.com/openhackai/OpenHack",
+        "stars": "1,5 bin",
+        "starsValue": 1500,
+        "cat": "Güvenlik",
+        "why": "Kaynak kodu tarayıp yetkili olunan web uygulamalarına pentest yapan yerel AI güvenlik tarayıcısı; OpenAI ya da Anthropic API'siyle, Codex ve Claude Code girişleriyle çalışıyor. 18 Aralık'taki v2.1.0, Docker sandbox'ında çalışan uygulamalara pentest ekledi ve lisansı MIT'den AGPL-3.0'a çevirdi.",
+        "meta": "Güvenlik"
+      },
+      {
+        "name": "fastrepl/anarlog",
+        "url": "https://github.com/fastrepl/anarlog",
+        "stars": "10.624",
+        "starsValue": 10624,
+        "lang": "Rust",
+        "cat": "Verimlilik",
+        "why": "Toplantılara bot sokmadan kayıt alan, özetini kullanıcının kendi API anahtarıyla çıkaran local-first not uygulaması. 18 Aralık'taki 2.0.20, başka bir uygulama mikrofonu kullanmaya başlayınca kayda beş saniyelik geri sayım ile Scaleway ve Zoom Scribe sağlayıcılarını ekledi.",
+        "meta": "Rust · Verimlilik"
+      },
+      {
+        "name": "Leonxlnx/cinetic",
+        "url": "https://github.com/Leonxlnx/cinetic",
+        "stars": "4.166",
+        "starsValue": 4166,
+        "lang": "TypeScript",
+        "cat": "Agent skill'i",
+        "why": "Kodlama agent'ına koddan tanıtım filmi ve motion design ürettiren skill. 16 Aralık'taki v3, agent'ın senaryo yazmasını, görseli müziğe göre kesmesini ve çıktıyı denetlemesini sağlayan Studio skill'ini getirdi.",
+        "meta": "TypeScript · Agent skill'i"
+      },
+      {
+        "name": "lymvista/DeskDive",
+        "url": "https://github.com/lymvista/DeskDive",
+        "stars": "3,4 bin",
+        "starsValue": 3400,
+        "lang": "Rust",
+        "cat": "Computer use",
+        "why": "Herhangi bir modele masaüstünü düşük gecikmeli ekran yakalama ve MCP desteğiyle kullandıran, kendini OpenAI'ın Skydive'ına açık kaynak alternatif olarak tanıtan Rust aracı. 19 Aralık'taki v0.4.0, Linux Wayland desteği, beş rolde değiştirilebilir model yönlendirmesi ve `--json` çıktılı CLI getirdi.",
+        "meta": "Rust · Computer use"
+      },
+      {
+        "name": "Ray-lea/Argus",
+        "url": "https://github.com/Ray-lea/Argus",
+        "stars": "26,3 bin",
+        "starsValue": 26300,
+        "lang": "Rust",
+        "cat": "Masaüstü aracı",
+        "why": "Rust ve GPUI Kit ile yazılmış Windows görev yöneticisi. 17 Aralık'taki v0.9.0 bellek ve GPU ayrıntı görünümleri, süreç arama ve izleme listeleri ekledi; servis protokolünde ve geçmiş dosyalarında breaking change var.",
+        "meta": "Rust · Masaüstü aracı"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Model · GitHub Copilot",
+      "text": "GitHub Copilot'ta Kimi K3 ve MAI-Code-1.1-Flash 18 Aralık'ta bütün deneyimlerden kaldırıldı; önerilen yerine geçenler Kimi K3.1 Pro ve MAI Code 2 Flash. Business ve Enterprise yöneticilerinin yeni modelleri politika ayarlarından açması gerekebiliyor.",
+      "url": "https://github.blog/changelog/2026-12-18-github-copilot-models-deprecated-on-december-18-2026/"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub'ın AI Scan'i artık zayıf kriptografiyi ve post-quantum geçişte gözden geçirilmesi gereken klasik kriptografiyi de işaretliyor (public preview). Tespitler AI Scan kullanan repolarda varsayılan olarak açık; her tarama Code Security AI kredisi ve Actions dakikası harcıyor, GitHub Enterprise Server'da yok.",
+      "url": "https://github.blog/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/"
+    },
+    {
+      "tag": "Politika · GitHub Copilot",
+      "text": "Enterprise yöneticileri artık Copilot'u GitHub Mobile'da GitHub.com'dan ayrı olarak kapatabiliyor. Yeni ayar, Copilot in the cloud politikasının altında bir alt politika; elle kapatılana kadar üst politikanın değerini izliyor.",
+      "url": "https://github.blog/changelog/2026-12-18-standalone-policy-for-copilot-in-github-mobile-ga/"
+    },
+    {
+      "tag": "Takip · 1Password",
+      "text": "1Password'ün kök neden raporuna göre saldırı, sahte bir işe alımcının bir geliştiriciye verdiği kodlama alıştırmasıyla başladı; saldırgan çalınan token'la incelenmemiş kodu release tag'iyle production'a gönderdi. Şirket artık release tag'ini yalnızca onaylı otomasyona oluşturtuyor. Şirkete göre çalınan veriler hesaba ya da vault'a erişim sağlamıyor; verisi etkilenen müşterilere bildirim gönderildi.",
+      "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+      "ref": "#2026-11-26-guvenlik-1"
+    },
+    {
+      "tag": "Güvenlik · VMware",
+      "text": "Broadcom ESX, vCenter, Workstation, Fusion ve Remote Console'da 13 açığı kapattı. En ağırları (CVSS 9.3), VM'de yerel yönetici olan saldırganın sanal donanım üzerinden host'a ulaşmasına izin veriyor. 3D hızlandırması açık VM'leri olanlar ESXi güncellemesini uygulamalı ya da 3D grafiği kapatmalı; Workstation ve Fusion'da düzeltme 26H2'de.",
+      "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    },
+    {
+      "tag": "Şirket · Anthropic",
+      "text": "Anthropic'in piyasa değeri, hisseleri 18 Aralık'ta %12 yükselince ilk kez 2 trilyon doların üzerinde kapandı; şirket Kasım'da yaklaşık 1,8 trilyon dolarla borsaya girmişti.",
+      "url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
+    }
+  ]
+}

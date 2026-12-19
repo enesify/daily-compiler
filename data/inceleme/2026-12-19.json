@@ -1,0 +1,571 @@
+{
+  "tarih": "2026-12-19",
+  "sayi": 47,
+  "puan": {
+    "icerik": 7.5,
+    "dogruluk": 6.5,
+    "dil": 7.5,
+    "tasarim": 8
+  },
+  "gerekce": {
+    "icerik": "Manşet ve Geliştirme/Java seçimi okura eylem veriyor, okurun durumuna göre ayrım yapılmış; ama manşet başlığı en iyi senaryoyu öne çıkarıyor, Atölye'nin uyarısı yanlış bir karşılaştırmaya dayanıyor, Kısa Kısa ve Takvim'de eylemsiz dolgu var.",
+    "dogruluk": "Manşet ve güvenlik haberlerinin çoğu kaynakla tutuyor, ama Nvidia haberinde ters okunmuş bir rakam, manşette linksiz bir CNBC atfı, 1Password kısasında kaynakta yazmayan bir 'yapılacak bir şey yok' cümlesi ve rattle reposunda yanlış bir tarih var.",
+    "dil": "Cümleler kısa ve çoğu terim doğru; ancak rol ve özellik adlarının çevrildiği, yerleşik olmayan Türkçe karşılıkların (kaçışlama, ön uç, yoğun model, özel anahtar) kullanıldığı ve manşette tablo rakamlarının metinde tekrar sayıldığı yerler var.",
+    "tasarim": "Sayfa dört ekranda temiz ve tutarlı: taşma, üst üste binme ya da bileşen karışıklığı yok. Ama Druid haberinde uzun bir kod parçası kendi içinden bölünüyor, manşet tablosunun bir sütunu neredeyse boş, manşetteki 166 bin / 97 bin karşılaştırması da üç yerde tekrarlanıyor."
+  },
+  "dogrulanan": 23,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "is-2 · Nvidia, neocloud'lardan ihracat ihlali bildirimi istiyor",
+      "sorun": "'Küçük bir rack cluster'ın tedarik süresi 8 aydan 12 aya çıktı' yanlış. Kaynakta tedarik süresi 8'den 12'ye çıkmış değil, şu anda 8 ile 12 ay arasında sürüyor. Bu süreye BIS lisansları da dahil. Ayrıca kural 19 Kasım'da 'yürürlüğe girmedi', BIS tarafından 'duyuruldu'.",
+      "kanit": "CNBC: Wei Fei (SourceIT) küçük bir rack cluster'ın tedarikinin artık 'eight to 12 months' sürdüğünü, bunun öncekinden uzun olduğunu ve tahmine BIS lisanslarının dahil olduğunu söylüyor; kısıtlamalar 'introduced on Nov. 19 by the Bureau of Industry and Security'; Nvidia yorum yapmayı reddetti. https://www.cnbc.com/2026/12/18/nvidia-ai-cloud-compliance.html",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "kaynak",
+      "onem": "kritik",
+      "konum": "lead.paragraphs[2] · 'CNBC de bu rakamları Google'ın iç testlerine dayandırıyor'",
+      "sorun": "Manşette CNBC'ye atıf var ama kaynaklarda CNBC bağlantısı yok. Arama da Helium hakkında bir CNBC haberi bulmadı. Bu cümle kaynaksız.",
+      "kanit": "lead.sources yalnızca Google, Artificial Analysis, GitHub changelog ve iç atıftan oluşuyor; aynı gün çıkan CNBC Anthropic haberinde (https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html) Gemini ya da Helium geçmiyor.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm: metinde atıf yapılan her kaynak listede olmalı; kontrol.py metinde adı geçen yayının kaynaklarda olup olmadığını denetlemiyor",
+      "not": "CNBC yazısı vardı ve okunmuştu; bağlantı listeye eklenmemişti. Bulgu kaynağın bulunamadığını söylüyor ama yazı mevcut, eklendi."
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[2] · Takip · 1Password",
+      "sorun": "'kullanıcıların hesaplarında bir şey değiştirmesi gerekmiyor' cümlesi kaynakta yazmıyor. Rapor kullanıcılara bir eylem önermiyor ama 'gerekmiyor' da demiyor. Verileri sızan müşterilere bildirim gönderildiğini yazıyor.",
+      "kanit": "1Password raporu: çalınan veri 'cannot give someone access to an account or vault data'; 'we have sent notices to all customers whose data was included'; kurtarma kodu 6 haneden 10 karakterli alfanümerik koda uzatıldı. https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "repos.items[0] · anthropics/rattle",
+      "sorun": "'ertesi gün bir geliştirici parser'ında geçerli kodu reddeden üç hata yayımladı' cümlesindeki tarih yanlış. Issue repoyla aynı gün açılmış.",
+      "kanit": "Issue #53 '[parser] Three unexpected parses.' (modulovalue) 18 Aralık 2026'da açılmış; 19 Aralık tarihli olan yalnızca ilk yorum. https://github.com/anthropics/rattle/issues/53",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "lead.table · Gemini 4 Hydrogen satırı (50) ve Benchmark bandı",
+      "sorun": "Tablo, AA v5.1'e göre Hydrogen'in en yüksek puanını 50 veriyor. data/modeller.json (v5.0.2) ve 13 Kasım manşeti ise Hydrogen xhigh için 54 diyor. Aynı sayfadaki Benchmark bandında okur 54 görecek, metin ise endeks sürümünün değiştiğini söylemiyor. Ayrıca Helium modeller.json'da yok; günün sayısında yeni model sürümü haberi olduğu için CLAUDE.md'ye göre modeller-guncelle adımlarının uygulanması gerekiyor.",
+      "kanit": "AA Helium sayfası: Hydrogen 'Highest Intelligence' 50 (v5.1), ayar belirtilmemiş. https://artificialanalysis.ai/models/gemini-helium ; data/modeller.json: Gemini 4 Hydrogen ayar xhigh, zeka 54, kaynak notu 'Intelligence Index v5.0.2'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md 2. bölüm Rakamlar: benchmark endeksinin sürümü değişip bant verisi eskiyse ne yapılacağı yazmıyor",
+      "not": "modeller-guncelle ile veri v5.1'e yenilendi; manşette sürüm farkı tek cümleyle yazıldı."
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · LiteLLM'de sıradan bir virtual key master key'i okutuyor",
+      "sorun": "Haberde iki eksik var. (1) Beş advisory'den birinde eski sürümlerde anahtarsız (kimlik doğrulamasız) bir yol var (CVSS 9.8); metin bütün açıkların geçerli bir key gerektirdiğini düşündürüyor. (2) 1.108.21 ve 1.111.1 yalnızca bu anahtarsız yolu kapattı; bu sürümlerdeki proxy'ler diğer dört açığa hâlâ açık. Bu tuzak okurun yükseltme kararını doğrudan etkiliyor. Advisory'lerde istismar edilip edilmediği de yazmıyor.",
+      "kanit": "The Hacker News: 9.8 puanlı 'no-key route' eski sürümlerde çalışıyor (GHSA-pr9m-xfj5-j534); '1.108.21 and 1.111.1 closed only the no-key route'. https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım güvenlik haberini kaynakla karşılaştırma: aynı paketin birden çok advisory'si olduğunda hepsinin sürüm notlarının okunması açıkça istenmiyor",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Apache Druid'de okuma yetkisi kod çalıştırmaya yetiyor",
+      "sorun": "Geçici önlemdeki 'allowlist'e girmemesi gereken anahtarlar' listesi eksik. `druid.indexer.runner.javaOptsArray` metinde yok. Okur yalnızca metindeki iki anahtarı dışarıda bırakırsa açık kapanmamış olur. Kaynağın 'securedContextKeys değil unsecuredContextKeys kullanın' uyarısı da metinde yok.",
+      "kanit": "oss-security: allowlist'e `druid.indexer.runner.javaOpts`, `druid.indexer.runner.javaOptsArray` ve `druid.indexer.fork.property` önekli anahtarlar eklenmemeli; securedContextKeys yalnızca tam adla eşleştiği için öneki engelleyemiyor. https://www.openwall.com/lists/oss-security/2026/12/18/5",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım: Workaround bölümündeki her adımın metne girdiği tek tek karşılaştırılmadı",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-1 · Spring Integration'ın REST Control Bus'ı uzaktan kod çalıştırıyor",
+      "sorun": "Kaynak olarak verilen sürüm yazısına göre 7.2.1, 7.1.4 ve 7.0.9 iki JSON deserialization açığını da kapatıyor (CVE-2026-123882, CVE-2026-59494). Bu sürümlerde trusted package eşleşmesi tam ada geçiyor; alt paketlere dayanan uygulamaların bunları açıkça listelemesi gerekiyor. Yükseltmeyle gelen bu davranış değişikliği metinde yok. 7.0.9'un 7.0.x'in son OSS sürümü olduğu da yazmıyor.",
+      "kanit": "Spring blog: 'JSON mappers now match trusted packages exactly, so subpackages must be listed explicitly'; 7.0.9 'last OSS release of the 7.0.x generation'. https://spring.io/blog/2026/12/18/spring-integration-7-2-1-available",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "java-2 · Spring AI'da varsayılan OpenAI sohbet modeli `gpt-5.4-mini` oldu",
+      "sorun": "Değişikliklerin hangi sürüme ait olduğu yanlış ya da belirsiz. RedisVectorStore değişikliği yalnızca '2.1.1'de' diye yazılmış ama iki sürümde de var. Google GenAI SDK 2.x geçişi ise yalnızca 2.1.1'de, metin bunu söylemiyor. 2.0.4 kullanan okur yanlış sonuca varır.",
+      "kanit": "Spring blog: RedisVectorStore escaping 'Applies to both 2.1.1 and 2.0.4'; Google GenAI Java SDK 2.x 'Applies to 2.1.1 only'. https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "briefs[3] · Güvenlik · VMware",
+      "sorun": "Bağlantı VMSA'nın kendisine değil, Broadcom'un SSS sayfasına gidiyor. Bu sayfada '13 açık', 'CVSS 9.3', 'VM'de yerel yönetici' ve 'Workstation ve Fusion'da düzeltme 26H2'de' bilgileri yok; açık sayısı, puanlar ve sürümler için VMSA'ya yönlendiriyor. Bu rakamlar verilen kaynakla doğrulanamadı. SSS ayrıca VMware Remote Console'un da güncelleme gerektirdiğini yazıyor; kısa haberde bu ürün yok.",
+      "kanit": "SSS Q6: 'Please refer to the VMSA itself, which lists the severity and the ... CVSS score'; Q13: 'refer to the VMSA for the fixed versions'; Q14 Remote Console. https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0012/README.md",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Bağlantı Broadcom'un VMSA bildirimine çevrildi; rakamlar The Hacker News'in VMSA özetinden."
+    },
+    {
+      "id": "b11",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "atolye.pitfall",
+      "sorun": "SimpleQA rakamları iki farklı modelin karşılaştırması: gpt-5-thinking-mini ile o4-mini. Bir prompt'a 'bilmiyorum' izni vermenin ölçümü değil. 'hata oranı %26'ya indi' de tek bir modelde bir değişiklik olmuş gibi okunuyor. Metin bu rakamları prompt tekniğinin bedeli olarak sunuyor; bu, kaynağın söylediğini aşıyor.",
+      "kanit": "OpenAI: gpt-5-thinking-mini çekimser %52, doğru %22, hata %26; o4-mini çekimser %1, doğru %24, hata %75. Tablo modelleri karşılaştırıyor, prompt değişikliği yok. https://openai.com/index/why-language-models-hallucinate/",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "ATOLYE.md 2. bölüm Ölçüm dürüstlüğü: bir model karşılaştırmasının bir prompt tekniğinin etkisi gibi sunulmaması açıkça yazmıyor",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-5 · OpenAI: modelleri Etched çipine 28 saatte kernel yazdı",
+      "sorun": "'Yalnızca belgelerden yola çıkan' ve 'sıfırdan' kaynağı aşıyor; kaynak modellere belgelerin verildiğini söylüyor, 'yalnızca' demiyor. Ayrıca prefill başlangıç noktası 'uzmanların optimize ettiği' diye yazılmış ama kaynakta 'uzman kernel mühendisleri ve AI agent'larının' optimize ettiği bir uygulama. %14,2'lik artış 30 saatte geldi; bu süre de metinde yok.",
+      "kanit": "OpenAI: models were given 'documentation for Etched's programming model and architecture'; baseline 'already optimized by both expert kernel engineers and AI agents'; +14,2% 30 saatte. https://openai.com/index/faster-inference-with-etched/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[0] · `gemini-helium`, ücretsiz/ücretli katman, 'halefi'",
+      "sorun": "Model kimliği, ücretsiz ve ücretli katman bilgisi ve 'API changelog'u onu Hydrogen'in halefi olarak tanıtıyor' cümlesi Gemini API changelog'unda doğru. Ama changelog kaynaklarda yok, Google blogunda da bu bilgiler geçmiyor.",
+      "kanit": "Changelog: 'Gemini Helium (`gemini-helium`) generally available ... on both the free and paid tiers ... Succeeding `gemini-4-hydrogen`.' https://aistudio.google.com/docs/changelog",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "calendar[0] ve patch[1-2] · Mitel 21 Aralık, Acronis 1 Ocak",
+      "sorun": "Tarihler doğru ama bağlantı verilen CISA uyarısında son tarih yazmıyor. Tarihler KEV kataloğunda.",
+      "kanit": "KEV JSON: Mitel CVE'leri dueDate 2026-12-21, Acronis CVE-2026-152070/152079 dueDate 2027-01-01; uyarı sayfasında tarih yok. https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-2 · GPT-Live-1.2",
+      "sorun": "'hafif sürüm Quip' nitelemesi kaynakta yok. Kaynakta adı 'GPT-Live-1.2 Quip' ve yalnızca GPT-Live-1.1'den daha zeki olduğu yazıyor.",
+      "kanit": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "ai-3 · Muse Glimmer 1.5 · '24 GiB'lık bir kart 512 bin token'",
+      "sorun": "Rakam Meta'nın sayfasında yok, yalnızca TestingCatalog'da var. 'Meta'ya göre' atfı bağlantılı Meta sayfasıyla doğrulanmıyor.",
+      "kanit": "dev.meta.ai sayfasında VRAM ya da context rakamı yok; TestingCatalog: 'A 24 GiB card like the RTX 4090 fits 512K context'. https://www.testingcatalog.com/meta-releases-muse-glimmer-1-5-for-local-coding-and-ai-agents/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · ServiceNow KB3241765",
+      "sorun": "ServiceNow KB sayfası WebFetch ile açılmadı; sayfa JS ile yükleniyor ve yalnızca 'Loading...' döndü. Rakamlar ve yamalar The Hacker News'ten doğrulandı. Aynı yamalar kimlik doğrulamasız iki açığı daha kapatıyor (CVE-2026-133518 CVSS 6.9, CVE-2026-129922 CVSS 8.7); metinde yok.",
+      "kanit": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Metin 60-90 kelime sınırında; ek iki açık okurun yapacağı işi değiştirmiyor (aynı yama)."
+    },
+    {
+      "id": "b18",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · headline",
+      "sorun": "Başlık “bağımsız endekste 5 puan önde” diyor; oysa metne göre bu yalnızca xhigh ayarında ve yaklaşık 1,7 kat çıktı token'ıyla geçerli. Varsayılan high ayarında Helium, Hydrogen'le aynı puanda. Fiyat aynı olsa da xhigh'ta görev başına maliyet artıyor. Başlık en iyi senaryoyu öne çıkarıyor.",
+      "kanit": "Deck: “varsayılan high ayarında ise Hydrogen'in puanında kalıyor”; p2: “Aradaki farkın bedeli token”. Altın sayı (18 Kasım) başlıkta ve deck'te bağımsız ölçümün olumsuz yanını hemen veriyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "calendar[1] ve briefs[4] · Anthropic hissesi",
+      "sorun": "Anthropic'in borsa haberi sayıda iki yer alıyor: Kısa Kısa'da piyasa değeri, Takvim'de Nasdaq-100'e giriş. İkisi de okurun bir araç, altyapı ya da maliyet kararına dokunmuyor. Gazeteyi Claude yazdığı için Anthropic'in finans haberine iki yer vermek eşit muamele açısından da göze batıyor.",
+      "kanit": "KURALLAR 4: yatırım haberi okura bir şey söylemiyorsa Kısa Kısa'ya gider; Kısa Kısa'da dolgu olmaz. Takvim maddesi eylem içermiyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Takvim'den Nasdaq-100 çıkarıldı; kısa haber tek yerde kaldı."
+    },
+    {
+      "id": "b20",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "manset · deck, p2, table, box[1]",
+      "sorun": "Aynı rakamlar dört kez geçiyor: xhigh 55, high 50, 166 bin ve 97 bin token, 1,7 kat. Deck'te, p2'de, tabloda ve öneri kutusunda tekrar ediliyorlar. p2 tablodaki değerleri tek tek sayıyor. Tablonun 4 satırından 3'ünde maliyet sütunu “–”, Hydrogen satırında yalnızca puan var.",
+      "kanit": "KURALLAR 5: “grafikteki rakamları metinde tek tek sıralama”; ALTIN: “paragraf rakamları saymaz”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "manset · box[0]",
+      "sorun": "“fark harcanan token'da çıkacak” bir tahmin. Helium'un varsayılan ayarda daha az token harcadığı yalnızca Google'ın beyanı; bağımsız ölçümde Hydrogen'in token rakamı yok. Öneri kutusu Google'ın iddiasını olgu gibi sunuyor.",
+      "kanit": "Tabloda Hydrogen'in çıktı token'ı “–”; p3: token tasarrufu “Şirkete göre”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Claude Code 2.1.353",
+      "sorun": "Haber sürüm notunu sıralıyor ve en kritik maddeyi ikinci sıraya bırakıyor: `find -prune -delete` budanan klasördeki dosyaları siliyordu, yani veri kaybı riski vardı. Okura ne yapması gerektiği söylenmiyor: eski sürümdekiler yükseltmeli mi? “MCP sunucularının skill'leri”nin okura ne kazandırdığı da açıklanmıyor.",
+      "kanit": "p: “hem `-prune` hem `-delete` kullanan `find` komutları budanan klasördeki dosyaları da siliyordu”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 ve ai-5 · son cümleler",
+      "sorun": "İki haber de eksiklik cümlesiyle bitiyor. guvenlik-1 “IOC yayımlanmadı…” ile, ai-5 “kaç deneme yapıldığını ve ne kadar compute harcandığını yazmıyor” ile kapanıyor. guvenlik-1'de cümlenin sonucu da yazılmış, ama haber yine eksiklikle bitiyor.",
+      "kanit": "KURALLAR 4 (Güvenlik): haberi “açıklanmadı / belirtmiyor” cümlesiyle bitirme.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai-5 · OpenAI ve Etched kernel",
+      "sorun": "Okurun bir kararına dokunmuyor: konu özel bir çipe kernel yazımı ve şirket beyanı. Altın sayının “örnek alınmayacaklar” listesindeki haberlere benziyor. Bölümdeki 5 haberden biri olduğu için dolgu izlenimi veriyor.",
+      "kanit": "ALTIN.md: okurun bir kararını etkilemeyen haber, başka haber yoksa Kısa Kısa'ya giderdi.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Bölümde 5 haber var; çekinceleri ve ölçüm koşuluyla yazıldı, AI'ın kernel yazması kodlama agent'ı kullanan okur için yön gösteriyor."
+    },
+    {
+      "id": "b25",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "briefs[5] · GitHub kesintisi",
+      "sorun": "18 dakikalık, kısmi ve çözülmüş bir push/LFS kesintisi. Kural saatler süren kesintiyi zorunlu tutuyor; bu olayda okurun yapacağı bir şey yok.",
+      "kanit": "KURALLAR 4 (Kısa Kısa): “saatler süren kesintisi en azından burada yer alır”; dolgu haberi koyma. Olay 19.55-20.13 UTC.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kısa haber çıkarıldı, yerine Copilot Mobile politikası kondu."
+    },
+    {
+      "id": "b26",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · rol ve ayar adları",
+      "sorun": "GitHub'ın rol adları çevrilmiş: “Organizasyon sahibi”, “app yöneticisi”, “kendi organizasyonuna” (kaynakta organization owner, GitHub App manager). Başlık ve metindeki “özel anahtar”, kodda `private-key` olarak geçiyor; Türk yazılımcı bunu “private key” diye yazar. “çalışma anında” da runtime kavramının Türkçeleştirilmiş hali.",
+      "kanit": "TERIMLER.md: “GitHub'da Organization ve Member”; rol adları çevrilmez. Kod: `private-key` girdisi.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: “private key” ve GitHub rol adları (organization owner, GitHub App manager) listede yok",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-2 · “kaçışlıyor”, “elle kaçışlama”",
+      "sorun": "“kaçışlamak” yerleşik değil; yazılımcı “escape etmek” der. “görsel modeli” de belirsiz, gpt-image bir görüntü üretim modeli.",
+      "kanit": "p: “`RedisVectorStore.searchByText` filtre değerlerini kendisi kaçışlıyor; elle kaçışlama yapan kod artık eşleşmiyor.”",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: “escape (etmek)” İngilizce kalır listesinde yok",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · anthropics/rattle",
+      "sorun": "Derleyici terimleri Türkçeleştirilmiş: “ön uç” (frontend, sözlükte İngilizce kalır; “arka uç” yasak), “ara gösterim” (intermediate representation, IR), “bağımlı tipler” (dependent types).",
+      "kanit": "why: “kaynak kodu ara gösterime çeviren ön ucun doğrulanmadığını”.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: frontend var ama “ön uç” yasak çeviriler tablosunda yok; IR ve dependent type da listede yok",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-3 · “yoğun multimodal model”; “512 bin token'lık context”",
+      "sorun": "“yoğun model” dense model'in çevirisi; yazılımcı “dense model” der. Manşette “context window”, ai-3'te yalnızca “context” geçiyor; aynı kavram iki terimle yazılmış.",
+      "kanit": "ai-3: “30 milyar parametreli yoğun multimodal model”; manşet p1: “Context window 1 milyon token”.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: “dense model” İngilizce kalır listesinde yok",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[2] · “release etiketi”; repos · anarlog “yerel öncelikli”; gelistirme-2 “turlar”",
+      "sorun": "Git'te “tag” “etiket” diye çevrilmiş; yazılımcı “release tag'i” der. “yerel öncelikli” local-first'ün çevirisi. “arka plan işinin başlattığı turlar”da turn için “tur” kullanılmış (emin değilim).",
+      "kanit": "briefs[2]: “incelenmemiş kodu release etiketiyle production'a gönderdi”.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: git “tag” ve “local-first” listede yok",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "etiket",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 ve guvenlik-3 · kicker",
+      "sorun": "İki haberde de saldırgan zaten kimliği doğrulanmış: biri geçerli virtual key'le, öteki okuma yetkisiyle. Sorun yetki yükseltme, ama kicker “Kimlik doğrulama” diyor; okur bunu kimlik doğrulama atlatması sanabilir.",
+      "kanit": "guvenlik-2: “geçerli herhangi bir virtual key… master key dahil ortam değişkenlerini okuyor”; guvenlik-3: “okuma yetkisi olan kullanıcı… kod çalıştırabiliyor”.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Güvenlik: geçerli kimlikle yapılan yetki yükseltmede kicker'ın “Kimlik doğrulama” mı “Yetki yükseltme” mi olacağı belirsiz",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · OpenAI denetim ölçümü",
+      "sorun": "Gönderimler belirsiz. “trafik aynı dönemde yaklaşık 8 kat büyüdü”de neyin trafiği olduğu belli değil (Codex kullanımı mı?). “En önemli kararlarda doğruluk %51'de kaldı” düşüş ima ediyor, ama genel doğruluk %45, yani %51 daha yüksek. Okur yönü yanlış anlıyor.",
+      "kanit": "p: “cevapladıkları soruların %45'i doğruydu. En önemli kararlarda doğruluk %51'de kaldı”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · p1, p3, p4",
+      "sorun": "p1'de “Antigravity” açıklanmamış, “yayılıyor” da rolling out'un düz çevirisi. p3'te “%40'tan fazla az çıktı token'ıyla” bozuk, “bağımsız bir doğrulamaları yok”un öznesi belirsiz. p4'teki “genel varsayılan” bir ayar adının çevirisi olabilir; okur hangi ayara bakacağını bulamıyor.",
+      "kanit": "p1: “Model Antigravity'de ve Gemini uygulamasında da yayılıyor”; p3: “%40'tan fazla az çıktı token'ıyla”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 ve guvenlik-2",
+      "sorun": "guvenlik-1'de özne-yüklem uyumu yanlış: “self-hosted ve partner müşteriler yamayı kendisi uygulamalı”. guvenlik-2'deki “harfleri karışık büyüklükte bir form Content-Type'ıyla” çeviri kokuyor.",
+      "kanit": "guvenlik-1, guvenlik-2 metinleri.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "is-1 · ikinci cümle",
+      "sorun": "“Gerekçe, frontier AI laboratuvarlarının AI'ın kriptografinin matematiğine yeni saldırılar bulabildiğini göstermesi.” Art arda tamlamalar cümleyi çeviri gibi okutuyor.",
+      "kanit": "is-1 p.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-5 · “Gated MLA kernel'i”",
+      "sorun": "Gated MLA açıklanmamış; okurun çoğu bilmez.",
+      "kanit": "ai-5: “Kimi K3'ün Gated MLA kernel'i 28 saatte sıfırdan yazıldı”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "java-2 · son cümle ve ilk cümle",
+      "sorun": "“MCP sunucu starter'larındaki ve PDF okuyucusundaki üç açık” için ciddiyet ya da etki yazılmamış. MCP starter kullanan okur yükseltmenin aciliyetini bilemiyor. “önceki varsayılanlar” da adlandırılmamış, okur hangi modelden geçeceğini göremiyor.",
+      "kanit": "java-2: “İki sürüm MCP sunucu starter'larındaki ve PDF okuyucusundaki üç açığı da kapatıyor.”",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Blog yazısı açıkların ciddiyetini ve önceki model adlarını vermiyor; uydurulmadı, ilk cümle sadeleştirildi."
+    },
+    {
+      "id": "b38",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Apache Druid'de okuma yetkisi kod çalıştırmaya yetiyor (text)",
+      "sorun": "Satır içi kod `druid.auth.authorizeQueryContextParams=true` telefonda da masaüstünde de kendi içinden, '=' işaretinden sonra bölünüyor: 'druid.auth.authorizeQueryContextParams=' | 'true'. Kod satır sonunda bölünmemeli (TASARIM.md, Okuma). Sorun içerikten geliyor: anahtar ile değer, dar sütuna sığmayacak uzunlukta tek bir kod parçası olarak yazılmış. Paragrafta beş ayrı kod parçası art arda geldiği için telefonda paragraf yarı yarıya kod satırlarına dönüşüyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-guvenlik.png (Druid paragrafı), /tmp/dc/ekran/masaustu-sec-guvenlik.png (sağ sütun)",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "ekran.py BÖLÜNEN yalnızca kısa kodlarda uyarıyor; dar sütunda '=' sonrası bölünen uzun kod da yakalanabilir",
+      "not": ""
+    },
+    {
+      "id": "b39",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table · Gemini Helium ve Hydrogen: Artificial Analysis ölçümü",
+      "sorun": "'Görev başına maliyet ($)' sütununun dört satırından yalnızca birinde değer var (3,80), kalan üç satırda çizgi var. Hydrogen satırında 'Çıktı token'ı / görev' hücresi de boş. Sütunun büyük kısmı boş kalınca tablo eksik görünüyor. Not satırındaki 'Fiyatlar Google'ın liste fiyatı' ifadesi de tabloda fiyat sütunu olmadığı için neyi kastettiği belli olmayan bir açıklamaya dönüşüyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png, /tmp/dc/ekran/telefon-lead.png (tablo)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Maliyet sütunu çıkarıldı, yerine bütün satırları dolu süre sütunu kondu."
+    },
+    {
+      "id": "b40",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.p2, lead.table, Editörün önerileri 02",
+      "sorun": "'xhigh görev başına 166 bin çıktı token'ı harcıyor, high'ın 97 bininin yaklaşık 1,7 katı' bilgisi üç yerde veriliyor: manşetin ikinci paragrafında, tabloda ve öneriler kutusunun 02. maddesinde, hem de neredeyse aynı cümleyle. TASARIM.md'deki Dolgu ilkesine göre aynı bilgi iki yerde verilmez; rakamlar tabloda durduğu için metinde ve kutuda tekrarlanması gereksiz.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b41",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "repos[0] anthropics/rattle, repos[1] openhackai/OpenHack",
+      "sorun": "Repo etiket satırında diğer dört repoda dil + kategori var (RUST · VERİMLİLİK, TYPESCRIPT · AGENT SKILL'İ), ilk iki repoda ise yalnızca kategori var (DOĞRULANMIŞ PROGRAMLAMA, GÜVENLİK). Aynı bileşen aynı listede iki farklı biçimde görünüyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-repolar.png",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "İki reponun dili GitHub sayfasında görünmüyor; KURALLAR.md lang yalnızca kaynakta açıkça görüldüyse yazılır diyor."
+    },
+    {
+      "id": "b42",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "repos",
+      "sorun": "kontrol.py: repolarda JVM reposu yok",
+      "kanit": "GitHub Trending Java listesindeki repoların (unitycatalog v0.8.0 10 Aralık, langchain4j 1.25.0 10 Aralık, agentscope-java 7 Aralık) son 7 günde olayı yok",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Olayı olan JVM reposu bulunamadı; kural olaysız JVM reposunu seçtirmiyor."
+    },
+    {
+      "id": "b43",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai",
+      "sorun": "kontrol.py: Yapay Zekâ bölümünde 5 haber",
+      "kanit": "aday alanı",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "4 ek arama yapıldı; pencere içinde başka güçlü aday çıkmadı, dolgu konmadı."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 9,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "Anthropic Rattle dili",
+          "neden": "konu dışı (dil projesi; repolara alındı)"
+        },
+        {
+          "baslik": "Meta Muse Interests reklam bağlantısı",
+          "neden": "konu dışı (tüketici gizliliği)"
+        },
+        {
+          "baslik": "Neel Nanda DeepMind'dan METR'e geçti",
+          "neden": "kaynak açılamadı"
+        },
+        {
+          "baslik": "OpenAI güvenlik ekiplerinin denetimini geri aldı (WSJ)",
+          "neden": "kaynak açılamadı (paywall)"
+        },
+        {
+          "baslik": "Hamel Husain: AI benchmark'larındaki kusurlar",
+          "neden": "zayıf (görüş yazısı)"
+        },
+        {
+          "baslik": "Robinhood'a ChatGPT, Muse ve Grok trading plugin'leri",
+          "neden": "konu dışı (tüketici ürünü, paywall)"
+        },
+        {
+          "baslik": "Bloom Security skill rotsquatting araştırması",
+          "neden": "pencere dışı (15 Aralık)"
+        }
+      ]
+    }
+  }
+}
