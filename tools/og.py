@@ -18,7 +18,7 @@ import tempfile
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, KOK)
-from build import logo, date_parts, TAGLINE, TAGLINE_B, esc  # noqa: E402
+from build import logo, date_parts, TAGLINE, esc  # noqa: E402
 
 CSS = open(os.path.join(KOK, "assets", "style.css"), encoding="utf-8").read()
 
@@ -48,8 +48,8 @@ html,body{{margin:0;width:1200px;height:630px;background:{renk('paper')};color:{
 
 
 def genel():
-    return sayfa(f"{logo('a2')}<div class='r'></div><div class='t'>{esc(TAGLINE_B)}</div>"
-                 f"<div class='s'>{esc(TAGLINE)} · dailycompiler.com</div>")
+    return sayfa(f"{logo('a2')}<div class='r'></div><div class='t'>{esc(TAGLINE)}</div>"
+                 f"<div class='s'>dailycompiler.com</div>")
 
 
 def sayi(cur):
@@ -57,7 +57,7 @@ def sayi(cur):
     no = f"Sayı {int(cur.get('number') or 0):03d}"
     return sayfa(f"{logo('a2')}<div class='r'></div><div class='row'><span class='n'>{esc(no)}</span>"
                  f"<span class='d'>{esc(tarih)}{' <span>· ' + esc(gun) + '</span>' if gun else ''}</span></div>"
-                 f"<div class='s' style='margin-top:18px'>{esc(TAGLINE_B)} · {esc(TAGLINE)}</div>")
+                 f"<div class='s' style='margin-top:18px'>{esc(TAGLINE)}</div>")
 
 
 def ciz(isler):

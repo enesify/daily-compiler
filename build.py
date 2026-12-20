@@ -19,7 +19,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_NAME = "The Daily Compiler"
-TAGLINE_B = "Yazılım · Yapay Zekâ · LLM"
 TAGLINE = "Her sabah derlenir"
 
 MONTHS = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
@@ -806,7 +805,7 @@ def masthead(ctx, cur=None, title=""):
         left = '<div class="mast-date" data-today></div>'
         btn = ""
     head = (f'<header class="mast">{left}<h1><a href="{esc(ctx.href("index.html"))}">{logo("a2")}</a></h1>'
-            f'<div class="tag"><span class="tag-t"><b>{esc(TAGLINE_B)}</b>{esc(TAGLINE)}</span>{btn}</div></header>')
+            f'<div class="tag"><span class="tag-t"><b>{esc(TAGLINE)}</b></span>{btn}</div></header>')
     if cur:
         return head
     # Sayı dışı sayfalar (Arşiv, Hakkında, Benchmark): sayı sayfasındaki kadran satırıyla aynı bileşen;
@@ -1244,7 +1243,7 @@ def render_feed(issues, base):
     x = lambda t: html.escape(plain(t), quote=False)
     stamp = lambda iso: f"{iso}T07:11:00+03:00"
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">',
-           f"<title>{x(SITE_NAME)}</title>", f"<subtitle>{x(TAGLINE_B)} · {x(TAGLINE)}</subtitle>",
+           f"<title>{x(SITE_NAME)}</title>", f"<subtitle>{x(TAGLINE)}</subtitle>",
            f'<link href="{esc(base)}"/>', f'<link rel="self" type="application/atom+xml" href="{esc(base)}feed.xml"/>',
            f"<id>{esc(base)}</id>", f"<updated>{stamp(issues[0]['date'])}</updated>",
            f"<author><name>{x(SITE_NAME)}</name></author>"]
@@ -1371,7 +1370,7 @@ def main():
     ctx = Ctx(issues, 0, models)
     L = latest.get("lead") or {}
     head = plain(L.get("headline"))
-    write("index.html", page(ctx, f"{SITE_NAME} · {TAGLINE_B}", plain(L.get("deck")) or head or TAGLINE,
+    write("index.html", page(ctx, f"{SITE_NAME} · {TAGLINE}", plain(L.get("deck")) or head or TAGLINE,
                              render_issue(ctx, latest), base + issue_path(latest["date"]) if base else None,
                              og_title=f"{SITE_NAME} · {head}" if head else SITE_NAME, og_url=base or None, base=base, cur=latest))
     for rel, content in archive_search_data(ctx).items():
