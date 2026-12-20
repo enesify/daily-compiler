@@ -468,6 +468,15 @@
       "sorun": "Telefonda koyu temada kaydırırken yapışkan menünün altındaki geçişte, metin sütununun sol kenarındaki harflerin köşesinde parlak nokta beliriyordu.",
       "neden": "olcum-yok",
       "cozum": "İlk tahmin (logo geçişi) yanlıştı. iOS Safari backdrop-filter katmanının kenarında alttaki pikseli uzatıyor; kenar metnin sol hizasına denk geliyordu. Bulanık katmanlar sütundan 14 px taşırıldı, kenar boş kenar boşluğunda. ekran.py yalnız Chrome'da ölçüyor."
+    },
+    {
+      "tarih": "2026-12-20",
+      "sayi": 48,
+      "bulan": "kullanici",
+      "kategori": "tasarim",
+      "sorun": "Telefonda yapışkan menüde DC mühürünün sol üstünde nokta kalıyordu (açık ve koyu tema).",
+      "neden": "olcum-yok",
+      "cozum": "Logonun büyütülüp yukarı kaydırılmış başlangıç karesi iOS Safari'de yeniden çizilmeden kalıyordu; dokunmatik ekranda logo yalnızca belirir (transform yok). İlk denemedeki contain/clip-path etkisizdi, kaldırıldı. ekran.py yalnız Chrome'da ölçüyor."
     }
   ]
 }
