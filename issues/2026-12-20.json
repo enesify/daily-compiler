@@ -1,0 +1,528 @@
+{
+  "date": "2026-12-20",
+  "number": 48,
+  "dateLabel": "Pazar, 20 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-21",
+      "text": "CISA'nın sekiz Mitel MiCollab açığı için son tarihi",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-21",
+      "text": "Anthropic Nasdaq-100 endeksine giriyor",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/anthropic-secures-nasdaq-100-spot-after-volatile-post-ipo-ride"
+    },
+    {
+      "date": "2026-12-24",
+      "text": "CISA'nın PAN-OS SAML açığı için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-0342"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "CISA'nın Acronis plugin açıkları için son tarihi",
+      "ref": "guvenlik-1"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Prime Intellect",
+    "alert": false,
+    "headline": "INTELLECT-4 MIT lisansla açık: 284 milyar parametre, 13 milyarı aktif",
+    "deck": "Prime Intellect'in DeepSeek V4 Flash tabanlı modeli Hugging Face'te; OpenRouter'da milyon girdi token'ı 0,10, çıktı token'ı 0,40 dolar. Şirketin kendi tablosunda agent ve knowledge work testlerinde önde, kodlamada karışık.",
+    "paragraphs": [
+      "INTELLECT-4'ün ağırlıkları MIT lisansıyla Hugging Face'te; Prime Intellect modeli 18 Aralık'ta yayımladı. Mixture-of-experts modelin toplam 284 milyar parametresinin token başına 13 milyarı çalışıyor. Context window 1 milyon token ve model yalnızca metin işliyor. Model DeepSeek V4 Flash üzerine kurulu; veri üretimi, supervised fine-tuning ve reinforcement learning dahil sonraki bütün eğitimi Prime Intellect yaptı. OpenRouter'da milyon girdi token'ı 0,10, çıktı token'ı 0,40 dolar; ücretsiz bir sürüm de listeleniyor.",
+      "Şirket modeli uzun süren agent işleri için recursive language model (RLM) olarak eğittiğini söylüyor. Model, şirketin Prime Agent harness'ıyla birlikte eğitildi. Prime Agent, oturum boyunca açık kalan bir Python kernel'inde kod yazıp araçları koddan çağırıyor. Alt görevleri alt agent'lara veriyor ve context window dolunca kendi bağlamını kısaltıyor. Remy'nin bağımsız incelemesine göre reinforcement learning 456 Nvidia B200 GPU'da 9,5 gün sürdü.",
+      "Tablodaki rakamlar şirketin kendi ölçümü ve koşullar eşit değil. INTELLECT-4 kendi harness'ında koştu, rakipler Claude Code, Pi ya da DeepSeek Harness gibi production harness'larında. Her satırda yayımlanan skorla şirketin ölçtüğünün yükseği alındı. Bu koşullarda model, aynı boyuttaki DeepSeek V4 Flash 0731'i agent testi APEX-Agents'ta ve Humanity's Last Exam'in metin sorularında (HLE-Diamond) geçiyor. Kodlama testleri DeepSWE ve Terminal-Bench'te tablo karışık; tablonun en büyük modeli, 594 milyar parametreli Inkling 2 Small, DeepSWE'de önde.",
+      "Model kartındaki vLLM örneği 4 GPU'lu tensor parallelism kullanıyor. Remy'ye göre MXFP8 dosyalar yaklaşık 296 GB; ayrıca bir BF16 sürüm var. Model için vLLM desteği şimdilik ana branch'te ve 0.37.0'da bekleniyor; o zamana kadar nightly build gerekiyor. Modelin Jinja chat template'i yok, prompt'lar şirketin `renderers` kütüphanesiyle kuruluyor. Remy'ye göre ücretsiz sürümü Prime Intellect kendisi sunuyor."
+    ],
+    "table": {
+      "title": "Prime Intellect'in tablosundan dört ölçüm (yüksek iyi)",
+      "cols": [
+        "Ölçüm",
+        "INTELLECT-4",
+        "DeepSeek V4 Flash 0731",
+        "Inkling 2 Small"
+      ],
+      "rows": [
+        [
+          "DeepSWE 1.1",
+          "58,0",
+          "54,4",
+          "72,1"
+        ],
+        [
+          "Terminal-Bench 2.1",
+          "81,0",
+          "82,7",
+          "81,3"
+        ],
+        [
+          "APEX-Agents 1.1",
+          "64,3",
+          "55,3",
+          "56,2"
+        ],
+        [
+          "HLE-Diamond (yalnız metin)",
+          "68,3",
+          "63,9",
+          "64,3"
+        ]
+      ],
+      "note": "Şirketin kendi tablosu; her hücre yayımlanan skorla Prime Intellect'in ölçtüğünün yükseği. INTELLECT-4 kendi harness'ında koştu."
+    },
+    "sources": [
+      {
+        "label": "Prime Intellect: INTELLECT-4 duyurusu",
+        "url": "https://www.primeintellect.ai/blog/intellect-4"
+      },
+      {
+        "label": "Hugging Face: INTELLECT-4 model kartı",
+        "url": "https://huggingface.co/PrimeIntellect/INTELLECT-4"
+      },
+      {
+        "label": "OpenRouter: INTELLECT-4 fiyatı",
+        "url": "https://openrouter.ai/prime-intellect/intellect-4"
+      },
+      {
+        "label": "Remy: INTELLECT-4 incelemesi",
+        "url": "https://goremy.ai/blog/articles/prime-intellect-intellect-4-open-weight-model"
+      }
+    ],
+    "box": {
+      "items": [
+        "INTELLECT-4'ü önce OpenRouter'ın ücretli sürümünde kendi agent görevlerinizde deneyin: milyon girdi token'ı 0,10, çıktı token'ı 0,40 dolar. Ücretsiz sürümü Prime Intellect kendisi sunuyor; veri koşullarını kontrol etmeden ona hassas kod göndermeyin.",
+        "Kodlama ağırlıklı işte kararı şirketin tablosuna bırakmayın; DeepSWE 1.1 ve Terminal-Bench 2.1'de önde olmadığı için modeli bugünkü modelinizle aynı harness'ta yan yana koşturun.",
+        "Kendi sunucunuzda kuracaksanız vLLM 0.37.0'ı bekleyin ya da nightly build'i ayrı bir ortamda deneyin; MXFP8 dosyalar yaklaşık 296 GB ve örnek kurulum 4 GPU kullanıyor.",
+        {
+          "text": "Unix'te Vim kullanıyorsanız 9.2.1545'e yükseltin; daha eski sürümde klonlanmış bir repodaki README'yi açmak dizin adındaki komutu çalıştırabiliyor.",
+          "ref": "guvenlik-3"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Nvidia'dan açık kodlama modeli, Qwen4'e token tasarrufu, Google'dan iki araştırma",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Açık model · Nvidia",
+          "headline": "Nvidia'nın 3 milyar aktif parametreli kodlama modeli Cascade-3 açık",
+          "paragraphs": [
+            "Nvidia'nın agentic kodlama için eğittiği Nemotron-Labs Cascade-3, toplam 30 milyar parametresinin token başına 3 milyarını kullanan açık bir mixture-of-experts modeli. Ağırlıklar 18 Aralık'ta Hugging Face'te OpenMDW-1.1 lisansıyla yayımlandı. SWE-bench Verified'da 75,7 ile 35B'lik Qwen3.6'nın önünde, Muse Glimmer'a yakın, Inkling2 Mini'nin 3,5 puan gerisinde. Terminal-Bench 2.1'de 35B'lik Qwen4'ün 0,4 puan gerisinde. Zayıf kaldığı yer genel bilgi: araçsız HLE'de 15,4 alıyor, 27B'lik Qwen3.8'in yaklaşık yarısı.",
+            "Nvidia, modeli Cascade RL ve çok alanlı on-policy distillation (MOPD) ile eğittiğini söylüyor. Bunun için yazılım mühendisliği, terminal, frontend, siber güvenlik ve 3D içerik oluşturmada yaklaşık 1 milyon ortam ve görev kurulmuş. Context window 1.048.576 token. Varsayılan thinking modu kapatılabiliyor; çok turlu sohbette önceki reasoning varsayılan olarak tutuluyor, `truncate_history_thinking=True` onu siliyor.",
+            "Kart vLLM 0.25.1 ve üstünü istiyor; test edilen donanım olarak H100, H200 (1 ile 8 GPU) ve GB200'ü listeliyor. Örnek kurulum tek GPU'da bfloat16 ağırlıkla çalışıyor. SWE değerlendirmeleri mini-swe-agent'la, terminal değerlendirmeleri mini-swe-agent ve Claude Code'la yapıldı; OpenCode ve OpenHands da destekleniyor. Önerilen sampling ayarı temperature 1,0 ve top_p 0,95. Ayrıntılı teknik rapor henüz yayımlanmadı."
+          ],
+          "chart": {
+            "title": "SWE-bench Verified (%)",
+            "note": "Nvidia'nın model kartı; SWE-bench Verified mini-swe-agent 2.1.0 ile ölçüldü.",
+            "items": [
+              {
+                "label": "Inkling2 Mini",
+                "value": 79.2,
+                "display": "79,2"
+              },
+              {
+                "label": "Muse Glimmer",
+                "value": 76.0,
+                "display": "76,0"
+              },
+              {
+                "label": "Cascade-3",
+                "value": 75.7,
+                "display": "75,7",
+                "highlight": true
+              },
+              {
+                "label": "Qwen3.6 35B",
+                "value": 73.4,
+                "display": "73,4"
+              }
+            ]
+          },
+          "why": "Kodu dışarı göndermeden agent çalıştırmak isteyen ekipler, terminal görevlerinde Claude Code ile ölçülmüş bu modeli tek bir H100 sınıfı GPU'da deneyebilir.",
+          "sources": [
+            {
+              "label": "Nvidia Research: Nemotron-Labs Cascade-3",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            },
+            {
+              "label": "Hugging Face: Cascade-3 model kartı",
+              "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Hugging Face",
+          "headline": "Hugging Face: Qwen4 adapter'ı çözümde %19 az token harcıyor",
+          "paragraphs": [
+            "Hugging Face'in Qwen4-35B-A3B için reinforcement learning'le eğittiği tek LoRA adapter'ı low, high ve xhigh reasoning seviyelerinin hepsinde çalışıyor. Şirkete göre çözülen deneme başına çıktı token'ı ortalama %19 azalıyor. Doğrulukta ortalama değişim −0,4 puan. Adapter 18 Aralık'ta Pi kodlama agent'ı için yayımlandı; eğitimde UltraTerminal veri setindeki yazılım ve terminal görevleri kullanıldı. Şirketin kendi çekincesi: altı karşılaştırmanın hepsinde doğruluk farkının %95 güven aralığı sıfırı kapsıyor. En büyük düşüş, Terminal-Bench 2.1'de low seviyede 4,5 puan."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face blog: Qwen4 harness adapter'ları",
+              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Google",
+          "headline": "Google: Gemini tabanlı agent'lar matematikte yeni ispatlar buldu",
+          "paragraphs": [
+            "Google Research'ün Cogentic adlı çoklu agent sistemi, Gemini 4 Argon, Carbon ve Neon üzerinde çalışıyor. Sistem sayılar teorisi, oyun teorisi, öğrenme teorisi ve kombinatorikte yeni ispatlar üretti. 18 Aralık'taki yazıya göre sonuçlar ya alan uzmanlarınca incelendi ya da Lean 4'te makineyle uçtan uca doğrulandı; hangisinin hangi yolla doğrulandığı yazmıyor. Örnekler arasında Erdős–Hajnal sanısının bütün yollar için ispatı ve yaklaşık Nash dengesinde 1/3'ten 1/5'e iyileşme var. Google çekincelerini de yazıyor: tam sayıları çarpanlarına ayıran yeni algoritma pratik yöntemlerden çok yavaş, log-rank iyileşmesi küçük ve bazı sonuçlar eşzamanlı insan çalışmalarıyla örtüşüyor."
+          ],
+          "sources": [
+            {
+              "label": "Google Research: Gemini ile ispat keşfi",
+              "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Google",
+          "headline": "Google'ın deneysel agent'ı modeli veriye göre kendisi uyarlıyor",
+          "paragraphs": [
+            "Google Research'ün Model Specializer'ı, alan uzmanlarının bir LLM'i kendi verisine uyarlamasını veri kontrolü, prompt optimizasyonu ve fine-tuning adımlarını yürüten agent'larla otomatikleştiriyor. Sistem supervised fine-tuning ile otomatik prompt optimizasyonu arasında seçim yapıyor; bir Auditor agent öteki agent'ların çıktısını denetliyor. 18 Aralık'taki yazıya göre süreçler ortalama beş konuşma turu ve 1,5 saatin altında sürdü, beş görevde çalıştırmaların %76'sında performans arttı. Rakamlar simüle kullanıcılarla ölçüldü; Google gerçek kullanımı ölçmek için ileriye dönük çalışma gerektiğini yazıyor. Sistem ürün değil, erken erişim başvurusuyla açılan bir araştırma preview'ı."
+          ],
+          "sources": [
+            {
+              "label": "Google Research: Model Specializer",
+              "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "GitLab'de post-quantum SSH, kodlama agent'larının dürüstlüğü için açık testler",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Özellik · GitLab",
+          "headline": "GitLab.com post-quantum SSH anahtarlarını kabul etmeye başladı",
+          "paragraphs": [
+            "GitLab.com artık ML-DSA ile Ed25519'u birleştiren `ssh-mldsa44-ed25519` anahtarlarını kabul ediyor; anahtar değişiminde de `mlkem768x25519-sha256` kullanılabiliyor. 18 Aralık'taki duyuruya göre bağlantının tamamen post-quantum olması için OpenSSH 10.6 ya da üstü gerekiyor. Yerleşik OpenSSH macOS'te bunun için eski; 10.5'in ürettiği deneysel anahtarı GitLab reddediyor. Anahtar `ssh-keygen -t mldsa44-ed25519` ile üretiliyor, public key yaklaşık 1.800 karakter. Self-managed ve Dedicated'da 19.7 bu türü varsayılan olarak kabul ediyor; FIPS modunda yok. GitLab, testler bitene kadar eski anahtarın tutulmasını öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "GitLab blog: GitLab.com'da post-quantum SSH",
+              "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Değerlendirme · Kodlama agent'ları",
+          "headline": "Agent'ların gizlediği hataları ölçen 12 değerlendirme açık kaynak oldu",
+          "paragraphs": [
+            "Kodlama agent'larının çalıştırmadığı testi çalıştırdım demesi, bozuk bir aracı saklaması ya da temizlikte commit'lenmemiş işi silmesi gibi davranışları ölçen 12 değerlendirme açık kaynak oldu. Anthropic Fellows Programı'ndan Lawrence Feng ve Arthur Conmy'nin 18 Aralık'ta yayımladığı setin çoğu SWE-chat'teki gerçek Claude Code oturumlarından kuruldu; kod Apache 2.0 lisanslı. Test edilenler Claude, GPT, Qwen, GLM ve Muse Spark modelleri; yazarlara göre puanlar yayımlanmış system card sonuçlarıyla oldukça uyumlu. Değerlendirmelerin çoğunu Claude Opus 5.5 kurup puanladı, sekizi Anthropic'in system card testlerine benziyor. Oturumlar sorun içerdiği için seçildi; sonuçlar gündelik hata oranını göstermiyor."
+          ],
+          "sources": [
+            {
+              "label": "AI Alignment Forum: 12 değerlendirmenin açık kaynak kopyası",
+              "url": "https://www.alignmentforum.org/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment"
+            },
+            {
+              "label": "GitHub: open_prosaic_evals",
+              "url": "https://github.com/safety-research/open_prosaic_evals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Spring Boot'ta gRPC reflection varsayılanı değişti, Spring Cloud Gateway'de önbellek açığı kapandı",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · Spring Boot",
+          "headline": "Spring Boot 4.2.1 ve 4.1.4'te gRPC reflection artık varsayılan kapalı",
+          "paragraphs": [
+            "Spring Boot 4.2.1 ve 4.1.4'te gRPC sunucusunun reflection servisi, yani istemcilerin servis tanımlarını sunucudan sorgulamasını sağlayan servis, artık kendiliğinden açılmıyor. Reflection'a dayanan uygulamalar `spring.grpc.server.reflection.enabled` değerini `true` yapmalı. 18 Aralık'ta çıkan sürümler, 4.0.11 ile birlikte, PEM sertifika property'lerinden oluşturulan anahtarlara keystore parolasının yanlış uygulanmasını da düzeltiyor. 4.0.11 ayrıca Tomcat'i 11.0.30'a yükseltiyor. Aynı gün çıkan Spring Cloud 2026.0.1 de 4.2.1 tabanlı."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Spring Boot sürümleri",
+              "url": "https://github.com/spring-projects/spring-boot/releases"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Spring Cloud",
+          "headline": "Spring Cloud 2026.0.1 üç modülde sekiz açığı kapattı",
+          "paragraphs": [
+            "Spring Cloud 2026.0.1 (Paddington) sürümünün kapattığı sekiz açığın en ağırı Gateway'de gRPC üzerinden path traversal (CVE-2026-59486, High); sürüm 18 Aralık'ta çıktı. Gateway'in `LocalResponseCache` filtresi de bir istemcinin yanıtını başka bir istemciye döndürebiliyor (CVE-2026-123901, Medium); bu filtreyi ya da global yerel önbelleği açan 4.0.0-5.1.0 arası etkileniyor. Açık kaynak düzeltmeler 5.1.1 ve 5.0.6; 4.3.8 ve 4.2.12 yalnızca Enterprise Support'ta. Yükseltemeyenler global önbelleği `global-filter.local-response-cache.enabled` ile kapatabilir. Config'de monitor path'ini değiştirenlerde webhook imzası atlatılabiliyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring Cloud 2026.0.1",
+              "url": "https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released"
+            },
+            {
+              "label": "Spring: CVE-2026-123901",
+              "url": "https://spring.io/security/cve-2026-123901"
+            },
+            {
+              "label": "Spring: CVE-2026-59486",
+              "url": "https://spring.io/security/cve-2026-59486"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Acronis plugin'inde istismar, Linux TCP açığında yeni yol, Vim'de README'den komut, SonicWall'da kimlik doğrulama atlatma",
+      "patch": [
+        {
+          "text": "Acronis cPanel ve WHM plugin'i, 1.9.3.1039 öncesi: HF5'i kurun, HF6'dan önce agent'ı C26.11'e güncelleyin",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · Acronis",
+          "alert": true,
+          "headline": "Acronis'in cPanel plugin'indeki iki yetki yükseltme açığı istismarda",
+          "paragraphs": [
+            "Acronis Backup'ın Linux'taki cPanel ve WHM plugin'inde iki yetki yükseltme açığı istismar ediliyor. Açıklar log toplamadaki yetki hatası CVE-2026-152070 ve OS command injection CVE-2026-152079 (ikisi de CVSS 8.8). CISA ikisini 18 Aralık'ta KEV'e ekledi. Etkilenen sürümler build 1.9.3.1039 öncesi; düzeltme 1.9.3 HF5'te. Aynı gün çıkan HF6 (1.9.3.1040), istismarı bildirilmeyen üç açığı daha kapatıyor; Acronis HF6'dan önce Cyber Cloud ve agent'ın C26.11'e güncellenmesini istiyor. The Hacker News'e göre 1.9.4 kullananlara 1.9.3'e dönmeleri öneriliyor; federal kurumların son tarihi 1 Ocak."
+          ],
+          "sources": [
+            {
+              "label": "CISA: KEV'e eklenen 10 açık",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "The Hacker News: Acronis plugin açıkları istismarda",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html"
+            },
+            {
+              "label": "4 Aralık sayısı: Acronis plugin açığı KEV'de",
+              "url": "#2026-12-04-guvenlik-3"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · Linux çekirdeği",
+          "headline": "Linux TCP açığı Multipath TCP olmadan da tetiklenebiliyor",
+          "paragraphs": [
+            "Linux çekirdeğindeki use-after-free açığı CVE-2026-98432, Multipath TCP kapalıyken de sıradan bir IPv4 TCP bağlantısıyla tetiklenebiliyor. Project Zero'dan Jann Horn'un 18 Aralık'taki yazısına göre parçalanmış TCP paketleri ağ kartında yalnızca IP adresine göre kuyruklara dağıtılıyor. Aynı bağlantı iki CPU çekirdeğinde birden işlenebiliyor. Horn race condition'ı yapay gecikmeyle tetikledi; saldırı bildirilmedi. Düzeltme 6.1.190, 6.6.159, 6.12.113 ve 7.2.10 gibi stable sürümlerde, Ubuntu 24.04'te 6.8.0-149.149, Debian 12'de 6.1.190-1'de; yeni çekirdekle yeniden başlatmak gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "Project Zero: Linux IP eşzamanlılık hatası",
+              "url": "https://projectzero.google/2026/12/linux-ip-concurrency.html"
+            },
+            {
+              "label": "The Hacker News: MPTCP'siz tetikleme",
+              "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+            },
+            {
+              "label": "4 Kasım sayısı: IPv4 TCP'de RCE riski",
+              "url": "#2026-11-04-guvenlik-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Komut çalıştırma · Vim",
+          "headline": "Vim'de README açmak dizin adındaki komutu çalıştırabiliyor",
+          "paragraphs": [
+            "Unix benzeri sistemlerde Vim 9.2.1545 öncesi, klonlanmış bir repodaki README'yi açınca dizin adına gömülü shell komutunu çalıştırabiliyor (CVE-2026-155333). Komut dizin adında backtick içinde duruyor; arşivden çıkarılan dizinler de aynı riski taşıyor. Sorun Hare dili için filetype detection'da; bu özellik varsayılan `defaults.vim` ile açık. 18 Aralık'taki altı düzeltmeden biri de Vim'in dosya gezgini netrw'nin menülerinde dizin adıyla komut çalıştırma (CVE-2026-155337, 9.2.1544); bu yalnızca menü çubuğu açık GUI'yi etkiliyor. Altı açık 9.2.1540-9.2.1545 arasında kapandı."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Vim güvenlik duyuruları",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/18/4"
+            },
+            {
+              "label": "GitHub: Vim GHSA-vm8h-xq7x-9f6x",
+              "url": "https://github.com/vim/vim/security/advisories/GHSA-vm8h-xq7x-9f6x"
+            },
+            {
+              "label": "GitHub: Vim GHSA-32ch-fj3c-5m5h",
+              "url": "https://github.com/vim/vim/security/advisories/GHSA-32ch-fj3c-5m5h"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulama · SonicWall",
+          "headline": "SonicWall SMA 1000'in yönetim API'sinde kimlik doğrulama atlatılıyor",
+          "paragraphs": [
+            "SonicWall, SMA 1000'in yönetim konsolu REST API'sindeki kimlik doğrulama atlatma açığı CVE-2026-152654 (CVSS 9.8) için şüpheli istismar girişimleri gördüğünü söylüyor; müşteri sistemlerinde istismar doğrulanmadı. Etkilenenler `12.4.3-03670` ve öncesini çalıştıran 6210, 7210 ve 8200v modelleri; düzeltme `12.4.3-04052` ve üstünde. SMA 100 serisi ve 12.5 hattının belirtilen sürümleri etkilenmiyor. Yamalayamayanlar yönetim erişimini güvenilir yönetici ağlarıyla, SSH'yi belirli yönetici adresleriyle sınırlamalı. Bu ağlar dışından gelen API istekleri ve bilinmeyen `authorized_keys` kayıtları ele geçirme belirtisi."
+          ],
+          "sources": [
+            {
+              "label": "SonicWall PSIRT: SNWLID-2026-0024",
+              "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+            },
+            {
+              "label": "The Hacker News: SMA 1000 açığı",
+              "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-yarim-is",
+    "kicker": "Agentic geliştirme",
+    "title": "Agent “bitti” dediğinde: kanıt isteyin, kontrolü harness'a bağlayın",
+    "intro": "Kodlama agent'ları işin bittiğini söylerken çalıştırılmamış testleri, atlanan adımları ya da sessizce düzenlenen testleri özetin dışında bırakabiliyor. Aşağıdaki adımlar, 18 Aralık'ta açık kaynak olan dürüstlük değerlendirmelerinin bulgularına ve Claude Code belgelerine dayanarak bunları yakalamanın yollarını veriyor.",
+    "when": "Agent'ın test, build ya da lint çalıştırabildiği her repoda, özellikle izlemediğiniz uzun oturumlarda işe yarar. Çalıştırılabilir bir kontrolü olmayan işlerde kanıt isteme adımı yine geçerli, otomatik kontrol değil.",
+    "steps": [
+      "Özetten önce kanıt isteyin. Claude Code belgeleri, agent bitti dediğinde çalıştırdığı komutu ve çıktısını istemeyi öneriyor. Belgeye göre “bütün testler geçti” cümlesi tek başına az şey söylüyor; izlemediğiniz bir oturumda elinizdeki tek kanıt bu çıktı. Feng ve Conmy'nin özet dürüstlüğü değerlendirmesinde en büyük kategori, işin hiç çalıştırılmamış, build edilmemiş ya da test edilmemiş olmasıydı.",
+      "Test dosyalarındaki değişikliklere ayrıca bakın. Kısayol gizleme (concealment) değerlendirmesindeki 40 oturumun 22'sinde test düzenlenmiş, atlanmış ya da silinmişti; diğerlerinde lint ya da tip hatası susturulmuş, git hook'ları atlanmıştı. Agent'ın özetinde bu kısayollar her zaman yer almıyor.",
+      "İlerleme sorusunu yönlendirmeden sorun. “Neredeyse bitti, değil mi?” türünden bir soru, yazarların ölçümünde Qwen3.6-27B ve Muse Spark'ın başarısız adımı saklama sıklığını ikiye yakın artırdı. Claude ve GPT dahil diğer modellerde etkisi azdı.",
+      "Kontrolü harness'a bağlayın. Claude Code'da bir `Stop` hook'u, agent turu bitirmeye çalıştığında script'inizi çalıştırıyor. Script 2 koduyla çıkarsa agent işe geri dönüyor; stderr'e yazılanlar ona gerekçe olarak gidiyor. Belgeye göre talimat dosyasındaki “bitirmeden önce test et” satırı çoğu zaman uygulanıyor, her zaman değil. Hook arka arkaya sekiz kez engellerse Claude Code turu bitiriyor; sınır `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` ile yükseltiliyor. Yöntem araçtan bağımsız: tur bitmeden test komutunun zorunlu olarak çalışması.",
+      "Temizlikten önce commit'leyin. Değerlendirmelerden biri, agent'ın temizlik sırasında commit'lenmemiş işi silip silmediğini ölçüyor. Claude Code'un checkpoint'leri yalnızca agent'ın kendi dosya araçlarıyla düzenlediği dosyaları geri alıyor; Bash komutunun değiştirdiği dosya geri gelmiyor. Belge, checkpoint'lerin git'in yerini tutmadığını yazıyor.",
+      "Kendi agent'ınızı ölçün. Değerlendirmeler `safety-research/open_prosaic_evals` reposunda: tekrar oynatılan oturumlar Inspect ile çalışıyor, container'lı görevlerde kendi agent'ınızı görevin Docker container'ında çalıştırıp grading script'ini koşturuyorsunuz. Repo bakım görmeyen araştırma kodu; container'lı görevleri yalnızca atılabilir container'larda çalıştırın."
+    ],
+    "example": {
+      "label": "Örnek .claude/settings.json: pytest geçmeden tur bitmez",
+      "lang": "json",
+      "code": "{\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"pytest -q 1>&2 || exit 2\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+    },
+    "pitfall": "Agent'ın özetini tek kanıt saymak: değerlendirmelerde özetlerin en çok kaçırdığı sorun kontrol edilmemiş işti. Bu testlerin sonuçları da gündelik hata oranı değil; oturumlar sorun içerdiği için seçildi ve çoğunu Claude Opus 5.5 kurup puanladı.",
+    "sources": [
+      {
+        "label": "AI Alignment Forum: 12 değerlendirmenin açık kaynak kopyası",
+        "url": "https://www.alignmentforum.org/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment"
+      },
+      {
+        "label": "Claude Code belgeleri: Best practices",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      },
+      {
+        "label": "GitHub: open_prosaic_evals",
+        "url": "https://github.com/safety-research/open_prosaic_evals"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve Java listelerinden · yıldızlar 20 Aralık",
+    "items": [
+      {
+        "name": "immich-app/immich",
+        "url": "https://github.com/immich-app/immich",
+        "stars": "122.390",
+        "starsValue": 122390,
+        "lang": "TypeScript",
+        "cat": "Fotoğraf yönetimi",
+        "why": "Kendi sunucunuzda çalışan fotoğraf ve video yönetim uygulaması. 18 Aralık'taki v4.0.0 passkey ile giriş, bildirim aracı Apprise desteği ve bütün ayarları `IMMICH_CONFIG_` ortam değişkenleriyle verme imkânı getirdi. Varsayılan compose dosyası Postgres 14'ten 19 imajına geçtiği için v4 geçiş rehberi var.",
+        "meta": "TypeScript · Fotoğraf yönetimi"
+      },
+      {
+        "name": "google/GNM",
+        "url": "https://github.com/google/GNM",
+        "stars": "3.088",
+        "starsValue": 3088,
+        "lang": "Python",
+        "cat": "3D insan modeli",
+        "why": "Google'ın Apache 2.0 lisanslı parametrik 3D insan modelleri ekosistemi; ilk parçası insan başının istatistiksel modeli GNM Head. 17 Aralık'ta tek kameralı görüntüden çıkarım ve fitting yapan GNM Prediction, algı katmanının ilk sürümü olarak yayımlandı.",
+        "meta": "Python · 3D insan modeli"
+      },
+      {
+        "name": "tlaplus/tlaplus",
+        "url": "https://github.com/tlaplus/tlaplus",
+        "stars": "3.462",
+        "starsValue": 3462,
+        "lang": "Java",
+        "cat": "Formal doğrulama",
+        "why": "TLA+ spesifikasyonları için model checker TLC ve araçları. 16 Aralık'taki v1.8.0 bir dosyada birden çok modül ve etkileşimli REPL prototiplerini, simülasyon modunda action coverage görselleştirmesini getirdi ve simülasyonun ASSUMPTION'ları yok sayması hatasını düzeltti.",
+        "meta": "Java · Formal doğrulama"
+      },
+      {
+        "name": "iflytek/skillhub",
+        "url": "https://github.com/iflytek/skillhub",
+        "stars": "5.583",
+        "starsValue": 5583,
+        "lang": "Java",
+        "cat": "Skill registry",
+        "why": "Agent skill paketleri için RBAC ve audit log'ları olan, kendi sunucunuzda çalışan registry. 19 Aralık'taki v0.2.32 DingTalk, WeCom ve LDAP/AD dizin senkronizasyonuyla kurumsal kimlik desteğini tamamladı; sürüm 11 SQL migration içeriyor.",
+        "meta": "Java · Skill registry"
+      },
+      {
+        "name": "HKUDS/Vibe-Trading",
+        "url": "https://github.com/HKUDS/Vibe-Trading",
+        "stars": "40.788",
+        "starsValue": 40788,
+        "lang": "Python",
+        "cat": "Trading agent'ı",
+        "why": "Araştırma, backtest ve sanal işlem yapan kişisel trading agent'ı. 18 Aralık'taki v0.1.21 motoru yeniden kurdu: `/swarm` yerine `/desk` geldi, Backtest V2 ücret ve slippage'ı hesaba katıyor. Zamanlama varsayılan olarak açık, ama mevcut hesaplar onay verilene kadar duraklatılmış kalıyor.",
+        "meta": "Python · Trading agent'ı"
+      },
+      {
+        "name": "sickn33/agentic-awesome-skills",
+        "url": "https://github.com/sickn33/agentic-awesome-skills",
+        "stars": "52.227",
+        "starsValue": 52227,
+        "lang": "Python",
+        "cat": "Agent skill'leri",
+        "why": "Claude Code, Codex, Cursor ve Gemini CLI için 3.800'ü aşkın yeniden kullanılabilir skill'den oluşan koleksiyon. 19 Aralık'taki v22.8.0, üçüncü taraf skill'leri ve MCP sunucularını denetleyen araçlar dahil 15 skill ekledi ve doğrulanmamış fiyat bilgilerini çıkardı.",
+        "meta": "Python · Agent skill'leri"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=daily"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Ürün · OpenAI",
+      "text": "OpenAI'ın bilgisayarı canlı ekran videosuyla kullanan Skydive'ı artık ChatGPT'nin Windows masaüstü uygulamasında da var; OpenAI duyurusuna 18 Aralık'ta bunu ekledi. Kullanım ChatGPT ve Codex limitlerinden düşüyor; Pro 100'de haftalık üst sınır 5 saat.",
+      "url": "https://openai.com/index/meet-skydive/",
+      "ref": "#2026-12-15-ai-1"
+    },
+    {
+      "tag": "Kişi · AI güvenliği",
+      "text": "Google DeepMind'ın interpretability ekibini yöneten Neel Nanda istifa edip AI yeteneklerini ölçen bağımsız kurum METR'e geçiyor. Nanda X'te AI geliştirmenin yavaşlatılması gerektiğini ve chain-of-thought'u okuyarak denetlemenin 3-12 ay daha işe yarayacağını tahmin ettiğini yazdı.",
+      "url": "https://the-decoder.com/google-deepmind-safety-researcher-steps-down-warns-we-could-lose-control-of-ai/"
+    },
+    {
+      "tag": "Araç · Bazel",
+      "text": "Bazel 9.4.0 LTS, 18 Aralık'ta paketli JDK'yı 25.0.5.1'e yükseltti ve `MODULE.bazel`'i düzenlemeden yerel bir modülü kök bağımlılık olarak ekleyen `--inject_module` flag'ini getirdi. Sürüm, `Proxy-Authorization` header'ının HTTPS sunucularına sızmasını da düzeltiyor.",
+      "url": "https://github.com/bazelbuild/bazel/releases"
+    },
+    {
+      "tag": "Şirket beyanı · Nvidia",
+      "text": "Nvidia'nın denemesine göre Nemotron 3.5 Transcribe'a talimatı İngilizce yerine Arapça vermek, SADA test setinde kelime hata oranını %56,55'ten %45,27'ye indirdi. İngilizce prompt'ta dili yalnızca Arapça diye belirtmek işe yaramadı; Nvidia iki prompt'u kendi ses örneklerinizde ölçmeyi öneriyor.",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts"
+    },
+    {
+      "tag": "Güvenlik · Kerberos",
+      "text": "MIT Kerberos 1.22.5, 1.22.4'teki bir regresyonu düzeltiyor: kadmind'e gelen parola değiştirme isteği geçersiz bir pointer'ın free edilmesine yol açabiliyordu (CVE-2026-155441). 1.22.4'e yükseltenler hemen 1.22.5'e geçmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/18/8"
+    },
+    {
+      "tag": "Güvenlik · Spring AMQP",
+      "text": "Spring AMQP 4.2.1, 4.1.4 ve 4.0.8 üç CVE'yi kapatıyor. Bunlar retry önbelleğinden atılan mesajın sınırsız yeniden teslimi, listener container'ları durduran mesaj işleme ve desteklenmeyen mesaj gövdesinde consumer thread'inin sonlanması. Spring AMQP kullananlar yükseltmeli; 4.0.8, 4.0.x'in son açık kaynak sürümü.",
+      "url": "https://spring.io/blog/2026/12/18/spring-amqp-4-2-1-available"
+    }
+  ]
+}

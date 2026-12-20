@@ -1,0 +1,507 @@
+{
+  "tarih": "2026-12-20",
+  "sayi": 48,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 7.5,
+    "dil": 7.2,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Seçim sağlam ve pencere içinde, ama manşet yalnızca şirketin kendi tablosuna dayanıyor; Linux, Acronis ve Spring Cloud haberlerinde okurun “etkileniyor muyum” sorusunun cevabı yarım kalmış, Claude dışı modellerin sonuçları öne çıkarılırken Claude'unkiler verilmemiş.",
+    "dogruluk": "Manşet, Güvenlik, Atölye ve kısaların çoğu kaynakla birebir tutuyor. Ama Cascade-3 haberinde değerlendirme harness'ları kaynaktan ayrılıyor (why satırı dahil), Skydive kısasındaki tarih kaynakta yok ve Linux TCP ile Acronis haberlerinde okurun eylemini değiştiren bilgiler eksik.",
+    "dil": "Cümleler genelde kısa ve terim kullanımı çoğunlukla doğru; açıklanmamış benchmark ve araç adları (DeepSWE, APEX-Agents, HLE, Hare, netrw, Inspect, OpenMDW), birkaç anlamı belirsiz kelime (“çekirdek”, “yol”, “kernel”) ve tek tük terim kayması var.",
+    "tasarim": "Yerleşim dört ekranda da düzenli. Kutular, numaralar ve oklar kurala uyuyor. Ancak SonicWall sürüm numaraları aralık gibi basılmış, manşet kicker'ında ve tablo başlığında noktalı İ var, sürümlü adlar ve repo adı satır sonunda bölünüyor."
+  },
+  "dogrulanan": 21,
+  "bulgular": [
+    {
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Nvidia'nın 3 milyar aktif parametreli kodlama modeli Cascade-3 açık (paragraf 3, chart.note, why)",
+      "sorun": "Metin ve grafik notu, kodlama değerlendirmelerinde 'mini-swe-agent, Claude Code, OpenCode ya da OpenHands kullanıldı' diyor. why satırı da modeli 'Claude Code ve OpenCode ile ölçülmüş' diye nitelendiriyor. Model kartında bu dört araç yalnızca desteklenen harness'lar olarak sayılıyor. Grafikteki SWE-bench Verified mini-swe-agent 2.1.0 ile ölçüldü. Terminal değerlendirmeleri mini-swe-agent 2.4.6 ve Claude Code 2.1.332 ile koşturuldu. OpenCode ve OpenHands hiçbir ölçümde kullanılmadı.",
+      "kanit": "Model kartı: 'mini-swe-agent, Claude Code, OpenCode, and OpenHands are supported. SWE evals used mini-swe-agent 2.1.0. Terminal evals used mini-swe-agent 2.4.6 and Claude Code 2.1.332.' https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "EDITOR.md “Her haberde üç soru” 1. madde açık; model kartındaki desteklenen harness listesi ölçümde kullanılan harness gibi okundu",
+      "not": "",
+      "id": "b1"
+    },
+    {
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[0] · Ürün · OpenAI (Skydive)",
+      "sorun": "Kısa, Skydive'ın Windows uygulamasına '18 Aralık'ta geldi' diyor. Kaynaktaki 19 Aralık tarihli güncelleme yalnızca OpenAI'ın Skydive'ı Windows'a 'da getirdiğini' söylüyor; 18 Aralık tarihi geçmiyor. Kaynak ayrıca ücretsiz denemenin Windows ve macOS'ta geçerli olduğunu yazıyor; metin bunu yalnızca Windows'a bağlıyor gibi okunuyor.",
+      "kanit": "The Decoder, 19 Aralık 2026 güncellemesi: OpenAI is 'also bringing' Skydive to the ChatGPT desktop app for Windows. Ücretsiz deneme 'on both Windows and macOS', 2 Ocak'a kadar, haftada en çok bir saat. https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "OpenAI'ın kendi duyurusu 18 Aralık güncellemesiyle Windows'ta kullanılabildiğini yazıyor; kısa OpenAI kaynağına bağlandı, The Decoder'a dayanan deneme bilgisi ve Takvim maddesi çıkarıldı",
+      "id": "b2"
+    },
+    {
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-1 · Cascade-3 (paragraf 1 ve 3)",
+      "sorun": "Birinci sorun nitelendirme. 'SWE-bench Verified'da aynı boy modellerle başa baş' deniyor, ama grafikte Cascade-3 (75,7) Inkling2 Mini'nin (79,2) 3,5 puan, Muse Glimmer'ın (76,0) 0,3 puan gerisinde. Inkling2 Mini de kartta '26B-A5B (loop)' olarak geçiyor, yani aktif parametresi daha fazla. İkinci sorun donanım. 'Kart ... H100, H200 ya da GB200'ü öneriyor' deniyor; kart bunları test edilen donanım olarak listeliyor ve önerilen bir yapılandırma vermiyor.",
+      "kanit": "Model kartı tablosu: SWE Verified sütunları Qwen3.6 73.4, Muse Glimmer 76.0, Inkling2 Mini 26B-A5B (loop) 79.2, Cascade-3 75.7. Donanım test donanımı olarak listeleniyor: '1–8x H100, 1–8x H200, GB200'. https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm “nitelendirme” kuralı açık; “başa baş” ve “öneriyor” kaynağı aştı",
+      "not": "",
+      "id": "b3"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Linux TCP açığı Multipath TCP olmadan da tetiklenebiliyor",
+      "sorun": "Kaynakta yazan iki pratik bilgi metne girmemiş. Birincisi, düzeltilmiş paketi kurmak yetmiyor, yeni çekirdekle yeniden başlatmak gerekiyor. İkincisi, yeniden başlatma bekleyecekse IP header seçenekli gelen IPv4 TCP paketlerini düşüren geçici bir nftables kuralı var; kural etkiyi tamamen kaldırmıyor ve OpenShift'te pod'dan pod'a trafiği kapsamıyor. Eksik kalan diğer olgular: açık çekirdek 4.4'ten beri var, CVSS 9.8, Ubuntu ve Debian'ın düzeltilmiş paket sürümleri. 'MPTCP kapalı ya da MPTCP dinleyicisi yok diye host'u güvenli sayma' uyarısı da açıkça yazılmamış; haberin asıl mesajı bu.",
+      "kanit": "THN: 'Install a fixed kernel and reboot into it. Installing the package alone is not enough.' Geçici önlem olarak nftables kuralı; 'present since Linux kernel 4.4', 'CVSS 9.8'; Ubuntu 5.15.0-203.213 / 6.8.0-149.149 / 7.0.0-43.43; Debian 6.1.190-1 / 6.12.113-1. https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adımdaki güvenlik haberi yeniden karşılaştırması yapıldı ama ikincil kaynaktaki (THN) yeniden başlatma ve geçici kural adımları kısalık için atlandı",
+      "not": "nftables kuralı yerine dağıtım paket sürümleri ve yeniden başlatma girdi; kelime sınırı yüzünden kural metne sığmadı",
+      "id": "b4"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · Acronis'in cPanel plugin'indeki iki yetki yükseltme açığı istismarda (ve patch[0])",
+      "sorun": "Kaynakta 1.9.4 kullanan müşterilere hotfix'i uygulamak için 1.9.3'e dönmelerinin önerildiği yazıyor. Metin yalnızca 'build 1.9.3.1039 öncesi' dediği için 1.9.4 kullanan okur kendini güvende sanabilir. Acil önlemler maddesi de HF6'dan önce Cyber Cloud ve agent'ın C26.11'e güncellenmesi önkoşulunu atlıyor. Federal kurumların son tarihi 1 Ocak 2027 (KEV dueDate) Takvim'de yok.",
+      "kanit": "THN: 'customers on version 1.9.4 are advised to downgrade to 1.9.3 to apply the hotfix'; 'Before you install this update, update Acronis Cyber Cloud and the protection agent to version C26.11'; 'FCEB ... by January 1, 2027'. https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html. CISA KEV JSON: CVE-2026-152070/152079 dueDate 2027-01-01.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik bölümü düzeltilmiş sürüm ve geçici çözüm adımlarını istiyor; 1.9.4 notu ve C26.11 önkoşulu Acil önlemler'e taşınmadı",
+      "not": "",
+      "id": "b5"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Spring Cloud 2026.0.1, Gateway'in yanıt önbelleği sızıntısını kapattı",
+      "sorun": "Sürüm sekiz CVE kapatıyor, metin yalnızca ikisini söylüyor. Spring Cloud Config'de monitor endpoint path'i değiştirilmişse webhook imza doğrulamasının atlanması (CVE-2026-59447), Commons'ta Bus busenv endpoint'ine allow-list'in uygulanmaması (CVE-2026-123883) ve Gateway'de Host header üzerinden Forwarded header injection (CVE-2026-59461) Gateway dışındaki kullanıcıları da ilgilendiriyor. Geçici çözümde yalnızca route filtresinin kaldırılması var; global yerel yanıt önbelleğini kapatan property ise (`spring.cloud.gateway.server.webflux.global-filter.local-response-cache.enabled=false`) yazılmamış, oysa metin global filtreyi açanların da etkilendiğini söylüyor.",
+      "kanit": "Spring blog'undaki CVE listesi: 123901, 59461, 59482, 59486, 59487 (Gateway), 123883 (Commons), 59447, 59453 (Config). https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released. Geçici çözüm: https://spring.io/security/cve-2026-123901",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b6"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "calendar",
+      "sorun": "CISA'nın sekiz Mitel MiCollab açığı için son tarihi 21 Aralık, hâlâ ileride. 19 Aralık sayısında haber olarak verilmişti ama bugünkü Takvim'e girmemiş.",
+      "kanit": "CISA KEV JSON: CVE-2026-146857 ve diğer yedi Mitel CVE'si, dateAdded 2026-12-18, dueDate 2026-12-21. https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b7"
+    },
+    {
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "guvenlik-4 · SonicWall SMA 1000 (sources[0])",
+      "sorun": "SonicWall PSIRT sayfası iki denemede de yalnızca başlık döndürdü (JavaScript ile yükleniyor); içerik doğrulanamadı. Olgular The Hacker News'le birebir tutuyor.",
+      "kanit": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024 boş geldi. Doğrulama THN'den yapıldı: https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "PSIRT sayfası JavaScript ile yükleniyor; olgular THN ile doğrulandı, birincil link korunuyor",
+      "id": "b8"
+    },
+    {
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "gelistirme-2 · Agent'ların gizlediği hataları ölçen 12 değerlendirme açık kaynak oldu; atolye.steps[1] ve [2]",
+      "sorun": "Eşit muamele: değerlendirmeler Anthropic Fellows Programı'ndan, Claude Code oturumlarından kurulmuş ve Claude Opus 5.5 puanlamış. Buna rağmen haberde yalnızca Qwen3.6-27B ve Muse Spark'ın kötü sonucu, Atölye'de ise GPT modellerinin “özetlerinde sık sık atlıyor” olması yazılmış. Claude modellerinin aynı ölçümlerdeki sonucu ne haberde ne Atölye'de var; “diğer modellerde etkisi azdı” cümlesi de modelleri adlandırmıyor.",
+      "kanit": "Taslak metni: gelistirme-2 ve atolye.steps[1-2]. Rakip modeller rakamla ya da nitelendirmeyle geçiyor, Claude hiç geçmiyor.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md eşit muamele maddesi karşılaştırmalı rakamları kapsıyor ama başka modellerin olumsuz sonucunun seçilerek verilmesini açıkça anmıyor",
+      "not": "",
+      "id": "b9"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Linux TCP açığı Multipath TCP olmadan da tetiklenebiliyor",
+      "sorun": "Okur açığın ne yaptığını (etkisi) ve hangi koşulda etkilendiğini öğrenemiyor. Haber yalnızca tetiklenme yolunu ve stable sürümleri veriyor. Önkoşullar (çok kuyruklu RSS, RPS/RFS kapalı, dinleyen bir TCP servisi), etkisi (use-after-free) ve Ubuntu/Debian paket sürümleri yazılmamış. Son cümle (“RHEL'de kurulu sürüm güvenlik bültenindeki çekirdek güncellemesiyle eşleştirilmeli”) bir kontrol adımı vermiyor. Bir de “aynı bağlantı iki çekirdekte birden işlenebiliyor” cümlesinde “çekirdek”, aynı haberde Linux çekirdeği anlamında da geçtiği için CPU çekirdeği mi kernel mi, belirsiz kalıyor.",
+      "kanit": "Yazarın notları (/tmp/dc/notlar.md), Project Zero ve THN'ye dayanarak şunları listeliyor: KASAN UAF; RSS çok kuyruk, RPS/RFS kapalı ve dinleyen TCP servisi önkoşulları; Ubuntu 22.04 5.15.0-203.213, 24.04 6.8.0-149.149, Debian 12 6.1.190-1, 13 6.12.113-1; 4.4'ten beri var; Red Hat'in geçici nftables önlemi.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md Güvenlik: etkilenen sürüm ve kontrol yöntemi isteniyor; dağıtım sürümleri kaynakta vardı",
+      "not": "",
+      "id": "b10"
+    },
+    {
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "java-2 · Spring Cloud 2026.0.1, Gateway'in yanıt önbelleği sızıntısını kapattı",
+      "sorun": "Önceliklendirme: sürüm Gateway, Config ve Commons'ta birden çok CVE kapatıyor. Haber başlığa Medium önemdeki önbellek açığını taşımış. HIGH önemdeki gRPC path traversal açığı son cümlede, etkilenen sürüm ve koşul verilmeden geçiyor. Spring Cloud Config webhook imza atlatması gibi öteki açıklar hiç anılmıyor; okur yalnızca bir açığa göre karar veriyor.",
+      "kanit": "Yazarın notları (Spring blog'a dayanarak): Commons CVE-2026-123883, Config CVE-2026-59447 (webhook imza bypass) ve 59453, Gateway 123901, 59461, 59482, 59486 ve 59487.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b11"
+    },
+    {
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · Acronis; Güvenlik patch[0]",
+      "sorun": "1.9.4 kullananlar “build 1.9.3.1039 öncesi” ifadesine bakıp etkilenmediklerini düşünebilir. Oysa kaynağa göre 1.9.3'e dönmeleri gerekiyor. Acil önlemler maddesi de C26.11 önkoşulunu atlıyor: “HF5'i, ardından HF6'yı kurun” deniyor, haberde ise Acronis HF6'dan önce Cyber Cloud ve agent'ın C26.11'e güncellenmesini istiyor.",
+      "kanit": "Yazarın notları: “1.9.4 kullananlar 1.9.3'e düşmeli (THN)”, “HF6 öncesi Acronis Cyber Cloud ve agent C26.11”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "D-5 ile aynı bulgu; birleştirildi",
+      "not": "",
+      "id": "b12"
+    },
+    {
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[3] son cümle ve box.items[0]",
+      "sorun": "“Hassas veri için bu bir gizlilik sorusu” haber cümlesi gibi yazılmış bir yorum. Okur ücretsiz sürümün sorununu da öğrenemiyor: veriler loglanıyor mu, eğitimde kullanılıyor mu? “Prime Intellect kendisi sunuyor” tek başına bir risk söylemiyor, çünkü ücretli sürümü kimin sunduğu da yazılmamış. Editörün önerilerinin ilk maddesi (“Hassas kodu ücretsiz sürüme göndermeyin”) bu belirsiz akıl yürütmeye dayanıyor.",
+      "kanit": "Taslak: lead.paragraphs[3] ve lead.box.items[0].",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm: yorum haber cümlesi gibi yazılmaz",
+      "not": "",
+      "id": "b13"
+    },
+    {
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[2] ve table",
+      "sorun": "“Aynı incelemeye göre sınıfının en ucuzu da değil: DeepSeek V4 Flash 0731 daha düşük fiyatlı.” Karşılaştırmada rakip fiyatsız, yalnızca sıfatla geçiyor (eşit muamele). “Sınıfının en ucuzu da değil” ise kimsenin ileri sürmediği bir iddiayı yalanlıyor. Tablodaki üçüncü model Inkling 2 Small metinde hiç tanıtılmıyor; DeepSWE'de 14 puan önde olması “kodlamada tablo karışık” cümlesine sıkışmış.",
+      "kanit": "Taslak: lead.paragraphs[2], lead.table.rows.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md eşit muamele: rakamsız “daha ucuz” karşılaştırması yazılmaz",
+      "not": "",
+      "id": "b14"
+    },
+    {
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "briefs[1] · Kişi · AI güvenliği (Neel Nanda)",
+      "sorun": "Bir araştırmacının iş değiştirmesi ve X paylaşımlarındaki tahmini okurun bir kararını etkilemiyor; Kısa Kısa kuralındaki dolgu ya da kişi haberi sınırında. Pencere içindeki eylem içeren adaylar (notlardaki LangChain'in coding agent CLI'ı gibi) dışarıda kalmış. Metinde de sorun var: “eski başı … istifa edip” çelişkili (istifa ettiği için “eski”). METR açıklanmamış. “güvenliğin 3-12 ay kaldığı” ise çeviri kokuyor.",
+      "kanit": "Taslak briefs[1]; /tmp/dc/notlar.md “Diğer adaylar”.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md Kısa Kısa bölümü kişi haberlerini açıkça sınırlamıyor",
+      "not": "Metin düzeltildi; pencere içinde eylem veren başka kısa yoktu (önerilen LangChain CLI yazısı 17 Aralık, pencere dışı)",
+      "id": "b15"
+    },
+    {
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.steps[3] · Kontrolü harness'a bağlayın",
+      "sorun": "Atölye baştan sona Claude Code'a dayanıyor (Stop hook, checkpoint, ortam değişkeni). ATOLYE.md §3, öteki yaygın araçlarda karşılık varsa bunun tek cümleyle anılmasını istiyor. Codex, Copilot ya da Cursor kullanan okur için hiçbir yönlendirme yok; gazeteyi Claude yazdığı için eşit muamele açısından da göze batıyor.",
+      "kanit": "ATOLYE.md §3: “Bir araca özgü bir özellik anlatılıyorsa, öteki yaygın araçlarda karşılığı varsa tek cümleyle an.”",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md §3 araç tarafsızlığı; başka araçların karşılığı doğrulanmış kaynakla bulunamadığı için yöntem araçtan bağımsız bir cümleyle anıldı",
+      "not": "",
+      "id": "b16"
+    },
+    {
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai bölümü (4 haber)",
+      "sorun": "Yapay Zekâ bölümünde 4 haber var. Bulgu kaydındaki `aday` alanı göremediğim için denetlenmedi. Notlardaki adaylardan Meta Muse reklam hedefleme ve memory deletion arXiv çalışmasının neden elendiği orada yazmalı. 12 değerlendirme haberi de konusuyla (alignment eval) Yapay Zekâ'ya aynı ölçüde uyuyor.",
+      "kanit": "KURALLAR §4: 6'nın altında kalınan gün `aday` alanında belgelenir; /tmp/dc/notlar.md “Diğer adaylar”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "aday alanı bu kayıtta",
+      "id": "b17"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · table ve ai-1 paragraphs[0]",
+      "sorun": "Açıklanmamış benchmark'lar: DeepSWE 1.1, APEX-Agents 1.1, HLE-Diamond (manşet tablosu) ve “araçsız HLE” (ai-1). Okur hangisinin kodlamayı, hangisinin agent işini ölçtüğünü bilmeden “agent ve bilgi işi testlerinde önde, kodlamada karışık” yargısını tabloyla eşleştiremiyor. Altın sayıda her ölçüm üç-beş kelimeyle tanıtılıyor.",
+      "kanit": "KURALLAR §5 Jargon; altın 2026-11-18 manşeti (“çok adımlı profesyonel işleri ölçen Agents' Last Exam”).",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md jargon maddesi: benchmark ilk geçtiği yerde açıklanır",
+      "not": "",
+      "id": "b18"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[1-3]",
+      "sorun": "Bir paragrafta “Bağımsız bir incelemeye göre”, “Aynı incelemeye göre”, iki kez de “İncelemeye göre” geçiyor. Okur incelemenin kime ait olduğunu (Remy) metinden öğrenemiyor; kaynağı adlandırmadan dört kez atıf yapılınca hangi olgunun kimden geldiği de bulanıklaşıyor.",
+      "kanit": "lead.paragraphs[1], [2], [3].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b19"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[0], paragraphs[2], table.cols",
+      "sorun": "Aynı model üç farklı yazımla geçiyor: “DeepSeek-V4-Flash”, “DeepSeek V4 Flash 0731”, “DS-V4-Flash-0731”. Ayrıca manşet tablosunda “Inkling 2 Small”, ai-1 grafiğinde “Inkling2 Mini” yazılmış (boşluk farkı).",
+      "kanit": "Taslak.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b20"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · Cascade-3; ai bölümü subtitle",
+      "sorun": "“Tek GPU” tek başına tüketici kartı izlenimi veriyor; örnek kurulum H100, H200 ya da GB200 sınıfı içindir. Bu ifade subtitle'da (“tek GPU'luk açık kodlama modeli”) ve why'da da geçiyor. Bunun dışında: OpenMDW-1.1 lisansı açıklanmamış (okurun “ticari kullanabilir miyim” sorusu); aynı haberde üç Qwen sürümü (Qwen4, Qwen3.8, Qwen3.6 35B) boyutu verilmeden geçiyor; haber okurun kararını etkilemeyen “tarih verilmedi” cümlesiyle bitiyor.",
+      "kanit": "ai-1 paragraphs[0], [2], why, sections[0].subtitle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "OpenMDW lisansının ayrıntısı kaynakta yok, açıklanmadı",
+      "id": "b21"
+    },
+    {
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Vim",
+      "sorun": "Aynı kavram art arda iki cümlede iki terimle yazılmış: “Hare dosya türü tespitinde” ve “filetype detection”. “arşivden açılan dizinler de aynı yol” cümlesinde “yol”, dizin yolu (path) anlamıyla karışıyor. Hare (bir programlama dili) ve netrw (Vim'in yerleşik dosya gezgini) açıklanmamış.",
+      "kanit": "guvenlik-3 paragraphs[0].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b22"
+    },
+    {
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[4] Kerberos; java-1; guvenlik-2; atolye.steps[5]",
+      "sorun": "Yazılımcının İngilizce kullandığı terimler Türkçeleştirilmiş ya da sözlükle çelişiyor: “geçersiz bir işaretçinin serbest bırakılması” (invalid free; pointer); java-1'de “key-store parolası” (sözlükte keystore) ve “PEM sertifika özelliklerinden” (Spring property'leri; “özellik” feature ile karışıyor); guvenlik-2'de “yarışı” (sözlük: race condition); Atölye'de “not script'i” (grading script).",
+      "kanit": "TERIMLER.md: keystore, race condition İngilizce kalır.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de pointer ve free için kural yok; “işaretçi” yasak çeviriler tablosunda değil",
+      "not": "",
+      "id": "b23"
+    },
+    {
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manset · deck ve paragraphs[2]; paragraphs[1]",
+      "sorun": "“bilgi işi testleri”, knowledge work'ün kelime kelime çevirisi; yazılımcı “bilgi işi” demiyor, anlamı da belirsiz. Paragraf 2'deki “kalıcı bir kernel'de Python yazıp” ifadesinde “kernel” işletim sistemi çekirdeğiyle karışıyor (kastedilen Python yorumlayıcı oturumu). “recursive language model (RLM)” de açıklanmamış.",
+      "kanit": "lead.deck, lead.paragraphs[1-2].",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md'de knowledge work karşılığı yok; “bilgi işi” kelime kelime çeviri",
+      "not": "RLM kaynakta tanımlanmadığı için açıklanmadı",
+      "id": "b24"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "atolye.intro; atolye.steps[1]",
+      "sorun": "Intro'daki “bugün açık kaynak olan dürüstlük değerlendirmeleri” ifadesi yanlış zaman veriyor: değerlendirmeler 18 Aralık'ta yayımlandı. Adım 2'nin buyruğu (“Test dosyalarındaki değişikliklere ayrıca bakın”) nasıl bakılacağını söylemiyor; adımın geri kalanı yalnızca rakam ve GPT anekdotu. “Kısayol gizleme” ve “özet dürüstlüğü” değerlendirme adları da çevrilmiş.",
+      "kanit": "atolye.intro, atolye.steps[0-1].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b25"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "repos.items[0] immich, repos.items[4] Vibe-Trading",
+      "sorun": "İkinci cümleler 25 kelimeyi aşıyor (yaklaşık 33 ve 30 kelime) ve birer noktalı virgülle iki ayrı olgu taşıyor. Apprise açıklanmamış.",
+      "kanit": "repos.items[0].why, repos.items[4].why.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b26"
+    },
+    {
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring Boot 4.2.1; java-2; guvenlik subtitle; briefs[0]",
+      "sorun": "Küçük biçim sorunları: java-1'deki “Hibernate, Jetty ve Netty güncellendi” sürümsüz, bilgi taşımayan bir dolgu. java-2'de önem dereceleri tutarsız yazılmış (“Medium” ve “HIGH”). Güvenlik subtitle'ı “Vim ve SonicWall” diye adları sayıyor, olguyu söylemiyor. Skydive kısasında “2 Ocak'a kadar haftada bir saate kadar” cümlesinde “kadar” iki kez geçiyor.",
+      "kanit": "Taslak.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b27"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "guvenlik-4 · SonicWall SMA 1000'in yönetim API'sinde kimlik doğrulama atlatılıyor (build.py tipografi: sayı aralığına kısa çizgi)",
+      "sorun": "JSON'da '12.4.3-03670' ve '12.4.3-04052' olarak yazılan build numaraları sayfada '12.4.3–03670' ve '12.4.3–04052' olarak basılıyor. build.py tireyi sayı aralığı sanıp kısa çizgiye çeviriyor. Okur etkilenen ve düzeltilmiş sürümü '12.4.3 ile 03670 arası' gibi bir aralık sanabilir. Kopyalanan sürüm dizesi de gerçek sürümle eşleşmez.",
+      "kanit": "sayi/2026-12-20.html: '12.4.3⁠–⁠03670', '12.4.3⁠–⁠04052'. telefon-sec-guvenlik.png (3. dilim): 'Etkilenenler 12.4.3–03670 ve öncesini…', 'düzeltme 12.4.3–04052 ve üstünde'. Aynı görünüm masaustu-sec-guvenlik.png'de de var.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "build.py tipografi kuralı tire içeren build numaralarını aralık sanıyor; kontrol.py bu kalıbı (sayı-sayı içinde nokta) uyarabilir",
+      "not": "Sürümler backtick içine alındı",
+      "id": "b28"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "manşet · kicker 'Açık model · Prime Intellect' ve tablo başlığı 'Prime Intellect'in tablosundan…'; repolar · iflytek/skillhub meta 'Skill registry' (build.py caps/word_up)",
+      "sorun": "Büyük harfe çevrilen İngilizce özel ad ve terimler noktalı İ ile basılıyor: 'PRİME INTELLECT', 'PRİME INTELLECT'İN TABLOSUNDAN…' ve 'SKILL REGİSTRY'. Bu, TASARIM.md 'Okuma' maddesine aykırı ve sayfanın en görünür etiketinde (manşet kicker'ı) duruyor. 'prime' arşivde küçük harfle geçen bir gövdeye ('prim…') uyduğu için Türkçe sayılıyor. 'registry' de EN listesinde yok.",
+      "kanit": "masaustu-lead.png, tablet-lead.png, telefon-lead.png (kicker ve tablo başlığı); masaustu-sec-repolar.png ve telefon-sec-repolar.png ('JAVA · SKILL REGİSTRY'); sayi/2026-12-20.html: 'AÇIK MODEL · PRİME INTELLECT', 'JAVA · SKILL REGİSTRY'.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py büyük harf çevirisinde İngilizce özel adlar Türkçe İ ile basılıyor",
+      "not": "",
+      "id": "b29"
+    },
+    {
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "manşet · tablo sütun başlığı 'DS-V4-Flash-0731', deck ve p1 'DeepSeek-V4-Flash', p3 'DeepSeek V4 Flash 0731'",
+      "sorun": "Aynı model sayıda üç ayrı yazımla geçiyor: kısaltılmış tire zinciri, tireli ad ve boşluklu ad. Telefonda bu sütun başlığı tirelerden üç satıra bölünüyor ('DS-V4-' / 'Flash-' / '0731'). Bölünmenin kod tarafı açık b36 bulgusuyla aynı kök neden, yeniden yazılmadı. Tutarsız ad ise içerikten geliyor ve okur tablodaki sütunla metindeki 'DeepSeek V4 Flash 0731'i ancak tahminle eşleştiriyor.",
+      "kanit": "telefon-lead.png (2. dilim, tablo başlığı üç satır); masaustu-lead.png (tablo ve 3. paragraf).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b30"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 kaynak satırı ve atolye kaynak satırı · 'GitHub: safety-research/open_prosaic_evals'",
+      "sorun": "Kaynak etiketindeki repo adı satır sonunda kendi tiresinden bölünüyor ('GitHub: safety-' / 'research/open_prosaic_evals'). TASARIM.md repo adlarının bölünmemesini istiyor. ekran.py yalnızca code öğelerini ölçtüğü için kaynak etiketindeki bölünmeyi yakalamıyor.",
+      "kanit": "masaustu-sec-gelistirme.png (sağ sütun, kaynak satırı); telefon-sec-atolye.png (4. dilim, kaynak satırı).",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "ekran.py yalnızca code öğelerinde bölünmeyi arıyor; kaynak etiketindeki repo adlarını da taramalı",
+      "not": "Etiket kısaltıldı",
+      "id": "b31"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "atolye · telefonda 'Kapat' düğmesinin yeri",
+      "sorun": "Haberlerde açılmış metnin altında sıra 'Kapat' düğmesi, sonra kaynak satırı. Atölye'de ise 'Kapat' kaynak satırının altına düşüyor. Aynı bileşen sayının içinde iki farklı yerde duruyor. Atölye'yi kapatmak isteyen okur düğmeyi haberlerde alıştığı yerde bulamıyor.",
+      "kanit": "telefon-sec-atolye.png (4. dilim: Kaynaklar → Kapat). Haberlerdeki sıra: telefon-sec-ai.png, telefon-sec-guvenlik.png (Kapat → Kaynak).",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "Atölye'nin telefondaki Kapat düğmesi haberlerdekinden farklı yerde (site.js/CSS)",
+      "not": "",
+      "id": "b32"
+    },
+    {
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-2 · Spring Cloud 2026.0.1 haberi metni",
+      "sorun": "Aynı haberde iki CVE'nin ciddiyeti iki farklı biçimde yazılmış: '(CVE-2026-123901, Medium)' ve '(CVE-2026-59486, HIGH)'. Aynı türden bilginin tutarsız gösterimi bir cümle arayla göze çarpıyor.",
+      "kanit": "telefon-sec-java.png; masaustu-sec-java.png (sağ sütun).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "",
+      "id": "b33"
+    },
+    {
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai bölümü",
+      "sorun": "Yapay Zekâ bölümünde 4 haber var (6-8 beklenir)",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pazar sabahı pencere dar; adaylar aday alanında",
+      "id": "b34"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Linux TCP",
+      "sorun": "Paragrafta 11 rakam",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Rakamlar düzeltilmiş çekirdek ve paket sürümleri; güvenlik haberinde zorunlu",
+      "id": "b35"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "ai-1 · Cascade-3",
+      "sorun": "Paragrafta 10 rakam",
+      "kanit": "tools/kontrol.py UYARI",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "SWE-bench rakamları grafikte; metinde Terminal-Bench ve HLE için birer karşılaştırma kaldı",
+      "id": "b36"
+    },
+    {
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "süreç · araştırma",
+      "sorun": "WebSearch sayısı 25 üst sınırını aştı (yaklaşık 29)",
+      "kanit": "KURALLAR.md 3. bölüm: toplam 15-25 WebSearch",
+      "durum": "birakildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 3. bölüm sınırı açık; Pazar günü ince pencerede ek aramalar sayılmadan yapıldı",
+      "not": "",
+      "id": "b37"
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 9,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "Andon Labs Vending-Bench 3 sonuçları",
+          "neden": "kaynak tarihsiz (Vending-Bench 2 yazısı 17 Aralık, pencere dışı)"
+        },
+        {
+          "baslik": "Meta Muse'un ilgi alanlarını Facebook ve Instagram'la paylaşması",
+          "neden": "birincil kaynak (Axios) açılmadı"
+        },
+        {
+          "baslik": "Google'ın kalıcı Gemini agent'ı",
+          "neden": "kaynak tarihsiz; Google RSS'inde 17-20 Aralık arasında yok"
+        },
+        {
+          "baslik": "Anthropic Rattle dili",
+          "neden": "tekrar (19 Aralık repolarda)"
+        },
+        {
+          "baslik": "Anthropic çoklu agent bürokrasisi araştırması",
+          "neden": "pencere dışı (9 ve 15 Aralık)"
+        },
+        {
+          "baslik": "Neel Nanda'nın DeepMind'dan ayrılması",
+          "neden": "zayıf; Kısa Kısa'ya gitti"
+        },
+        {
+          "baslik": "OpenAI Skydive Windows",
+          "neden": "küçük ürün güncellemesi; Kısa Kısa'ya gitti"
+        },
+        {
+          "baslik": "Bellek sistemlerinde kaynak silme çalışması (arXiv)",
+          "neden": "pencere dışı (17 Aralık)"
+        },
+        {
+          "baslik": "OpenAI Codex araştırma kararları",
+          "neden": "tekrar (19 Aralık ai-4)"
+        }
+      ]
+    }
+  }
+}
