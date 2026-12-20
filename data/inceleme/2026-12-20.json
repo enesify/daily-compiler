@@ -349,7 +349,8 @@
       "kok": "denetlenebilir",
       "kural": "build.py tipografi kuralı tire içeren build numaralarını aralık sanıyor; kontrol.py bu kalıbı (sayı-sayı içinde nokta) uyarabilir",
       "not": "Sürümler backtick içine alındı",
-      "id": "b28"
+      "id": "b28",
+      "kapandi": "2026-12-20 · build.py typo(): sıfırla başlayan build numarası (12.4.3-03670) aralık sayılmıyor, keep_ids bölünmez bağlıyor"
     },
     {
       "kategori": "teknik",
@@ -361,7 +362,8 @@
       "kok": "kod",
       "kural": "build.py büyük harf çevirisinde İngilizce özel adlar Türkçe İ ile basılıyor",
       "not": "",
-      "id": "b29"
+      "id": "b29",
+      "kapandi": "2026-12-20 · build.py EN listesine prime ve registry eklendi: PRIME INTELLECT, SKILL REGISTRY"
     },
     {
       "kategori": "tasarim",
@@ -385,7 +387,8 @@
       "kok": "denetlenebilir",
       "kural": "ekran.py yalnızca code öğelerinde bölünmeyi arıyor; kaynak etiketindeki repo adlarını da taramalı",
       "not": "Etiket kısaltıldı",
-      "id": "b31"
+      "id": "b31",
+      "kapandi": "2026-12-20 · build.py keep_repo(): kaynak etiketindeki tireli repo adı bölünmez"
     },
     {
       "kategori": "teknik",

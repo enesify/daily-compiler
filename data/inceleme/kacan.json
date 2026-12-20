@@ -418,11 +418,38 @@
     {
       "tarih": "2026-12-17",
       "sayi": "2026-12-17",
-      "bulan": "kullanıcı",
+      "bulan": "kullanici",
       "kategori": "kod",
       "sorun": "Paylaşım bağlantısı (h/2026-12-17/guvenlik-1) telefonda açılınca habere değil sayfanın sonuna (Benchmark bandı) gidiyordu.",
       "neden": "olcum-yok",
       "cozum": "Tarayıcı habere sayfa yüklenirken kaydırıyor; telefonda haberler sonradan katlandığı ve yazı tipleri geç yüklendiği için yerleşim kayıyordu. Yerel denemede yazı tipleri anında yüklendiğinden görünmedi; ekran.py hash'li gelişi denemiyor. site.js: hash'li gelişte haber açılır, yerleşim oturunca (katlama, fonts.ready, load) habere yeniden gidilir; okur kendisi kaydırdıysa dokunulmaz. Yavaş yazı tipiyle sınandı."
+    },
+    {
+      "tarih": "2026-12-20",
+      "sayi": "2026-12-14..20",
+      "bulan": "haftalik",
+      "kategori": "terim",
+      "sorun": "Dil taraması 16 terim bulgusu, hiçbirini kontrol.py yakalamadı: derin araştırma (deep research), alt agent (subagent), hizmet dışı bırakma (DoS), araştırma preview'ı, organizasyon/üye (GitHub Organization/Member), karar modeli/decision model, bakımcı/maintainer, olay (incident), zekâ endeksi (Intelligence Index).",
+      "neden": "kural-yok",
+      "cozum": "TERIMLER: 4 yeni yasak kalıp ve İngilizce kalır listesine subagent, deep research, research preview, DoS; arşivde çoğunluğu Türkçe olanlar yayıncı kararına bırakıldı."
+    },
+    {
+      "tarih": "2026-12-20",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "tasarim",
+      "sorun": "404 sayfasında “İçeriğe geç” bağlantısı #issue'ya gidiyordu ama main öğesi id'siz basılıyordu; sitedeki tek kırık iç bağlantı.",
+      "neden": "kapsam-disi",
+      "cozum": "build.py: 404'te <main id=\"issue\">."
+    },
+    {
+      "tarih": "2026-12-20",
+      "sayi": "site",
+      "bulan": "haftalik",
+      "kategori": "kod",
+      "sorun": "build.py Python 3.11'de SyntaxError veriyordu: paylaşım sayfası şablonunda f-string içinde ters bölü ve aynı tırnak (4b2b10a ve e111ca0 commit'leri, paylaşım sayfaları).",
+      "neden": "olcum-yok",
+      "cozum": "İfadeler f-string dışına alındı; iki sürümde çıktı aynı. Günlük oturum yalnız varsayılan Python ile build ediyor."
     }
   ]
 }

@@ -445,7 +445,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py keep_ids: ilk tireden sonra harfle devam eden sürümlü adları (V4.1-Flash-1214) tek parça tutmuyor; tools/ekran.py bölünme denetimi de bu kalıbı kapsamıyor",
-      "not": "Tablo model satırlı yapıldı; başlık ve metindeki bölünme kod düzelene kadar sürüyor"
+      "not": "Tablo model satırlı yapıldı; başlık ve metindeki bölünme kod düzelene kadar sürüyor",
+      "kapandi": "2026-12-20 · build.py keep_ids: harfle devam eden ara parçalı sürümlü adlar (V4.1-Flash-1214) tek parça"
     },
     {
       "id": "b37",

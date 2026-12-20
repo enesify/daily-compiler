@@ -469,7 +469,8 @@
       "durum": "birakildi",
       "kok": "denetlenebilir",
       "kural": "kontrol.py rakam sayacı sürüm adlarındaki rakamları (Gemma 4, 26B-A4B, RTX 5080, M4 Pro) da sayıyor",
-      "not": "Karşılaştırmalı rakam iki çift (1,6 kat; 1,5 ve 13,2 kat); diğerleri ürün adı."
+      "not": "Karşılaştırmalı rakam iki çift (1,6 kat; 1,5 ve 13,2 kat); diğerleri ürün adı.",
+      "kapandi": "2026-12-20 · kontrol.py rakam sayacı ürün ve model adındaki sürümü (Gemma 4, RTX 5080) saymıyor"
     },
     {
       "id": "b39",

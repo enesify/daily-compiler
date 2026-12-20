@@ -145,6 +145,7 @@ def check_sentences(where, text):
 def check_prose(where, paras, big):
     for i, p in enumerate(paras or []):
         t = re.sub(r"CVE-\S+|\b(19|20)\d\d\b", "", re.sub(r"`[^`]*`", "", p))
+        t = re.sub(r"\b([A-Z][\w\-]*) \d+(?:[.,]\d+)*(?![\w.,]?\d)", r"\1", t)   # ürün ve model adındaki sürüm (Gemma 4, RTX 5080) rakam sayılmaz
         n = len(RAKAM.findall(t))
         if n >= 10:
             W(f"{where}: {i + 1}. paragrafta {n} rakam; karşılaştırmalı rakamları grafiğe ya da tabloya taşı, metinde tek bir yargı bırak")
@@ -218,6 +219,8 @@ def main():
             E(f"{where}: düz çift tırnak kullanılmış, Türkçe tırnak “ ” olmalı")
         if "’" in s:
             W(f"{where}: kıvrık kesme işareti yazılmış; düz ' yaz, sayfa kendisi çevirir")
+        if re.search(r"\d\^-?\d", re.sub(r"`[^`]*`", "", s)) and not where.endswith(".code"):
+            W(f"{where}: üs düz ^ ile yazılmış (10^25); “10²⁵” ya da sözle yaz")
         if re.search(r"\d–\d", re.sub(r"`[^`]*`", "", s)) and not where.endswith(".code"):
             W(f"{where}: rakamlar arasında kısa çizgi (–) yazılmış; düz - yaz, sayfa kendisi çevirir ve bölünmez bağlar")
 

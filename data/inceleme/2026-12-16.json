@@ -421,7 +421,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py tablo hücre hizası hücre başına veriliyor; sütun başına verilmeli",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-20 · Tomcat tablosu veride düzelmiş; NUMERIC 'dolar/euro/sent' birimlerini sayı sayıyor, maliyet sütunları sağa yaslı"
     },
     {
       "id": "b35",
@@ -445,7 +446,8 @@
       "durum": "duzeltildi",
       "kok": "denetlenebilir",
       "kural": "tools/kontrol.py düz '^' ile yazılmış üssü yakalayabilir; ekran.py '10²⁵' bölünmesini yakaladı, metin '10 üzeri 25' yapıldı",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-20 · kontrol.py düz ^ ile yazılan üssü uyarıyor"
     },
     {
       "id": "b37",

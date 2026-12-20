@@ -76,9 +76,9 @@ def typo(text):
     s = re.sub(r"\b(\d{1,2}) (?=(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\b)", "\\1\u00a0", s)   # 8 Aralık: gün ile ay ayrılmasın
     s = re.sub(r"\b(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)-(?=(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\b)",
                lambda m: f"{m.group(1)}{WJ}–{WJ}", s)   # ay aralığı: Kasım–Aralık
-    # Sayı aralığı; paket sürümleri (3.6-4+deb12u3, 1.2-3~bpo) aralık sayılmaz
+    # Sayı aralığı; paket sürümleri (3.6-4+deb12u3, 1.2-3~bpo) ve sıfırla başlayan build numaraları (12.4.3-03670) aralık sayılmaz
     s = re.sub(r"(?<![\w\-/.,:+~])(%?\d+(?:[.,:]\d+)*)-(%?\d+(?:[.,:]\d+)*)(?![\w\-/+~])",
-               lambda m: f"{m.group(1)}{WJ}–{WJ}{m.group(2)}", s)
+               lambda m: m.group(0) if re.match(r"0\d", m.group(2)) else f"{m.group(1)}{WJ}–{WJ}{m.group(2)}", s)
     s = re.sub(r"(?<=\d)–(?=\d)", f"{WJ}–{WJ}", s)   # JSON'a hazır yazılmış kısa çizgi de bölünmesin (1.5–2.4.1)
     return s
 
@@ -134,8 +134,11 @@ def keep_ids(h):
     h = re.sub(r"(?<![\w&#])([A-Z][\w\-]*) ([A-Z]?\d+(?:[.,]\d+)*" + ek + r")(?![\w\-])",
                lambda m: (f'<span class="nw">{m.group(1)} {m.group(2)}</span>' if "-" in m.group(1)
                           else f"{m.group(1)}\u00a0{m.group(2)}"), h)   # “Terminal-Bench 4.1” tireden de bölünmesin
-    h = re.sub(r"(?<![\w>/.\-])((?=[\w.]*[A-Za-z])[\w.]+-\d[\w.\-]*" + ek + r")(?![\w\-])",
+    # Harfle devam eden ara parçalar da (“V4.1-Flash-1214”: “V4.1-” | “Flash-1214” diye bölünmesin)
+    h = re.sub(r"(?<![\w>/.\-])((?=[\w.]*[A-Za-z])[\w.]+(?:-[A-Za-z][\w.]*)*-\d[\w.\-]*" + ek + r")(?![\w\-])",
                   lambda m: m.group(1) if len(m.group(1)) > 26 else f'<span class="nw">{m.group(1)}</span>', h)
+    # Sıfırla başlayan build numarası olan sürümler (“12.4.3-03670”): “12.4.3-” | “03670” diye bölünmesin
+    h = re.sub(r"(?<![\w.\-])(\d+(?:\.\d+)+-0\d+" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
     # Büyük harfli önekli tireli adlar (“HIPAA-ready”, “AI-native”): “HIPAA-” | “ready” diye bölünmesin
     h = re.sub(r"(?<![\w&#\-])([A-Z]{2,6}-[a-z]{2,12}" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
     # İki sözcüklü adlar: kısa büyük harfli sözcük ile yanındaki ad (“VS Code”, “Jakarta EE 11”, “Spring AI”)
@@ -166,7 +169,7 @@ EN = set(("spring java maven linux firefox openai github gitlab copilot kimi gem
           "sonar sonarqube jacoco surefire figma eclipse skill skills anthropic combinator microsoft local first cisco "
           "enterprise validator zig vim plugin runtime ansible inside candidate assistant multi link retrieval nvidia signal "
           "driven change insight insights pi vite vitest prisma sqlite ollama mini lite fine tuning edition engine engines it "
-          "artificial analysis intelligence index cursorbench benchmark benchmarks leaderboard hydrogen gpt fable boot agents claude cursor codex windsurf junie aider").split())
+          "artificial analysis intelligence index cursorbench benchmark benchmarks leaderboard hydrogen gpt fable boot agents claude cursor codex windsurf junie aider prime registry").split())
 
 
 def tr_upper(s):
@@ -425,10 +428,16 @@ def ref_date_label(url):
     return f"{int(m.group(3))} {MONTHS_LONG[int(m.group(2)) - 1]} sayısı" if m else "önceki sayı"
 
 
+def keep_repo(h):
+    """Kaynak etiketindeki tireli repo adı (“safety-research/open_prosaic_evals”) kendi tiresinden bölünmesin."""
+    return re.sub(r"(?<![\w./@\-])(@?(?=[\w./\-]*-)[\w.\-]+/[\w.\-]+)(?![\w/\-])",
+                  lambda m: m.group(1) if len(m.group(1)) > 36 else f'<span class="nw">{m.group(1)}</span>', h)
+
+
 def ext_link(label, url):
     if re.match(r"^https?://", url or "", re.I):
-        return f'<a href="{esc(url)}" target="_blank" rel="noopener">{keep_ids(esc(typo(label)))}</a>'
-    return keep_ids(esc(typo(label)))
+        return f'<a href="{esc(url)}" target="_blank" rel="noopener">{keep_ids(keep_repo(esc(typo(label))))}</a>'
+    return keep_ids(keep_repo(esc(typo(label))))
 
 
 def sources(ctx, lst):
@@ -449,7 +458,7 @@ def sources(ctx, lst):
 
 
 NUMERIC = re.compile(r"^[\s−\-–+~≈<>%$€£×x*]*\d[\d\s.,%×x/:$€£kKMBmb+−\-–]*(?:-(?:rc|alpha|beta|ea|M)\d+)?"
-                     r"(?:\s?(?:ms|µs|ns|sn|dk|sa|saat|gün|GB|MB|TB|KB|GiB|MiB|bin|milyon|milyar|puan))?$")   # “230 ms”, “7.4-rc1” de sayıdır
+                     r"(?:\s?(?:ms|µs|ns|sn|dk|sa|saat|gün|GB|MB|TB|KB|GiB|MiB|bin|milyon|milyar|puan|dolar|euro|sent))?$")   # “230 ms”, “7.4-rc1” de sayıdır
 
 
 def table(t):
@@ -837,7 +846,7 @@ def art_404():
 
 def render_404(ctx):
     """Bulunamayan adres: sade bir özür, iki yol ve gazete diliyle çizilmiş görsel."""
-    return ('<main class="nf"><div class="nf-t">'
+    return ('<main id="issue" class="nf"><div class="nf-t">'
             f'<p class="kicker">{esc(caps("Sayfa bulunamadı"))}</p>'
             '<h2>Üzgünüz, aradığınız sayfayı bulamadık.</h2>'
             '<p class="nf-p">Adres yanlış yazılmış ya da sayfa kaldırılmış olabilir.</p>'
@@ -1303,6 +1312,9 @@ def share_page(it, aid, head, para, base):
           "@font-face{font-family:Plex;font-weight:500;font-display:optional;src:url(../../assets/fonts/ibm-plex-sans-condensed-latin-ext-500-normal.woff2) format(\"woff2\")}"
           "a{color:inherit;text-decoration:none}small{display:block;margin-top:14px;font:500 14px Plex,system-ui,sans-serif;"
           "letter-spacing:.04em;color:#4A5560}@media (prefers-color-scheme:dark){html{background:#151B20;color:#E6E9E4}small{color:#A5AEB3}}")
+    # Python 3.11: f-string içinde ters bölü ve aynı tırnak kullanılamaz
+    beacon = CF_BEACON.replace("<script ", '<script onload="setTimeout(go,60)" ', 1)
+    on, kind = "'on'", ("Atölye" if aid == "atolye" else "Haber")
     return (f'<!doctype html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n'
             
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="preload" as="image" href="../../assets/logo.svg">\n<title>{esc(title)}</title>\n'
@@ -1313,8 +1325,8 @@ def share_page(it, aid, head, para, base):
             f'<meta property="article:published_time" content="{d}T07:11:00+03:00">\n{og}'
             f'<meta http-equiv="refresh" content="2; url={esc(target)}">\n<style>{st}</style>\n<noscript><style>a{{opacity:1}}</style></noscript>\n'
             f'<script>var g=0;function go(){{if(!g){{g=1;location.replace({json.dumps(target)})}}}}setTimeout(go,900)</script>\n'
-            f'{CF_BEACON.replace("<script ", "<script onload=\"setTimeout(go,60)\" ", 1)}\n</head>\n'
-            f'<body><a href="{esc(target)}"><img class="logo" src="../../assets/logo.svg" alt="{esc(SITE_NAME)}" width="240" height="37" onload="document.body.className=\'on\'"><small>{'Atölye' if aid == 'atolye' else 'Haber'} açılıyor</small></a></body>\n</html>\n')
+            f'{beacon}\n</head>\n'
+            f'<body><a href="{esc(target)}"><img class="logo" src="../../assets/logo.svg" alt="{esc(SITE_NAME)}" width="240" height="37" onload="document.body.className={on}"><small>{kind} açılıyor</small></a></body>\n</html>\n')
 
 
 def write(rel, content):
