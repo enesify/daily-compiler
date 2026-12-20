@@ -465,9 +465,9 @@
       "sayi": 48,
       "bulan": "kullanici",
       "kategori": "tasarim",
-      "sorun": "Telefonda koyu temada kaydırırken yapışkan menünün sol üst kenarında parlak bir nokta beliriyordu.",
+      "sorun": "Telefonda koyu temada kaydırırken yapışkan menünün altındaki geçişte, metin sütununun sol kenarındaki harflerin köşesinde parlak nokta beliriyordu.",
       "neden": "olcum-yok",
-      "cozum": "Logonun ölçeklenen geçişi iOS Safari'de kutusunun dışına taşıyordu; .nav-brand contain:paint ve clip-path ile kırpıldı, telefonda ölçekleme kaldırıldı. ekran.py yalnız Chrome'da ölçüyor."
+      "cozum": "İlk tahmin (logo geçişi) yanlıştı. iOS Safari backdrop-filter katmanının kenarında alttaki pikseli uzatıyor; kenar metnin sol hizasına denk geliyordu. Bulanık katmanlar sütundan 14 px taşırıldı, kenar boş kenar boşluğunda. ekran.py yalnız Chrome'da ölçüyor."
     }
   ]
 }

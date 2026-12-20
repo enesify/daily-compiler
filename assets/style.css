@@ -88,9 +88,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* Bölüm menüsü: sayfa boyunca üstte kalır, bulunulan bölüm vurgulanır; sığmazsa yatay kayar */
 nav.index{position:sticky;top:0;z-index:5;background:var(--paper);display:flex;align-items:center;white-space:nowrap;border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top,0px)}
 .nav-sentinel{height:0}
+/* Bulanık katmanlar metin sütunundan 14 px taşar: iOS Safari backdrop-filter'ın kenarında alttaki pikseli uzatıyor;
+   kenar metnin üstüne denk gelince koyu temada açık renkli harfin köşesi parlak bir nokta gibi kalıyordu. Kenar artık
+   boş kenar boşluğunda (telefonda sütun dışı boşluk 16 px). */
 /* Menü yapışıkken altında 56 px'lik geçiş: kayan metin eğrisel olarak solar; bulanıklık iki katmanda, menüye yaklaştıkça artar.
    Bulanıklığı desteklemeyen tarayıcıda ve "saydamlığı azalt" tercihinde yalnızca renk solması kalır. */
-nav.index::before,nav.index::after{content:"";position:absolute;left:0;right:0;top:100%;pointer-events:none;opacity:0;transition:opacity .2s}
+nav.index::before,nav.index::after{content:"";position:absolute;left:-14px;right:-14px;top:100%;pointer-events:none;opacity:0;transition:opacity .2s}
 nav.index::after{height:56px;background:linear-gradient(color-mix(in srgb,var(--paper) 100%,transparent) 0%,color-mix(in srgb,var(--paper) 97%,transparent) 11%,color-mix(in srgb,var(--paper) 87%,transparent) 22%,color-mix(in srgb,var(--paper) 74%,transparent) 33%,color-mix(in srgb,var(--paper) 58%,transparent) 44%,color-mix(in srgb,var(--paper) 42%,transparent) 56%,color-mix(in srgb,var(--paper) 26%,transparent) 67%,color-mix(in srgb,var(--paper) 13%,transparent) 78%,color-mix(in srgb,var(--paper) 3%,transparent) 89%,color-mix(in srgb,var(--paper) 0%,transparent) 100%);
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   -webkit-mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.84) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.50) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.16) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0.00) 100%);mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.96) 12%,rgba(0,0,0,0.84) 25%,rgba(0,0,0,0.68) 38%,rgba(0,0,0,0.50) 50%,rgba(0,0,0,0.32) 62%,rgba(0,0,0,0.16) 75%,rgba(0,0,0,0.04) 88%,rgba(0,0,0,0.00) 100%)}
@@ -131,11 +134,9 @@ nav.index.stuck .nav-brand{max-width:230px;opacity:1;visibility:visible;margin-r
    (“Yapay Zekâ & LLM” → “Yapay Zekâ”); yine sığmayan bölümlere sağdaki okla ulaşılır */
 nav.index.stuck .nx,nav.index:not(.stuck) .sx{display:none}
 .nav-brand .mono{display:none}
-/* Logo geçişinde ölçeklenen işaret kutusunun dışına taşmaz: iOS Safari overflow:hidden'ı dönüştürülmüş içerikte
-   her karede uygulamıyor, koyu temada menünün üst kenarında parlak bir nokta kalıyordu. Telefonda mühür ölçeklenmeden
-   yalnızca belirir. */
+/* Logo geçişinde ölçeklenen işaret kutusunun dışına taşmaz (iOS Safari dönüştürülmüş içerikte overflow:hidden'ı her
+   karede uygulamayabiliyor) */
 .nav-brand{contain:paint;clip-path:inset(0)}
-@media (max-width:560px){.nav-brand{transform:none}}
 
 /* Günün rakamları: “Pratik çıkarım” kutusuyla aynı dilde, etiketli açık zeminli bant */
 .figs-wrap{background:var(--paper-2);margin-top:16px;padding:12px 18px 2px}
