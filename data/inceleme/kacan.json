@@ -450,6 +450,24 @@
       "sorun": "build.py Python 3.11'de SyntaxError veriyordu: paylaşım sayfası şablonunda f-string içinde ters bölü ve aynı tırnak (4b2b10a ve e111ca0 commit'leri, paylaşım sayfaları).",
       "neden": "olcum-yok",
       "cozum": "İfadeler f-string dışına alındı; iki sürümde çıktı aynı. Günlük oturum yalnız varsayılan Python ile build ediyor."
+    },
+    {
+      "tarih": "2026-12-19",
+      "sayi": 47,
+      "bulan": "kullanici",
+      "kategori": "tasarim",
+      "sorun": "Yapışkan menüdeki A2 logosu hover'da petrol rengine dönüyordu (altbilgide de aynısı).",
+      "neden": "dikkat",
+      "cozum": "Ara logo için yazılmış hover kuralı A2 menüye taşınınca yeni logoya da uygulandı; logo hover'da mürekkep kalır (style.css)."
+    },
+    {
+      "tarih": "2026-12-20",
+      "sayi": 48,
+      "bulan": "kullanici",
+      "kategori": "tasarim",
+      "sorun": "Telefonda koyu temada kaydırırken yapışkan menünün sol üst kenarında parlak bir nokta beliriyordu.",
+      "neden": "olcum-yok",
+      "cozum": "Logonun ölçeklenen geçişi iOS Safari'de kutusunun dışına taşıyordu; .nav-brand contain:paint ve clip-path ile kırpıldı, telefonda ölçekleme kaldırıldı. ekran.py yalnız Chrome'da ölçüyor."
     }
   ]
 }

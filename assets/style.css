@@ -131,6 +131,11 @@ nav.index.stuck .nav-brand{max-width:230px;opacity:1;visibility:visible;margin-r
    (“Yapay Zekâ & LLM” → “Yapay Zekâ”); yine sığmayan bölümlere sağdaki okla ulaşılır */
 nav.index.stuck .nx,nav.index:not(.stuck) .sx{display:none}
 .nav-brand .mono{display:none}
+/* Logo geçişinde ölçeklenen işaret kutusunun dışına taşmaz: iOS Safari overflow:hidden'ı dönüştürülmüş içerikte
+   her karede uygulamıyor, koyu temada menünün üst kenarında parlak bir nokta kalıyordu. Telefonda mühür ölçeklenmeden
+   yalnızca belirir. */
+.nav-brand{contain:paint;clip-path:inset(0)}
+@media (max-width:560px){.nav-brand{transform:none}}
 
 /* Günün rakamları: “Pratik çıkarım” kutusuyla aynı dilde, etiketli açık zeminli bant */
 .figs-wrap{background:var(--paper-2);margin-top:16px;padding:12px 18px 2px}
