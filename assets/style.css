@@ -100,6 +100,7 @@ nav.index::after{height:56px;background:linear-gradient(color-mix(in srgb,var(--
 nav.index::before{height:30px;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
   -webkit-mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.86) 17%,rgba(0,0,0,0.55) 33%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0.07) 67%,rgba(0,0,0,0.01) 83%,rgba(0,0,0,0.00) 100%);mask-image:linear-gradient(rgba(0,0,0,1.00) 0%,rgba(0,0,0,0.86) 17%,rgba(0,0,0,0.55) 33%,rgba(0,0,0,0.25) 50%,rgba(0,0,0,0.07) 67%,rgba(0,0,0,0.01) 83%,rgba(0,0,0,0.00) 100%)}
 nav.index.stuck::before,nav.index.stuck::after{opacity:1}
+@media (max-width:900px){nav.index::before,nav.index::after{left:calc(50% - 50vw);right:calc(50% - 50vw)}}  /* telefon ve tablette ekranın iki kenarına kadar */
 @media (prefers-reduced-transparency:reduce){nav.index::before{display:none}nav.index::after{-webkit-backdrop-filter:none;backdrop-filter:none}}
 /* Yapışıkken alt çizgi kaybolur: kenarı geçiş çizer */
 nav.index{transition:border-color .2s}
