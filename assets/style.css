@@ -146,10 +146,6 @@ nav.index.stuck .nav-brand{max-width:230px;opacity:1;visibility:visible;margin-r
    (“Yapay Zekâ & LLM” → “Yapay Zekâ”); yine sığmayan bölümlere sağdaki okla ulaşılır */
 nav.index.stuck .nx,nav.index:not(.stuck) .sx{display:none}
 .nav-brand .mono{display:none}
-/* Dokunmatik ekranda logo ölçeklenip kaymadan yalnızca belirir: iOS Safari, büyütülüp yukarı kaydırılmış başlangıç
-   karesinin ilk piksel sütununu yeniden çizmeden bırakıyor, mühürün üstünde nokta kalıyordu (açık ve koyu tema).
-   Geçiş de yok: genişlik ve opaklık animasyonu sırasında da aynı kalıntı oluşabiliyor. */
-@media (pointer:coarse){.nav-brand,nav.index.stuck .nav-brand{transform:none;transition:none}}
 
 /* Günün rakamları: “Pratik çıkarım” kutusuyla aynı dilde, etiketli açık zeminli bant */
 .figs-wrap{background:var(--paper-2);margin-top:16px;padding:12px 18px 2px}
