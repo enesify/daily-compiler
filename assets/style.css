@@ -385,7 +385,8 @@ footer .ft-nav{margin:0}
 
 .mast h1 a{text-decoration:none;color:inherit}
 .arc{padding:28px 0 8px;display:grid;gap:30px}
-.arc-month h2{font-size:26px;font-weight:600;border-top:3px solid var(--ink);padding-top:8px;margin-bottom:6px}
+.arc-title{font-size:32px;font-weight:600;margin:0 0 -8px}
+.arc-month h3{font-size:26px;font-weight:600;border-top:3px solid var(--ink);padding-top:8px;margin-bottom:6px}
 .arc-month:first-child h2{border-top:0;padding-top:0}
 .arc-list{list-style:none;margin:0;padding:0}
 .arc-search{display:grid;gap:6px;max-width:560px}
@@ -575,7 +576,7 @@ details.src-more[open]>summary{display:none}
 .dial-step{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;font-family:var(--f-label);font-size:12px;line-height:1;letter-spacing:.07em;color:var(--ink-soft);text-decoration:none;transition:color .15s}
 .dial-step svg{width:6px;height:10px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .dial-step[rel="prev"],.dial-head>.dial-step:first-child{border-right:1px solid var(--rule)}
-.dial-step.off{opacity:.35;cursor:default}
+.dial-step.off{opacity:.6;cursor:default}  /* son sayıda “Sonraki sayı” pasif ama okunur (≈3:1) */
 @media (hover:hover){a.dial-step:hover{color:var(--accent);border-color:var(--ink)}}
 .dial-r{grid-area:r;display:inline-flex;align-items:center;justify-content:flex-end;gap:.45em}
 .dial-r .opt,.dial-r .sep{white-space:pre}
@@ -704,3 +705,23 @@ a[aria-label="Haber"]>.xc{margin-left:0}
 .clamp .tomb{display:none}
 
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Haftalık 20 Aralık: açık görünüm bulguları */
+/* Tablette manşet metni iki sütun tam genişlik; Editörün önerileri kutusu da onunla hizalı, maddeler tek sütun (15 Ara b38) */
+@media (min-width:561px) and (max-width:900px){.lead>aside.box{max-width:none}}
+/* Tek sütunda Atölye örneği metin sütunundan geniş olmaz (yatay telefon, 14 Ara b39) */
+@media (max-width:900px){.at-side{max-width:62ch}}
+/* Telefonda örnek kod sözcük ortasından kırılmaz (18 Ara b35): girinti boşlukları gizlenir, yerine yarım genişlikte
+   iç boşluk gelir; satırın sarılan kısmı kendi başlangıcından 2ch içeriden devam eder. Tek başına sığmayan çok uzun
+   sözcük yine kırılır. */
+@media (max-width:560px){
+  .at-ex pre code{overflow-wrap:break-word}
+  .at-ex .i{display:none}
+  .at-ex .l{padding-left:calc(var(--w,0ch) / 2 + 2ch);text-indent:-2ch}
+}
+/* Telefonda Atölye'de de sıra haberlerdeki gibi: metin, Kapat, kaynaklar (20 Ara b32) */
+@media (max-width:560px){
+  .atolye:not(.clamp) .at-side{display:contents}
+  .atolye:not(.clamp) .at-side>*{margin-top:16px}
+  .atolye:not(.clamp)>.more{order:1}
+  .atolye:not(.clamp) .at-side>.src{order:2}
+}

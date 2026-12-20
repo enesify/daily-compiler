@@ -613,14 +613,20 @@ COPY_ICO = ('<svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5
 
 
 def code_lines(src):
-    """Örnek bloğun her satırı ayrı bir span: telefonda alt satıra sarılan kısım satırın kendi girintisinden
-    (ve varsa liste işaretinden) sonra başlar. Kopyalama satırları yeniden \\n ile birleştirir."""
+    """Örnek bloğun her satırı ayrı bir span: alt satıra sarılan kısım satırın kendi girintisinden (ve varsa liste
+    işaretinden) sonra başlar. Telefonda girinti yarıya iner ve sarılan kısım 2ch içeriden devam eder.
+    Kopyalama satırları yeniden \\n ile birleştirir."""
     out = []
     for line in src.rstrip().split("\n"):
         m = re.match(r"[ \t]*(?:[-*+] |\d+\. |#+ )?", line)
         n = len(m.group(0).replace("\t", "  "))
-        st = f' style="--h:{n}ch"' if n else ""
-        out.append(f'<span class="l"{st}>{esc(line)}</span>')
+        ws = re.match(r"[ \t]*", line).group(0)
+        w = len(ws.replace("\t", "  "))
+        st = f' style="--h:{n}ch;--w:{w}ch"' if n else ""
+        # Baştaki girinti ayrı bir span: telefonda gizlenip yerine yarım genişlikte iç boşluk gelir (sözcük kırılmaz,
+        # boş satır oluşmaz); kopyalamada textContent girintiyi aynen korur.
+        lead = f'<span class="i">{esc(ws)}</span>' if ws else ""
+        out.append(f'<span class="l"{st}>{lead}{esc(line[len(ws):])}</span>')
     return "".join(out)
 
 
@@ -1190,11 +1196,11 @@ def render_archive(ctx):
             f'<li><span class="ad">{esc(DAYS_3[d_of(i["date"]).weekday()] + ", " + short_date(i["date"]))}</span>'
             f'<a href="{esc(ctx.href(issue_path(i["date"])))}">{rich((i.get("lead") or {}).get("headline") or long_date(i["date"]))}</a>'
             f'<span class="an">{esc(caps("Sayı " + num3(i.get("number"))))}</span></li>' for i in items)
-        blocks.append(f'<section class="arc-month" data-ay="{y}-{m:02d}"><h2>{MONTHS_LONG[m - 1]} {y}</h2><ul class="arc-list">{lis}</ul></section>')
+        blocks.append(f'<section class="arc-month" data-ay="{y}-{m:02d}"><h3>{MONTHS_LONG[m - 1]} {y}</h3><ul class="arc-list">{lis}</ul></section>')
     search = ('<div class="arc-search" hidden><label for="arc-q">Arşivde ara</label>'
               '<input id="arc-q" type="search" autocomplete="off" spellcheck="false" placeholder="Başlık, şirket, proje">'
               '<p class="arc-count" aria-live="polite"></p></div>')
-    return f'<main id="issue" class="arc">{search}{"".join(blocks)}</main>'
+    return f'<main id="issue" class="arc"><h2 class="arc-title">Arşiv</h2>{search}{"".join(blocks)}</main>'
 
 
 def archive_search_data(ctx):
@@ -1225,7 +1231,7 @@ CF_BEACON = ("<script type=\"module\" src=\"https://static.cloudflareinsights.co
 def render_about(ctx):
     return f"""<main id="issue" class="about">
 <h2>Hakkında</h2>
-<p>The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir. Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>
+<p>The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir. Her sayının Atölye bölümü okura hemen deneyebileceği bir yöntemi adım adım gösterir; Benchmark sayfası modellerin bağımsız tablolardaki güncel sıralamasını verir. Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>
 <h3>Nasıl hazırlanıyor?</h3>
 <p>Her sayı otomatik olarak, bir yapay zekâ modeli tarafından hazırlanır. Model son 24–48 saatin haberlerini tarar, asıl kaynakları okur ve haberleri kendi cümleleriyle özetler. Yayından önce üç ayrı yapay zekâ editörü taslağı inceler. Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler. Sayı, bu düzeltmelerden sonra yayımlanır.</p>
 <p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir: bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>

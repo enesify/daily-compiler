@@ -433,7 +433,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: .at-ex pre code{overflow-wrap:anywhere} telefonda kod bloğunu tanımlayıcı ortasından kırıyor; break-word ya da yatay kaydırma gerekli",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-20: telefonda girinti boşlukları iç boşluğa çevrildi (yarım genişlik), sarılan kısım 2ch içeriden; sözcük ortasından kırılma ve boş satır yok (build.py code_lines, style.css)"
     },
     {
       "id": "b36",

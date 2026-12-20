@@ -400,7 +400,8 @@
       "kok": "kod",
       "kural": "Atölye'nin telefondaki Kapat düğmesi haberlerdekinden farklı yerde (site.js/CSS)",
       "not": "",
-      "id": "b32"
+      "id": "b32",
+      "kapandi": "2026-12-20: telefonda Atölye'de sıra metin, Kapat, kaynaklar (style.css)"
     },
     {
       "kategori": "tasarim",

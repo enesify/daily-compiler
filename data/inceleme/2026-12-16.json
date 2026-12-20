@@ -483,7 +483,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css Atölye masaüstü yerleşimi: sağ sütun kısa kalınca boşluk oluşuyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-20: değişiklik gerekmedi; sağ sütun masaüstünde sticky, kaydırırken adımlarla birlikte görünür. Boşluk tam sayfa ekran görüntüsünde oluşuyor"
     },
     {
       "id": "b40",

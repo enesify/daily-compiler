@@ -470,7 +470,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: tablette Editörün önerileri kutusu içerik genişliğine yayılmıyor",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-20: tablette manşetteki Editörün önerileri kutusu tam genişlik (style.css)"
     },
     {
       "id": "b39",

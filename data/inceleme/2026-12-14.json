@@ -481,7 +481,8 @@
    "durum": "oneri",
    "kok": "kod",
    "kural": "style.css Atölye örnek bloğu yatay telefonda metin sütunundan geniş; ekran.py eşiği 95 karakter.",
-   "not": ""
+   "not": "",
+   "kapandi": "2026-12-20: tek sütunda Atölye örneği 62ch ile sınırlandı (style.css)"
   },
   {
    "id": "b40",
