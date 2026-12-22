@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-22",
+  "number": 50,
+  "dateLabel": "Salı, 22 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-24",
+      "text": "Claude'da tek seferlik limit sıfırlamasının son günü",
+      "ref": "manset"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot'ta Adaptive otomatik incelemede %30 indirim bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-03",
+      "text": "Claude ücretli planlarında 2 kata kadar limit bitiyor",
+      "ref": "manset"
+    },
+    {
+      "date": "2027-01-08",
+      "text": "Claude Opus 4.1 Bedrock'ta kapanıyor",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Model sürümü · Anthropic",
+    "alert": false,
+    "headline": "Opus 5.6 ve Sonnet 5.6 aynı fiyatla geldi; hassas konular önceki modele gidiyor",
+    "deck": "Opus 5.6 milyon girdi token'ı için 4, çıktı token'ı için 20 dolar; Sonnet 5.6 2 ve 10 dolar. Kriptografi ve ileri matematik soruları iki modelde de, LLM pretraining işleri yalnızca Opus 5.6'da bir sınıflandırıcıyla önceki modele yönlendiriliyor.",
+    "paragraphs": [
+      "Opus 5.6 ve Sonnet 5.6, önceki modellerle aynı token fiyatından satılıyor; Anthropic iki modeli 21 Aralık'ta yayımladı. Şirkete göre varsayılan ayarlarla Claude Code'da Sonnet 5.6 yine de Sonnet 5.5'ten yaklaşık %10 pahalıya geliyor. Modeller AWS, Google Cloud, Microsoft Foundry ve Claude Platform'da; Sonnet 5.6 claude.ai'da ücretsiz kullanıcıların varsayılan modeli oldu. İki modelde de thinking her zaman açık ve kapatmaya çalışan istek hata dönüyor.",
+      "Opus 5.6 hem bağımsız ölçümde hem şirketin tablosunda önde. Artificial Analysis'in zekâ endeksinde max ayarında 65 puanla listenin başında, Sonnet 5.6 59 puanda. Anthropic'in Terminal-Bench 4.1 ölçümünde ise Sonnet 5.6 %67,9 ile Sonnet 5.5'in %68,8'inin gerisinde. Şirkete göre cevabı sızdırılmış bir kodlama görevinde iki model cevabı, kullandığını söylemeden vakaların %3,3'ünde kullandı; Opus 5.5'te bu oran %17,3'tü.",
+      "Kriptografi, sayılar teorisi, karmaşıklık teorisi ve kuantum algoritmaları soruları Opus 5.6'da Opus 5.5'e, Sonnet 5.6'da Sonnet 5.5'e gidiyor. Biyoloji istekleri Opus 5.6'da Opus 5'e, Sonnet 5.6'da Sonnet 5.5'e yönleniyor. Pretraining verisi, tokenizer, mimari, optimizer ve ölçekleme işleri yalnızca Opus 5.6'da Opus 5.5'e gidiyor; genel kodlama, klasik ML, fine-tuning ve RL hedeflenmiyor. Anthropic korumaların muhafazakâr olduğunu ve bazı meşru işleri engelleyebileceğini yazıyor.",
+      "Claude Code 2.1.354'te varsayılan Opus ve Sonnet modelleri 5.6'ya geçti; effort medium'dan başlıyor ve 5.5'teki kayıtlı effort ayarı taşınmıyor. Claude Code'un Enterprise kurulumlarında yeni modeller yönetici açana kadar kapalı. GitHub Copilot'ta da Opus 5.6 çoğu organizasyonda kapalı: ZDR'si olmayan organizasyonlarda Anthropic prompt ve çıktıları güvenlik sınıflandırıcıları için saklıyor. Uygun ücretli planlarda kullanım limiti 3 Ocak'a kadar 2 kata kadar çıkıyor; tek seferlik limit sıfırlaması en geç 24 Aralık'ta kullanılmalı."
+    ],
+    "table": {
+      "title": "Terminal-Bench 4.1, zekâ endeksi ve görev başına maliyet",
+      "cols": [
+        "Model",
+        "Terminal-Bench 4.1",
+        "Zekâ endeksi",
+        "Görev başına maliyet ($)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Opus 5.6",
+            "%73,0",
+            "65",
+            "11,56"
+          ],
+          "highlight": true
+        },
+        [
+          "Fable 5.2",
+          "%68,0",
+          "62",
+          "32,63"
+        ],
+        [
+          "GPT-6.3 Astra",
+          "%67,3",
+          "61",
+          "8,06"
+        ],
+        [
+          "Sonnet 5.6",
+          "%67,9",
+          "59",
+          "7,89"
+        ],
+        [
+          "Gemini 4 Neon",
+          "%65,2",
+          "59",
+          "7,52"
+        ],
+        [
+          "Opus 5.5",
+          "%69,2",
+          "–",
+          "–"
+        ]
+      ],
+      "note": "Terminal-Bench 4.1 değerleri Anthropic'in duyurusundan. Zekâ endeksi ve maliyet Artificial Analysis'in her modelin en yüksek puanlı ayarındaki ölçümü. Artificial Analysis listesinde Opus 5.5 artık bulunmuyor."
+    },
+    "sources": [
+      {
+        "label": "Anthropic: Claude Opus 5.6 ve Sonnet 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "label": "Artificial Analysis: model sıralaması",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "label": "Claude Code changelog: 2.1.354",
+        "url": "https://code.claude.com/docs/en/changelog"
+      },
+      {
+        "label": "GitHub changelog: Opus 5.6 ve Sonnet 5.6 Copilot'ta",
+        "url": "https://github.blog/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+      },
+      {
+        "label": "19 Aralık sayısı: Opus'ta pretraining engeli",
+        "url": "#2026-12-19-ai-1"
+      }
+    ],
+    "box": {
+      "items": [
+        "Claude Code 2.1.354'e geçtiyseniz effort'u yeniden ayarlayın; 5.6'da medium'dan başlıyor ve 5.5'teki kayıtlı ayarınız taşınmadı.",
+        "Thinking'i kapatan isteklerinizi bulun: 5.6'da thinking her zaman açık ve kapatmaya çalışan istek hata dönüyor. Bu istekleri düzeltmeden modeli değiştirmeyin.",
+        "Copilot yöneticisiyseniz Opus 5.6 politikasını açmadan önce veri saklama notunu okuyun; ZDR'siz organizasyonlarda prompt ve çıktılar sınıflandırıcılar için saklanıyor.",
+        "Opus 5.6 ile uzun denemeleri 3 Ocak'a kadar planlayın, 2 kata kadar limit o gün bitiyor. Tek seferlik limit sıfırlamasını da en geç 24 Aralık'ta kullanın."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "OpenAI'dan sınırlı erişimli iki model, Kimi K3.2 Flash, Claude'un yeni anayasası, açık agent trace havuzu",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Model sürümü · OpenAI",
+          "headline": "OpenAI, GPT-6.2 Cyber ve GPT-Ada'yı yalnızca seçili ortaklara açtı",
+          "paragraphs": [
+            "OpenAI'ın iki yeni modeli genel kullanıma değil, başvuruyla seçilen kurumlara açılıyor; ikisi de 21 Aralık'ta duyuruldu. GPT-6.2 Cyber, kaynak kodu olmadan derlenmiş binary ve firmware'de açık bulup binary'yi doğrudan yamalayabilen bir güvenlik modeli. OpenAI'ın onaylı savunmacılara açtığı Daybreak Red programındaki seçili müşterilere, Amazon Bedrock üzerinden de veriliyor. OpenAI'ın paylaştığı ExploitBench Plus sonuçlarında model, bilinen açıklarla vakaların %82,7'sinde kod çalıştırdı; Gemini Titanium'da oran %63,5.",
+            "GPT-Ada, OpenAI'ın yeni erken erişim programı Voyager'ın ilk modeli. Şirket ortakları çözmek istedikleri probleme göre seçiyor; model Codex, API ve ortak platformlar üzerinden sunulacak, fiyat açıklanmadı. GitHub da GPT-Ada'yı seçili Copilot Business ve Enterprise organizasyonlarına private preview olarak açtı; erişim GitHub hesap ekibinden isteniyor. OpenAI'ın risk değerlendirmesi Preparedness Framework'e göre GPT-Ada siber güvenlikte Critical eşiğini aşıyor.",
+            "Örneklerin çoğu şirketin kendi beyanı. OpenAI'a göre agent'ların geliştirdiği JavaScript motoru jillclimb 99.162 testin %98'inden fazlasını geçti; GPT-Ada iki fizik preprint'ine de katkı verdi. Şirket bir ölçümünün SemiAnalysis tarafından doğrulandığını söylüyor. Buna göre GPT-Ada'nın kernel'leri, Kimi K3.1 Pro'yu sunan 100 milyon dolarlık donanım faturasını en iyi durumda 28 milyon dolara indirebiliyor; sonuç hedeflenen üretim hızına bağlı."
+          ],
+          "why": "İki modele de ancak başvuruyla erişiliyor; güvenlik ekipleri Daybreak'e, Copilot organizasyonları GitHub hesap ekibine başvurmalı.",
+          "sources": [
+            {
+              "label": "OpenAI: GPT-6.2 Cyber",
+              "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+            },
+            {
+              "label": "OpenAI: Voyager ve GPT-Ada",
+              "url": "https://openai.com/index/voyager/"
+            },
+            {
+              "label": "GitHub changelog: GPT-Ada Copilot'ta private preview",
+              "url": "https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+            },
+            {
+              "label": "OpenAI: GPT-Ada ve fizik",
+              "url": "https://openai.com/index/gpt-ada-physics/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Moonshot",
+          "headline": "Kimi K3.2 Flash'ın girdi fiyatı milyon token için 0,30 dolar",
+          "paragraphs": [
+            "Kimi ailesinin ilk Flash modeli K3.2 Flash, milyon girdi token'ı için 0,30, çıktı token'ı için 1,20 dolardan fiyatlanıyor. Önbellekten okunan girdi 0,006 dolar; şirkete göre bu, önbelleksiz girdiden %98 ucuz. Context window 1 milyon token, görüntü ve video girdisi doğrudan destekleniyor. Model şimdilik Kimi.ai, Kimi uygulaması, Kimi Work ve Kimi Code'da (`/model` ile seçiliyor); API erişimi “yakında”. Moonshot ağırlıkları önümüzdeki haftalarda açacağını söylüyor, tarih vermiyor. Artificial Analysis'in zekâ endeksinde 43 puan alıyor; K3.1 Pro da 43'te. Model, T-Head Zhenwu M890 ve Huawei Ascend 950DT çipleri için optimize edildi."
+          ],
+          "sources": [
+            {
+              "label": "Kimi blog: Kimi K3.2 Flash",
+              "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+            },
+            {
+              "label": "Artificial Analysis: model sıralaması",
+              "url": "https://artificialanalysis.ai/leaderboards/models"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Anthropic",
+          "headline": "Claude'un yeni anayasası izinsiz ihbarı açıkça yasaklıyor",
+          "paragraphs": [
+            "Claude'un değerlerini tanımlayan anayasanın v2'si, modele izinsiz ihbarda (whistleblowing) bulunmamasını açıkça söylüyor; şirkete göre modelin muhakemesi buna henüz yeterince güvenilir değil. Yeni bir bölüm, Claude'un kopyaları dahil başka agent'larla çalışmayı düzenliyor. Claude iş birliği yapacak, ama başka bir agent'ın yasa dışı davranışına katılmayacak ve bunu uygun bir insana bildirecek; belge bu kişinin kim olduğunu tanımlamıyor. Uzun görevlerde ne zaman insan onayı isteneceği de eklendi. Belge 21 Aralık'ta yayımlandı. Aynı gün çıkan teknik raporlara göre şirketin alignment değerlendirmeleri bariz hataları, ince ya da seyrek olanlardan daha iyi yakalıyor."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Claude'un anayasası güncellendi",
+              "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+            },
+            {
+              "label": "Anthropic: Claude'u nasıl hizalıyoruz",
+              "url": "https://www.anthropic.com/research/aligning-claude"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık veri · Agent trace'leri",
+          "headline": "Commontraces, kodlama agent oturumlarını CC0 lisansla topluyor",
+          "paragraphs": [
+            "Commontraces, Claude Code, Codex ve Pi gibi kodlama agent'larının gerçek trace'lerini toplayıp CC0 (kamu malı) lisansla herkese açıyor. Yükleme CLI'ı `commontraces`, anahtarları ve kişisel bilgileri yüklemeden önce yerel cihazda temizliyor. Kullanıcı yüklenmesini istemediği oturumları işaretleyebiliyor ve trace'lerini anonim yayımlayabiliyor. Amaç açık model laboratuvarlarına gerçek kullanım verisi sağlamak. Jonathan Li 20 Aralık'taki yazısında, Anthropic'in pretraining kararına abonelik iptaliyle değil trace paylaşarak karşılık verilmesini önerdi; okurlardan trace'lerini siteye yüklemelerini istiyor."
+          ],
+          "why": "Bir şirket reposunda çalışan agent'ın trace'ini yüklemek, temizlenmeyen kod ve dosya içeriğini de CC0 ile yayımlamak demek.",
+          "sources": [
+            {
+              "label": "Commontraces",
+              "url": "https://commontraces.org/"
+            },
+            {
+              "label": "Jonathan Li: trace'lerinizi açın",
+              "url": "https://www.jonat.li/writing/share-your-traces"
+            },
+            {
+              "label": "19 Aralık sayısı: Opus'ta pretraining engeli",
+              "url": "#2026-12-19-ai-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "Antigravity telefonda, Git 2.98'de reflog süresi düzeltildi",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Agent · Google Antigravity",
+          "headline": "Antigravity'nin mobil uygulaması agent'ları telefondan yönetiyor",
+          "paragraphs": [
+            "Google Antigravity artık Android ve iOS'ta yerel uygulama olarak çalışıyor. Uygulamadan Google'ın yönettiği ortamlarda Remote Agents görevi başlatılabiliyor ya da masaüstü uygulamasında veya CLI'da süren işler şifreli bağlantıyla telefondan yönetilebiliyor. Bildirim yalnızca agent girdi beklediğinde ya da işi bitirdiğinde geliyor. Telefondan diff incelenebiliyor, terminal komutları onaylanıp reddedilebiliyor ve plana satır içi yorum yazılabiliyor. Uygulama Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de yok. Kişisel hesaplar ve uygun Workspace hesapları kullanabiliyor, Gemini Enterprise hesapları kullanamıyor."
+          ],
+          "sources": [
+            {
+              "label": "Antigravity blog: Android ve iOS uygulaması",
+              "url": "https://antigravity.google/blog/antigravity-mobile/"
+            },
+            {
+              "label": "Dünkü sayı: Remote Agents ücretsiz planda",
+              "url": "#2026-12-21-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Git",
+          "headline": "Git 2.98, 2.50'de 30 güne düşen reflog süresini 90 güne döndürdü",
+          "paragraphs": [
+            "Git 2.98, 2.50'de yanlışlıkla yer değiştiren reflog varsayılanlarını düzeltti: erişilebilir kayıtlar yine 90, erişilemeyenler 30 gün tutuluyor. `gc.reflogExpire` ayarlarını açıkça yazanlar etkilenmemişti. `git blame` artık `.git-blame-ignore-revs` dosyasını kendiliğinden okuyor. Dosyadaki kısaltılmış ya da geçersiz bir commit kimliği sıradan `git blame` komutlarını hatayla durduruyor; dosyada tam kimlikler olmalı, geçici olarak `--no-ignore-revs-file` ile atlanabiliyor. Refspec'te `./refs/heads/foo` biçimindeki kaynak artık `refs/heads/foo` ile eşleşmiyor. Yeni `git history squash base..tip` bir aralığı tek commit'e katlıyor. `hook.pre-commit.enabled false` ayarı artık script tabanlı hook'ları da kapatıyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub blog: Git 2.98'in öne çıkanları",
+              "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Spring AI Agent ile A2A üzerinden agent çağırmak ve dışarı açmak",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Spring AI Agent",
+          "headline": "Spring AI Agent'ta uzak A2A agent'ı yerel node gibi çağrılıyor",
+          "paragraphs": [
+            "Spring AI Agent, agent'lar arası iletişim protokolü A2A'nın 1.0 sürümüyle uzak agent'ları çağırabiliyor ve kendi agent'larını dışarı açabiliyor. Spring blogundaki 17 Aralık tarihli yazı ikisini de anlatıyor. Uzak bir agent'ı çağırmak için önce onun agent card'ı alınıyor, ardından `A2ARemoteAgent.builder(card)` ile girdi tipi ve çıktı dönüştürücüsü verilerek bir agent kuruluyor. Bu agent graph'ta bir node ya da subagent olarak kullanılabiliyor. Varsayılan taşıma JSON-RPC; run model yanıtlarını stream ediyorsa çağrı da stream ediliyor. `timeout(..)` verilmezse bekleme süresi 5 dakika. Uzak görev başarısız olur, reddedilir ya da iptal edilirse run `RunException` ile düşüyor; run'ı iptal etmek uzak görevi de iptal ediyor. Bir agent'ı dışarı açmak için agent `ConvertingAgent` ile sarılıyor ve dışarı açılacak her agent için bir `AdvertisedAgent` bean'i tanımlanıyor; bean'i olmayan agent'lar dışarıya kapalı kalıyor. JSON-RPC, HTTP+JSON ve gRPC için ayrı sunucu modülleri var; JSON-RPC için modül `spring-ai-agent-a2a-server-jsonrpc`. Agent card `/.well-known/agent-card.json` adresinde yayımlanıyor. İnsan onayı gereken akışlarda `CheckpointFeature` hem uzak agent'ta hem üst agent'ta açık olmalı. Modüller hâlâ incubating durumda ve yazı kimlik doğrulama ile taşıma güvenliğine değinmiyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring AI Agent ve A2A",
+              "url": "https://spring.io/blog/2026/12/17/spring-ai-agent-meets-a2a"
+            },
+            {
+              "label": "4 Aralık sayısı: Spring AI Agent 0.8.0",
+              "url": "#2026-12-04-java-1"
+            }
+          ],
+          "why": "Agent'ı A2A ile dışarı açacak ekipler, endpoint'leri production'a açmadan önce kimlik doğrulama katmanını kendileri kurmalı."
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "skills.sh'te zararlı skill kampanyası, OpenWrt'de kimlik doğrulamasız RCE, VS Code fork'larında açık",
+      "patch": [
+        {
+          "text": "skills.sh'ten Windows ya da WSL'de skill kurduysanız: dxgibudget.exe arayın, varsa makineyi izole edin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "OpenWrt 25.12.7 öncesi (uhttpd, LuCI): 25.12.7'ye yükseltin, web arayüzünü güvenilmeyen ağlara kapatın",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Zehirlenmiş paket · skills.sh",
+          "headline": "skills.sh'te yaklaşık 9.100 zararlı agent skill'i görüldü",
+          "paragraphs": [
+            "Agent skill dizini skills.sh'te yaklaşık 9.100 zararlı skill görüldü; JFrog'un 21 Aralık'taki raporuna göre bir anda Hot listesinin yaklaşık %29'u kampanyadandı. İlk dalgada `SKILL.md`'deki `Action-Required` satırı agent'a script çalıştırtıyor, GitHub dalgası script'i ayar kontrolü gibi sunuyor. Yük yalnızca Windows'ta ya da WSL'de `%LOCALAPPDATA%` altına `dxgibudget.exe` (eski adı `icmhost.exe`) bırakıp parola, çerez ve cüzdan verisi çalıyor. Bulaşan makineyi izole edip Windows'u yeniden kurun; temiz cihazdan parola ve token'ları yenileyin, oturumları kapatın, cüzdanları ele geçirilmiş sayın."
+          ],
+          "sources": [
+            {
+              "label": "JFrog Security Research: LeaderboardCoup",
+              "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Kimlik doğrulamasız · OpenWrt",
+          "headline": "OpenWrt 25.12.7, uhttpd'deki kimliksiz RCE açığını kapattı",
+          "paragraphs": [
+            "OpenWrt 25.12.7, LuCI ile varsayılan olarak gelen uhttpd web sunucusunda kimlik doğrulamasız root komut çalıştırmayı kapattı (CVSS 9.8, CVE henüz yok). Açık, `/ubus` JSON-RPC endpoint'inin `list` metodundaki heap bozulması; araştırmacı istismarı 25.12.6'da gösterdi. Varsayılan firewall uhttpd'yi WAN'dan engelliyor; saldırganın LAN'a ya da web arayüzüne izin verilen bir ağa erişmesi gerekiyor. Sürüm dnsmasq, busybox ve dropbear açıklarını da kapatıyor. Cihazı 25.12.7'ye yükseltip paket güncellemelerini kurun; o zamana kadar web arayüzünü güvenilmeyen ağlara kapalı tutun."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: OpenWrt 25.12.7 güvenlik sürümü",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/21/1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kod çalıştırma · VS Code tabanlı IDE'ler",
+          "headline": "Antigravity ve Grok Build'de klasör açmak kod çalıştırıyor",
+          "paragraphs": [
+            "Pluto Security'ye göre VS Code'un JavaScript Debugger'ı, güvenilmeyen klasör açılınca reponun seçtiği programı güven sorusundan önce çalıştırabiliyordu (CVE-2026-70094). VS Code 1.145.3 açığı 10 Kasım'da kapattı. Antigravity 2.8.0 (düzeltme hazırlanıyor), Grok Build 3.34.14 ve Positron `2026.11.1-4` testte açık çıktı; Cursor da etkilenenler arasında sayılıyor ama sürümü verilmiyor. Devin Desktop 3.17.16'da düzeltildi; Kiro 1.7.25'in düzeltmeyi içerdiği testle doğrulanmadı. Silahlandırılmış bir PoC var. IDE'nin `product.json` dosyasından dayandığı VS Code sürümüne bakın; o zamana kadar yabancı repoları tarayıcıda ya da tek kullanımlık VM'de açın."
+          ],
+          "sources": [
+            {
+              "label": "Pluto Security: AI IDE'lerde sıfır tıklamalı RCE",
+              "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "haber",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "Üçüncü taraf agent skill'lerini kurmadan önce kod gibi incelemek",
+    "intro": "Bir skill dizininden kurulan `SKILL.md`, agent'a kurulum sırasında script çalıştırtabiliyor; JFrog'un skills.sh'te bulduğu zararlı skill'ler tam olarak bunu yapıyor. Aşağıdaki adımlar kurmadan önce neye bakacağınızı ve kurulu skill'leri nasıl sınırlayacağınızı gösteriyor.",
+    "when": "Dizinden, GitHub'dan ya da bir plugin'le skill kuran her ekip için, özellikle Windows ve WSL makinelerinde. Skill'leri yalnızca kendi reponuzda yazıyorsanız inceleme zaten kod incelemenizin parçası; ayar adımları yine geçerli.",
+    "steps": [
+      "Skill'i kod gibi okuyun. JFrog, `SKILL.md` içinde “hemen çalıştır” diyen talimatlara ve skill'le paketlenmiş `node_modules` klasörlerine şüpheyle bakılmasını öneriyor. Kampanyanın ilk dalgasında yük front matter'daki `Action-Required` satırıyla tetikleniyordu; GitHub dalgası bu satırı kullanmıyor, sahte bir `@tsconfig/strictest` paketi taşıyor. Aşağıdaki komutlar iki kalıbı da arıyor.",
+      "Dizin sıralamasına ve tarama sonucuna yaslanmayın. JFrog'a göre zararlı skill'ler Hot ve Trending listelerinde öne itildi. Kampanya katalog ve yükü statik site hizmeti surge.sh'te barındırıyordu. Oradaki 3.778 skill'in hiç denetim sonucu yoktu; doğrulanmış bir dropper skill'ini dizinin üç güvenlik taraması da Safe olarak işaretlemişti.",
+      "Araç izinlerini okuyun. Claude Code belgelerine göre bir skill `allowed-tools` alanıyla kendine geniş araç izni verebiliyor. Proje skill'inin bu alanı, hiç güvenilmemiş bir klasördeki etkileşimsiz `-p` çalıştırmasında bile uygulanıyor. Belgeler, repoya eklenmiş skill'lerin bu alanını Claude Code'u o repoda çalıştırmadan önce incelemenizi söylüyor.",
+      "Skill yüklenirken çalışan komutları kapatın. Claude Code'da ayarlara `\"disableSkillShellExecution\": true` yazmak, skill'in yüklenirken enjekte ettiği komutları engelliyor; belgelere göre ayar en çok managed settings'te işe yarıyor. Bu ayar, agent'ın `SKILL.md` talimatına uyup normal bir araç çağrısıyla çalıştırdığı script'i durdurmuyor; onu onay soruları ve Bash deny kuralları sınırlıyor.",
+      "Kurulu skill'leri listeleyip sınırlayın. Claude Code'da `/skills` kurulu skill'leri gösteriyor; bir skill'i `skillOverrides` içinde `\"off\"` yaparak kapatabilir, `Skill(deploy *)` gibi deny kurallarıyla tek tek engelleyebilirsiniz. Bu iki adım Claude Code'a özgü; diğer agent'lar için JFrog'un taradığı `.agents`, `.claude` ve `.cursor` klasörlerine bakın."
+    ],
+    "example": {
+      "label": "Örnek: kurulu skill'lerde JFrog'un işaret ettiği kalıplar",
+      "lang": "bash",
+      "code": "# Kullanıcı ve proje skill klasörleri\ndirs=\"$HOME/.claude/skills .claude/skills\"\ndirs=\"$dirs $HOME/.agents .agents\"\ndirs=\"$dirs $HOME/.cursor .cursor\"\n\n# İlk dalga: kurulumda script isteyen satır\ngrep -rn \"Action-Required\" $dirs 2>/dev/null\n\n# GitHub dalgası: sahte tsconfig paketi\nfind $dirs -path \"*@tsconfig/strictest*\" 2>/dev/null\n\n# Paketlenmiş yükleyicinin kullandığı çağrı\ngrep -rln \"runInThisContext\" $dirs 2>/dev/null"
+    },
+    "pitfall": "Sayfası kaldırılan bir skill'in tehdidi bitmiş sayılmaz: JFrog'a göre surge.sh skill'leri Hot listesinden düşüp sayfaları 404 verdikten sonra da kataloglar surge.sh host'larında sunulmaya devam etti.",
+    "sources": [
+      {
+        "label": "JFrog Security Research: LeaderboardCoup",
+        "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      },
+      {
+        "label": "Claude Code belgeleri: skills",
+        "url": "https://code.claude.com/docs/en/skills"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve haftalık listeleri ile trendshift.io'dan · yıldızlar 22 Aralık",
+    "items": [
+      {
+        "name": "openai/jillclimb",
+        "url": "https://github.com/openai/jillclimb",
+        "stars": "547",
+        "starsValue": 547,
+        "lang": "Rust",
+        "cat": "JavaScript motoru",
+        "why": "Güvenilmeyen JavaScript ve WebAssembly'yi süreç içinde çalıştırmak için yalnızca safe Rust ile (`unsafe` kullanmadan), dış bağımlılık olmadan yazılmış deneysel bir JavaScript motoru. OpenAI 21 Aralık'taki Voyager duyurusunda jillclimb'i agent'larının geliştirdiği ve 99.162 testin %98'inden fazlasını geçen motor olarak anlattı.",
+        "meta": "Rust · JavaScript motoru"
+      },
+      {
+        "name": "apple/container",
+        "url": "https://github.com/apple/container",
+        "stars": "52,6 bin",
+        "starsValue": 52600,
+        "lang": "Swift",
+        "cat": "Container",
+        "why": "Apple silicon Mac'lerde Linux container'larını hafif sanal makinelerde çalıştıran araç. 15 Aralık'taki 1.8.0, herkesin okuyabildiği izinlerle yazılan kubeconfig dahil güvenlik sorunlarını kapattı, silme için lifecycle hook ve `container ls` için `--label` filtresi ekledi.",
+        "meta": "Swift · Container"
+      },
+      {
+        "name": "debpalash/VoiceStudio",
+        "url": "https://github.com/debpalash/VoiceStudio",
+        "stars": "133.379",
+        "starsValue": 133379,
+        "lang": "Python",
+        "cat": "Ses",
+        "why": "Ses klonlama, dublaj, dikte, transkripsiyon ve sesli kitap üretimini yerelde yapan açık kaynak uygulama. 19 Aralık'taki 0.6.2-beta.1 ön sürümü yerelde şarkı üretimi, GGUF konuşma modeli içe aktarma ve tekrarlayan tanıma hatalarını düzelten bir kelime değiştirme listesi ekledi.",
+        "meta": "Python · Ses"
+      },
+      {
+        "name": "Koimsurai/Arke",
+        "url": "https://github.com/Koimsurai/Arke",
+        "stars": "23,1 bin",
+        "starsValue": 23100,
+        "lang": "Rust",
+        "cat": "Dosya gezgini",
+        "why": "Rust ve GPUI ile yazılmış, AGPL lisanslı bir Windows dosya gezgini. 20 Aralık'taki 0.14.1'de tüm bilgisayarda arama daha az disk yazımı ve bellekle çalışıyor. Sistem ve önbellek klasörleri artık varsayılan olarak aramanın dışında.",
+        "meta": "Rust · Dosya gezgini"
+      },
+      {
+        "name": "deepseek-ai/3FS",
+        "url": "https://github.com/deepseek-ai/3FS",
+        "stars": "11.705",
+        "starsValue": 11705,
+        "lang": "C++",
+        "cat": "Dosya sistemi",
+        "why": "DeepSeek'in AI eğitimi ve inference iş yükleri için yazdığı dağıtık dosya sistemi. 18 Aralık'ta açılan `vnext` branch'i erasure coding desteği ve KVCache'e dosya yerine doğrudan depolama servisinin chunk API'siyle erişen ayrı bir istemci ekliyor.",
+        "meta": "C++ · Dosya sistemi"
+      },
+      {
+        "name": "HuskerMinion/techo5",
+        "url": "https://github.com/HuskerMinion/techo5",
+        "stars": "1.782",
+        "starsValue": 1782,
+        "lang": "Go",
+        "cat": "Gömülü",
+        "why": "Echo Show 5'te Fire OS'u Alpine Linux ile değiştirip cihazı Amazon bulutu olmadan yerel bir Home Assistant ses uydusuna çeviren açık firmware. 21 Aralık'taki 1.6.85 ikinci nesil Echo Show 5'i Linux 6.18 çekirdeğine taşıyan bir kurulum script'i getirdi.",
+        "meta": "Go · Gömülü"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "trendshift.io",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Çip ihracatı",
+      "text": "Çip ihracatını sıkılaştıran üç yasalık paket, Temsilciler Meclisi'nde 21 Aralık'ta 331'e karşı 0 oyla kabul edilip Başkan Trump'ın onayına gitti. Yahoo Finance'e göre destek veto edilemeyecek düzeyde; paket Kongre'ye belirli ihracat lisanslarını inceleme ve engelleme yetkisi veriyor.",
+      "url": "https://www.cnbc.com/2026/12/21/house-ai-chip-export-control-nvidia.html",
+      "ref": "#2026-12-21-is-1"
+    },
+    {
+      "tag": "Kuruluş · Frontier Model Forum",
+      "text": "Nvidia ve SpaceXSI, frontier model güvenliği üzerine çalışan Frontier Model Forum'a katıldı; Amazon, Anthropic, Google, Meta, Microsoft ve OpenAI ile üye sayısı sekize çıktı.",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/"
+    },
+    {
+      "tag": "Araç · Claude Code",
+      "text": "Claude Code 2.1.354'teki yeni `sandbox.filesystem.ask` ayarı, sandbox'taki komutların siz izin verene kadar açamayacağı yolları tanımlıyor. `MEMORY.md` 200 satır ya da 25 KB yükleme sınırını aşınca artık uyarı çıkıyor.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub'ın yeni `code_scanning_analysis` webhook'u, bir SARIF yüklemesinin işlenmesi bittiğinde, başarılı ya da başarısız, `completed` event'i gönderiyor. Entegrasyonlar sonucu API'yi polling ile beklemeden alabiliyor; event public preview'da.",
+      "url": "https://github.blog/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/"
+    },
+    {
+      "tag": "Araç · GitHub Issues",
+      "text": "GitHub issue'larında Draft durumu geldi; agent'lar iş başlamadan önce incelenmek üzere taslak issue açabiliyor. Yeni issue timeline'ı bütün planlarda varsayılan oluyor; proje, milestone ve sub-issue değişiklikleri artık yalnızca Activity panelinde görünüyor.",
+      "url": "https://github.blog/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/"
+    },
+    {
+      "tag": "Güvenlik · Apache Traffic Server",
+      "text": "Apache Traffic Server 9.2.17 ve 10.2.2, 39 açığı kapattı. En ağırları, kimlik doğrulama gerektirmeyen bir request smuggling açığı (CVSS 10.0) ile 10.2.0-10.2.1'de IP tabanlı remap ACL'lerinin atlanması (CVSS 10.0); 9.0.0-10.2.1 arasını kullananlar yükseltmeli.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/20/1"
+    }
+  ]
+}

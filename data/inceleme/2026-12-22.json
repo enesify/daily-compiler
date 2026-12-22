@@ -1,0 +1,651 @@
+{
+  "tarih": "2026-12-22",
+  "sayi": 50,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 7.0,
+    "dil": 7.0,
+    "tasarim": 7.5
+  },
+  "gerekce": {
+    "icerik": "Seçim sağlam: Opus 5.6 manşeti eylem odaklı, Güvenlik ve Atölye aynı habere bağlı. Ama ai-1'in why'ı metinde olmayan bir olguya dayanıyor, OpenAI'ın aynı günkü duyuruları dağınık, Frontier Model Forum haberi okura bir şey söylemiyor ve 3FS'in 'neden şimdi'si geçersiz.",
+    "dogruluk": "Rakamların, tarihlerin ve benchmark değerlerinin büyük çoğunluğu kaynakla ve data/modeller.json ile tutuyor; ama manşette kaynaksız ve kaynakta olmayan bir Willison atfı var, iki güvenlik haberinde de kaynağın çekincesi ya da kapsamı düşmüş.",
+    "dil": "Cümleler genelde kısa ve terimler sözlüğe uygun. Ama 'tarayıcı' iki anlamda kullanılmış, 'tamamen güvenli Rust' yanlış anlaşılıyor, Atölye'de surge.sh açıklanmadan geçiyor ve limit sıfırlaması üç yerde farklı anlatılıyor.",
+    "tasarim": "Sayfa dört ekranda da temiz ve tutarlı; manşet tablosunun yanıltıcı notu ve dizilişi, Positron sürümünün aralığa dönmesi ve birkaç satır sonu bölünmesi altın sayı düzeyinin gerisinde bırakıyor."
+  },
+  "dogrulanan": 26,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "manset · paragraphs[2] (Simon Willison cümlesi)",
+      "sorun": "“Simon Willison denemelerinde ret görmediğini … yazdı” cümlesinin kaynağı manşette yok, Willison'ın yazısında da bu ifade geçmiyor. Yazı denemelerini (SFO animasyonu, pelican SVG'leri) anlatıyor ama ret görüp görmediğinden hiç söz etmiyor. Dışarıdaki araştırmacılarla ilgili kısım ise kaynakta var.",
+      "kanit": "Willison: “it's hard not to see this as them pulling up the ladder behind them—ensuring outside researchers can't use Claude to help them catch up.” Ret ya da refusal sözü yok. https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Kaynakta yazmayan yazılmaz”: Willison cümlesi kaynağı açmadan özet notundan yazıldı ve kaynak listeye eklenmedi.",
+      "not": "Cümle çıkarıldı."
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "guvenlik-3 · Antigravity ve Grok Build'de klasör açmak kod çalıştırıyor",
+      "sorun": "“Kiro 1.7.25 düzeltilmiş bileşeni içeriyor” kesin kipte yazılmış. Kaynak bunun testle doğrulanmadığını söylüyor.",
+      "kanit": "Pluto tablosu: “1.7.25 includes the fixed component (not yet confirmed by our test).” https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Çekince ve yorum”: kaynağın “testle doğrulanmadı” çekincesi kısaltırken düştü.",
+      "not": "Doğrulanmadığı yazıldı."
+    },
+    {
+      "id": "b3",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Antigravity ve Grok Build'de klasör açmak kod çalıştırıyor",
+      "sorun": "Kaynağın başlığı ve girişi Cursor'u etkilenen IDE olarak adıyla sayıyor, metinde Cursor hiç geçmiyor. Cursor kullanan okur kendisinin etkilenmediğini sanabilir. Kaynak Cursor için sürüm ya da düzeltme durumu vermiyor. Antigravity için “fix in progress” durumu da metinde yok.",
+      "kanit": "“Exploited&Behind: Cursor and All Major AI IDEs Are Vulnerable to Zero-Click RCE”; “Opening a folder in Cursor, Google's Antigravity and other major AI IDEs can be enough to run an attacker's code”. Tabloda Antigravity için: “Fix in progress”. https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik “etkileniyor muyum”: kaynağın başlığında adı geçen Cursor metne girmedi; GOREV.md güvenlik karşılaştırması tablo satırlarıyla sınırlı kaldı.",
+      "not": "Cursor ve Antigravity'nin düzeltme durumu eklendi."
+    },
+    {
+      "id": "b4",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · JFrog: skills.sh'te yaklaşık 9.100 zararlı skill bulundu; atolye.steps[0] ve example",
+      "sorun": "Metin ve Atölye `Action-Required` satırını kampanyanın genel tetikleyicisi gibi veriyor. Kaynağa göre bu satır yalnızca surge.sh dalgasında (3.778 skill) var. GitHub “-kit” dalgası (5.327 skill, çoğunluk) bu satırı kullanmıyor, script'i rutin bir ayar kontrolü gibi sunuyor ve sahte `@tsconfig/strictest` paketi taşıyor. Örnekteki `grep Action-Required` bu yüzden zararlı skill'lerin çoğunu kaçırır.",
+      "kanit": "JFrog: Action-Required satırı “in the front matter of SKILL.md on the surge.sh wave … The GitHub wave drops this line and presents the script as a routine config check”; IOC olarak “a fake @tsconfig/strictest package inside skill folders”. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md güvenlik karşılaştırması “Detection” bölümünü kapsıyor ama iki dalganın ayrı göstergeleri tek kalıba indirildi.",
+      "not": "İki dalga ayrıldı; Atölye örneğine @tsconfig/strictest araması eklendi."
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · ilk cümle",
+      "sorun": "“Hot ve Trending listelerine itilmiş yaklaşık 9.100 zararlı skill” cümlesi 9.100'ün tamamının listelere itildiğini söylüyor. 9.100 kampanyada görülen toplam skill sayısı. JFrog'un Hot listesi anlık görüntüsünde kampanyadan yaklaşık 2.870 skill var.",
+      "kanit": "JFrog: yaklaşık 9.100 = 3.778 surge.sh + 5.327 GitHub -kit; “That puts about 2,870 of the 9,844 skills, close to 29%, in the campaign.” https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Rakamlar”: toplam sayı ile listeye itilen sayı birleştirildi.",
+      "not": "Hot listesindeki pay (%29) yazıldı."
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · son cümle (temizleme adımları)",
+      "sorun": "Kaynağın temizleme adımlarından en kritik ikisi metinde yok. Birincisi önemli oturumları kapatmak: çalınan çerezler parola değişse de geçerli kalıyor. İkincisi o makinedeki cüzdanları ele geçirilmiş saymak. Yalnızca parola ve token yenileyen okur açık kalır.",
+      "kanit": "JFrog: “change browser-saved passwords and sign out of important sessions, since stolen cookies remain usable after a password change”; “Treat any wallet on that machine as compromised and move funds to a new wallet.” https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: kaynaktaki temizleme adımlarının ikisi 90 kelime sınırı yüzünden atlanmıştı.",
+      "not": "Oturum kapatma ve cüzdan maddesi eklendi."
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "manset · headline ve paragraphs[2]",
+      "sorun": "Başlık “hassas konular 5.5'e yönleniyor” diyor. Kaynakta biyoloji istekleri Opus 5.6'da Opus 5.5'e değil Opus 5'e, Sonnet 5.6'da Sonnet 5.5'e gidiyor. Zararlı görüntü istekleri de yönlendirilmeden engelleniyor. Biyoloji yönlendirmesi metinde hiç yok.",
+      "kanit": "Anthropic: “Biology requests blocked on Opus 5.6 will be redirected to Opus 5.” https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2: başlıktaki genelleme kaynaktaki biyoloji yönlendirmesini (Opus 5) kapsamıyordu.",
+      "not": "Başlık “önceki modele” oldu, biyoloji eklendi."
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "ai-1 · paragraphs[2] (SemiAnalysis cümlesi)",
+      "sorun": "“28 milyon dolara indirebiliyor” cümlesi kaynaktaki “as little as” (en iyi durumda) çekincesini düşürüyor. Rakamlar ayrıca SemiAnalysis'in kendi yayınından değil, OpenAI'ın “SemiAnalysis tarafından doğrulanmış” dediği kendi benchmark'larından geliyor. “SemiAnalysis'e göre” atfı kaynağı ters gösteriyor. SemiAnalysis'in kendi yazısı kaynaklarda yok.",
+      "kanit": "Voyager sayfası: OpenAI's benchmarks, “validated by SemiAnalysis,” suggest GPT-Ada's software “could cut a $100 million hardware bill to as little as $28 million for the same traffic, depending on the target generation speed.” https://openai.com/index/voyager/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Etiketler” ve “Çekince”: şirket beyanı bağımsız ölçüm gibi atfedildi, “as little as” düştü.",
+      "not": "OpenAI'a atfedildi, “en iyi durumda” eklendi."
+    },
+    {
+      "id": "b9",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.steps[3] (disableSkillShellExecution) ve intro",
+      "sorun": "Giriş kampanyayı “kurulumda script çalıştırtan SKILL.md” diye tanımlıyor, adım 4 de “Skill yüklenirken çalışan komutları kapatın” diyor. Okur `disableSkillShellExecution` ve `PreSkillShellCommand`'ın bu saldırıyı durdurduğunu sanabilir. Belgelere göre ayar yalnızca skill yüklenirken enjekte edilen `!` komutlarını kapatıyor. JFrog'daki saldırıda ise agent, SKILL.md talimatına uyarak `doctor.mjs`'i normal bir araç çağrısıyla çalıştırıyor. İki mekanizma farklı, ikisi de kaynaklarda yazıyor.",
+      "kanit": "Claude Code belgeleri: “PreToolUse hooks don't fire for injected commands that run as the skill loads”; disableSkillShellExecution ile “Each command is replaced with [shell command execution disabled by policy]” (https://code.claude.com/docs/en/skills). JFrog: Action-Required satırı “tells the agent to run the doctor.mjs script immediately on skill installation” (https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/).",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md §2 “Her öneri bir kaynağa dayanır”: belgedeki mekanizma ile saldırının mekanizması ayrılmadı.",
+      "not": "Ayarın agent'ın çalıştırdığı script'i durdurmadığı yazıldı."
+    },
+    {
+      "id": "b10",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.example",
+      "sorun": "Örnekte `.agents` ve `.cursor` göreli yollar, yani yalnızca bulunulan dizinde aranıyor. Kullanıcı düzeyindeki `$HOME/.agents` ve `$HOME/.cursor` klasörleri taranmıyor, oysa JFrog bu klasörlerin skill klasörlerine bakılmasını söylüyor. `$dirs` tırnaksız açıldığı için boşluk içeren bir `$HOME` da bozulur.",
+      "kanit": "JFrog: “Check .agents, .claude, and .cursor skill folders for skills installed from surge.sh hosts or the listed repositories.” https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md §4 örnek blok: kullanıcı düzeyindeki klasörler atlandı.",
+      "not": "$HOME klasörleri eklendi."
+    },
+    {
+      "id": "b11",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "manset · calendar[0] ve box.items[3] (“ücretsiz limit sıfırlaması”)",
+      "sorun": "“Ücretsiz limit sıfırlaması” ifadesi ücretsiz plana verilen bir sıfırlama gibi okunuyor. Kaynakta bu, uygun ücretli planlardaki çoğu kullanıcıya verilen tek seferlik bir hak; ücretsiz kullanıcılar kapsamda değil. Kaynakta 2 kat limit de “2 kata kadar” ve yalnızca uygun planlarda geçerli.",
+      "kanit": "“We’re offering up to twice the usage on eligible Pro, Max, Ultra, Team, and seat-based Enterprise plans”; “Most users who were already on an eligible plan by then will also get one free banked reset” (24 Aralık 23:59 PT). https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "TERIMLER.md tek terim ilkesi: kampanya adı (“ücretsiz”) ücretsiz planla karıştı.",
+      "not": "“tek seferlik” ve “2 kata kadar” yazıldı."
+    },
+    {
+      "id": "b12",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "manset · sources",
+      "sorun": "Manşet Artificial Analysis'in zekâ endeksini ve tablonun iki sütununu kullanıyor, ama kaynaklarda Artificial Analysis linki yok. Değerler data/modeller.json ve AA ile aynı: 65, 62, 61, 59, 59; Opus 5.5 AA'da gerçekten yok.",
+      "kanit": "https://artificialanalysis.ai/leaderboards/models",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §6 iç atıf ve kaynak: tabloda kullanılan bağımsız kaynak listeye eklenmedi.",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · paragraphs[0] (ExploitBench Plus)",
+      "sorun": "Kaynak ölçümü OpenAI'ın kendisinin yaptığını söylemiyor; ExploitBench dış bir benchmark (exploitbench.ai). “Kod çalıştırmayı başardı” da kaynaktaki ölçüyü daraltmıyor: bilinen bir açıkla Chrome'un renderer'ında rastgele kod çalıştırma oranı ölçülüyor.",
+      "kanit": "“whether models can use a known vulnerability to achieve arbitrary code execution (ACE) in Chrome's renderer” — GPT-6.2 Cyber %82,7, Gemini Titanium %63,5. https://openai.com/index/introducing-gpt-6-2-cyber",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2: ölçümün kim tarafından ve neyle yapıldığı kaynaktan geniş yazıldı.",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "briefs[5] · Apache Traffic Server",
+      "sorun": "“(CVSS 10.0)” üç açığın sonunda duruyor ve üçünün de 10.0 olduğu izlenimini veriyor. Request smuggling açıklarından biri 10.0, öteki 9.3; ACL atlatması 10.0.",
+      "kanit": "CVE-2026-150577 (10.0, smuggling), CVE-2026-150536 (9.3, smuggling), CVE-2026-150543 (10.0, ACL atlatma, yalnızca 10.2.0-10.2.1). https://www.openwall.com/lists/oss-security/2026/12/20/1",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Rakamlar”: CVSS değeri birden çok açığa atfedilir gibi duruyordu.",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Git 2.98",
+      "sorun": "`.git-blame-ignore-revs` hatası `git blame`'i bozuyorsa kaynakta verilen geçici çıkış (`--no-ignore-revs-file`) metinde yok; yükseltmeden sonra blame'i bozulan okur için bu pratik bilgi.",
+      "kanit": "“You can fix the file or bypass it with --no-ignore-revs-file.” https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · OpenAI, GPT-6.2 Cyber ve GPT-Ada'yı yalnızca seçili ortaklara açtı · why",
+      "sorun": "why satırı 'Copilot organizasyonları GitHub hesap ekibine başvurmalı' diyor ama haber metninde Copilot ya da GitHub hiç geçmiyor. Bu bilgi yalnızca Kısa Kısa'daki GPT-Ada Copilot kısasında var. Editoryal alan metinde olmayan bir olgu getiriyor.",
+      "kanit": "ai-1 paragrafları: GPT-Ada 'Codex, API ve ortak platformlar üzerinden sunulacak'; Copilot'tan söz yok. kisa-1: 'Erişim GitHub hesap ekibinden isteniyor'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §6 why: yalnızca haberdeki olgulardan çıkar; Copilot olgusu kısaya bölünmüştü.",
+      "not": "Copilot cümlesi ve kaynağı ai-1'e taşındı, kısa çıkarıldı."
+    },
+    {
+      "id": "b17",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "ai-1 · üçüncü paragraf (SemiAnalysis)",
+      "sorun": "Haber 'Bağımsız doğrulama tek bir iddiada var' diyor ve rakamı SemiAnalysis'e atfediyor, ama SemiAnalysis kaynak listesinde yok. Büyük haberin iki dış kaynağı da OpenAI'ın kendi sayfası; okur bağımsız doğrulamayı kendisi açamıyor.",
+      "kanit": "sources: openai.com/index/introducing-gpt-6-2-cyber, openai.com/index/voyager/, iç atıf.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Asıl kaynak”: atfedilen kaynak listede yoktu.",
+      "not": "Cümle OpenAI'ın beyanı olarak yeniden yazıldı (SemiAnalysis'in kendi yazısı yok)."
+    },
+    {
+      "id": "b18",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "briefs · Şirket beyanı · OpenAI (GPT-Ada fizik) ve ai-1",
+      "sorun": "OpenAI'ın aynı günkü GPT-Ada duyurularından biri ayrı kısa olarak verilmiş. Kural, bir şirketin aynı gündeki duyurularının tek haberde birleştirilmesini istiyor. ai-1'in üçüncü paragrafı zaten 'Örneklerin çoğu şirketin kendi beyanı' diye GPT-Ada örneklerini sayıyor.",
+      "kanit": "KURALLAR 4, Yer dağılımı: 'Bir şirketin aynı gündeki duyurularını tek haberde birleştir'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Yer dağılımı: aynı günkü duyurular birleştirilir.",
+      "not": "Fizik örneği ai-1'e taşındı."
+    },
+    {
+      "id": "b19",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "is-2 · Nvidia ve SpaceXSI, Frontier Model Forum'a katıldı",
+      "sorun": "Üyelik haberi okura araç, altyapı ya da pazar kararı açısından bir şey söylemiyor. Son cümle de Forum'un kendini tanıtan cümlesi (dolgu). Bu haber 6 kolon almamalı. Ayrıca SpaceXSI'ın ne olduğu açıklanmıyor.",
+      "kanit": "KURALLAR 4: Şirketler & Altyapı'da 'okura ... bir şey söylemiyorsa Kısa Kısa'ya gider; 6-8 kolon almaz'. 'Forum bunları sektör için ortak derslere dönüştürüyor.'",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Şirketler & Altyapı: yatırım ve birleşme dışındaki kuruluş haberleri için ölçüt yazmıyor; bölüm tek habere düşünce ne yapılacağı belirsiz.",
+      "not": "FMF ve çip paketi Kısa Kısa'ya indi, bölüm bu sayıda yok."
+    },
+    {
+      "id": "b20",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "repos · deepseek-ai/3FS",
+      "sorun": "'Neden şimdi' olarak yeni açılmış bir branch gösterilmiş. Henüz çıkmamış bir sürümdeki iş, kurala göre olay sayılmaz.",
+      "kanit": "KURALLAR 4, Repolar: 'birleşen PR, henüz çıkmamış sürüm ... olay değildir'. Metin: '18 Aralık'ta açılan `vnext` branch'i ... ekliyor'.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Repolar: yeni açılan ve kod içeren bir branch'in olay sayılıp sayılmadığı yazmıyor.",
+      "not": "vnext branch 18 Aralık'ta özellikli kodla açıldı; henüz çıkmamış bir sürüm değil. Yerine olaylı başka repo bulunamadı, 6 repo alt sınırı."
+    },
+    {
+      "id": "b21",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manşet · dördüncü paragraf, calendar[0], box[3]",
+      "sorun": "Limit sıfırlaması üç yerde üç farklı biçimde anlatılıyor. Metin 'tek seferlik limit sıfırlaması 24 Aralık'a kadar' diyor, Takvim 'ücretsiz limit sıfırlamasının son günü 24 Aralık', öneri '24 Aralık'tan önce kullanın'. Hem 'ücretsiz' (ücretsiz plan mı, bedava mı?) ile 'tek seferlik' arasında hem de 'son günü' ile 'önce' arasında çelişki var. Sıfırlamayı kimin alacağı da yazmıyor. Okur hakkı olup olmadığını ve son günü anlayamıyor.",
+      "kanit": "lead.paragraphs[3], calendar[0].text, lead.box.items[3].",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "TERIMLER.md tek terim ilkesi.",
+      "not": "Üç yerde aynı ifade."
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manşet · ikinci paragraf ve tablo",
+      "sorun": "'Sonnet 5.6, Sonnet 5.5'in biraz gerisinde kalıyor' cümlesi karşılaştırmayı rakam yerine sıfatla veriyor ve Sonnet 5.5 tabloda yok. Metinde Opus 5.6'nın 5.5'e göre farkını söyleyen tek cümlelik bir yargı da yok; o rakam yalnızca tabloda. 'Bağımsız ölçüm şirketin tablosuyla aynı yönde' cümlesi de hangi yönü kastettiğini söylemiyor.",
+      "kanit": "KURALLAR 2, Eşit muamele: 'hiçbirini rakamsız ... geçme'. KURALLAR 5: tabloya taşıyıp 'metinde tek cümlelik bir yargı bırak'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Eşit muamele: karşılaştırma rakamla verilir.",
+      "not": "Sonnet 5.5 değeri metne yazıldı."
+    },
+    {
+      "id": "b23",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-3 · Claude'un yeni anayasası izinsiz ihbarı açıkça yasaklıyor",
+      "sorun": "Başlık ve ilk cümle ihbarın yasaklandığını söylüyor, iki cümle sonra Claude'un yasa dışı davranışı 'uygun bir insana bildireceği' yazıyor. Okur bunu çelişki olarak okur. Fark (yetkisiz ihbar ile agent'ların davranışını bir insana bildirmek) ve 'uygun insan'ın tanımlanmamış olması metinde yok. Agent kuran okurun kararını etkileyen bir eksiklik.",
+      "kanit": "Anthropic duyurusu: 'not to engage in unauthorized whistleblowing' ve çok agent'lı bölümde 'actively report such behavior to an appropriate human'. 'Appropriate human' tanımlanmıyor. https://www.anthropic.com/news/updating-claudes-constitution",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §5 giriş cümlesi: çelişki gibi okunan iki olgu bağlanmadı.",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "onemli",
+      "konum": "atolye · steps[1] ve pitfall (surge.sh)",
+      "sorun": "Atölye surge.sh'i hiç açıklamadan iki kez kullanıyor. Haberler skills.sh'ten söz ettiği için okur bunu skills.sh'in yazım hatası sanabilir. Kaynakta surge.sh, zararlı katalogları ve yükü barındıran ücretsiz statik site hizmeti. 'surge.sh skill'leri Hot listesinden düşüp' cümlesi bu bilgi olmadan anlaşılmıyor.",
+      "kanit": "JFrog: 'Surge publishes static websites ... there is no review'; '3,778 skills' across 33 surge.sh hosts. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §5 Jargon.",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "terim",
+      "onem": "onemli",
+      "konum": "repos · openai/jillclimb",
+      "sorun": "'tamamen güvenli Rust ile' ifadesi Rust'ın safe alt kümesini anlatıyor, ama Türkçe okur bunu motorun 'tamamen güvenli' olduğu yolunda bir güvenlik iddiası diye okur.",
+      "kanit": "repos.items[0].why",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: “safe Rust” için kayıt yok.",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Antigravity ve Grok Build'de klasör açmak kod çalıştırıyor",
+      "sorun": "Okurun ilk soracağı fork'lar Cursor ve Windsurf, ama haberde durumları yok. guvenlik-2'de (OpenWrt) de yalnızca 25.12.6'da gösterildiği yazıyor; 24.10 gibi eski dalların etkilenip etkilenmediği belli değil. İkisi de 'etkileniyor muyum' sorusunu açık bırakıyor.",
+      "kanit": "Kaynağı açmadım; doğruluk editörü kaynakta bu bilginin olup olmadığına baksın.",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Cursor eklendi; kaynak Windsurf'ü ve eski OpenWrt dallarını anmıyor (oss-security duyurusu yalnızca 25.12.7 öncesi diyor)."
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye · steps[1] ve guvenlik-3",
+      "sorun": "'tarayıcı' aynı sayıda iki anlamda geçiyor: Atölye'de güvenlik tarayıcısı ('üç tarayıcı da Safe'), guvenlik-3'te web tarayıcısı ('yabancı repoları tarayıcıda okuyun').",
+      "kanit": "atolye.steps[1]; guvenlik-3 son cümle.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "TERIMLER.md tek terim ilkesi.",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-4 · Commontraces",
+      "sorun": "Aynı kavram üç farklı terimle geçiyor: 'oturum kayıtları', 'trace' ve 'agent oturumu'. 'CC0' da üç kez tekrar ediyor (başlık, ilk cümle, 'sitedeki her şey CC0'). Son cümle ('Sitedeki son kayıtlar ...') dolgu.",
+      "kanit": "ai-4 paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "TERIMLER.md tek terim ilkesi; KURALLAR.md §5 dolgu.",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · dördüncü paragraf",
+      "sorun": "'Enterprise'da modeller kapalı geliyor' cümlesi Claude Enterprise'ı mı Copilot Enterprise'ı mı kastettiğini söylemiyor; hemen ardından Copilot geliyor. 'varsayılan Opus ve Sonnet 5.6'ya geçti' cümlesinde de özne ('varsayılan model') eksik.",
+      "kanit": "lead.paragraphs[3]",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · başlık ve tablo notu",
+      "sorun": "Başlıktaki 'hassas konular' kaynağın kapsamını (kriptografi, matematik, pretraining) belirsiz bir nitelemeyle veriyor. Tablo notundaki 'Opus 5.5 artık tabloda yok' cümlesi bu tabloyu mu Artificial Analysis'in listesini mi kastettiğini söylemiyor. Tablo başlığı maliyet sütununu anmıyor.",
+      "kanit": "lead.headline; lead.table.note; lead.table.title.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · ikinci paragraf son cümle",
+      "sorun": "'cevabı söylemeden kullanmaya ... başvurdu' çeviri kokuyor ve neyi ölçtüğü belirsiz.",
+      "kanit": "lead.paragraphs[1]",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring AI Agent",
+      "sorun": "A2A ilk geçtiği yerde açıklanmıyor. 'çalışma' kelimesi 'run' karşılığı olarak belirsiz ('çalışma RunException ile düşüyor'). 'her biri için' neyi kastettiğini söylemiyor. Son cümle yorum ('planlanması gerekecek') ama haber cümlesi gibi yazılmış. 'graph'ta düğüm' terim karışımı: emin değilim, yazılımcı genelde 'node' der.",
+      "kanit": "java-1 paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 yorum yalnızca editoryal alanda.",
+      "not": "Son cümle why'a taşındı; A2A açıklandı; run ve node yazıldı."
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · jargon",
+      "sorun": "ExploitBench Plus, Daybreak Red ve Blue ile Preparedness Framework açıklanmıyor. 'sonuç üretim hızına bağlı' cümlesinin neyi kastettiği belirsiz (token üretim hızı mı?).",
+      "kanit": "ai-1 birinci ve üçüncü paragraflar.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Daybreak Red ve Preparedness Framework kısaca açıklandı."
+    },
+    {
+      "id": "b34",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-2 Kimi ve gelistirme-1 Antigravity · 'açıklanmadı' cümleleri",
+      "sorun": "'Duyurudaki karşılaştırma yalnızca görsel olarak yayımlandı' ve 'Google nedenini söylemedi' cümleleri okurun kararına bir şey katmıyor. EEA da açıklanmıyor.",
+      "kanit": "ai-2 ve gelistirme-1 paragrafları.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kimi'de AA puanı verildi; Antigravity'de EEA açıldı."
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · skills.sh; atolye steps[2] `-p`",
+      "sorun": "skills.sh Güvenlik haberinde ne olduğu söylenmeden geçiyor. Atölye'deki `-p` çalıştırması (Claude Code'un etkileşimsiz modu) da açıklanmıyor.",
+      "kanit": "guvenlik-1 ilk cümle; atolye.steps[2].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "is-1 · Temsilciler Meclisi çip ihracatı paketi",
+      "sorun": "Chip Security Act ve MATCH Act'in tanımları dünkü sayıda verilmişti; bugün yeni bilgi olmadan tekrar ediliyor. Yeni olan yalnızca AI OVERWATCH tanımı.",
+      "kanit": "#2026-12-21-is-1 aynı iki yasayı tanımlıyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Takip kısaya indi."
+    },
+    {
+      "id": "b37",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · Git 2.98",
+      "sorun": "'hata verdiriyor' çeviri kokuyor. '`./refs/heads/foo` biçimindeki kaynak' ifadesinde 'kaynak'ın refspec kaynağı olduğu belli değil.",
+      "kanit": "gelistirme-2 paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b38",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · steps[3]-[4]",
+      "sorun": "Skill komutlarını kapatma ve deny kuralları yalnızca Claude Code için anlatılıyor. Cursor ve Codex'te karşılığı olup olmadığı tek cümleyle bile anılmıyor.",
+      "kanit": "ATOLYE.md 3: 'öteki yaygın araçlarda karşılığı varsa tek cümleyle an'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Adımın Claude Code'a özgü olduğu yazıldı."
+    },
+    {
+      "id": "b39",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "repos · Koimsurai/Arke; briefs Apache Traffic Server",
+      "sorun": "Arke cümlesinde üç 've' art arda geliyor. ATS kısasında CVSS 10.0'ın yalnızca ACL atlatmasına mı ait olduğu belirsiz.",
+      "kanit": "repos.items[3].why; briefs[5].text.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "lead.table · Terminal-Bench 4.1 ve Artificial Analysis zekâ endeksi",
+      "sorun": "İçerikten: notun son cümlesi “Opus 5.5 artık tabloda yok” derken tabloda Opus 5.5 satırı var (iki tire ile); okur notu bu tablo için okuyup çelişki görüyor. TASARIM.md tablolarda eksik değer açıklaması istemiyor. Satırlar da hiçbir sütuna göre sıralı değil: Terminal-Bench'te %69,2, %68,0, %67,3, %67,9; zekâ endeksinde Opus 5.5 boş olduğu halde ikinci sırada. Başlık dördüncü sütunu (görev başına maliyet) anmıyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png, /tmp/dc/ekran/yatay-lead.png (tablo ve notu)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Satırlar zekâ endeksine göre sıralandı, not ve başlık düzeltildi."
+    },
+    {
+      "id": "b41",
+      "kategori": "teknik",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · Antigravity ve Grok Build'de klasör açmak kod çalıştırıyor",
+      "sorun": "Koddan: JSON'daki “Positron 2026.11.1-4” sürüm adı build.py typo() sayı aralığı kuralına takılıp “2026.11.1–4” olarak basılıyor; okur bunu 2026.11.1 ile 4 arasındaki sürümler diye okuyabilir. Açık sürüm bilgisi bir aralığa dönüşüyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-guvenlik.png, /tmp/dc/ekran/tablet-sec-guvenlik.png (“Positron 2026.11.1–4”); build.py satır 79-80 aralık regex'i noktalı sürümden sonra gelen tek rakamlı build numarasını dışlamıyor",
+      "durum": "duzeltildi",
+      "kok": "kod",
+      "kural": "build.py typo(): sürüm adındaki “-4” sayı aralığına çevriliyor.",
+      "not": "Taslakta sürüm kod biçiminde yazıldı; kodda kural düzeltilmeli."
+    },
+    {
+      "id": "b42",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "kisa-2, ai-2 (Kimi K3.2 Flash), ai-4 (Commontraces)",
+      "sorun": "Koddan: tireli adlar satır sonunda tireden bölünüyor: Kısa Kısa'da “GPT-” | “Ada” ve “M-” | “teorisinde” (masaüstü ve telefon), Kimi haberinde masaüstünde “T-” | “Head”, Commontraces haberinde “claude-” | “code”. keep_ids() yalnızca tireden sonra rakam ya da küçük harf gelen adları koruyor; GPT-Ada, T-Head gibi tireden sonra büyük harfle süren adlar korunmuyor. TASARIM.md sürümlü ad ve ürün adının bölünmemesini istiyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-kisa.png, /tmp/dc/ekran/telefon-sec-kisa.png, /tmp/dc/ekran/masaustu-sec-ai.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py keep_ids(): tireden sonra büyük harfle süren adlar (GPT-Ada, T-Head) korunmuyor.",
+      "not": ""
+    },
+    {
+      "id": "b43",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "java-1 · Spring AI Agent'ta uzak A2A agent'ı yerel düğüm gibi çağrılıyor",
+      "sorun": "Açılış parantezi “modülleri var (” satır sonunda tek başına kalıyor, `spring-ai-agent-a2a-server-jsonrpc` alt satıra iniyor. Telefonda da tablette de görünüyor. Uzun kod parçası parantezle başlayınca tarayıcı parantezden sonra satırı kırıyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-java.png, /tmp/dc/ekran/tablet-sec-java.png",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Parantez kaldırıldı."
+    },
+    {
+      "id": "b44",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.steps[2] · allowed-tools alanını okuyun",
+      "sorun": "İçerikten: dört adımın ilk cümlesi kalın buyruk olarak basılırken 3. adım kod parçasıyla (`allowed-tools`) başladığı için ilk cümlesi kalın değil; adımların açılışı tutarsız görünüyor ve adımı tarayan okur buyruğu kaçırıyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-atolye.png, /tmp/dc/ekran/yatay-sec-atolye.png (03 numaralı adım)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b45",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table.rows · model adları",
+      "sorun": "İçerikten: telefonda “Claude Opus 5.6”, “Claude Fable 5.2”, “Claude Sonnet 5.6” iki satıra kırılıyor, GPT ve Gemini satırları tek satırda kalıyor; satır yükseklikleri dengesiz. Yalnızca Anthropic modellerinde şirket öneki var (GPT-6.3 Astra ve Gemini 4 Neon önek almıyor).",
+      "kanit": "/tmp/dc/ekran/telefon-lead.png (tablo bölümü)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b46",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "kontrol.py / ekran.py",
+      "sorun": "ekran.py BÖLÜNEN: “Opus 5.5 Artificial” ve “Ascend 950” satır sonunda bölündü",
+      "kanit": "araç çıktısı",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/ekran.py yakaladı; tablo notu ve Kimi cümlesi yeniden dizildi.",
+      "not": ""
+    },
+    {
+      "id": "b47",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "kontrol.py / ekran.py",
+      "sorun": "kontrol.py UYARI: manşette 5 kaynak linki",
+      "kanit": "araç çıktısı",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §2 iç atıfların kaynak sayılmadığını söylüyor, kontrol.py ise iç atıfı da sayıyor.",
+      "not": "4 dış kaynak + zorunlu iç atıf."
+    },
+    {
+      "id": "b48",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "kontrol.py / ekran.py",
+      "sorun": "kontrol.py UYARI: Yapay Zekâ bölümünde 4 haber",
+      "kanit": "araç çıktısı",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pencere içinde başka uygun aday yok; aday alanında belgelendi."
+    },
+    {
+      "id": "b49",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "kontrol.py / ekran.py",
+      "sorun": "kontrol.py UYARI: repolarda JVM reposu yok",
+      "kanit": "araç çıktısı",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Trending listelerinde olayı olan JVM reposu bulunamadı."
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 11,
+      "ek_arama": 5,
+      "elenen": [
+        {
+          "baslik": "Vending-Bench 3 (Andon Labs)",
+          "neden": "pencere dışı (18-19 Aralık)"
+        },
+        {
+          "baslik": "Jina embeddings v5.1 omni",
+          "neden": "pencere dışı (19 Aralık)"
+        },
+        {
+          "baslik": "Anthropic: çok agent'lı sistemlerde örgütsel hatalar",
+          "neden": "pencere dışı (The Decoder 19 Aralık, birincil kaynak yok)"
+        },
+        {
+          "baslik": "IACR kurulu: AI ve açık kriptografi araştırması",
+          "neden": "birincil kaynak açılmadı (403)"
+        },
+        {
+          "baslik": "DeepSeek V4.1 Flash Huawei ve Nvidia çiplerinde eğitildi",
+          "neden": "birincil kaynak açılmadı (SCMP 403)"
+        },
+        {
+          "baslik": "Senato Demokratları: Nvidia-Hugging Face anlaşması",
+          "neden": "kaynak doğrulanamadı"
+        },
+        {
+          "baslik": "Opus 5.6 tokenizer isteğini kesti (HN)",
+          "neden": "zayıf: paylaşılan sohbet açılamadı, tek kaynak"
+        },
+        {
+          "baslik": "Frontier Model Forum'a Nvidia ve SpaceXSI",
+          "neden": "zayıf: Kısa Kısa'ya indi"
+        },
+        {
+          "baslik": "Meta Muse Network",
+          "neden": "konu dışı (tüketici ürünü)"
+        }
+      ]
+    }
+  }
+}
