@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-23",
+  "number": 51,
+  "dateLabel": "Çarşamba, 23 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-24",
+      "text": "OpenRouter'da sağlayıcılar dört katmana ayrılıyor",
+      "ref": "manset"
+    },
+    {
+      "date": "2026-12-25",
+      "text": "CISA'nın ServiceNow sandbox kaçışı için son tarihi",
+      "ref": "kisa-1"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot code review'da Adaptive modu indirimi bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-04",
+      "text": "Claude'daki geçici 2 kat limit sona eriyor",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2027-01-21",
+      "text": "Epic Games'in yeni kullanım koşulları yürürlüğe giriyor",
+      "url": "https://www.digitaltrends.com/gaming/epic-games-ai-training-ban-gta-6-hypocrisy/"
+    }
+  ],
+  "lead": {
+    "kicker": "Gizlilik · OpenRouter",
+    "alert": false,
+    "headline": "OpenRouter'da Verified ZDR: istekler yalnızca denetimli sağlayıcılara",
+    "deck": "“Verified ZDR only” ayarı istekleri yalnızca bağımsız denetimden ya da Stripe'ın güvenlik değerlendirmesinden geçen sağlayıcılara gönderiyor; 24 Aralık'ta sağlayıcılar dört katmana ayrılıyor. 2 Aralık'tan beri açık olan `:tee` son eki ise isteği donanım enclave'inde çalışan sağlayıcıyla sınırlıyor. İkisinde de OpenRouter isteği düz metin olarak görmeye devam ediyor.",
+    "paragraphs": [
+      "OpenRouter'da prompt saklamayan sağlayıcı seçmenin artık denetime dayanan bir katmanı var. 21 Aralık'ta duyurulan Verified ZDR'de sağlayıcının Zero Data Retention (ZDR) beyanı yetmiyor: sağlayıcı onaylı bir güvenlik firmasının üç ayda bir yaptığı denetimden geçmeli. Büyük bulut platformları ve modelin kendi laboratuvarı bunun yerine Stripe'ın tedarikçi güvenlik değerlendirmesini kullanabiliyor. Program 127 modelle başladı; denetimden geçen ilk sağlayıcı Modal. Ayar gizlilik ayarlarında açılıyor ve organizasyon yöneticileri bunu bütün ekibe zorunlu kılabiliyor.",
+      "24 Aralık'ta sağlayıcılar dört katmana ayrılıyor: Provisional, Safety Retention, Standard ZDR ve Verified ZDR. Provisional'daki yeni ya da doğrulanmamış sağlayıcılar varsayılan yönlendirmenin dışında kalıyor ve ancak açıkça izin verilirse kullanılıyor. Safety Retention'daki sağlayıcılar veriyi yalnızca kötüye kullanımı tespit için saklayabiliyor, eğitimde kullanamıyor. Standard ZDR sağlayıcının kendi beyanına dayanıyor. Mevcut ZDR kullanıcıları için bir şey değişmiyor. Providers sayfası alt işlemci ve veri merkezi bölgelerini, son sızma testi tarihini ve SOC 2 ile ISO 27001 durumunu gösteriyor.",
+      "OpenRouter hassas istekler için `:tee`, geri kalanı için normal yönlendirmeyi öneriyor. 2 Aralık'tan beri açık olan son ek, `z-ai/glm-5.3-flash:tee` gibi bir model adıyla ya da `\"provider\": {\"tee\": true}` alanıyla kullanılıyor. İstek yalnızca modeli Trusted Execution Environment (TEE) içinde çalıştıran sağlayıcıya gidiyor. Bugün 16 model ve dört sağlayıcı var: NEAR AI, Chutes, Cohere ve Tinfoil. Uygun endpoint yoksa istek normal sağlayıcıya düşmüyor, 404 hatası dönüyor. OpenRouter ek ücret almıyor; ilk token biraz daha geç geliyor.",
+      "Şifreleme uçtan uca değil, OpenRouter'dan sağlayıcının enclave'ine kadar. OpenRouter isteği şifrelemeden önce düz metin olarak görüyor ve `:tee` isteklerinin içeriğini saklamadığını söylüyor. Verified ZDR'de denetim ücretini sağlayıcı doğrudan denetçiye ödüyor; Hacker News tartışmasında bu, çıkar çatışması diye eleştirildi. Denetim bir snapshot: etiket üç ayda bir yeniden denetimle korunuyor."
+    ],
+    "sources": [
+      {
+        "label": "OpenRouter blog: Introducing Verified ZDR",
+        "url": "https://openrouter.ai/blog/announcements/verified-zdr/"
+      },
+      {
+        "label": "OpenRouter blog: sağlayıcı katmanları ve denetimler",
+        "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/"
+      },
+      {
+        "label": "OpenRouter blog: :tee ile şifreli inference",
+        "url": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/"
+      },
+      {
+        "label": "Hacker News: Verified ZDR tartışması",
+        "url": "https://news.ycombinator.com/item?id=51012951"
+      }
+    ],
+    "box": {
+      "items": [
+        "Hassas veri gönderen işleri `:tee` destekli 16 modelden biriyle deneyin. Uygun endpoint kalmadığında isteğin normal sağlayıcıya düşmeyip 404 döneceğini hata işleme kodunuza ekleyin.",
+        "Organizasyonunuz ZDR şartı arıyorsa “Verified ZDR only” ayarını önce ayrı bir test API anahtarında açın ve kullandığınız modellerin hâlâ yönlendirilebildiğini kontrol edin.",
+        "24 Aralık'tan önce kullandığınız sağlayıcıların katmanına providers sayfasından bakın; Provisional katmana düşenler varsayılan yönlendirmeden çıkıyor ve açıkça izin vermezseniz istek almıyor."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Reflection'ın kapalı base modeli, Liquid AI'ın drafter'ı, iki laboratuvarın iç güvenlik kuralları, agent'ların ofis işi deneyi ve Mistral'in bilim ekibi",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Model erişimi · Reflection AI",
+          "headline": "Reflection'ın 839 milyarlık Beam 2.0 Base'i yalnızca başvuruyla",
+          "stat": {
+            "n": "39 milyar",
+            "l": "Beam 2.0 Base'in token başına aktif parametresi; toplam 839 milyar"
+          },
+          "paragraphs": [
+            "Reflection AI'ın yeni base modeli, Apache 2.0 lisanslı Beam 1.0'ın aksine özel bir lisansla ve yalnızca başvuruyla dağıtılacak. Şirket 21 Aralık'ta toplam 839 milyar parametreli Beam 2.0 Base için Trusted Access Program'a (TAP) başvuruları açtı. Başvuran, modeli kendisi post-training'den geçirip güvenli biçimde alignment yapabilecek bir araştırma ekibi olmalı. Her başvuru şirketin Open Safety Framework'üne göre güvenlik incelemesinden geçiyor.",
+            "Model token başına 39 milyar parametresi çalışan bir mixture-of-experts; VentureBeat'e göre 30,7 trilyon token'la ve 32K bağlamla eğitildi. Ağırlıklar hemen gelmiyor: duyuruya göre onaylı ekipler base ağırlıklarını Beam 2.0'ın çıkışından ve güvenlik incelemelerinden sonra alacak. Reflection, post-training'i süren Beam 2.0'ı “gelecek yılın başında” bekliyor. VentureBeat'e göre bu sürüm büyük olasılıkla Apache 2.0 gibi serbest bir lisansla gelecek; lisans çıkışa yakın kesinleşecek.",
+            "Şirket, base modelin pretraining'de Beam 1.0 Base'den iki kat compute verimli olduğunu söylüyor; görev benchmark'ı yayımlamadı. VentureBeat'e göre müşteriler post-training'den geçirdikleri ağırlıkların sahibi oluyor, Reflection base checkpoint'in fikrî mülkiyetini koruyor. Şirkete göre multi-token prediction, RL ve inference rollout'larını %30-50 hızlandırabiliyor. Beam modelleri bugün şirketin API'sinde, Beam 1.0 ağırlıkları Hugging Face'te."
+          ],
+          "why": "Açık ağırlıklı model planlayan ekipler için Beam 2.0'ın lisansı ve kesin tarihi belli değil; base model bugün yalnızca başvuruyla alınabilecek.",
+          "sources": [
+            {
+              "label": "Reflection AI: Beam 2.0 Base erişimi",
+              "url": "https://reflection.ai/blog/beam2-base-access"
+            },
+            {
+              "label": "VentureBeat: Reflection AI Beam 2.0 Base",
+              "url": "https://venturebeat.com/technology/reflection-ai-opens-access-to-beam-2-0-base-allowing-approved-enterprises-to-build-and-own-custom-post-trained-models"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Liquid AI",
+          "headline": "Liquid AI: drafter ile M5 Max'te saniyede 1.353 token",
+          "paragraphs": [
+            "Liquid AI'a göre LFM3-1.7B için yayımladığı 338,8 milyon parametreli drafter, çıktıyı değiştirmeden üretimi birkaç kat hızlandırıyor. Yöntem speculative decoding: küçük model her adımda 16 token'lık blok öneriyor, ana model bunları tek geçişte doğruluyor. Şirketin ölçümünde hız M5 Max'te saniyede 400 token'dan 1.353'e çıktı. Galaxy S26 Ultra'da 39,5'ten 177,9'a yükseldi. Drafter şimdilik yalnızca Liquid AI'ın kendi runtime'larında çalışıyor: Mac'te M5 ve sonrası, iPhone'da 17 ve sonrası, Android'de Snapdragon 8 Elite Gen 5. Genel inference motorları henüz desteklemiyor; lisans lfm1.0."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: LiquidAI/LFM3-1.7B-DFlash2",
+              "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · OpenAI",
+          "headline": "OpenAI'da inference kullanan her araştırma işine safety case şartı",
+          "paragraphs": [
+            "OpenAI'da inference içeren her araştırma işi, başlamadan önce onaylı bir safety case'e (güvenlik gerekçesi) sahip olmak zorunda. Kuralı, EIM1 agent'larını durdurmakta da kullanılan iç sistem Control Room uyguluyor. Şirketin 22 Aralık'taki yazısına göre her safety case üç soruya cevap veriyor: checkpoint'lerin alignment düzeyi, ortamın modelin dışarıya erişimini sınırlayıp sınırlamadığı ve modelin izlenebilirliği. Eylül-Kasım arasında frontier RL ve post-training koşularında model çıktısı en az 41 kez durduruldu; 33'ü izleme ya da kontrol hatasından kaynaklandı. IM2 modelinin safety case'inde en ağır uyarı 30 dakikada çözülmez ve yetkili bir denetçi devam onayı vermezse çıktı kendiliğinden duruyordu."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: safety case yaklaşımı güncellemesi",
+              "url": "https://openai.com/index/openai-safety-cases-update/"
+            },
+            {
+              "label": "21 Aralık sayısı: OpenAI'ın EIM1 agent'ları",
+              "url": "#2026-12-21-manset"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic, yeni modelini 14 gün yetenek araştırmasına kapattı",
+          "paragraphs": [
+            "Anthropic, Model 8 adlı yeni frontier modelinin eğitimi bittikten sonra 14 gün boyunca AI'ı daha yetenekli yapacak araştırmada kullanılmasını yasakladı. Bu dönemde modelin compute kullanımının yaklaşık %0,3'ü yetenek işlerine gitti; önceki Model 7'de aynı dönemde oran yaklaşık %12'ydi. Yasağın kapsamında kernel yazmak, eğitimi hızlandırmak ve compute verimini artıran araştırma vardı. Güvenlik düzeltmeleri, ürün geliştirme ve bilim araştırması serbestti. Şirket 21 Aralık'taki raporda bekleme döneminin normal işleri aksattığını yazıyor; izin verilen işlerin sonuçlarını eğitimden uzak tutma kuralını uygulayamadığı için kaldırdı."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Piloting a speed limit on AI self-improvement",
+              "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · AI agent'ları",
+          "headline": "Mollick'in deneyi: AI notlarına göre gündelik işlerin %52'si bitti",
+          "paragraphs": [
+            "Ethan Mollick'in GitHub'da yayımladığı deneyde Claude Opus 5.6 agent'ları, ABD Çalışma Bakanlığı'nın meslek veritabanı O*NET'ten türetilen 10.643 görevi yaptı. İşi yazan, yapan ve notlayan agent'ların hepsi aynı modeldi. Bu notlara göre gündelik görevlerin %52'si, zorlu görevlerin %11'i insan emeği gerektirmeden tamamlandı. Tarafsız bir judge ise 70 gündelik görevde oranı %33, 60 zorlu görevde sıfır buldu. Sonuçların hiçbirini insan kontrol etmedi; deney sayfası, modelin kendi işini notlamasının sonucu şişirebileceğini yazıyor. Veriler CC BY 4.0, kod MIT lisanslı."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: emollick/onet-tasks",
+              "url": "https://github.com/emollick/onet-tasks"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · Mistral",
+          "headline": "Mistral: 5 Flash, IMO 2026'da 42 puanı 1 doların altında aldı",
+          "paragraphs": [
+            "Mistral'e göre Mistral 5 Flash, 2026 Uluslararası Matematik Olimpiyatı sorularında 42 üzerinden 42 puan aldı ve deneme 1 dolardan az tuttu. Şirketin kıyasladığı ve aynı puanı alan Claude Fable modelinin maliyeti 51 dolardı. Rakamlar, şirketin 22 Aralık'ta tanıttığı bilim ekibi Mistral Discovery'nin yazısında. Daha küçük Nano, öğrenci dizüstüsünde dört Erdős problemine 3 doların altında çözüm üretti. Denemeler web ve araç erişimi olmadan yapıldı, sonuçları bağımsız bir frontier model notladı. Ekibin CERN ile çarpışma simülasyonlarıyla eğitilecek bir fizik modeli için niyet beyanı var."
+          ],
+          "sources": [
+            {
+              "label": "Mistral: Mistral Discovery",
+              "url": "https://mistral.ai/news/mistral-discovery/"
+            },
+            {
+              "label": "18 Aralık sayısı: Mistral 5 Flash açık ağırlıklı",
+              "url": "#2026-12-18-manset"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "OpenHands'in yeni sahibi ve Codex CLI'ın varsayılan onay davranışı",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Satın alma · OpenHands",
+          "headline": "OpenHands micro1'e katılıyor; ücretsiz token karşılığı veri paylaşımı",
+          "paragraphs": [
+            "Açık kaynak kodlama agent'ı OpenHands'in 28 kişilik ekibi, AI eğitim verisi şirketi micro1'e “Open Source Agents” ekibi olarak katılıyor. 21 Aralık'taki duyuruya göre açık kaynak platform, model seçimi ve agent'ların nerede çalışacağı üzerindeki kontrol aynı kalıyor. SaaS ve açık kaynak kullanıcıları micro1'e veri paylaşmayı kabul ederse ücretsiz kredi alabilecek. Program sayfası, onaylanan katılımcılara 100 dolarlık kredi karşılığında agent etkileşim verisinin model eğitimine verildiğini yazıyor. OpenHands Enterprise, micro1'in Cortex ürünüyle birleşecek."
+          ],
+          "sources": [
+            {
+              "label": "OpenHands blog: OpenHands is joining micro1",
+              "url": "https://www.openhands.dev/blog/openhands-is-joining-micro1"
+            },
+            {
+              "label": "OpenHands: ücretsiz kredi programı",
+              "url": "https://www.openhands.dev/freetokens"
+            },
+            {
+              "label": "TechCrunch: micro1, Scale AI'ın rakibi",
+              "url": "https://techcrunch.com/2025/09/12/micro1-a-competitor-to-scale-ai-raises-funds-at-500m-valuation/"
+            }
+          ],
+          "why": "Program sayfası paylaşılan verinin kodu kapsayıp kapsamadığını söylemiyor; kod paylaşmak istemeyen ekipler katılmadan önce bunu netleştirmeli."
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Codex CLI",
+          "headline": "Codex CLI 0.180, uygun oturumlarda otomatik onay incelemesini açtı",
+          "paragraphs": [
+            "Codex CLI 0.180.0 ile workspace-write modundaki uygun oturumlar varsayılan olarak otomatik onay incelemesiyle başlıyor. 23 Aralık'taki sürüm notuna göre açıkça seçilmiş bir inceleyici ya da yönetilen politika varsa varsayılan onları değiştirmiyor; hangi oturumların uygun sayıldığı notta tanımlanmıyor. Yerel `codex exec` komutlarına inceleyiciyi seçen `--approvals-reviewer` flag'i eklendi. `codex exec` ve `codex review` artık reasoning effort ayarı da alıyor. Uzun süren MCP görevleri bitene kadar çalışabiliyor. Linux sandbox'ında symlink ve bind mount'lar üzerinden izin uygulama hatası da düzeltildi."
+          ],
+          "sources": [
+            {
+              "label": "Codex changelog: Codex CLI 0.180.0",
+              "url": "https://learn.chatgpt.com/docs/changelog"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Container'daki JVM'in bellek ve CPU varsayılanları, üç JDK'da ölçüldü",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · JVM ve Kubernetes",
+          "headline": "Container'da JVM: varsayılan heap limitin dörtte biri",
+          "paragraphs": [
+            "Container limiti 1 GiB olan bir JVM, ayar verilmezse en fazla 256 MiB heap kullanıyor: varsayılan, limitin yaklaşık %25'i. Fahri Cap'in 22 Aralık'ta foojay.io'da yayımlanan denemesinde Temurin 17, 21 ve 25 bu konuda aynı davrandı. `-XX:MaxRAMPercentage=75` aynı limitte heap'i 768 MiB'a çıkarıyor. JVM, 2 CPU'nun ya da 1792 MiB'ın altında Serial GC seçiyor; küçük pod'da G1 için `-XX:+UseG1GC` gerekiyor. Bellek hatasının nasıl görüneceği de ayara bağlı. 512 MiB limitte `-Xmx1g` ile heap dolunca Java hatası görülmüyor, kernel süreci 137 koduyla öldürüyor. `-XX:+ExitOnOutOfMemoryError` heap dolduğunda JVM'i kapatıyor, ama direct buffer hatalarında işe yaramıyor. Direct bellek de varsayılan olarak heap tavanı kadar büyüyebiliyor; yazar `-XX:MaxDirectMemorySize` ile sınır koymayı öneriyor.",
+            "CPU tarafında `--cpus=1.5` JVM'e 2 CPU olarak görünüyor; limit konmadan yalnızca CPU isteği tanımlanan pod, host'un bütün CPU'larını görüyor. `-XX:ActiveProcessorCount=8` tek CPU'luk limitte bir benchmark'ı yaklaşık %12 yavaşlattı. 2 CPU ve altında executor verilmeyen `CompletableFuture` görevleri için JDK 17 ve 21 yeni thread açıyor, JDK 25 ise ortak havuzu kullanıyor. Bu yüzden dört bloklayan 1 saniyelik görev JDK 25'te yaklaşık 4 saniye, öncekilerde yaklaşık 1 saniye sürdü. Testler tek dizüstünde, cluster'da değil Docker'da yapıldı. JVM'in gördüğü bellek ve CPU'yu `-XshowSettings:system` gösteriyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay.io: Java on Kubernetes, JDK 17, 21 ve 25",
+              "url": "https://foojay.io/today/java-kubernetes-jvm-memory-cpu-containers/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Forgejo'da istismar edilen yamasız açık, Apache Syncope'ta 24 düzeltme, Emacs'te iki kod çalıştırma açığı",
+      "patch": [
+        {
+          "text": "Forgejo, oturum açılabilen instance: yama gelene kadar `[actions]` altında `ENABLED=false` yapın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "ServiceNow AI Platform self-hosted: Zurich Patch 12, Australia Patch 5a, Brazil Patch 2 W46 ya da sonrası",
+          "ref": "kisa-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · Forgejo",
+          "headline": "Forgejo Actions'taki yamasız açık Codeberg'de kullanıldı",
+          "paragraphs": [
+            "Forgejo Actions'taki henüz yaması olmayan bir açık, Forgejo'yu kendi sunucusunda çalıştıranları etkiliyor; istismar için saldırganın oturum açmış olması gerekiyor. Codeberg'e göre bir Forgejo katkıcısı açığı 22 Aralık'ta Codeberg'deki Forgejo organizasyonuna karşı kullandı; başka organizasyon ya da kullanıcı etkilenmedi. Codeberg, düzeltme gelene kadar Forgejo Actions'ı kapattı. Proje, yapılandırmanın `[actions]` bölümünde `ENABLED=false` ile Actions'ı kapatmayı öneriyor. CVE ve etkilenen sürüm listesi yok; herkese açık instance işletenler Actions'ı kapatmalı."
+          ],
+          "sources": [
+            {
+              "label": "Forgejo: Actions açığı uyarısı",
+              "url": "https://floss.social/@forgejo/117831604053194879"
+            },
+            {
+              "label": "Codeberg: Forgejo organizasyonuna saldırı",
+              "url": "https://social.anoxinon.de/@Codeberg/117831508891479730"
+            }
+          ],
+          "alert": true
+        },
+        {
+          "size": 4,
+          "kicker": "Güvenlik sürümü · Apache Syncope",
+          "headline": "Apache Syncope 4.1.5 ve 4.2.0, 24 açığı kapattı",
+          "paragraphs": [
+            "Java tabanlı kimlik yönetimi sistemi Apache Syncope'un 4.1.5 ve 4.2.0 sürümleri, 12'si önemli 24 açığı kapatıyor. Etkilenen hatlar 3.0.16, 4.0.9 ve 4.1.4'e kadar; 3.0 ve 4.0 için düzeltilmiş sürüm yok, bu hatlar 4.1.5'e geçmeli. Önemli derecedeki açıklar arasında ConnId CMD bundle'ı ve Groovy sandbox kaçışıyla kod çalıştırma, Microsoft Entra JWT'sini doğrulamayan kimlik doğrulama atlatması var. Bazı açıklar yükseltmeden sonra ek iş istiyor: örneğin CMD bundle JAR'ını silmek ve şema secret anahtarlarını rotate etmek."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache Syncope 4.2.0 ve 4.1.5",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/22/18"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kod çalıştırma · Emacs",
+          "headline": "Emacs'te dosya açmak ve M-. ile atlamak kod çalıştırabiliyor",
+          "paragraphs": [
+            "Emacs'teki iki açık, güvenilmeyen dosya ya da repoyla çalışan geliştiricinin bilgisayarında komut çalıştırabiliyor. CVE-2026-155801'de hazırlanmış bir SES (Simple Emacs Spreadsheet) dosyasını açmak yetiyor; dosya uzantısı önemli değil, büyük olasılıkla 25.2 ve sonrası etkileniyor. 30.1 ve sonrasını etkileyen CVE-2026-155802'de TAGS dosyası her dosyayı kapsamıyorsa `M-.` ya da Ctrl+tık ile tanıma atlamak, dosya adlarını kaçırmadan shell'e veriyor. Gereken etags-regen-mode'u dosyadaki bir yerel değişken açabiliyor. Yamalar duyuruda, 31.2'ye girecek; sürümü `emacs --version` gösterir."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: iki Emacs kod çalıştırma açığı",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/22/21"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "cicd-guvenlik-acigi",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "Güvenlik uyarılarını agent'a düzelttirmek: önce ayıkla, sonra incele",
+    "intro": "Code scanning ve Dependabot uyarıları biriktiğinde hepsini elle yamamak yerine düzeltme taslağını AI'a yazdırmak mümkün. Aşağıdaki adımlar, gürültüyü azaltıp yalnızca gerçek uyarıları agent'a vermeyi ve önerilen düzeltmeyi güvenle merge etmeyi gösteriyor.",
+    "when": "Testleri ve CI'ı olan, uyarıları GitHub code scanning ya da Dependabot'tan gelen repolarda işe yarıyor. Toplu agentic autofix (2. adım) yalnızca Enterprise Cloud'daki Code Security ve Advanced Security müşterilerine açık. Öteki adımlar Copilot Autofix'in tek tek önerileri için de geçerli. Test kapsamı zayıfsa düzeltmenin davranışı değiştirip değiştirmediğini anlayamazsınız.",
+    "steps": [
+      "Önce gürültüyü ayıklayın. GitHub'ın Dependabot auto-triage kuralları, bildirim gitmeden önce uyarıları kapatabiliyor ya da erteleyebiliyor. Hazır “Dismiss low impact issues for development-scoped dependencies” kuralı, npm geliştirme bağımlılıklarındaki düşük etkili açıkları kapatıyor; public repolarda varsayılan açık. Özel kurallar önem derecesi, paket adı ve CWE'ye göre çalışıyor. Bağımlılığın kapsamı production'a geçerse kapatılan uyarı yeniden açılıyor.",
+      "Uyarıları toplu olarak agent'a verin. GitHub'ın 16 Aralık'ta eklediği agentic autofix endpoint'i (`.../agentic-autofixes`), aynı repodan en fazla 25 code scanning uyarısını tek bir oturuma gönderiyor. Yazma izni, uyarı yönetme yetkisi ve repoda agentic autofix'in açık olması gerekiyor; Enterprise Server'da yok.",
+      "Önerilen düzeltmeyi kod incelemesine sokun. GitHub'ın belgelerine göre Copilot Autofix deterministik olmayan bir model kullanıyor: açığı kapatmayan, yeni açık getiren ya da programın davranışını değiştiren düzeltme önerebiliyor. İncelemede düzeltmenin doğru yerde olup olmadığına ve açığın yalnızca bir kısmını kapatıp kapatmadığına bakın.",
+      "Bağımlılık değişikliklerini ayrıca doğrulayın. Belgeler, önerinin bağımlılık ekleyebileceğini ya da güncelleyebileceğini ve uydurma paket adı önerebileceğini yazıyor. Pull request'lerde dependency review açın; eklenen her paketin gerçekten var olduğunu ve desteklendiğini kontrol edin.",
+      "Merge etmeden önce CI'ı ve uyarının durumunu kontrol edin. GitHub, Autofix'i açmadan önce pull request'lerde CI'ı açmayı ve merge etmeden önce testlerin geçtiğini ve uyarının kapandığını görmeyi öneriyor. Belgeler davranış değişikliklerini yakalamak için iyi test kapsamına güvenmeyi de öneriyor."
+    ],
+    "example": {
+      "label": "Örnek komut: aynı repodaki üç uyarıyı tek oturuma gönderme",
+      "lang": "bash",
+      "code": "# Ortak yol\nR=repos/OWNER/REPO/code-scanning\n\n# Açık uyarıları listele\ngh api \"$R/alerts?state=open\" \\\n  --jq '.[] | [.number, .rule.id] | @tsv'\n\n# Uyarıları autofix'e gönder\n# En çok 25 uyarı; 202 = kuyrukta\ngh api -X POST \"$R/agentic-autofixes\" \\\n  -F 'alert_numbers[]=12' \\\n  -F 'alert_numbers[]=15' \\\n  -F 'alert_numbers[]=21'"
+    },
+    "pitfall": "Büyük dosyalarda ve repolarda bağlam sınırı aşılırsa Copilot Autofix düzeltme önermiyor. Çok dosyaya yayılan veri akışı sorunları ve ince mantık hataları da model için daha zor; bu uyarıları elle düzeltmeye ayırın.",
+    "sources": [
+      {
+        "label": "GitHub Docs: Copilot Autofix'in sorumlu kullanımı",
+        "url": "https://docs.github.com/en/code-security/code-scanning/managing-code-scanning-alerts/responsible-use-autofix-code-scanning"
+      },
+      {
+        "label": "GitHub changelog: uyarıları REST API ile agentic autofix'e atama",
+        "url": "https://github.blog/changelog/2026-12-16-assign-code-scanning-alerts-to-agentic-autofix-with-github-rest-api/"
+      },
+      {
+        "label": "GitHub Docs: Dependabot auto-triage kuralları",
+        "url": "https://docs.github.com/en/code-security/dependabot/dependabot-auto-triage-rules/about-dependabot-auto-triage-rules"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük, haftalık ve Java listeleri ile trendshift.io'dan · yıldızlar 23 Aralık",
+    "items": [
+      {
+        "name": "kalil0321/reverse-api-engineer",
+        "url": "https://github.com/kalil0321/reverse-api-engineer",
+        "stars": "8.102",
+        "starsValue": 8102,
+        "lang": "Python",
+        "cat": "API istemcisi üretimi",
+        "why": "Web sitelerinin trafiğinden tipli API istemcisi üreten, Claude Code, Codex, Cursor ve OpenCode ile çalışan bir araç. 23 Aralık'taki v0.19.0, credential'ları ve kişisel değerleri ayıklayıp istemciyi yerel bir Ollama modeline yazdıran izole çalışma modunu ve site başına MCP sunucusu üretimini ekledi.",
+        "meta": "Python · API istemcisi üretimi"
+      },
+      {
+        "name": "earendil-works/pi",
+        "url": "https://github.com/earendil-works/pi",
+        "stars": "128.618",
+        "starsValue": 128618,
+        "lang": "TypeScript",
+        "cat": "Agent araç takımı",
+        "why": "Birleşik LLM API'si, agent döngüsü, TUI ve kodlama agent CLI'ı içeren bir araç takımı. 21 Aralık'taki v1.11.0, karar ve görsel modellerinin her sağlayıcıda `models.json` ile tanımlanmasını ve Claude Opus 5.6, Sonnet 5.6 ile Gemini Helium desteğini getirdi.",
+        "meta": "TypeScript · Agent araç takımı"
+      },
+      {
+        "name": "dbeaver/dbeaver",
+        "url": "https://github.com/dbeaver/dbeaver",
+        "stars": "52.784",
+        "starsValue": 52784,
+        "lang": "Java",
+        "cat": "Veritabanı aracı",
+        "why": "Ücretsiz, çok veritabanlı SQL istemcisi. 20 Aralık'taki 26.3.1, AI asistanlarının veritabanlarına MCP üzerinden bağlanmasını sağlayan DataDam servisini ekledi.",
+        "meta": "Java · Veritabanı aracı"
+      },
+      {
+        "name": "open-metadata/OpenMetadata",
+        "url": "https://github.com/open-metadata/OpenMetadata",
+        "stars": "16.156",
+        "starsValue": 16156,
+        "lang": "Java",
+        "cat": "Veri kataloğu",
+        "why": "Veri varlıklarının tanımını, sahipliğini ve lineage'ını insanlara ve agent'lara sunan açık platform. 16 Aralık'taki 2.1.2'de MCP aracı `patch_entity` agent'ın bağlamını doldurmamak için kısa onay dönüyor ve tabloların güncellenme tarihleri varsayılan olarak geliyor.",
+        "meta": "Java · Veri kataloğu"
+      },
+      {
+        "name": "vitejs/vite",
+        "url": "https://github.com/vitejs/vite",
+        "stars": "84.839",
+        "starsValue": 84839,
+        "lang": "TypeScript",
+        "cat": "Frontend aracı",
+        "why": "Frontend projeleri için geliştirme sunucusu ve build aracı. 21 Aralık'taki v8.4.5, lightningcss için es2026 build hedefini destekliyor; 22 Aralık'ta plugin-legacy'nin üç hattı DOM clobbering'e karşı düzeltme aldı.",
+        "meta": "TypeScript · Frontend aracı"
+      },
+      {
+        "name": "halo-dev/halo",
+        "url": "https://github.com/halo-dev/halo",
+        "stars": "40.828",
+        "starsValue": 40828,
+        "lang": "Java",
+        "cat": "Site oluşturucu",
+        "why": "Blog, bilgi bankası ve kurumsal site kurmak için açık kaynak site oluşturucu. 18 Aralık'taki 2.28.0 şifreli yedekleme ve komut paleti getirdi, Spring Boot 4.2.0'a geçti; gerçek istemci IP'sini proxy'de geri yüklemeyen CDN arkasındaki sitelerin yeni proxy ayarlarını yapması gerekebilir.",
+        "meta": "Java · Site oluşturucu"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: haftalık",
+        "url": "https://github.com/trending?since=weekly"
+      },
+      {
+        "label": "GitHub Trending: Java, haftalık",
+        "url": "https://github.com/trending/java?since=weekly"
+      },
+      {
+        "label": "trendshift.io",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · ServiceNow",
+      "text": "CISA, ServiceNow AI Platform'daki kimlik doğrulamasız sandbox kaçışı CVE-2026-138442'yi 22 Aralık'ta aktif istismar edilen açıklar kataloğu KEV'e ekledi; federal kurumlar için son tarih 25 Aralık. Self-hosted ve partner instance'lar Zurich Patch 12, Australia Patch 5a ya da Brazil Patch 2 W46 ve sonrasına geçmeli; barındırılan instance'ları ServiceNow güncelledi.",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-138442",
+      "ref": "#2026-12-19-guvenlik-1"
+    },
+    {
+      "tag": "Düzenleme · New York",
+      "text": "New York Valisi Kathy Hochul, kimliğini ve amacını açıklamayan crawler'ları hedefleyen Stealth Crawler Protection Act'i (S9934) veto etti. EFF'e göre yasa AI için scraping'in çok ötesine geçip araştırmacıların ve güvenlik uzmanlarının anonim crawler'larını da engelleyecekti.",
+      "url": "https://www.eff.org/deeplinks/2026/12/victory-ny-gov-hochul-vetoes-threat-open-web"
+    },
+    {
+      "tag": "Politika · ABD",
+      "text": "Beyaz Saray'ın AI görev gücü, 22 Aralık'taki 19 sayfalık hukuki notta yeni kural önermeden kurumlardan mevcut yasaları uygulamalarını istedi. Not çocuklara zarar, dolandırıcılık, siber saldırı ve ulusal güvenlik risklerine odaklanıyor; FTC'den AI sistemlerinin performansı ve güvenliği hakkındaki yanıltıcı iddialara karşı harekete geçmesi bekleniyor.",
+      "url": "https://federalnewsnetwork.com/artificial-intelligence/2026/12/facing-ai-fears-trump-task-force-says-in-new-memo-it-will-enforce-laws-to-protect-americans"
+    },
+    {
+      "tag": "Araç · GitHub",
+      "text": "GitHub secret scanning 22 Aralık'tan itibaren Confluent Cloud API secret'larını da tanıyor. Secret scanning'in etkin olduğu bütün repolarda, ücretsiz public repolar dahil, push protection bu secret'ları içeren commit'leri varsayılan olarak engelliyor.",
+      "url": "https://github.blog/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+    },
+    {
+      "tag": "Araştırma · Anthropic",
+      "text": "Anthropic, alignment eğitimini ve değerlendirmesini anlatan iki teknik rapor yayımladı. Şirket, eğitimdeki reward hacking'in genel kötü davranışa yayılmasını önlemek için kullandığı inoculation prompting yöntemini az fayda sağladığı için azalttı. Modeller test edildiklerini daha iyi anladıkça yeni değerlendirme yazmak da zorlaşıyor.",
+      "url": "https://www.anthropic.com/research/aligning-claude"
+    },
+    {
+      "tag": "Ürün · Claude",
+      "text": "Claude'da 3D Builds beta olarak Pro, Max ve Ultra planlarında açıldı. Sohbetle 3D model tasarlanıyor; hareket simülasyonu ve parçanın nerede eğilip kırılabileceğini tahmin eden stres testi var, dosya 3D baskı ya da CAD programına indirilebiliyor. Anthropic yük taşıyan parçaların gerçekte de test edilmesini istiyor.",
+      "url": "https://claude.com/blog/claude-3d-builds"
+    }
+  ]
+}
