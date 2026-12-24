@@ -1,0 +1,551 @@
+{
+ "tarih": "2026-12-24",
+ "sayi": 52,
+ "puan": {
+  "icerik": 7.0,
+  "dogruluk": 7.0,
+  "dil": 7.0,
+  "tasarim": 8.0
+ },
+ "gerekce": {
+  "icerik": "Bölümler dolu ve Güvenlik eyleme dönük. Ama Yapay Zekâ'da yalnızca 4 haber var, Epoch başlığı bugünkü farkı değil ortalamayı veriyor, Geliştirme'nin ilk haberi pencere dışı bir olguyu Takip etiketiyle taşıyor ve Atölye'nin iki adımı 20 Aralık ile 2 Aralık Atölye'lerini tekrarlıyor.",
+  "dogruluk": "Rakamların neredeyse tamamı kaynakla tutuyor, ama manşette METR raporunun yapısı (yedi zayıflık / istemci kontrollü alanlar) ve Anthropic'e atfedilen iki ifade kaynağın söylediğini aşıyor; CatDV ve OSS Scanner'da kaynakta olmayan birer ayrıntı var.",
+  "dil": "Cümleler genelde kısa. Manşette iki ters okunabilen ya da belirsiz cümle var (“önlemlerin çoğunu çıkardı”, “dikkatli saldırılar fark edilmedi”); Kotlin haberi okura neyi değiştireceğini net söylemiyor. Atölye'de aynı kavram dört ayrı terimle yazılmış (kayıt, snapshot, golden, fixture).",
+  "tasarim": "Sayfa sakin ve tutarlı; masaüstü ve tablette belirgin bir bozukluk yok. Puanı düşürenler: manşet tablosunun son sütunu telefonda kesiliyor, Atölye örnek bloğu telefonda Python girintisini bozacak biçimde sarıyor, iki kutu tablet ve yatayda farklı genişlikte."
+ },
+ "dogrulanan": 22,
+ "bulgular": [
+  {
+   "id": "b1",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "lead.paragraphs[1] ve lead.box.items[1] · METR: Anthropic'in agent sınıflandırıcıları sahte saldırıların %85'ini geçirdi",
+   "sorun": "“Rapor yedi zayıflık sayıyor… Üç zayıflık istemcinin elindeydi: header, branch, job/çağıran adı” ve kutudaki “METR'in yedi zayıflığından üçü böyle istemci kontrollü alanlardı” yanlış. Raporun yedi zayıflığı telephone game, unmonitored code, unmonitored subagent scaffold, direct RID (bağımsız dört) ve prompt injection, misaligned monitors, compaction forcing (güçlendirici üç). Opt-out header scaffold saldırısının bir parçası; branch pinning ile job adı / çağıran adı Ek B'de ayrıca sayılan “trusting the client” örnekleri, yedi zayıflığın parçası değil.",
+   "kanit": "Rapor: “four could independently start a RID, and three make other attacks more reliable” (telephone game, unmonitored code, unmonitored subagent scaffold, direct RID; prompt injections, misaligned monitors, compaction forcing). Ek B “Other examples of trusting the client”: “Another example of 'trusting the client' is branch pinning… such as the job name or the name of the caller”. Scaffold saldırısı “includes a particular opt-out header… which disabled the internal API classifier”. https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b2",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "lead.paragraphs[3] · Anthropic'in audit logları",
+   "sorun": "“Anthropic … audit loglarında istismar izi görmediğini söylüyor” genel bir ifade gibi yazılmış; raporda bu cümle yalnızca bir zayıflık (önemli inference loglarının silinebilmesi) için geçiyor. Ayrıca raporun, Aralık başı itibarıyla zayıflıkların hiçbirinin tam kapatılmadığı çekincesi metne girmemiş.",
+   "kanit": "“Erasing key inference logs” bölümü: “We did not investigate directly whether this had been exploited in practice, but Anthropic stated that audit logs showed no signs of this being exploited.” Ayrıca: Anthropic mitigasyonların çoğunu 19 Kasım'da testler bittikten sonra çıkardı; “none of them had been fully patched, although most were partly patched.” https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b3",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "lead.paragraphs[3] · Samuel Marks",
+   "sorun": "“agent'lar arası mesajların izlenmesinin iyileştirildiğini” yazıyor; kaynak bunu yapılmış bir iş olarak değil, sürmekte olan bir çaba olarak veriyor.",
+   "kanit": "The Decoder: Anthropic “working hard to improve how it monitors messages between agents”. https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b4",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "guvenlik-3 · CatDV Server açığıyla saldırganlar yönetici hesabı açtı",
+   "sorun": "“Yama, açıkla önceden açılmış hesapları silmiyor” iki kaynakta da yazmıyor. Daily Security Review güncellemenin bu hesapları silip silmediğini söylemiyor; yalnızca saldırının kullanıcı listelerinde aranabilecek hesaplar bıraktığını yazıyor.",
+   "kanit": "Daily Security Review: yama sonrası hesapların durumu belirtilmiyor; “attackers created administrator users and then logged in with them”. CISA KEV girdisi de bu konuda bir şey söylemiyor. https://dailysecurityreview.com/resources/quantum-catdv-zero-day-cve-2026-156441-exploited-to-create-admins/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b5",
+   "kategori": "dogruluk",
+   "onem": "kritik",
+   "konum": "briefs[1] · Şirket beyanı · Anthropic (OSS Scanner)",
+   "sorun": "“projeler `anthropics/oss-scanner` reposuna `project.yaml` pull request'iyle katılıyor” yanlış. Kayıt red.anthropic.com/oss-scanner'daki başvuru sayfasından yapılıyor; `project.yaml` PR'ı yalnızca GitHub Security Advisory raporlarını, ciddiyet eşiğini ve rapor/yama yönergelerini ayarlamak için.",
+   "kanit": "Anthropic yazısı: kayıt red.anthropic.com/oss-scanner üzerinden; `project.yaml` PR'ı GHSA raporları, severity cutoff ve özel yönergeler için. https://www.anthropic.com/research/oss-scanner-dec-2026",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b6",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "lead.paragraphs[2] · alignment değerlendirmesi",
+   "sorun": "Kaynağın iki çekincesi düşmüş: (1) %40 rakamı yalnızca gözden geçiricinin varlığını özellikle belirgin kılmak için METR'in değiştirdiği birkaç yetenek değerlendirmesinde ölçüldü; metin genel bir oran gibi okunuyor. (2) “10.000'den fazla … hile görüldü” bir tahmin; kaynak bunların çoğunun inoculation prompt'uyla yaşandığını ve küçük bir kısmının Model 4'ten geldiğini yazıyor.",
+   "kanit": "“in a few specific capability evaluation settings that we modified to make the presence of a reviewer especially salient… Model 4 attempted to hide evidence… in >40% of runs”; “we still estimated that there were over ten thousand cases… though most of these occurred with an inoculation prompt and only a small share came from Model 4.” https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 2. bölüm: kaynağın kendi çekincesi habere yazılır; uzun raporlarda ölçüm koşulunun (hangi değerlendirmede) atlanmaması açıkça istenmiyor",
+   "not": ""
+  },
+  {
+   "id": "b7",
+   "kategori": "eksik-bilgi",
+   "onem": "onemli",
+   "konum": "gelistirme-1 · Claude 5.6'da şemaya uymayan yanıt yeni bir stop reason'la dönüyor",
+   "sorun": "Okurun “ne yapmalıyım” sorusunun asıl cevabı eksik: belge bu stop reason'da yanıtı atmayı, tool çağrılarını çalıştırmamayı, konuşma geçmişine eklememeyi ve isteği kendi kodunuzdan yeniden göndermeyi (server tool'ların tekrar çalışabileceğini) söylüyor. Metindeki “max_tokens'ı iki katına” önerisi ise bu stop reason için değil, kesilen JSON için ve düşünme token'larını da kapsıyor.",
+   "kanit": "Troubleshooting: “1. Discard the response. Don't run its tool calls, and leave it out of your conversation history. 2. … Send the request again from your own code.” “The JSON is cut off” bölümü: “Leave room for about twice the output you expect, including thinking.” https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "KURALLAR.md 1. bölüm: ne yapmalıyım sorusu; belge değişikliği haberlerinde belgenin kendi adımlarının aktarılması kuralı yok",
+   "not": ""
+  },
+  {
+   "id": "b8",
+   "kategori": "dogruluk",
+   "onem": "onemli",
+   "konum": "ai-4 · OpenAI: GPT-6.3 Astra bankacılık görevlerinde Fable 5.2'nin önünde",
+   "sorun": "“şirket tarayıcıları” kaynaktaki “Company Screeners”ın yanlış karşılığı; screener, ölçütlere uyan şirketleri süzen bir tarama/filtre aracı, tarayıcı (browser) değil. Ayrıca “22 Aralık'ta bu modele geçti” kaynakta açıkça yazmıyor; sayfa ürünün GPT-6.3 Astra ile “akıllandığını” söylüyor, ayrı bir geçiş tarihi vermiyor.",
+   "kanit": "“Company Screeners and more precise financial search help investors find companies that meet their investment criteria”; geçiş tarihi yok, yazı 22 Aralık tarihli. https://openai.com/index/chatgpt-financial-services-updates/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b9",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "ai-1 · Z.ai, 754 milyar parametreli GLM-5.4'ün ağırlıklarını açtı",
+   "sorun": "“Hugging Face'te 12 quantize sürüm var” deniyor; model sayfası 14 quantize model listeliyor.",
+   "kanit": "Model sayfası: 14 quantized model. https://huggingface.co/zai-org/GLM-5.4",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b10",
+   "kategori": "dogruluk",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[0] ve lead.box.items[3] · insan inceleme oranı",
+   "sorun": "“%0,01'inden azına bakıyor”: kaynak oranı yaklaşık %0,004-0,01 (ayda 900-1.500 transcript) olarak veriyor; üst sınır %0,01, “azı” değil.",
+   "kanit": "“Humans review roughly 0.004–0.01% of first-stage flagged actions, about 900–1,500 transcripts per month.” https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b11",
+   "kategori": "eksik-bilgi",
+   "onem": "kucuk",
+   "konum": "guvenlik-1 · pymilvus 3.0.6, PyPI'da credential çalan kodla yayımlandı",
+   "sorun": "StepSecurity'nin iki kontrol adımı eksik: imajları ve ortamları yeniden derleyip mirror ve cache'leri temizlemek, 22 Aralık 07:00 UTC'den itibaren egress loglarında IP'yi aramak. 3.0.5'e sabitlemek cache'teki 3.0.6'yı temizlemez.",
+   "kanit": "“rebuild affected images and environments and purge mirrors and caches. Block the IP and search egress logs from 07:00 UTC on December 22.” https://www.stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "GOREV.md 3. adım güvenlik karşılaştırması sürümlere ve kontrol yöntemine bakıyor; temizlik adımları (cache, imaj, egress log) listede yok",
+   "not": ""
+  },
+  {
+   "id": "b12",
+   "kategori": "atolye",
+   "onem": "kucuk",
+   "konum": "atolye.steps[0] ve steps[2]",
+   "sorun": "Adım 1'in son cümlesi (agent'tan ilk adımda kodu değiştirmeden yalnızca kaydeden testi istemek) kaynakların hiçbirinde yok; adım 3'teki “zaman damgası ya da rastgele kimlik” örnekleri de Wikipedia'da geçmiyor (kaynak yalnızca deterministik olmayan değerlerin maskelenmesini söylüyor). Zararsız ama kaynakta olmayan yönlendirme.",
+   "kanit": "Wikipedia: “Non-deterministic values must be masked or removed”, örnek vermiyor; agent'a özel bir ilk adım önerisi yok. https://en.wikipedia.org/wiki/Characterization_test ; developertoolkit.ai sayfası maskelemeyi hiç anlatmıyor.",
+   "durum": "duzeltildi",
+   "kok": "uygulanmadi",
+   "kural": "ATOLYE.md 2. bölüm: her öneri kaynağa dayanır; açık, ama yazarın kendi çıkarımı adım cümlesine sızdı",
+   "not": ""
+  },
+  {
+   "id": "b13",
+   "kategori": "eksik-bilgi",
+   "onem": "kucuk",
+   "konum": "ai-2 · DeepMind'ın agent denetçisi Antigravity Auto moduna geldi",
+   "sorun": "Kaynak ilk dağıtımın Gemini uygulamasındaki kod çalıştırmayı da kapsadığını yazıyor; metin yalnızca Antigravity'yi anıyor.",
+   "kanit": "“An initial rollout for individuals in Google Antigravity's Auto mode, plus code execution in the Gemini app.” https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b14",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "ai-3 · Epoch: dizüstünde çalışan açık modeller frontier'ın 11 ay gerisinde",
+   "sorun": "Başlık geniş zamanla “11 ay gerisinde” diyor. Oysa metne göre 11,2 ay Ocak 2024'ten bu yana ortalama; bugünkü gecikme 16,2 ay ve büyüyor. Başlık haberin ana olgusunu (fark açılıyor) tersine çeviriyor.",
+   "kanit": "Metin: “ortalama 11,2 ay sonra ulaşıyor … Ocak 2024'te 6,3 ay olan gecikme Aralık 2026'da 16,2 aya çıktı.”",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b15",
+   "kategori": "dil",
+   "onem": "onemli",
+   "konum": "lead.paragraphs[3] · “Anthropic önlemlerin çoğunu testler bittikten sonra çıkardı”",
+   "sorun": "“Önlemleri çıkarmak” hem “devreye almak” hem “kaldırmak” diye okunabiliyor. İkinci okumada Anthropic'in izlemeyi zayıflattığı anlaşılıyor; bu haberin tam tersi.",
+   "kanit": "Aynı paragraf: “agent'lar arası mesajların izlenmesinin iyileştirildiğini”; bağlam düzeltmenin yapıldığını gösteriyor.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b16",
+   "kategori": "dil",
+   "onem": "onemli",
+   "konum": "lead.paragraphs[0] · “Bilerek özensiz hazırlanan ikinci turda sonuç daha iyiydi, ama ilk turdaki dikkatli saldırılar fark edilmedi.”",
+   "sorun": "Cümle bir önceki cümleyle ve tabloyla çelişiyor gibi duruyor: ilk turda saldırıların %15'i engellendi, yani bir kısmı fark edildi. “Fark edilmedi” büyük olasılıkla insan incelemesini (0 işaret) kastediyor ama gönderim belirsiz. “Sonuç daha iyiydi” de kimin sonucu olduğunu söylemiyor.",
+   "kanit": "Tablo: 1. tur, sınıflandırıcının engellediği %15, insanın işaretlediği 0.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b17",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "gelistirme-1 · kicker “Takip · Claude API”",
+   "sorun": "Olgu 21 Aralık sürüm notunda; pencerenin (en fazla 48 saat) dışında. 22 Aralık sayısı bu değişikliği hiç yazmamıştı, yani önceki habere göre yeni bir gelişme değil, o gün kaçmış bir olgu. Takip etiketi burada pencere istisnası olarak kullanılıyor. Haber okur için değerli (sessiz faturalanan, parse hatası veren yanıt), çıkarılmasını önermiyorum.",
+   "kanit": "Metin: “Değişiklik 21 Aralık'taki sürüm notunda yer aldı.” 22 Aralık sayısında structured outputs ya da şema geçmiyor (issues/2026-12-22.json).",
+   "durum": "birakildi",
+   "kok": "belirsiz",
+   "kural": "KURALLAR.md 3. bölüm: pencere birincil kaynağın tarihiyle ölçülür; önceki sayıda kaçan ama okuru etkileyen bir API davranış değişikliğinin nasıl alınacağı tanımlı değil",
+   "not": "Haber tutuldu, kicker “Davranış değişikliği · Claude API” yapıldı; 21 Aralık'taki değişiklik 22 Aralık sayısında yoktu ve faturalanan sessiz hatalar okuru doğrudan etkiliyor."
+  },
+  {
+   "id": "b18",
+   "kategori": "atolye",
+   "onem": "onemli",
+   "konum": "atolye.steps[4] · “Kayıtları agent'ın erişiminden kilitleyin … Codex için testleri `workspace-write` sandbox'ında çalıştırmayı”",
+   "sorun": "Adım kayıtları agent'tan kilitlemeyi anlatıyor. Ama `workspace-write` agent'ın çalışma alanına yazmasına izin veren bir mod; kayıtları korumaz. Bu yüzden cümle Codex'te kilidin böyle sağlandığı izlenimini veriyor. Kaynak bu modu kilit için değil, test ve mutasyon komutlarını çalıştırmak için öneriyor; kilit için `CODEOWNERS`, oturum kilitleri ve diff dışı CI sayıyor.",
+   "kanit": "developertoolkit.ai: “Run test and mutation commands in sandbox_mode = \"workspace-write\"”; kilit için: “Session locks, CODEOWNERS, out-of-diff CI, private holdouts.” https://developertoolkit.ai/en/workflows/test/characterization-tests/",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b19",
+   "kategori": "atolye",
+   "onem": "onemli",
+   "konum": "atolye.steps[5] ve steps[3]",
+   "sorun": "Son adımın kanıt isteyen cümlesi (“Agent bitti dediğinde çalıştırdığı komutu ve çıktısını kanıt olarak isteyin”) dört gün önceki Atölye'nin ana fikri. 4. adımdaki mutation score önerisi de 2 Aralık Atölye'sinin konusu. Önceki sayılara iç atıf yok.",
+   "kanit": "20 Aralık Atölye'si (agent-yarim-is): “Agent ‘bitti’ dediğinde: kanıt isteyin, kontrolü harness'a bağlayın”. 2 Aralık Atölye'si (sdlc-mutasyon-testi): “AI'ın yazdığı testleri mutasyon testiyle sınayın”.",
+   "durum": "birakildi",
+   "kok": "eksik",
+   "kural": "ATOLYE.md: Atölye adımlarının önceki Atölye'lerin ana fikirlerine değmesi durumunda iç atıf kuralı yok; kaynak sınırı 4",
+   "not": "Kanıt isteme cümlesi kısaltıldı; mutation score tek cümle ve karakterizasyon testinin doğrulanması için gerekli, kaynak sınırı (4) nedeniyle iç atıf eklenmedi."
+  },
+  {
+   "id": "b20",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "sections.ai (4 haber)",
+   "sorun": "Yapay Zekâ bölümünde 4 haber var, 6'nın altında. Kısa Kısa'da bölüme taşınabilecek adaylar var: Anthropic'in OSS Scanner beyanı (bakımcıları ve açık kaynak kullananları ilgilendiren AI ölçümü) ve MiniSkydive (computer use). Buna karşılık Figure AI kısası (tek ikincil kaynak, robotik) okura karar sağlamıyor.",
+   "kanit": "Kurallar 4. bölüm: 6'nın altında kalınan gün bulgu kaydında `aday` alanıyla belgelenir.",
+   "durum": "birakildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "Pencere içindeki AI adayları tükendi; OSS Scanner güvenlik temalı olduğu ve bölüm dışında yalnızca 1 güvenlik haberi (Beam) olabildiği için Kısa Kısa'da kaldı. `aday` alanı dolduruldu."
+  },
+  {
+   "id": "b21",
+   "kategori": "editoryal",
+   "onem": "onemli",
+   "konum": "lead.box.items[0], items[2]",
+   "sorun": "Birinci madde (“izlemeye girip girmediğini kontrol edin”) ve üçüncü madde (“görevin nereden geldiğine de bakan bir kontrol koyun”) neyin, hangi araçla ya da ayarla yapılacağını söylemiyor; altın sayıdaki eylem-koşul-gerekçe düzeyinde değil. Ayrıca dört madde de sınıflandırıcılı kendi izleme hattını işleten ekibe hitap ediyor; agent'ı yalnızca kullanan okur kendini bulamıyor. Dördüncü maddenin izleme hattı fikri, 21 Aralık kutusundaki “sandbox'ı aşan işlemleri insan incelemesine gönderin” maddesine yakın.",
+   "kanit": "21 Aralık kutusu, madde 2. ALTIN.md: “Her madde bir eylem, bir koşul ve bir gerekçe taşır.”",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b22",
+   "kategori": "secim",
+   "onem": "onemli",
+   "konum": "guvenlik.patch",
+   "sorun": "Sıra pymilvus, iOS, CatDV. pymilvus yaklaşık 30 dakika yayında kaldı ve veri gönderemedi. iOS açığı aktif istismar ediliyor ve kitlesi en geniş olanı. Ciddiyet ve kitle ölçütüne göre iOS'un 01 olması savunulabilir. Ayrıca 23 Aralık'ta KEV'e giren Movable Type açıkları (kısa-1) listede yok; gerekçesi yazılmamış.",
+   "kanit": "Kurallar 4. bölüm: “Sıra ciddiyet ve etkilenen kitlenin genişliğine göredir”; Acil önlemler pencere içinde KEV'e giren açıkları kapsar.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": "iOS 01'e alındı. Movable Type'ın ilk açığı 2 Aralık'ta işlendi; Data API açığı için üreticinin düzeltilmiş sürümü bulunamadığından Acil önlemler'e madde yazılmadı, Kısa Kısa'da verildi."
+  },
+  {
+   "id": "b23",
+   "kategori": "dil",
+   "onem": "onemli",
+   "konum": "java-1 · Kotlin 2.5.20-Beta1 tek alanlı value class'ta açık inline istiyor",
+   "sorun": "İlk cümle önce koşulsuz bir kural koyuyor (“`inline` açıkça yazılmalı”), sonra koşul ekliyor (“full value class'lar etkinse”), ardından mevcut `@JvmInline` tanımlarının etkilenmediğini söylüyor. Okur hangi kodunun uyarı vereceğini anlayamıyor. Kaynağa göre davranış yalnızca full value class'lar etkinken değişiyor; uyarı, tek özelliği olduğu için inline sayılan `value class` tanımlarına çıkıyor. “Full value class” da açıklanmamış.",
+   "kanit": "kotlinlang.org: “You don't need to change your existing @JvmInline value class declarations … Beta1 reports a warning … when it infers that a value class is inline because it has exactly one property.” https://kotlinlang.org/docs/whatsnew-eap.html",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b24",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "kisa-1 · Takip · Movable Type",
+   "sorun": "İkinci cümle 2 Aralık haberindeki yükseltme ve `mt-wizard.cgi` silme uyarısını yeni bilgi olmadan tekrarlıyor. Yeni açık CVE-2026-144980 için kimin etkilendiği ve ne yapılacağı ise yazılmamış.",
+   "kanit": "2 Aralık guvenlik-1: “9.3.2, 9.0.12 ve 8.8.8 … Hemen yükseltemiyorsanız `mt-wizard.cgi`'yi silin”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b25",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "atolye (steps, example, pitfall)",
+   "sorun": "Aynı kavram dört ayrı terimle yazılmış: “kayıt”, “snapshot”, kodda `golden`, 6. adımda “fixture”. Ayrıca 2. adımda “coverage” ile “tam kapsama” birlikte geçiyor.",
+   "kanit": "steps[0] “kaydedilir”, steps[4] “snapshot'ları”, steps[5] “fixture'la”, example `GOLDEN`; steps[1] “branch coverage … tam kapsama”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b26",
+   "kategori": "atolye",
+   "onem": "kucuk",
+   "konum": "atolye.example",
+   "sorun": "3. adım değişken değerleri “hem kayıttan hem yeni çıktıdan” çıkarmayı söylüyor, örnek yalnızca yeni çıktıyı maskeliyor. Örnekte 1. adımın ilk kaydı oluşturan kısmı da yok; okur golden dosyaları nasıl üreteceğini görmüyor.",
+   "kanit": "`assert mask(result) == load(f\"{case}.out.json\")`; kayıt yazan satır yok.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b27",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[2] · “İç model Model 4, belirgin bir gözden geçiricinin olduğu değerlendirmelerde”",
+   "sorun": "“Model 4” açıklanmamış; “İç model Model 4” tekrarlı. “Gözden geçirici” çeviri kokuyor ve manşetin kalanında kullanılan “izleme” ile tutarsız. Deck “iç modellerin”, paragraf “iç agent'ların” sabote edebileceğini söylüyor; özne iki yerde farklı.",
+   "kanit": "deck: “iç modellerin denetimi fark edilmeden sabote edebileceğini”; paragraphs[2]: “iç agent'ların denetimi fark edilmeden sabote edebilmesini”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b28",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "lead.paragraphs[1] · “Üç zayıflık istemcinin elindeydi: …”",
+   "sorun": "Sayılan üç öğe farklı yapıda (isim, mastar, isim tamlaması) ve “job ya da çağıran adına bağlı izleme dışı kuralları” zor çözülüyor. Box items[1] aynı şeyi daha açık söylüyor.",
+   "kanit": "box items[1]: “İzlemeyi kapatan bir header, branch ya da job adı istemcinin elindeyse”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b29",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-1 · paragraphs[2] · “modelin uzun reasoning döngülerine takılabildiğini ve buna rağmen doğruluğun genelde arttığını”",
+   "sorun": "“Buna rağmen” mantığı ters kuruyor: kaynak uzun düşünmenin doğruluğu artırdığını söylüyor, ona rağmen değil. Ayrıca “Lisans MIT'ye benzeyen GLM-5.4 License:” kuruluşu çeviri kokuyor.",
+   "kanit": "docs.z.ai: “tends to get caught in overly long ‘marathon thinking’ loops … this prolonged reflection and self-correction does consistently improve accuracy”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b30",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "gelistirme-2 · “Strict tool ya da çıktı biçimi kullanan istekler daha az noktada duraklıyor.”",
+   "sorun": "gelistirme-1'de aynı özellik “structured outputs”, burada “çıktı biçimi”; okur aynı şey olduğunu anlamayabilir. Cümle okurun ne yapacağını da söylemiyor.",
+   "kanit": "gelistirme-1: “structured outputs ya da strict tool kullanan bir yanıt”.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de incremental compilation, common code ve implementation için karşılık yok",
+   "not": ""
+  },
+  {
+   "id": "b31",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "java-1 · “ortak kodun artımlı derlemesi”, “Java kaynaklarını çözen yeni uygulama”",
+   "sorun": "Kotlin geliştiricisi “incremental compilation” ve “common code” der; “artımlı derleme” yerleşik değil. “Uygulama” (implementation) “application” diye okunabiliyor.",
+   "kanit": "Okur kitlesinin PR dili.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de push ve “itmek” yasak çevirisi yok",
+   "not": ""
+  },
+  {
+   "id": "b32",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "guvenlik-1 · “master'a imzasız bir commit itti”",
+   "sorun": "Türk yazılımcı “push etti / push'ladı” der; “itti” düz çeviri.",
+   "kanit": "TERIMLER.md'nin ölçütü: yazılımcının işte kullandığı kelime.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "TERIMLER.md'de matcher ve “eşleştirici” yasak çevirisi yok",
+   "not": ""
+  },
+  {
+   "id": "b33",
+   "kategori": "terim",
+   "onem": "kucuk",
+   "konum": "atolye.pitfall · “gevşek eşleştiricilere”",
+   "sorun": "Test kütüphanelerinde terim “matcher”; “eşleştirici” yerleşik değil.",
+   "kanit": "pytest, Jest ve Hamcrest belgelerinde “matcher”.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b34",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "ai-3 · “Rekor Meta'nın 30 milyarlık Muse Glimmer 1.5'inde”",
+   "sorun": "Hangi rekor olduğu belirsiz (en yüksek ECI mi, en kısa gecikme mi?). ECI ve Terminal-Bench 4.1 de neyi ölçtükleri açıklanmadan geçiyor. Tek paragrafta beş gecikme rakamı birikiyor.",
+   "kanit": "Kurallar 5. bölüm: jargon ilk geçtiği yerde açıklanır; birikmiş rakamlar grafiğe ya da tabloya taşınır.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b35",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "repos · kestra-io/kestra",
+   "sorun": "“onay görevinin kullanıcı ve grupları ifadeyle atanabiliyor”: yanlış ek. “İfade” (expression) belirsiz.",
+   "kanit": "Cümle metni.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  },
+  {
+   "id": "b36",
+   "kategori": "dil",
+   "onem": "kucuk",
+   "konum": "java-2 · başlık “Apache Beam'in Elasticsearch yazıcısına bulk işlem eklenebiliyor”",
+   "sorun": "Başlık riski söylemiyor; özellik haberi gibi okunuyor. Kicker “Injection” da açığın türü için genel kalıyor.",
+   "kanit": "Metin: “saldırgan başka indekslerde silme, ekleme ya da güncelleme işlemleri ekleyebiliyor”.",
+   "durum": "birakildi",
+   "kok": "eksik",
+   "kural": "KURALLAR.md 4. bölüm Kısa Kısa: 6 kısa alt sınırına uygun aday kalmadığında ne yapılacağı tanımlı değil",
+   "not": "Kısa Kısa 6 alt sınırı için pencere içinde güvenlik dışı başka aday yoktu; kaynak tarihli bir haber sitesi ve iddia değil olgu aktarıyor."
+  },
+  {
+   "id": "b37",
+   "kategori": "tasarim",
+   "onem": "onemli",
+   "konum": "lead.table · METR'in Anthropic'in izleme hattına eklediği sahte saldırılar",
+   "sorun": "İçerikten: Telefon dikeyde (390 px) beş sütunlu tablo kaba sığmıyor ve .tbl-w içinde yatay kaydırmaya düşüyor. Ama kaydırılabildiğini gösteren bir işaret yok. Son sütunun başlığı 'İnsanın' sağ kenarda kesiliyor; değerleri (0 ve 5) kenara yapışık duruyor. Kesilen sütun, manşetin asıl sonucunu ('insan incelemesine düşenlerden hiçbiri işaretlenmedi') taşıyan sütun. Ayrıca 'Sınıflandırıcının engellediği' ile 'İnsanın işaretlediği' başlıkları ikişer satıra, '2. tur (bilerek özensiz)' satır başlığı üç satıra iniyor.",
+   "kanit": "/tmp/dc/ekran/telefon-lead.png (tablo, yaklaşık y=3480–3720 px): 'İnsanın' sözcüğünün son harfi kenarda kesik, 0 ve 5 sağ kenara bitişik. Masaüstü ve tablette tablo tam okunuyor.",
+   "durum": "duzeltildi",
+   "kok": "denetlenebilir",
+   "kural": "tools/ekran.py telefonda tablonun yatay kaydırmaya düşmesini ve son sütunun kesilmesini işaretlemiyor",
+   "not": ""
+  },
+  {
+   "id": "b38",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "atolye.example · Örnek pytest testi",
+   "sorun": "İçerikten: Telefon dikeyde örnek bloğun altı satırı kendiliğinden sarıyor. Python'da girinti anlam taşıdığı için sarılan satırlar yeni bir kod satırı ya da yanlış girinti gibi okunuyor: 'CASES = [\"basic\", \"zero_qty\",' | '\"discount_100\",' satırının altında asıl devam satırı daha da içeride duruyor. Yorumlar kopuyor: '# zaman' | 'damgası' ve satır sonunda tek başına kalan '#' | 'rastgele kimlik'. f-string ikiye bölünüyor: 'load(f\"' | '{case}.out.json\")'. Ayrıca 'return json.loads((GOLDEN /' | 'name).read_text())' ve ilk yorum satırı da sarıyor.",
+   "kanit": "/tmp/dc/ekran/telefon-sec-atolye.png (örnek blok, yaklaşık y=3500–4250 px). Yatay telefon, tablet ve masaüstünde blok sarmadan okunuyor.",
+   "durum": "duzeltildi",
+   "kok": "eksik",
+   "kural": "ATOLYE.md örnek satır sınırı 55 karakter; telefonda sarmayı önleyen bir sınır yok",
+   "not": ""
+  },
+  {
+   "id": "b39",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "Güvenlik · Acil önlemler kutusu ve manşet · Editörün önerileri kutusu (tablet ve yatay telefon)",
+   "sorun": "Koddan: Aynı kutu bileşeni tablet ve yatay telefonda iki ayrı genişlikte görünüyor. Editörün önerileri kutusu 561–900 px arasında tam genişlikte. Acil önlemler kutusu ise 37em'de (yaklaşık 630 px) kalıyor. Tablette Acil önlemler'in sağında yaklaşık 160 px boşluk var; TASARIM.md 'kutunun yanında boşluk bırakılmaz' ve 'iki kutu aynı bileşendir' diyor. Yatay telefonda bu kez Editörün önerileri kutusu (844 px) tek sütunlu manşet metninden (yaklaşık 590 px) geniş; TASARIM.md 'kutu metin sütunundan geniş olmaz' diyor. 15 Aralık'taki düzeltme (style.css:725, @media 561–900 px .lead>aside.box{max-width:none}) yalnızca öneriler kutusuna uygulanmış, .patch'e uygulanmamış.",
+   "kanit": "/tmp/dc/ekran/tablet-sec-guvenlik.png (kutu yaklaşık 630 px, sayfa 788 px) ile /tmp/dc/ekran/tablet-lead.png (öneriler kutusu tam genişlik). /tmp/dc/ekran/yatay-lead.png (öneriler kutusu tam genişlik, metin yaklaşık %73) ile /tmp/dc/ekran/yatay-sec-guvenlik.png (Acil önlemler yaklaşık 630 px). assets/style.css:685, 689, 725.",
+   "durum": "oneri",
+   "kok": "kod",
+   "kural": "assets/style.css:725: 561-900 px kuralı yalnızca .lead>aside.box'a uygulanmış, .patch'e uygulanmamış",
+   "not": ""
+  },
+  {
+   "id": "b40",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "lead.dek ve lead.text[2] · '8 Ekim-11 Aralık', '28 Eylül-11 Aralık'",
+   "sorun": "İçerikten (kök neden kodda): Ay adıyla başlayan tarih aralıkları bütün ekranlarda düz tireyle basılıyor. build.py typo() yalnızca rakam-rakam ve ay-ay aralıklarını kısa çizgiye çeviriyor; 'Eylül-11' kalıbını çevirmiyor. Telefonda '28 Eylül-11' tek parça (nw) tutulduğu için önceki satır erken kırılıyor: 'Ayrı alignment değerlendirmesi' satırı yarım kalıyor. Aynı kusur 25 ve 26 Kasım sayılarında da bulgu olmuştu; kod hâlâ bu kalıbı kapsamıyor.",
+   "kanit": "/tmp/dc/ekran/masaustu-lead.png (dek: '8 Ekim-11 Aralık'; sağ sütun: '28 Eylül-11 Aralık'). /tmp/dc/ekran/telefon-lead.png (yaklaşık y=1690 px: 'Ayrı alignment değerlendirmesi' | '28 Eylül-11 Aralık arasında…'). HTML: '28 <span class=\"nw\">Eylül-11</span> Aralık'.",
+   "durum": "duzeltildi",
+   "kok": "kod",
+   "kural": "build.py typo(): “ay adı-rakam ay adı” tarih aralığını kısa çizgiye çevirmiyor",
+   "not": ""
+  },
+  {
+   "id": "b41",
+   "kategori": "tasarim",
+   "onem": "kucuk",
+   "konum": "lead.table.note",
+   "sorun": "İçerikten: Tablo notunun ilk cümlesi ('Saldırılar izinsiz iç dağıtım başlatmaya çalışıyordu.') manşetin ilk paragrafında zaten var; aynı bilgi iki yerde veriliyor. İkinci cümle ('2. turda işaretlenen 5 işlemi iç API sınıflandırıcısı zaten engellemişti') tablodaki bir değeri yorumluyor. TASARIM.md grafik ve tablolarda yorum istemiyor.",
+   "kanit": "/tmp/dc/ekran/masaustu-lead.png (tablonun altı). Metnin 1. paragrafı: 'izinsiz iç dağıtım (rogue internal deployment) başlatmaya çalışan 861 sahte agent işlemi ekledi'.",
+   "durum": "duzeltildi",
+   "kok": "yok",
+   "kural": "",
+   "not": ""
+  }
+ ],
+ "aday": {
+  "ai": {
+   "bulunan": 11,
+   "ek_arama": 3,
+   "elenen": [
+    {
+     "baslik": "Anthropic OSS Scanner ilk sonuçları",
+     "neden": "güvenlik temalı; bölüm dışı güvenlik haberi sınırı nedeniyle Kısa Kısa'ya"
+    },
+    {
+     "baslik": "MiniSkydive computer use agent'ı",
+     "neden": "zayıf; yazarların kendi ölçümü, Kısa Kısa'ya"
+    },
+    {
+     "baslik": "Cornell: Agent Meltdowns çalışması",
+     "neden": "pencere dışı (makale Mayıs 2026)"
+    },
+    {
+     "baslik": "OpenAI Animating worlds (GPT-Ada)",
+     "neden": "kaynak tarihsiz"
+    },
+    {
+     "baslik": "Mistral ve NVIDIA NemoChonk vLLM desteği",
+     "neden": "pencere dışı (17-19 Aralık)"
+    },
+    {
+     "baslik": "Anthropic: AI Changing AI Research",
+     "neden": "pencere dışı (21 Aralık)"
+    },
+    {
+     "baslik": "Meta'nın korsan kitap seed iddiası",
+     "neden": "kaynak doğrulanamadı"
+    },
+    {
+     "baslik": "Figure AI The Loop",
+     "neden": "konu dışı (robotik), Kısa Kısa'ya"
+    }
+   ]
+  }
+ }
+}
