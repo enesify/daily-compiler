@@ -1,0 +1,535 @@
+{
+  "date": "2026-12-25",
+  "number": 53,
+  "dateLabel": "Cuma, 25 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-26",
+      "text": "CISA'nın CatDV ve Movable Type açıkları için son tarihi",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot code review'da Adaptive modu indirimi bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-03",
+      "text": "Claude'da 2 kata kadar artırılmış limit dönemi bitiyor",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · Tencent",
+    "alert": false,
+    "headline": "Tencent'in Hy4.1 flash'ı Hy4 flash'ın fiyatıyla açık ağırlıklı geldi",
+    "deck": "Boyut, bağlam ve lisans Kasım'daki Hy4 flash'la aynı; Tencent yeni modelin computer use ve ofis işlerinde daha iyi olduğunu söylüyor, bağımsız ölçüm yok. Lisans, 12 aylık geliri 50 milyon doları aşan API sağlayıcılarından yazılı izin istiyor.",
+    "paragraphs": [
+      "Hy4.1 flash, Kasım'da çıkan Hy4 flash'ın yerine aynı fiyatla geliyor: TestingCatalog'a göre milyon girdi token'ı 0,07, çıktı token'ı 0,281 dolar. Startup Fortune'a göre Tencent'in OpenRouter'daki endpoint'i bunun yarısında listeleniyor. Ağırlıklar 24 Aralık'tan beri Hugging Face, ModelScope ve AtomGit'te. Boyut, bağlam ve lisans Hy4 flash'la aynı: 220 milyar parametrenin token başına yaklaşık 12 milyarı çalışıyor, bağlam 1.048.576 token.",
+      "Değişiklik Tencent'in kendi ölçümlerinde. Model kartına göre Hy4.1 flash, ekranı görüp bilgisayar kullanma testi OSWorld 2.1'de görevlerin %74,9'unu tamamladı; bu Hy4 flash'tan 6,8 puan fazla. Kart, sunum, doküman ve tablo düzenlemede ve tek prompt'la frontend üretmede de Hy4 flash'tan belirgin iyi olduğunu söylüyor, ama rakam vermiyor. TestingCatalog'a göre beta katılımcılarının gönüllü geri bildiriminde yanıtlar yaklaşık %25 hızlı, toplam token kullanımı %30'dan fazla düşük.",
+      "Kartta Hy4 flash'ın base model sonuçları yok. Hy4.1 flash, daha büyük Hy4'ün her ölçümde gerisinde; DeepSeek-V4-flash-Base'in ise kartın 21 metin ölçümünün 15'inde önünde, MMLU ve kod testi MBPP-plus dahil 6'sında gerisinde. Tencent de birden çok uygulamayı koordine etmenin ve uzmanlık gerektiren workflow'ların geliştirilecek alanlar olduğunu yazıyor.",
+      "Lisans Tencent Hy License. Modeli üçüncü taraflara API ya da fine-tuning hizmeti olarak sunan (MaaS) şirketin 12 aylık dünya geliri 50 milyon doları aşarsa Tencent'in yazılı izni gerekiyor. Aylık 100 milyonu aşan kullanıcılı ürünlerde de ayrı lisans şart; şirket içi kullanım muaf. vLLM ve SGLang imajları hazır. Startup Fortune'a göre INT4 sürümü yaklaşık 215 GB ve Tencent'in örnekleri sekiz GPU kullanıyor. Tencent'in WorkBuddy uygulamasında model 31 Ocak 2027'ye kadar ücretsiz."
+    ],
+    "table": {
+      "title": "Base model sonuçları (few-shot, puan)",
+      "cols": [
+        "Model",
+        "MMLU-Pro",
+        "SimpleQA",
+        "MBPP-plus"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Hy4.1 flash",
+            "71,1",
+            "37,5",
+            "73,7"
+          ],
+          "highlight": true
+        },
+        [
+          "Hy4",
+          "73,9",
+          "57,2",
+          "74,0"
+        ],
+        [
+          "DeepSeek-V4-flash-Base",
+          "68,6",
+          "31,3",
+          "76,8"
+        ]
+      ],
+      "note": "Tencent'in model kartından seçilmiş üç ölçüm; Hy4 flash'ın base sonuçları kartta yok. Kart, base model sonuçlarının cevap biçimi hatalarından etkilenebileceğini belirtiyor."
+    },
+    "sources": [
+      {
+        "label": "Hugging Face: Hy4.1 flash model kartı ve lisansı",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash"
+      },
+      {
+        "label": "TestingCatalog: Tencent Hy4.1 flash'ı açtı",
+        "url": "https://www.testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model/"
+      },
+      {
+        "label": "Startup Fortune: lisans şartları ve donanım",
+        "url": "https://startupfortune.com/tencent-opens-hy41-flash-weights-but-puts-limits-on-big-api-sellers/"
+      },
+      {
+        "label": "21 Kasım sayısı: Hy4 flash'ın ağırlıkları açıldı",
+        "url": "#2026-11-21-ai-7"
+      }
+    ],
+    "box": {
+      "items": [
+        "Hy4 flash'ı API'den kullanıyorsanız 4.1'i aynı fiyatla kendi görev setinizde yan yana deneyin. OSWorld 2.1'deki 6,8 puanlık fark Tencent'in kendi ölçümü, %25 hız ise gönüllü beta geri bildirimi.",
+        "Hy4.1 flash'ı bir ürüne koymadan önce lisansın MaaS şartını okuyun. Modeli API olarak sunuyorsanız ve herhangi bir 12 aylık dönemde geliriniz 50 milyon doları aşarsa Tencent'in yazılı izni gerekiyor; şirket içi kullanım muaf.",
+        "Kendi sunucunuzda deneyecekseniz INT4 sürümüyle başlayın: yaklaşık 215 GB tutuyor ve Tencent'in örnekleri sekiz GPU kullanıyor. vLLM ve SGLang imajları hazır."
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Gemini Helium'un siber savunma sürümü, Altman'ın federal ajans önerisi, ChatGPT ve Codex'te ses üretimi, Anthropic'in hibe şartları ve açık kaynak AI koalisyonu",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Model erişimi · Google",
+          "headline": "Gemini Helium'un siber savunma sürümü onaylı ekiplere API'de açıldı",
+          "paragraphs": [
+            "Gemini Helium'un siber savunmaya ayarlanmış sürümü, Google'ın siber savunma ekiplerine model verdiği Fairwind programındaki onaylı hesaplara 23 Aralık'ta API'de açıldı. Başvuru Google Cloud hesap ekibine yapılıyor; model açık bulmak, yama taslağı yazmak ve web güvenlik testlerinin bulgularını incelemek için. Google'ın ölçümüne göre yama üretmede iki kat pahalı Neon'la neredeyse aynı sonucu aldı; siber sürüm için ayrı prompt injection ölçümü yok. The Decoder'a göre kötüye kullanımı izlemek için 30 gün loglama şartı var. Genel Helium'un fiyatı milyon girdi token'ı için 1,50 dolar; siber sürüme ayrı fiyat yayımlanmadı."
+          ],
+          "chart": {
+            "title": "CWE-bench v2, yama üretme (Pass@1, %)",
+            "note": "Google'ın kendi ölçümü; maliyet oranı genel Neon ve Helium modelleri için.",
+            "items": [
+              {
+                "label": "Neon",
+                "value": 70.7,
+                "display": "%70,7"
+              },
+              {
+                "label": "Helium for cyber",
+                "value": 70.5,
+                "display": "%70,5",
+                "highlight": true
+              },
+              {
+                "label": "Hydrogen",
+                "value": 68.1,
+                "display": "%68,1"
+              },
+              {
+                "label": "Carbon",
+                "value": 67.3,
+                "display": "%67,3"
+              }
+            ]
+          },
+          "sources": [
+            {
+              "label": "Google blog: Gemini Helium ve siber savunma sürümü",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            },
+            {
+              "label": "The Decoder: Gemini Helium for cyber",
+              "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/"
+            },
+            {
+              "label": "19 Aralık sayısı: Gemini Helium çıktı",
+              "url": "#2026-12-19-manset"
+            },
+            {
+              "label": "17 Aralık sayısı: Gemini Titanium onaylı ekiplere açıldı",
+              "url": "#2026-12-17-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Ürün · OpenAI",
+          "headline": "ChatGPT ve Codex metinden stereo ses ve müzik üretiyor",
+          "paragraphs": [
+            "ChatGPT ve Codex artık metinle tarif edilen ses efekti, ortam sesi, enstrümantal müzik ve konuşmayı stereo olarak üretip katmanlayabiliyor. OpenAI'ın yardım sayfasına göre özellik bütün ücretli ChatGPT planlarında, web ve masaüstünde varsayılan olarak açık. ChatGPT'de yüksek reasoning'li Work modu gerekiyor; Instant'ta ve API'de yok. Sesin ne olduğu ve ne zaman çalacağı yazılıyor, düzeltme de yeni bir prompt'la isteniyor. Şarkı, şarkı sözü, belirli bir sanatçının tarzı ve ses klonlama yok. Yüklenen ses düzenlenemiyor ve kullanım limiti uygulanıyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI Help Center: ChatGPT ve Codex'te ses üretimi",
+              "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+            },
+            {
+              "label": "The Decoder: ChatGPT ve Codex stereo ses üretiyor",
+              "url": "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · OpenAI",
+          "headline": "Altman, en güçlü AI sistemleri için federal ajans önerdi",
+          "paragraphs": [
+            "OpenAI CEO'su Sam Altman, en yetenekli AI laboratuvarlarını ve felakete yol açabilecek sistemleri denetleyecek yeni bir federal ajans kurulmasını istedi. 23 Aralık'taki X paylaşımına göre bu sistemler ortak yetenek sınırlarına uyacak, sınırı aşmadan önce safety case şartlarını karşılayacak. Altman, ajansın zamanla AI'ın insanlara göre ne kadar zeki olabileceğini de sınırlaması gerektiğini yazdı. The Decoder'a göre öneri eyalet yasalarının yerine ulusal kurallar istiyor; sayısal bir eşik içermiyor. Altman ve Brockman, 30 Kasım'da her yetenek eşiğinin güvenlik önlemine bağlanmasını önermişti."
+          ],
+          "sources": [
+            {
+              "label": "TechCrunch: Altman'ın federal ajans önerisi",
+              "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+            },
+            {
+              "label": "The Decoder: OpenAI federal ajans istiyor",
+              "url": "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai/"
+            },
+            {
+              "label": "1 Aralık sayısı: yetenek eşikleri güvenlik önlemine bağlanmalı",
+              "url": "#2026-12-01-ai-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · Anthropic",
+          "headline": "Anthropic'in hibe şartı: benzer araştırmaya itiraz yok",
+          "paragraphs": [
+            "Claude'un ürettiği varsayımları test edecek kurumlara verilen Exploration Grant Program hibesine başvuranlar, Anthropic'in ya da başkalarının bağımsız olarak benzer iş yapmasından doğacak her talepten vazgeçiyor. Şartlar Anthropic'i hiçbir alanda araştırma yapmaktan alıkoymuyor. Başvurular, yayımlanmamış veri ve deney planı içerse bile gizli değil; Anthropic araştırmacıları, dış değerlendiriciler ve Claude okuyabiliyor. Anthropic bir öneriyi seçtiğinde ya da varsayımı kendisi test etmeye başladığında o varsayıma başvuru kapanıyor. Veri, sonuç ve buluşların mülkiyeti kurumda kalıyor."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic: Exploration Grant Program şartları",
+              "url": "https://conjectures.claude.com/grant-terms"
+            },
+            {
+              "label": "The Decoder: hibe başvurusunda feragat şartı",
+              "url": "https://the-decoder.com/anthropic-requires-claude-grant-applicants-to-waive-claims-over-similar-independent-research/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · Açık kaynak AI",
+          "headline": "Açık kaynak AI destekçileri Kongre için koalisyon kuruyor",
+          "paragraphs": [
+            "Hugging Face, Mozilla, Finney Foundation, DeFi Education Fund ve Open Intelligence Foundation'ın aralarında olduğu bir grup, yeni Kongre'de açık kaynak AI'ı savunmak için koalisyon kuruyor. Semafor'un 23 Aralık'taki haberine göre grup iki partili TRACE Act önerisine karşı. Öneri, Hugging Face ve GitHub gibi platformlardan Çin, İran ve Kuzey Kore gibi ülkelerin belirli modellerini yükleyen ya da indirenlerin kimliğini doğrulamasını istiyor. Hugging Face, Nvidia'ya satışının rekabet incelemesine takılmasını da önlemek istiyor. Grup Ocak ortasında milletvekillerini bir zirveye çağırıyor."
+          ],
+          "sources": [
+            {
+              "label": "Semafor: açık kaynak AI destekçileri örgütleniyor",
+              "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+            },
+            {
+              "label": "21 Aralık sayısı: Nvidia ve Hugging Face satışı",
+              "url": "#2026-12-21-ai-2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "JetBrains'te Copilot'a uzaktan oturum ve cron otomasyonu, GitHub push protection'da yedi yeni varsayılan",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · GitHub Copilot",
+          "headline": "JetBrains'te Copilot'a uzaktan oturum başlatma geldi; ayar açık",
+          "paragraphs": [
+            "JetBrains'te uzaktan erişimi açık bir bilgisayarda artık başka Copilot istemcileri de yeni oturum başlatabiliyor. Özellik GitHub Copilot plugin'inin 24 Aralık'taki sürümüyle geldi; bunu sağlayan “Allow creating new sessions” ayarı varsayılan olarak açık. Uzaktan erişim Kasım'dan beri isteğe bağlı açılan bir preview; açtıysanız ve başka istemcilerin oturum başlatmasını istemiyorsanız bu ayarı kapatın. Aralık başında gelen Automation'a artık cron trigger eklendi ve süren bir çalışma durdurulabiliyor. Copilot bir araç çalıştırmak istediğinde Comment ile reddedip geri bildirim verilebiliyor. Assisted approvals genel kullanıma açıldı."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: Copilot for JetBrains'te cron trigger ve fazlası",
+              "url": "https://github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+            },
+            {
+              "label": "GitHub changelog: JetBrains'te uzaktan erişim",
+              "url": "https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases"
+            },
+            {
+              "label": "1 Aralık sayısı: JetBrains'te Copilot zamanlanmış görev çalıştırıyor",
+              "url": "#2026-12-01-gelistirme-2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araç · GitHub",
+          "headline": "GitHub push protection yedi secret türünü varsayılan engelliyor",
+          "paragraphs": [
+            "GitHub'da push protection açık olan repolarda yedi secret türü 23 Aralık'tan itibaren varsayılan olarak engelleniyor. Listede Buildkite user access token, Cloudflare access service token, Docker swarm unlock key ve Firebase Cloud Messaging server key var. Flickr API key, GitLab pipeline trigger token ve Siemens code token da engelleniyor. Secret scanning ayrıca CrowdStrike CID ve Falcon token'larını, GoDaddy personal access token'larını tanımaya başladı. Değişiklik herkese açık repolarda ücretsiz; private ve internal repolarda organizasyon sahipliği ve GitHub Secret Protection gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub changelog: CrowdStrike ve GoDaddy detector'ları",
+              "url": "https://github.blog/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Apache Artemis 2.58.0'da 17 açık, Spring Kafka'da sessizce atlanan retry'lar",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Güvenlik sürümü · Apache Artemis",
+          "headline": "Apache Artemis 2.58.0, ikisi High önemde 17 açığı kapattı",
+          "paragraphs": [
+            "Java mesaj broker'ı Apache Artemis'in 23 Aralık'ta duyurulan 2.58.0 sürümü 17 CVE'yi kapattı: ikisi High, dokuzu Important. CVE-2026-111599, cluster kanalı üzerinden yetki yükseltmeye izin veriyor ve 2.54.0-2.57.0'ı etkiliyor. CVE-2026-96811'de başarısız bir MQTT abonelik denemesi başka bir kullanıcının kuyruğunu siliyor. Important olanlar arasında kimlik doğrulamasız OpenWire DoS, XPath seçicide SSRF'ye açılan XXE ve JMX üzerinden RBAC atlatma var. Açıkların çoğu 2.50.0-2.57.0'ı ve eski adıyla ActiveMQ Artemis'in 2.44.0 ve öncesini etkiliyor; çözüm 2.58.0'a geçmek."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Apache Artemis 2.58.0'da 17 CVE",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/11"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sürüm · Spring for Apache Kafka",
+          "headline": "Spring Kafka'da bir günden uzun retry back-off'ları atlanıyordu",
+          "paragraphs": [
+            "Spring for Apache Kafka'da retry topic'lerinde bir günden uzun back-off süreleri sessizce atlanıyordu; 24 Aralık'taki 4.2.1 ve 4.1.4 bunu düzeltti. Hata 3.3.16, 4.0.6 ve 4.1.0'dan beri vardı. Aynı gün çıkan 4.0.10, 4.2.1'deki düzeltmelerin çoğunu içeriyor ve 4.0 hattının son açık kaynak sürümü. Üç sürüm CVE-2026-59498'i de kapatıyor: iç içe exception zincirleri consumer thread'lerini `max.poll.interval.ms`'yi aşacak kadar yavaşlatıp tekrarlanan rebalance'lara yol açabiliyordu. 4.0.0-4.2.0 etkileniyor."
+          ],
+          "sources": [
+            {
+              "label": "Spring blog: Spring for Apache Kafka 4.2.1, 4.1.4 ve 4.0.10",
+              "url": "https://spring.io/blog/2026/12/24/spring-kafka-4"
+            },
+            {
+              "label": "GitHub: spring-kafka 4.1.4 sürüm notu",
+              "url": "https://github.com/spring-projects/spring-kafka/releases/tag/v4.1.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "anacron'da yıllık arka kapı, AirDrop'ta tıklamasız kimlik taklidi ve rsyslog'da dört açık",
+      "patch": [
+        {
+          "text": "anacron: Debian unstable'da `2.3-53.1`'e geçin; Ubuntu 26.10'da yamaya kadar `/tmp/anacron-*`'i tarayın",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Zehirlenmiş paket · anacron",
+          "alert": true,
+          "headline": "anacron paketinde Aralık 2025'ten beri arka kapı vardı",
+          "paragraphs": [
+            "Google Security'ye göre anacron'un `2.3-46` ile `2.3-53` arası Debian sürümlerine, hash kontrolü eklediğini söyleyen bir commit'le arka kapı girdi. Kod, gizli hash'e uyan 4 KB'lık `/tmp/anacron-XXXXXXX` dosyasını root olarak çalıştırıp işi loglardan gizliyor; saldırganın `/tmp`'ye dosya yazabilmesi gerekiyor. Ubuntu 26.10 ve 27.04 masaüstünde `2.3-50ubuntu1` varsayılan kurulu, 26.04 LTS ve öncesi etkilenmiyor. Düzeltme Debian unstable'da `2.3-53.1`; testing ve Ubuntu 26.10'da henüz yok. Duyurudaki `grep -laF` komutuyla `/tmp/anacron-*`'i tarayın; eşleşmemesi temiz olduğunuzu göstermez."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: anacron'da arka kapı",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+            },
+            {
+              "label": "oss-security: etkilenen paketler ve tarama komutu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/24"
+            },
+            {
+              "label": "oss-security: Ubuntu'nun durumu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/25/1"
+            },
+            {
+              "label": "Debian tracker: anacron",
+              "url": "https://tracker.debian.org/pkg/anacron"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik taklidi · AirDrop",
+          "headline": "AirDrop'ta tıklamasız kimlik taklidi iOS 27.3.1'de kapandı",
+          "paragraphs": [
+            "iOS'un libboringssl'indeki TLS açığı CVE-2026-114015, AirDrop'ta tıklamasız kimlik taklidine izin veriyor; bunu Calif'ten Stefan Esser 24 Aralık'ta gösterdi. Calif'e göre açık, 27.3'te kernel'de kod çalıştırmayla biten beş halkalı bir zincirin ilk halkası. Varsayılan Contacts Only ayarı korumuyor: kurbanın rehberindeki biri gereken sertifikayı tek bir istekle alabiliyor. Açık 27.3.1'de kapandı. Hesaptaki bütün cihazları güncelleyin, güncellenemeyenlerde AirDrop'u Receiving Off'a alın. Çalınmış cihaz bilgileriyle yapılan ayrı saldırı 27.3.1'de de çalışıyor. İz olarak `sharingd`'nin “Failed to extract certificate #0” log satırına bakın."
+          ],
+          "sources": [
+            {
+              "label": "Calif: TLS açığından tıklamasız AirDrop zinciri",
+              "url": "https://calif.io/research/airdrop"
+            },
+            {
+              "label": "Dünkü sayı: iOS 27.3.1 MobileBackup açığını kapattı",
+              "url": "#2026-12-24-guvenlik-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "DoS · rsyslog",
+          "headline": "rsyslog 8.2612.23, TCP girdilerini durduran açığı kapattı",
+          "paragraphs": [
+            "Bozuk octet count'lu çerçeveler gönderen uzak bir istemci, rsyslog'un TCP girdisindeki bütün göndericilerin mesaj işlemesini durdurabiliyor (GHSA-35qq-c6rv-vjmp). Bu açık, 23 Aralık'taki 8.2612.23'te kapanan orta önemdeki dört açıktan biri. Etkilenenler imtcp'nin varsayılan modu (8.24.0'dan beri), imptcp (5.10.1'den beri) ve octet-counted framing açık imhttp. Bir başka açıkta imptcp, `$AllowedSender TCP` listesini yok sayıyor; dışlanan hostlar sahte log gönderebiliyor. Fazla uzun saniye kesirleri ommongodb'yi şablonsuz kullanan rsyslogd'yi çökertebiliyor. TCP ya da HTTP girdisi açık sunucuları 8.2612.23'e yükseltin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: rsyslog'un dört güvenlik duyurusu",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "mimari-api-tasarimi",
+    "kicker": "Mimari ve tasarım",
+    "title": "API sözleşmesini önce yazdırın, agent'ı sözleşmeye karşı test ettirin",
+    "intro": "Agent'a “şu endpoint'i ekle” dendiğinde istek ve yanıt biçimine o anda kendisi karar verir ve sonucu ancak kodu okuyarak görürsünüz. Sözleşmeyi önce yazdırıp onaylamak, kararı koddan önce sizin incelemenize açar ve agent'a işin bittiğini ölçebileceği bir hedef verir.",
+    "when": "Başka ekiplerin ya da istemcilerin kullanacağı yeni bir API'de ve birden çok oturuma yayılacak işlerde işe yarar. Küçük bir hata düzeltmesinde ağır gelir: Birgitta Böckeler, Kiro'nun küçük bir hatayı 16 kabul ölçütüne şişirdiğini yazıyor (Ekim 2025).",
+    "steps": [
+      "Sözleşmeyi koddan önce sorularla çıkartın. Claude Code belgeleri, net olmayan bir işte agent'tan spec yazabilecek kadar soru sormasını ve sonucu bir dosyaya yazmasını öneriyor; burada o dosya `openapi.yaml`. Böckeler, incelediği bütün spec odaklı araçların ortak noktasının spec'in koddan önce yazılması olduğunu söylüyor.",
+      "Sözleşmeyi kendiniz okuyun ve kısa tutun. Böckeler'e göre bu araçların uzun ve tekrarlı Markdown dosyalarını incelemek, kodu incelemekten yorucu; Thoughtworks Technology Radar da uzun spec dosyalarının zor incelendiği uyarısını yapıyor. Endpoint'ler, şemalar ve hata kodları dışında metin istemeyin.",
+      "Uygulamayı yeni bir oturumda başlatın. Claude Code belgeleri, sözleşme hazır olduğunda uygulamaya temiz bir bağlamla ve yazılı bir bitiş tanımıyla başlamak için yeni oturum açmayı öneriyor. Kiro ve GitHub'ın spec-kit'i de gereksinim, tasarım ve görev aşamalarını ayrı tutuyor.",
+      "Agent'a çalıştıracağı bir kontrol verin. Claude Code belgelerine göre agent, işin bittiğini söyleyen bir kontrol olmadan yalnızca bitmiş görünen işte durur. Schemathesis, şema dosyasından test üretip sunucu hatalarını ve şemayla uyuşmayan yanıtları buluyor; belgeye göre dosya tabanlı şemada `--url` ile test edilecek adres veriliyor. Böylece agent'ın kodu onaylı `openapi.yaml`'a karşı sınanır; çıktıyı kanıt olarak isteyin.",
+      "İncelemeyi sözleşmeye göre yaptırın. Claude Code belgeleri, bir subagent'a diff'i sözleşme dosyasıyla karşılaştırtmayı ve eksik gereksinimleri raporlatmayı öneriyor. Stil yorumlarını kapsam dışı bırakın: sorun bulması istenen bir inceleyici her zaman bir şey bulur."
+    ],
+    "example": {
+      "label": "Örnek oturumlar: sözleşme, uygulama ve kontrol",
+      "lang": "text",
+      "code": "# 1. oturum: yalnızca sözleşme\nSiparişler API'sine iade endpoint'i eklemek istiyorum. Sözleşmeyi yazabilecek kadar netleşene kadar bana soru sor; sonra yalnızca openapi.yaml dosyasını güncelle, kod yazma.\n\n# 2. oturum: uygulama (yeni oturum)\nopenapi.yaml'daki iade endpoint'ini uygula. Bitirdiğinde aşağıdaki komutu çalıştır, hata kalmayana kadar düzelt ve son çıktıyı göster.\n\nuvx schemathesis run openapi.yaml \\\n  --url http://127.0.0.1:8080 \\\n  --report junit\n\n# 3. inceleme\nBir subagent ile diff'i openapi.yaml'a göre incele; uygulanmayan endpoint ve hata kodlarını raporla, stili atla."
+    },
+    "pitfall": "Sözleşme bir kontrol duygusu verir ama agent'ı bağlamaz: Böckeler, agent'ların spec'teki talimatları zaman zaman yok saydığını ya da kuralları gereğinden fazla uyguladığını gözlemledi. Sözleşmeyi testle doğrulatmadan bitmiş saymayın.",
+    "sources": [
+      {
+        "label": "Claude Code belgeleri: en iyi uygulamalar",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      },
+      {
+        "label": "martinfowler.com: Kiro, spec-kit ve Tessl ile spec odaklı geliştirme",
+        "url": "https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html"
+      },
+      {
+        "label": "Schemathesis: CLI başvuru belgesi",
+        "url": "https://schemathesis.readthedocs.io/en/stable/reference/cli/"
+      },
+      {
+        "label": "Thoughtworks Technology Radar: spec-driven development",
+        "url": "https://www.thoughtworks.com/radar/techniques/spec-driven-development"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve Java listelerinden · yıldızlar 25 Aralık",
+    "items": [
+      {
+        "name": "stablyai/orca",
+        "url": "https://github.com/stablyai/orca",
+        "stars": "211.346",
+        "starsValue": 211346,
+        "lang": "TypeScript",
+        "cat": "Agent yönetimi",
+        "why": "Claude Code ve Codex gibi agent'ları kendi aboneliklerinizle masaüstünde, telefonda ve uzak makinede bir bot filosu olarak çalıştıran uygulama. 24 Aralık'taki v1.4.322 bot, workspace ve sekmeleri pencereler arasında sürüklemeyi, kapatılan sohbeti yeniden açmayı ve PR onaylama seçeneklerini getirdi.",
+        "meta": "TypeScript · Agent yönetimi"
+      },
+      {
+        "name": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "stars": "60.912",
+        "starsValue": 60912,
+        "lang": "Go",
+        "cat": "Kod incelemesi",
+        "why": "Deterministik adımları bir LLM agent'ıyla birleştiren kod inceleme aracı. 19 Aralık'taki v1.14.16'da agent, incelenen dosyaları diff'teki kanıta ve dosyalar arası ilişkilere göre gruplamaya başladı.",
+        "meta": "Go · Kod incelemesi"
+      },
+      {
+        "name": "anthropics/sandbox-runtime",
+        "url": "https://github.com/anthropics/sandbox-runtime",
+        "stars": "8.434",
+        "starsValue": 8434,
+        "lang": "TypeScript",
+        "cat": "Sandbox",
+        "why": "Container kullanmadan işletim sistemi düzeyinde dosya sistemi ve ağ sınırı koyan hafif sandbox. 18 Aralık'taki v0.0.84 yalnızca ağı kısıtlayan `networkOnly` macOS profilini ve ağ istekleri için varsayılan izin ya da red kurallarını ekledi.",
+        "meta": "TypeScript · Sandbox"
+      },
+      {
+        "name": "BerriAI/litellm",
+        "url": "https://github.com/BerriAI/litellm",
+        "stars": "65.819",
+        "starsValue": 65819,
+        "lang": "Python",
+        "cat": "LLM gateway",
+        "why": "100'den fazla LLM API'sini OpenAI biçimiyle çağıran, maliyet izleme ve guardrail sunan gateway. 22 Aralık'taki v1.115.0 Gateway Chat'i, gateway'de barındırılan MCP artifact'lerini ve key başına IP allowlist'ini getirdi; pip kurulumundaki Admin UI 404'ü 25 Aralık'taki 1.115.1'de düzeldi.",
+        "meta": "Python · LLM gateway"
+      },
+      {
+        "name": "Thysrael/Horizon",
+        "url": "https://github.com/Thysrael/Horizon",
+        "stars": "17.133",
+        "starsValue": 17133,
+        "lang": "Python",
+        "cat": "Haber özeti",
+        "why": "Kaynakları tarayıp İngilizce ve Çince günlük haber özeti üreten AI aracı. 24 Aralık'taki v2.0.0, içeriğin nasıl puanlanıp yazılacağını Python'a dokunmadan Markdown ve JSON dosyalarıyla belirleyen Processing Profiles'ı getirdi; Python 3.11.5 ya da üstü gerekiyor ve `config.json` taşınmalı.",
+        "meta": "Python · Haber özeti"
+      },
+      {
+        "name": "keycloak/keycloak",
+        "url": "https://github.com/keycloak/keycloak",
+        "stars": "38.730",
+        "starsValue": 38730,
+        "lang": "Java",
+        "cat": "Kimlik yönetimi",
+        "why": "Uygulamalar için açık kaynak kimlik ve erişim yönetimi sunucusu. 21 Aralık'taki 26.8.4, redirect URI allowlist atlatması ve PKCE zorlamasındaki boşluk dahil 18 CVE'yi kapattı, cache transport RSA anahtarlarını 3072 bit'e çıkardı.",
+        "meta": "Java · Kimlik yönetimi"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=daily"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Satın alma · Cohere",
+      "text": "Cohere'in Alman AI şirketi Aleph Alpha ile birleşmesi düzenleyici onayların ardından 23 Aralık'ta tamamlandı. Şirket Cohere adıyla çalışacak; Kanada ve Almanya araştırma ve ürün merkezi olacak, bulut, VPC, şirket içi ve internetten yalıtılmış kurulum seçenekleri genişletilecek.",
+      "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
+    },
+    {
+      "tag": "Politika · Şanghay",
+      "text": "Şanghay, AI kullanan mikro işletmelerin token maliyetine ayda 5.000 yuana, şirket başına toplam 50.000 yuana kadar destek veriyor. The Decoder'a göre 23 Aralık tarihli düzenlemede kredi, merkezi bir bulut platformunda token kullanıldıkça başvuru gerekmeden otomatik düşülüyor.",
+      "url": "https://the-decoder.com/shanghai-launches-automatic-monthly-ai-token-subsidies-of-up-to-5000-yuan-for-microbusinesses/"
+    },
+    {
+      "tag": "Araç · Claude Code",
+      "text": "Claude Code 2.1.358'de Windows'taki Git Bash'te auto mode, hedefi açıkça yazılmamış bir `rm`'yi (ör. `cd out && rm -rf *`) artık onay istemeden ya da reddetmeden kendisi değerlendiriyor.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "tag": "Güvenlik · Apache Commons Lang",
+      "text": "Apache Commons Lang'de düşük önemde üç açık 24 Aralık'ta duyuruldu: `LocaleUtils` ve `DurationFormatUtils.formatPeriod`'da DoS, `ExceptionUtils.getRootCauseStackTrace` çıktısının exception mesajıyla bozulabilmesi. İlk ikisinin düzeltmesi 3.21.0'da, üçüncüsününki 3.22.0'da; bağımlılığı 3.22.0'a yükseltin.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/"
+    },
+    {
+      "tag": "Güvenlik · Cloudflare",
+      "text": "Cloudflare'in olay müdahale ekibine gelen çağrılar 1 Aralık'tan bu yana %3.000 arttı. Şirkete göre AI destekli saldırılar önce izlemesi ve yamaları zayıf staging, test ve QA sitelerini hedefliyor. Cloudflare internete açık bütün alan adı, subdomain ve API endpoint'lerinin envanterini çıkarmayı öneriyor.",
+      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
+    },
+    {
+      "tag": "Satın alma · Palo Alto Networks",
+      "text": "Palo Alto Networks, AI agent'ları ve insanlarla şirketlerin ağlarına ve web uygulamalarına saldırı simülasyonu yapan Terra Security'yi satın alıyor. Bedel açıklanmadı.",
+      "url": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+    }
+  ]
+}

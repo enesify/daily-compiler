@@ -1,0 +1,455 @@
+{
+  "tarih": "2026-12-25",
+  "sayi": 53,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 7.0,
+    "dil": 7.5,
+    "tasarim": 8.5
+  },
+  "gerekce": {
+    "icerik": "Bölümler kurallara uyuyor ama manşet 21 Kasım'da işlenen Hy4 Flash'ın olgularını büyük ölçüde tekrarlıyor, Yapay Zekâ'nın büyük haberi okurların çoğunun erişemediği bir modele gidiyor ve haberlerin birkaçında 'ne yapmalıyım' sorusunun cevabı eksik.",
+    "dogruluk": "Manşet, tablo, grafik, takvim ve güvenlik rakamlarının çoğu kaynakla birebir tutuyor; ama Helium'da genel modelin prompt injection rakamı siber sürüme bağlanmış, Terra'nın 550 milyon dolarlık bedeli kaynaksız, anacron'un Acil önlemi 26.10 için henüz olmayan bir yamayı gösteriyor ve Keycloak'taki CVE sayısı tutmuyor.",
+    "dil": "Dil genelde temiz; birkaç çevrilmiş özellik adı, sayı içinde iki farklı terim (istisna/exception, izinli IP listesi/allowlist), bir dolgu cümlesi ve belirsiz fiiller var.",
+    "tasarim": "Dört ekranda da sayfa sakin ve tutarlı. Manşetteki tablo, Gemini haberindeki grafik ve Atölye'deki numaralı adımlar doğru bileşenlerle basılmış. Açık kod bulguları (tireden bölünme, kutu genişliği) dışında yalnızca iki küçük düzen kusuru var."
+  },
+  "dogrulanan": 25,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Gemini Helium'un siber savunma sürümü onaylı ekiplere API'de açıldı, 2. paragraf",
+      "sorun": "Paragraf Helium for cyber'ın sonuçlarını sayarken “prompt injection saldırıları, denenen modeller arasındaki en düşük oranla %1,3 başarılı oldu” diyor. Okur bu rakamı siber sürümün sonucu sanıyor. Google'a göre %1,3, genel Gemini Helium'un Gray Swan Indirect Prompt Injection Benchmark 2.0 sonucu; siber sürüm için prompt injection ölçümü yayımlanmadı.",
+      "kanit": "Google blogunda %1,3 siber bölümünde değil, genel Helium'un “Designed for safe, dependable execution at scale” bölümünde geçiyor: “only 1.3% of attacks succeeded (vs 3.7% with Hydrogen …)”, rakip modeller %3,1-9,0. Siber bölümündeki rakamlar yalnızca CWE-bench v2 ve WebExploitBench v1.2. https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "kaynak",
+      "onem": "kritik",
+      "konum": "briefs[5] · Satın alma · Palo Alto Networks",
+      "sorun": "“TechCrunch'ın aktardığına göre Calcalist 550 milyon dolar yazdı” cümlesinin kaynağı verilmemiş, ben de doğrulayamadım. Haberin tek linki Palo Alto'nun basın bülteni; orada bedel yok. TechCrunch haberi bulunamadı. Calcalist 22 Kasım'da, görüşmeler sürerken bedelin “500 milyon doları aşabileceğini” yazmıştı; 550 milyon rakamı hiçbir yerde geçmiyor.",
+      "kanit": "Basın bülteni (23 Aralık): bedel açıklanmadı, kapanış 2027 mali yılının üçüncü çeyreği. https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders ; Calcalist'in kasım haberini aktaranlar: “could top $500 million”, https://fourweekmba.com/ai-palo-altos-terra-deal-could-top-500m-13x-what-it-raised/ ; TechCrunch'ta haber bulunamadı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Rakamı WebFetch özetinin TechCrunch'a atfettiği bir cümleden almıştım; editör doğrulayamadı, bedel çıkarıldı."
+    },
+    {
+      "id": "b3",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "manset · Tencent Hy4.1 flash açık ağırlıklı: 220 milyar parametre, 1M token bağlam",
+      "sorun": "Manşet büyük ölçüde tekrar. Başlıktaki üç olgu da 21 Kasım'da işlenen Hy4 Flash için geçerliydi: açık ağırlık, 220 milyar parametre ve 1M bağlam. Aynısı token başına 12 milyar aktif parametre, Tencent Hy License, 8 GPU'lu vLLM/SGLang örnekleri ve llama.cpp/Ollama/LM Studio sürümleri için de geçerli. Fiyat da aynı. Yeni olgular azınlıkta: Tencent'in kendi OSWorld ölçümündeki +6,8 puan ve lisansın MaaS eşiklerinin ayrıntısı. Okur ilk cümleden 'ne değişti' sorusunun cevabını alamıyor.",
+      "kanit": "#2026-11-21-ai-7: 'Tencent'in 220 milyar parametreli, token başına yaklaşık 12 milyarı çalışan Hy4 Flash modeli ... bağlamı 1 milyon token ... lisans Tencent Hy License ... vLLM ve SGLang örnekleri 8 GPU'lu ... llama.cpp, Ollama ve LM Studio için GGUF sürümleri de var.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 3. bölüm “Tekrar”: arşiv araması Hy4 flash'ı gösterdi ama manşet yeniliği değil öncekiyle aynı olguları öne aldı; seçilen haberin önceki haberden farkını başlığa koyma adımı GOREV.md 3. adımda açık değil.",
+      "not": "Manşet Hy4 flash'tan farka göre yeniden yazıldı; başka manşet adayı ya güvenlik temalıydı (art arda ikinci olurdu) ya da eylem içermiyordu."
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "lead · Tencent Hy4.1 flash açık ağırlıklı, başlık ve 1. paragraf",
+      "sorun": "Başlıktaki 220 milyar parametre ve 1M token bağlam, 21 Kasım sayısında Hy4 Flash için yazılan rakamlarla aynı (220 milyar, yaklaşık 12 milyar aktif, 1M bağlam, Tencent Hy License, 8 GPU'luk örnekler). Metin bunların öncekiyle aynı olduğunu söylemiyor; okur boyutu ve bağlamı yenilik sanıyor. Başlık olarak yeni olan şeyler fiyatın aynı kalması ve OSWorld 2.1'deki +6,8 puan. Ayrıca Startup Fortune, Tencent'in OpenRouter endpoint'inin duyurulan fiyatın yarısında listelendiğini yazıyor; metin bunu atlıyor.",
+      "kanit": "issues/2026-11-21.json ai-7: “220 milyar parametreli, token başına yaklaşık 12 milyarı çalışan Hy4 Flash … bağlamı 1 milyon token … lisans Tencent Hy License”; Startup Fortune: “Tencent's endpoint lists at half the announced rate” https://startupfortune.com/tencent-opens-hy41-flash-weights-but-puts-limits-on-big-api-sellers/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm “Bağımsız kaynakta şartlar”: OpenRouter'daki yarı fiyat Startup Fortune'da vardı, ilk taslağa alınmadı.",
+      "not": "Okur bulgusu b3 ile aynı sorunun doğruluk tarafı; OpenRouter fiyatı eklendi."
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik.patch[0] ve guvenlik-1 · Debian'ın anacron paketinde bir yıllık arka kapı bulundu",
+      "sorun": "Acil önlem “düzeltilmiş pakete geçin” diyor ama hangi paket olduğunu söylemiyor, Ubuntu 26.10'da da düzeltilmiş paket henüz yok (metin “26.10 yaması hazırlanıyor” diyor). Debian'ın düzeltmesi yalnızca unstable'da: 2.3-53.1 24 Aralık'ta kabul edildi, testing hâlâ 2.3-53'te. Metindeki “Debian kodu geri aldı” cümlesi verilen üç kaynakta geçmiyor. Raspbian testing'deki etkilenen 2.3-53 (armhf) de yazılmamış.",
+      "kanit": "Debian tracker: “2026-12-24 Accepted anacron 2.3-53.1 (source) into unstable”; testing 2.3-53; 1a02eb9 commit'i hash kontrolü özelliğini geri alıyor. https://tracker.debian.org/pkg/anacron ; Ubuntu: “Resolute 26.04 LTS and older are not affected”, geliştirme serisine yükleme yapıldı, 26.10 backport'u hazırlanıyor, 27.04'ün durumu belirtilmemiş: https://www.openwall.com/lists/oss-security/2026/12/25/1 ; Raspbian testing 2.3-53: https://www.openwall.com/lists/oss-security/2026/12/24/24",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım güvenlik karşılaştırması: düzeltilmiş sürüm Debian tracker'da vardı, oss-security postasıyla yetinildi.",
+      "not": "Okur bulgusu (acil önlem uygulanamıyor) bununla birleştirildi."
+    },
+    {
+      "id": "b6",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "sections.guvenlik.patch[0] ve guvenlik-1 · Debian'ın anacron paketinde bir yıllık arka kapı bulundu",
+      "sorun": "Acil önlem, Ubuntu 26.10 dahil 'düzeltilmiş pakete geçin' diyor. Oysa haber 26.10 yamasının hazırlandığını yazıyor ve Debian'ın düzeltilmiş sürüm numarası verilmiyor. Bu yüzden 26.10 kullanan okur bugün ne yapacağını bilmiyor. Ayrıca başlıktaki 'bir yıllık' metinde hiç geçmiyor, okur dayanağını göremiyor.",
+      "kanit": "Metin: '26.10 yaması hazırlanıyor. Debian kodu geri aldı.' Patch: 'anacron `2.3-46` – `2.3-53` (Debian, Ubuntu 26.10, 27.04): düzeltilmiş pakete geçin'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 4. bölüm Acil önlemler: madde yapılacak işi söylemeli; yaması olmayan dağıtım için ne yapılacağı yazılmamıştı.",
+      "not": "“bir yıllık” başlıkta düzeltildi."
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · AirDrop'ta tıklamasız kimlik taklidi iOS 27.3.1'de kapandı",
+      "sorun": "Kaynağa göre bu açık, iOS 27.3'te kernel'de kod çalıştırmayla biten beş halkalı bir zincirin ilk halkası; metin yalnızca kimlik taklidinden söz ediyor. “Saldırganın … sertifikasını ve doğrulama kaydını ele geçirmesi gerekiyor” cümlesi engeli olduğundan büyük gösteriyor: kurbanın rehberinde kayıtlı biri bu bilgileri tek bir DISCOVER isteğiyle alabiliyor.",
+      "kanit": "Calif: zincir “ends in kernel code execution on iOS 27.3”, son üç halka anlatılmıyor; bir kişinin rehberde olması yetiyor, çünkü tek DISCOVER isteği kurbanın sertifikasını ve kaydını döndürüyor. Ayrıca doğrulama kaydı 30 gün geçerli, Lockdown Mode sahte kimliği durdurmuyor. https://calif.io/research/airdrop",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım güvenlik karşılaştırması: önkoşul ve zincir bilgisi kaynakta vardı, metne eksik girdi.",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · rsyslog 8.2612.23, TCP girdilerini durduran açığı kapattı",
+      "sorun": "Etkilenen girdiler arasında imhttp koşulsuz sayılmış. Kaynağa göre imhttp yalnızca `supportoctetcountedframing=\"on\"` ayarıyla etkileniyor. imptcp'nin 5.10.1'den beri etkilendiği de yazılmamış. Bu, okurun “benim sunucum etkileniyor mu” sorusunun cevabını değiştiriyor.",
+      "kanit": "“imtcp in its default framing mode (since 8.24.0), imptcp (since 5.10.1), and imhttp with supportoctetcountedframing=\"on\"”; imudp, imuxsock, imrelp ve imjournal etkilenmiyor. https://www.openwall.com/lists/oss-security/2026/12/24/2",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım güvenlik karşılaştırması: etkilenen girdilerin koşulu (imhttp) atlandı.",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.example",
+      "sorun": "Örnekteki Schemathesis komutu, onaylanan `openapi.yaml`'a değil, sunucunun kendi yayımladığı `/openapi.json`'a karşı test üretiyor. Agent sözleşmeden sapıp kodu değiştirirse sunucunun şeması da değişir ve test yine geçebilir. Yazının ana fikri 'agent'ı sözleşmeye karşı test ettirin' ama örnek bunu yapmıyor. Okur yaml ile json'un neden farklı olduğunu da anlayamaz.",
+      "kanit": "Örnek: 'uvx schemathesis run \\ http://127.0.0.1:8080/openapi.json'. Başlık: 'agent'ı sözleşmeye karşı test ettirin'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "ATOLYE.md 4. bölüm “Örnek”: örneğin yazının yöntemini gerçekten uygulaması (burada sözleşme dosyasına karşı test) gerektiği yazmıyor; kaynak belgedeki örnek komut olduğu gibi alındı.",
+      "not": "Doğruluk editörünün aynı bulgusu birleştirildi; Schemathesis CLI başvuru belgesindeki dosya yolu ve --url kullanımıyla düzeltildi."
+    },
+    {
+      "id": "b10",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset.table ve box[1]",
+      "sorun": "Okurun asıl kararı aynı fiyattaki Hy4 flash'tan Hy4.1 flash'a geçip geçmemek. Tablo ve öneri 2 ise yeni modeli daha büyük ve farklı fiyatlı Hy4 ile karşılaştırıyor. Öncülü Hy4 flash'ın satırı tabloda yok. Bu yüzden 'bilgi sorularında Hy4'ün gerisinde' bulgusu okura geçiş kararı için bir şey söylemiyor.",
+      "kanit": "Tablo satırları: Hy4.1 flash, Hy4, DeepSeek-V4-flash-Base. Paragraf 1: 'API fiyatı Kasım'da çıkan Hy4 flash'la aynı'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Kartta Hy4 flash base sonuçları yok; tablo notuna yazıldı, Hy4 karşılaştırmalı öneri çıkarıldı."
+    },
+    {
+      "id": "b11",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · Gemini Helium'un siber savunma sürümü onaylı ekiplere API'de açıldı · why",
+      "sorun": "why satırı 'Neon'un yarı maliyetine' diyor. Ama metin siber sürüm için ayrı fiyat yayımlanmadığını söylüyor. 'İki kat' oranı Google'ın genel Neon–Helium karşılaştırmasından geliyor. Siber sürümlerin maliyet oranı haberdeki olgulara dayanmıyor.",
+      "kanit": "Paragraf 3: 'siber sürüm için ayrı fiyat yayımlanmadı'. why: 'yama taslağı işini Neon'un yarı maliyetine taşıyıp taşıyamayacaklarını'.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6. bölüm “why”: yalnızca haberdeki olgulardan çıkar; maliyet oranı genel modellerindi.",
+      "not": "Haber 6 kolona indi, why çıkarıldı."
+    },
+    {
+      "id": "b12",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "ai-1 · Gemini Helium'un siber savunma sürümü (size 8, big)",
+      "sorun": "Bölümün 8 kolonluk büyük haberi, yalnızca Google Cloud hesap ekibi üzerinden Fairwind programına kabul edilmiş hesapların kullanabildiği bir modele gidiyor; why da bunu doğruluyor. Okurların büyük çoğunluğu modeli kullanamaz. Yapay Zekâ'nın beş haberinden üçü politika ve lobi haberi (Altman, Anthropic hibe şartı, koalisyon). Bütün ücretli ChatGPT kullanıcılarını ve Codex'i etkileyen ses üretimi ise 4 kolonda.",
+      "kanit": "Paragraf 1: 'Erişim ön onayla ve yalnızca API üzerinden veriliyor; başvuru Google Cloud hesap ekibine yapılıyor.'",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm “Yer dağılımı”: 8 kolon okura en çok dokunan habere gider, ama erişimi onaylı ekiplerle sınırlı bir model sürümünün nasıl tartılacağı yazmıyor.",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "gelistirme-1 · JetBrains'te Copilot'a uzaktan oturum başlatma geldi; ayar açık",
+      "sorun": "Haberin eylem gerektiren olgusu şu: başka Copilot istemcileri bilgisayarda yeni oturum açabiliyor ve bunu sağlayan ayar varsayılan olarak açık. Ama okura istemiyorsa ne yapacağı söylenmiyor. Paragrafın kalanı birbirinden bağımsız özelliklerin listesine dönüyor. Son cümle iki ilgisiz olguyu birleştiriyor, 'yerel harness kapanıyor' da açıklanmamış. 1 Aralık'taki zamanlanmış görev haberinden farkı da yazmıyor.",
+      "kanit": "'Bunu sağlayan “Allow creating new sessions” ayarı varsayılan olarak açık.' / 'Assisted approvals genel kullanıma açıldı; enterprise managed settings'te sandbox açılırsa yerel harness kapanıyor.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 1. bölüm: her haberde “ne yapmalıyım”; varsayılan açık ayarı kapatma eylemi yazılmamıştı.",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Spring Kafka'da bir günden uzun retry back-off'ları atlanıyordu",
+      "sorun": "'4.1.4 ve 4.0.10 düzeltmelerin çoğunu içeriyor' cümlesi belirsiz. 4.1 ya da 4.0 kullanan okur başlıktaki back-off düzeltmesinin kendi sürümüne gelip gelmediğini anlayamıyor. Hata 3.3.16'dan beri var ama 3.3 hattı için ne yapılacağı yok. CVE-2026-59498'in etkilediği sürümler ve önemi de yazmıyor.",
+      "kanit": "'Aynı gün çıkan 4.1.4 ve 4.0.10 düzeltmelerin çoğunu içeriyor' / 'Hata 3.3.16, 4.0.6 ve 4.1.0'dan beri vardı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "4.1.4'ün sürüm notundan back-off düzeltmesini içerdiği doğrulandı; 3.3 hattı için kaynakta öneri yok."
+    },
+    {
+      "id": "b15",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "repos.items[5] · keycloak/keycloak, why",
+      "sorun": "“yaklaşık 15 CVE'yi kapattı” deniyor; sürüm notunun Security fixes bölümünde 18 CVE var.",
+      "kanit": "Keycloak 26.8.4 sürüm notu: Security fixes altında 18 CVE; redirect URI allowlist atlatması (CVE-2026-118425), PKCE (CVE-2026-125652) ve 3072 bit RSA doğru. https://github.com/keycloak/keycloak/releases/tag/26.8.4",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · BerriAI/litellm ve keycloak/keycloak",
+      "sorun": "Aynı kavram iki terimle yazılmış. litellm'de 'key başına izinli IP listesi', keycloak'ta 'redirect URI allowlist'. Sözlükte 'allowlist' İngilizce kalır ve 'izin listesi' yasak çeviri.",
+      "kanit": "TERIMLER.md: allowlist İngilizce kalır; '\\bizin listesi\\w*' yasak.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md yasak çeviriler: `izin listesi` kalıbı “izinli IP listesi” biçimini yakalamıyor.",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[3] Apache Commons Lang · java-2 Spring Kafka",
+      "sorun": "Aynı sayıda 'istisna mesajı' ve 'exception zincirleri' geçiyor. Türk Java geliştiricisi 'exception' der.",
+      "kanit": "Kısa: 'çıktısının istisna mesajıyla bozulabilmesi'. java-2: 'iç içe exception zincirleri'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md “İngilizce kalır” listesinde exception yok; Java metinlerinde “istisna” ile karışıyor.",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · Thysrael/Horizon",
+      "sorun": "Özellik adı çevrilmiş: v2.0.0'ın 'Processing Profiles' özelliği 'işleme profilleri' olarak yazılmış. 'Python 3.11.5 gerekiyor' da kaynaktaki alt sınırı (3.11.5+) tam bir sürüm gibi gösteriyor.",
+      "kanit": "Repo notu: 'Processing Profiles (markdown/json) ... Python 3.11.5+'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Doğruluk editörünün Python 3.11.5+ bulgusu da bununla düzeltildi."
+    },
+    {
+      "id": "b19",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "briefs[3] · Güvenlik · Apache Commons Lang",
+      "sorun": "Tek link (24/18) yalnızca ExceptionUtils açığını (CVE-2026-159126) anlatıyor. LocaleUtils (CVE-2026-159123) ve DurationFormatUtils.formatPeriod (CVE-2026-159125) ayrı duyurularda. Metin DurationFormatUtils düzeltmesinin hangi sürümde olduğunu söylemiyor (3.21.0).",
+      "kanit": "https://www.openwall.com/lists/oss-security/2026/12/24/16 ve /17: ikisinin de düzeltmesi 3.21.0'da; /18: ExceptionUtils düzeltmesi 3.22.0'da.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.when ve atolye.steps[1]",
+      "sorun": "“spec odaklı araçların küçük bir hatayı 16 kabul ölçütüne şişirdiğini” cümlesi genelleme yapıyor; Böckeler bunu yalnızca Kiro için yazdı (4 user story, 16 kabul ölçütü). Böckeler yazısı (Ekim 2025) ve Thoughtworks Radar maddesi (Kasım 2025) 12 aydan eski, Radar maddesi güncel sürümde yok. Kiro ve spec-kit'e özgü ayrıntılar güncelliğini yitirmiş olabilir.",
+      "kanit": "“Asking Kiro to fix a small bug turned this small bug into 4 user stories with a total of 16 acceptance criteria” https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html (15 Ekim 2025); Radar: Assess, 5 Kasım 2025, güncel sürümde yok https://www.thoughtworks.com/radar/techniques/spec-driven-development",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "16 kabul ölçütü Kiro'ya atfedildi; kaynakların 12 aydan eski olması bırakıldı: Kiro ve spec-kit yalnızca örnek olarak anılıyor, adımlar Claude Code belgesine ve Schemathesis'e dayanıyor."
+    },
+    {
+      "id": "b21",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[2] · Araç · Claude Code",
+      "sorun": "'kontrol ediyor' belirsiz: auto mode komutu çalıştırmadan önce mi değerlendiriyor, onaysız mı çalıştırıyor? Okur davranışın ne olduğunu anlayamıyor. İkinci cümle ('üç sürüm yalnızca hata düzeltmesi içeriyordu') bilgi taşımayan bir dolgu.",
+      "kanit": "'... sormak ya da reddetmek yerine artık kontrol ediyor. 22-23 Aralık'taki üç sürüm yalnızca hata düzeltmesi içeriyordu.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "atolye.steps[4] ve steps[2]",
+      "sorun": "'Stili atlatın' yanlış fiil: 'atlatmak' bir şeyi geçiştirmek anlamına gelir; kastedilen inceleyicinin stili atlaması. Adım 3'teki 'inşaya temiz bir bağlamla' da çeviri kokuyor ('build/implementation'). Ayrıca yazı aynı dosya için hem 'sözleşme' hem 'spec' diyor.",
+      "kanit": "'Stili atlatın: sorun bulması istenen bir inceleyici her zaman bir şey bulur.' / 'inşaya temiz bir bağlamla ... başlamak'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · Gemini Helium · paragraf 1",
+      "sorun": "Jargon açıklanmamış: Fairwind programının ne olduğu ve CodeMender ile Wiz Red Agent'ın ne olduğu yazmıyor.",
+      "kanit": "'Fairwind programındaki onaylı hesaplara açık' / 'CodeMender ve Wiz Red Agent üzerinden erişim “yakında”'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · Apache Artemis 2.58.0",
+      "sorun": "Başlık 'yüksek önemde' diyor, metin aynı dereceye kaynaktaki adıyla 'High' diyor. 'Important'ın Türkçe karşılığı yok. Okur 'yüksek önem' ile 'High'ın aynı şey olduğunu çıkarmak zorunda kalıyor.",
+      "kanit": "Başlık: 'ikisi yüksek önemde 17 açığı'. Metin: 'ikisi High, dokuzu Important'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 ve guvenlik-3",
+      "sorun": "Gönderim belirsiz ve cümle çeviri kokuyor. anacron'daki 'yerelde dosya yazabilmek gerekiyor' cümlesinin öznesi (saldırgan) yok. rsyslog'daki 'Bunun da aralarında olduğu orta önemde dört açık' çeviri kalıbı.",
+      "kanit": "'... loglardan gizliyor; yerelde dosya yazabilmek gerekiyor.' / 'Bunun da aralarında olduğu orta önemde dört açık, 23 Aralık'taki 8.2612.23 sürümüyle kapandı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset.box[0] ve sources[3]",
+      "sorun": "Öneri 1'deki '12 aylık 50 milyon doları aşan gelir elde ediyorsanız' ifadesi bozuk. İç atıf etiketi 'Hy4 Flash' yazıyor, metin her yerde 'Hy4 flash' diyor.",
+      "kanit": "'Modeli API olarak sunuyor ve 12 aylık 50 milyon doları aşan gelir elde ediyorsanız'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "calendar[2]",
+      "sorun": "'2 kata kadar limit bitiyor' ifadesi eksik. Biten, limitin kendisi değil 2 kata kadar artırılmış limit dönemi.",
+      "kanit": "'Claude ücretli planlarında 2 kata kadar limit bitiyor'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps",
+      "sorun": "Beş adımdan dördü Claude Code belgelerine dayanıyor. Subagent'la inceleme ve yeni oturum gibi araca özgü adımlarda öteki yaygın araçlardaki karşılıklar anılmıyor. Gazeteyi Claude yazdığı için araç tarafsızlığı kuralı burada daha dikkatli uygulanmalı.",
+      "kanit": "ATOLYE.md 3. bölüm: 'öteki yaygın araçlarda karşılığı varsa tek cümleyle an.'",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Öteki araçların karşılığı için kaynak açılmadı; kaynaksız cümle eklemek yerine bırakıldı. Adım 3 Kiro ve spec-kit'i anıyor."
+    },
+    {
+      "id": "b29",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "Güvenlik · Acil önlemler kutusu (masaüstü)",
+      "sorun": "Koddan: Masaüstünde kutunun maddeleri iki sütunlu ızgarada diziliyor. Bugün kutuda tek madde var ve bu madde yalnızca sol sütuna yerleşiyor. Kutu sütun alanının tam genişliğinde olduğu halde metin yaklaşık 50 karakterde kırılıyor ('düzeltilmiş' | 'pakete geçin ↓'); kutunun sağ yarısı boş kalıyor. TASARIM.md 'kutunun yanında ya da üstündeki sütunda boşluk bırakılmaz' diyor. Bu ay 8 sayıda Acil önlemler tek maddeliydi; sorun yineleniyor. Açık b39 bulgusundan (tablet ve yatay telefonda kutu genişliği) ayrı bir sorun.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-guvenlik.png (madde sol yarıda iki satıra kırılıyor, sağ yarı boş); aynı madde tablette tek satıra yakın akıyor: /tmp/dc/ekran/tablet-sec-guvenlik.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: Koddan: Masaüstünde kutunun maddeleri iki sütunlu ızgarada diziliyor. Bugün kutuda tek madde var ve bu madde yalnızca so",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "Atölye · Örnek oturumlar bloğu (telefon dikey)",
+      "sorun": "Koddan: Telefonda örnek bloktaki sarılan satırlar asılı girintiyle 2ch içeriden devam ediyor (style.css:734). uvx komutunun gerçek devam satırları ('  http://127.0.0.1:8080/openapi.json \\', '  --report junit') ise iki boşlukla yazıldığı için 1ch içeriden başlıyor. Sonuçta sarılan düz yazı satırları ('uygula. Bitirdiğinde…', 'göre incele; uygulanmayan…') kabuk komutunun devam satırlarından daha içeride duruyor. Okur, hangi satırın komutun parçası, hangisinin sarılan prompt metni olduğunu girintiden çıkaramıyor. Yatay telefon, tablet ve masaüstünde sorun yok.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-atolye.png (alt bölüm): '#' x≈28, 'http://' x≈44, sarılan 'uygula.' ve 'göre incele' x≈60 (2× görüntü).",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css: Koddan: Telefonda örnek bloktaki sarılan satırlar asılı girintiyle 2ch içeriden devam ediyor (style.css:734). uvx komutu",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "java-2",
+      "sorun": "kontrol.py UYARI: 1. paragrafta 10 rakam",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Rakamların çoğu sürüm numarası ve etkilenen sürüm aralığı; karşılaştırmalı ölçüm değil, tabloya taşınacak bir kıyas yok."
+    },
+    {
+      "id": "b32",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "lead.paragraphs[2] ve lead.table",
+      "sorun": "“DeepSeek'in flash base modelinin ise karşılaştırılan üç ölçümde önünde” cümlesi, kartın bu üç ölçümü seçip karşılaştırdığını ima ediyor. Oysa üç ölçümü taslak seçti. Kartın base model tablosunda 21 metin ölçümü var ve Hy4.1 flash, DeepSeek-V4-flash-Base'in bunların 6'sında gerisinde: MMLU 88,7'ye 89,7; MMLU-Redux 87,6'ya 88,8; AGIEval (İngilizce) 75,4'e 76,3; ARC-Challenge 95,0'a 97,3; MBPP-plus 73,7'ye 76,8; Belebele 93,8'e 94,4. Tablo da yalnızca Hy4.1 flash'ın önde olduğu üç sütunu gösteriyor. “Hy4'ün her ölçümde gerisinde” cümlesi ise doğru: 26 satırın hepsinde geride.",
+      "kanit": "Model kartının README'sindeki “Few-shot pretrain benchmark evaluation” tablosu: https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead.box.items[1]",
+      "sorun": "“son 12 aylık geliriniz 50 milyon doları aşıyorsa” deniyor; lisans herhangi bir ardışık 12 aylık dönemi esas alıyor, yalnızca son 12 ayı değil. Lisansa göre gelir ölçülürken ortak kontrol altındaki şirketlerin gelirleri de birlikte sayılıyor.",
+      "kanit": "Lisans 10.2(a): “exceeds US$50 million … in any consecutive 12-month period” https://huggingface.co/tencent/Hy4.1-flash/blob/main/LICENSE ; Startup Fortune: companies under common control are aggregated.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 13,
+      "ek_arama": 4,
+      "elenen": [
+        {
+          "baslik": "Boxbox: harness'ını kendisi değiştiren kodlama agent'ı (Microsoft)",
+          "neden": "pencere dışı (arXiv 2611.09218, Kasım)"
+        },
+        {
+          "baslik": "Matematikçilerin Anthropic araştırmacısına boykot çağrısı (Leanslop)",
+          "neden": "pencere dışı (mektup Aralık ortası); okurdan eylem beklemeyen tartışma"
+        },
+        {
+          "baslik": "Anthropic'te agent'ların “gölge şirketi” (Samuel Marks'ın X dizisi)",
+          "neden": "zayıf (tek kaynak sosyal medya) ve dünkü METR manşetiyle tekrar"
+        },
+        {
+          "baslik": "FLI AI Safety Index Kış 2026",
+          "neden": "kaynak tarihsiz (yayın günü bulunamadı)"
+        },
+        {
+          "baslik": "Gemini Live 1 ve Live Duplex 1",
+          "neden": "birincil kaynak bulunamadı"
+        },
+        {
+          "baslik": "Şanghay'ın AI token desteği",
+          "neden": "Kısa Kısa'ya alındı"
+        },
+        {
+          "baslik": "Cohere ve Aleph Alpha birleşmesi tamamlandı",
+          "neden": "Kısa Kısa'ya alındı (şirket haberi)"
+        },
+        {
+          "baslik": "DeepSeek V4.1 Flash 1214 Uncensored",
+          "neden": "konu dışı (üçüncü taraf türev, resmi değil)"
+        }
+      ]
+    }
+  }
+}
