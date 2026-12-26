@@ -8,6 +8,7 @@ export const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>1
 export const rr=(a,b)=>a+(b-a)*R();
 const nz=(t,p)=>Math.sin(t*.9+p)*.5+Math.sin(t*2.3+p*1.7)*.32+Math.sin(t*5.3+p*.6)*.18;
 export function el(t,a={},p=cur){const e=document.createElementNS(NS,t);for(const k in a)k==='fill'?e.style.fill=a[k]:e.setAttribute(k,a[k]);p.appendChild(e);if(t!=='g'&&t!=='clipPath'&&p.nodeName!=='clipPath')(p.ownerSVGElement||p)._ops.push(e);return e}
+export const tuval=()=>cur;
 export function start(svg,s){cur=svg;svg._ops=[];seed=s*7919+13}
 export function G(x,y,rot,sc,fn,a={}){const old=cur;cur=el('g',{transform:`translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})`,...a});fn();cur=old}
 const col=c=>C[c]||c;

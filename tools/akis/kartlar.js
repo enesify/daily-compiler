@@ -1,11 +1,12 @@
 // Hakkında sahnelerinin çizimleri. Anahtar = sahne numarası (build.py AKIS). Koordinatlar 1080×1350'lik LinkedIn kartından gelir; sayfada viewBox ile kırpılır.
 import * as m from './motor.js';
+import {film} from './film.js';
 // Logo, sayfanın üst logosundan okunur; ayrı kopyası yoktur.
 const lg=document.querySelector('header.mast h1 svg'),VB=lg.getAttribute('viewBox'),DS=[...lg.querySelectorAll('path')].map(p=>p.getAttribute('d'));
 const {C,L,S,F,E,PL,box,T,TT,G,rows,kedi,cay,arrow,hatch,arc,el,rr,R,dumbuhar}=m;
 const [vx,vy,vw,vh]=VB.split(' ').map(Number);
 const logo=(x,y,w,c='ink')=>G(x,y,0,w/vw,()=>{for(const d of DS)el('path',{d,fill:C[c]||c,transform:`translate(${-vx} ${-vy})`})});
-const N=20;
+const lg0=()=>m.tuval();
 const H=()=>{};
 const not=(x,y,a,o={})=>TT(x,y,a,(o.s??38)*1.2,{s:38,c:'teal',...o});
 const alt=()=>{};
@@ -121,10 +122,10 @@ export const cards={
   box(330,330,430,760,{fill:'white',w:8});box(372,372,346,676,{fill:'teal',fop:.92,w:6});box(412,412,116,230,{w:4,c:'paper'});box(562,412,116,230,{w:4,c:'paper'});box(412,700,116,290,{w:4,c:'paper'});box(562,700,116,290,{w:4,c:'paper'});E(695,690,15,15,{fill:'paper',w:4});box(490,655,110,24,{fill:'paper',w:3});
   L(0,1090,330,1090,{w:6});L(760,1090,1080,1090,{w:6});
   F([[300,1100],[800,1100],[850,1165],[250,1165]],{fill:'p2',w:5,hatch:{a:0,gap:10,w:2,op:.4}});
-  G(420,1062,-7,1,()=>{box(0,0,270,80,{fill:'white',w:5});logo(28,18,170);L(16,50,250,50,{w:3});rows(18,64,230,1,18);S([[270,0],[288,20],[288,58],[270,80]],{w:5})});
-  kedi(200,1150,1.25,'sirt');
   G(905,1088,0,1,()=>{F([[-55,0],[-68,-96],[68,-96],[55,0]],{fill:'p2',w:6});box(-76,-118,152,26,{fill:'white',w:5});for(const[a,b,c,d]of[[-20,-118,-70,-250],[0,-118,0,-300],[20,-118,66,-262],[-8,-118,-34,-330]]){S([[a,b],[(a+c)/2+8,(b+d)/2],[c,d]],{w:5});for(const t of[.5,.75,1])for(const q of[-1,1]){const x=a+(c-a)*t,y=b+(d-b)*t;F([[x,y],[x+q*26,y-20],[x+q*38,y-2],[x+q*18,y+8]],{fill:'ink',curve:true,w:2})}}});
-  },
+  // gazete ve kedi çizimle değil filmle gelir (film.js)
+  const svg=lg0(),n=svg._ops.length;G(420,1062,-7,1,()=>{box(0,0,270,80,{fill:'white',w:5});logo(28,18,170);L(16,50,250,50,{w:3});rows(18,64,230,1,18);S([[270,0],[288,20],[288,58],[270,80]],{w:5})});
+  const gaz=svg.lastChild;svg._ops.length=n;svg._film=film(svg,gaz)},
 404(){ // sayfa bulunamadı: kedi sayfayı aramış, 404'ün sıfırından bakıyor
   zemin(1130,30,1050);golge(545,1142,440,12);
   T(48,1126,'4',{f:'News',b:680,s:530});T(722,1126,'4',{f:'News',b:680,s:530});
