@@ -19,7 +19,7 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 ## Ayrım ve erişilebilirlik
 
 - Bir ayrım yalnızca renge ya da ince bir işarete dayanmaz; biçim (italik, büyük harf), konum ya da sözcük de ayırır. Gri tonlamada da okunur olmalı.
-- Kırmızı yalnızca acil güvenlik haberindedir.
+- Kırmızı yalnızca acil güvenlik haberindedir. Tek istisna Hakkında çizimleri: çayın rengi ve “yok” çarpıları (yayıncı onaylı, 26 Aralık 2026).
 - Telefonda dokunma hedefi en az 44 px; metin ile zemin arasında yeterli kontrast.
 
 ## Okuma
@@ -50,7 +50,7 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 ## Hakkında akışı
 
 - Hakkında, okur kaydırdıkça çizilen sahnelerden oluşur (26 Aralık 2026, yayıncı onaylı). Her sahne bir başlık, kısa bir metin ve bir çizimdir; bilgi her zaman gerçek metinde durur, çizim onu tekrar eder ya da şakasını yapar, tek başına bilgi taşımaz.
-- Çizim dili: kalınlığı değişen mürekkep hatlar, kâğıt dolgular, tek vurgu petrol. Kırmızı, gölge ve gradyan yok. Kedi mürekkebin rengini alır: açık temada siyah, koyu temada beyaz; gece sahnesi iki temada da koyudur.
+- Çizim dili: kalınlığı değişen mürekkep hatlar, kâğıt dolgular, vurgu petrol. Kırmızı (`--alert`) yalnızca çayda ve “yok” çarpılarında (koyu temada çay, demli görünsün diye daha koyu bir kırmızı: `--k-cay`); gölge ve gradyan yok. Kedi mürekkebin rengini alır: açık temada siyah, koyu temada beyaz; gece sahnesi iki temada da koyudur.
 - El yazısı (Mansalva) yalnızca Hakkında ve 404 çizimlerinin içindeki notlarda kullanılır; başlık ve metin Newsreader'dır. Sitenin başka hiçbir yerinde el yazısı kullanılmaz.
 - Siyah kedi sitenin maskotudur; yalnızca bu çizimlerde görünür. 404'te büyük 404'ün sıfırında oturur, çevresinde aranıp bırakılmış sayfalar vardır. Çizim sayfanın neden bulunamadığını anlatmaz; nedenler metinde kalır.
 - Çizim sahne görününce bir kez, en çok 2,6 saniyede çizilir; dokununca yeniden çizilir. Kendi kendine dönen hareket yoktur. Hareketi azalt tercihinde her şey hazır görünür, JavaScript yoksa yalnızca metin kalır.

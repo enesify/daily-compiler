@@ -2,11 +2,11 @@
    El yazısı Mansalva (SIL OFL) yalnızca çizimlerin içinde; dosya, kullanılan karakterlerin alt kümesi. */
 @font-face{font-family:Mansalva;font-display:swap;src:url(fonts/mansalva-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F}
 @font-face{font-family:Mansalva;font-display:swap;src:url(fonts/mansalva-latin-ext.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F}
-.akis,.nf{--k-paper:var(--paper);--k-ink:#18222B;--k-soft:#4A5560;--k-rule:#B9C0B8;--k-p2:#E2E6DF;--k-white:#F8F9F6;--k-teal:#0F5E63}
+.akis,.nf{--k-paper:var(--paper);--k-ink:#18222B;--k-soft:#4A5560;--k-rule:#B9C0B8;--k-p2:#E2E6DF;--k-white:#F8F9F6;--k-teal:#0F5E63;--k-cay:var(--alert)}
 .akis{padding:20px 0 40px}
 .akis .gece{--k-ink:#18222B;--k-paper:#EEF0EC;--k-rule:#B9C0B8;--k-teal:#0F5E63;border-radius:3px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.akis,.nf){--k-ink:#E6E9E4;--k-soft:#98A3A9;--k-rule:#46525A;--k-p2:#26313A;--k-white:#1E272E;--k-teal:#5FB3B3}:root:not([data-theme="light"]) .akis .gece{--k-ink:#0C1115;--k-paper:#E6E9E4;--k-rule:#98A3A9;--k-teal:#2B7C80}}
-:root[data-theme="dark"] :is(.akis,.nf){--k-ink:#E6E9E4;--k-soft:#98A3A9;--k-rule:#46525A;--k-p2:#26313A;--k-white:#1E272E;--k-teal:#5FB3B3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.akis,.nf){--k-ink:#E6E9E4;--k-soft:#98A3A9;--k-rule:#46525A;--k-p2:#26313A;--k-white:#1E272E;--k-teal:#5FB3B3;--k-cay:#BC4030}:root:not([data-theme="light"]) .akis .gece{--k-ink:#0C1115;--k-paper:#E6E9E4;--k-rule:#98A3A9;--k-teal:#2B7C80}}
+:root[data-theme="dark"] :is(.akis,.nf){--k-ink:#E6E9E4;--k-soft:#98A3A9;--k-rule:#46525A;--k-p2:#26313A;--k-white:#1E272E;--k-teal:#5FB3B3;--k-cay:#BC4030}
 :root[data-theme="dark"] .akis .gece{--k-ink:#0C1115;--k-paper:#E6E9E4;--k-rule:#98A3A9;--k-teal:#2B7C80}
 .sahne{display:grid;gap:18px;align-items:center}
 .cizim{display:block;width:100%;height:auto;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}

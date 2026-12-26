@@ -1,7 +1,7 @@
 // Mürekkep çizgisi motoru: noktalardan kalınlığı değişen, elde çizilmiş gibi hat üretir. Tohum sabit: aynı sahne her seferinde aynı çizilir.
 import {getStroke} from 'perfect-freehand';
 const NS='http://www.w3.org/2000/svg';
-export const C={paper:'var(--k-paper)',p2:'var(--k-p2)',ink:'var(--k-ink)',soft:'var(--k-soft)',rule:'var(--k-rule)',teal:'var(--k-teal)',white:'var(--k-white)'};
+export const C={paper:'var(--k-paper)',p2:'var(--k-p2)',ink:'var(--k-ink)',soft:'var(--k-soft)',rule:'var(--k-rule)',teal:'var(--k-teal)',white:'var(--k-white)',red:'var(--alert)',cay:'var(--k-cay)'};
 export const outline=(inp,w,taper)=>{const st=getStroke(inp,{size:w*1.35,thinning:.55,smoothing:.6,streamline:.15,simulatePressure:false,start:{taper:taper*w*1.6,cap:true},end:{taper:taper*w*3,cap:true},last:true});if(st.length<3)return'';let d=`M${st[0][0].toFixed(1)} ${st[0][1].toFixed(1)}Q`;for(let i=0;i<st.length;i++){const a=st[i],b=st[(i+1)%st.length];d+=`${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)} `}return d+'Z'};
 let cur,seed=1,cid=0;
 export const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -75,6 +75,6 @@ export function cay(x,y,s=1){G(x,y,0,s,()=>{ // ince belli, taban y
   E(0,-6,86,16,{fill:'paper',w:4});E(0,-10,52,8,{w:2.4,c:'soft'});
   const L1=[[-40,-150],[-36,-116],[-24,-84],[-27,-62],[-38,-36],[-30,-14]],R1=L1.map(p=>[-p[0],p[1]]).reverse();
   F([...L1,...R1],{fill:'white',curve:false,w:0,wob:0});
-  F([[-34,-122],[-33,-108],[-24,-84],[-27,-62],[-37,-36],[-29,-15],[29,-15],[37,-36],[27,-62],[24,-84],[33,-108],[34,-122]],{fill:'teal',fop:.82,curve:true,w:0});
+  F([[-34,-122],[-33,-108],[-24,-84],[-27,-62],[-37,-36],[-29,-15],[29,-15],[37,-36],[27,-62],[24,-84],[33,-108],[34,-122]],{fill:'cay',fop:.86,curve:true,w:0});
   S(L1,{w:4});S(R1,{w:4});E(0,-150,40,8,{w:3.4});E(0,-124,36,6,{w:2,c:'paper'});L(-30,-14,30,-14,{w:4});
   S([[-22,-50],[-25,-36],[-21,-24]],{w:4,c:'paper',op:.8});L(16,-140,48,-196,{w:3.6})});dumbuhar(x-14*s,y-172*s,s*.9)}

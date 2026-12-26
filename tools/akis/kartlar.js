@@ -20,7 +20,7 @@ const gozluk=(x,y,s=1)=>{const g=()=>{for(const q of[-1,1]){E(q*70,0,52,44,{fill
 const kalem=(x,y,r,s=1)=>G(x,y,r,s,()=>{F([[0,0],[34,-13],[34,13]],{fill:'white',w:4});F([[0,0],[11,-4],[11,4]],{fill:'ink',w:1,wob:0});box(34,-13,230,26,{fill:'teal',fop:.9,w:4});L(36,-3,262,-3,{w:2,c:'paper',op:.7});box(264,-13,34,26,{fill:'p2',w:4})});
 const yildiz=(x,y,r,o={})=>{const p=[],a=rr(-.2,.2);for(let i=0;i<10;i++){const t=a-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push([x+Math.cos(t)*q,y+Math.sin(t)*q])}F(p,{w:4,wob:.8,...o})};
 const kutucuk=(x,y,on)=>{box(x,y,38,38,{fill:'white',w:4});if(on)PL([[x+7,y+20],[x+17,y+31],[x+42,y-6]],{w:6,c:'teal',taper:.3})};
-const capraz=(x,y,r)=>{L(x-r,y-r*.8,x+r,y+r*.8,{w:12,c:'teal',taper:.4});L(x+r,y-r*.8,x-r,y+r*.8,{w:12,c:'teal',taper:.4})};
+const capraz=(x,y,r)=>{L(x-r,y-r*.8,x+r,y+r*.8,{w:12,c:'red',taper:.4});L(x+r,y-r*.8,x-r,y+r*.8,{w:12,c:'red',taper:.4})};
 
 const rk=(x,y,w,h,r)=>{const p=[];for(const[cx,cy,a]of[[x+w-r,y+r,-90],[x+w-r,y+h-r,0],[x+r,y+h-r,90],[x+r,y+r,180]])for(let i=0;i<=4;i++){const t=(a+i*22.5)*Math.PI/180;p.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r])}const q=[];p.forEach((a,i)=>{q.push(a);const b=p[(i+1)%p.length],d=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.floor(d/22);for(let j=1;j<k;j++)q.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k])});return q};
 export const cards={
