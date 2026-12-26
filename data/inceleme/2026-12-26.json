@@ -1,0 +1,651 @@
+{
+  "tarih": "2026-12-26",
+  "sayi": 54,
+  "puan": {
+    "icerik": 7.0,
+    "dogruluk": 6.5,
+    "dil": 7.0,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Güvenlik ve Java bölümleri okura eylem veriyor; ama Yapay Zekâ 5 haberde kaldı ve biri dolgu (Grok planı), bir kısa dünkü haberin tekrarı, nanolize'a iç atıf yok, PaperCut'ın AI açısı yalnızca alt başlıkta kalmış.",
+    "dogruluk": "Rakamların çoğu kaynakla tutuyor; ama manşette model kartıyla çelişen bir cümle var, vLLM haberi ve manşet kutusu bir bağımlılığı seçenek diye yazıyor, Agent-Venus tablosunun notu kartla çelişiyor ve iki güvenlik haberinde etkilenme koşulları ile kalıcılık işaretleri eksik.",
+    "dil": "Cümleler çoğunlukla kısa ve terimler düzgün; manşette ad ve terim tutarsızlıkları (Ling-3.3-flash / Ling 3.3 Flash, 'çalışan' parametre, taslak model), açıklanmamış jargon ve birkaç 'açıklanmadı' sonu var.",
+    "tasarim": "Dört ekranda da taşma, üst üste binme ya da bozuk bileşen yok. Kutular, numaralar, oklar ve kaynak satırları tutarlı. Kalan sorunlar küçük ve içerikten geliyor: tablo notlarında eksik değer açıklaması, iki satıra kırılan bir Kısa Kısa etiketi ve Atölye örneğinde sarılırken bölünen boru ayraçlı satır."
+  },
+  "dogrulanan": 24,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "lead · paragraphs[3] · “Kart kapalı modellerle karşılaştırma vermiyor”",
+      "sorun": "Model kartı kapalı modellerle karşılaştırma veriyor. Bu cümle yanlış ve okuru bağımsız ölçümün dışında bilgi olmadığına inandırıyor.",
+      "kanit": "Model kartındaki 'Ling-3.3-flash benchmark results' görselinin tablo sütunları şöyle: MiniMax-M4, Kimi K3.1 Pro, Qwen4-Max, DeepSeek-V4.1-Flash-1214, GLM-5.4, GPT 6.2 Sol (max), Claude Opus 5.5 (max) ve Gemini 4 Neon (xhigh). Örnek satırlar: FrontierCode-AA 2.0'da Ling 23,9, Claude Opus 5.5 46,9, GPT 6.2 Sol 44,4; SWE-Marathon v1.2'de Ling 36,7, Opus 5.5 72,5. https://huggingface.co/inclusionAI/Ling-3.3-flash (görsel: cdn-uploads.huggingface.co/.../N2klVniZjhw4hYyYGe42S.png)",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 'Kaynakta yazmayan yazılmaz': model kartının görsel olarak verdiği tablo okunmadan 'karşılaştırma yok' yazıldı; kart görsellerinin de okunması gerektiği kuralda yok.",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "gelistirme-1 · vLLM 0.36.0'da `oss-harmony` seçeneği kalktı (başlık ve metin); lead.box[3]; repos · vllm-project/vllm",
+      "sorun": "`oss-harmony` bir seçenek değil, bir bağımlılık. Kaldırılması Rust frontend'inde bir seçeneğin kalkması değil. Manşet kutusundaki 'oss-harmony seçeneğini kullanıp kullanmadığınıza bakın' eylemi de olmayan bir ayara dayanıyor.",
+      "kanit": "Breaking changes: “`oss-harmony` dependency is dropped in favor of the native Rust Harmony parser”; Highlights: “native gpt-oss Harmony renderer & unified parser dropping `oss-harmony`”. https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · tablo · Qwen4-35B-A3B satırı ve note",
+      "sorun": "Tabloda base modelin Terminal-Bench 4.1 hücresi '–' ve not 'boş hücreler kartın vermediği değerler' diyor. Oysa kart bu değeri veriyor: 5,6. Okur 35B modelin base modele göre Terminal-Bench'te de ilerlediğini (5,6 → 12,1) göremiyor.",
+      "kanit": "Kartın Terminal-Bench 4.1 değerleri: Agent-Venus-35BA3B 12,1; Agent-Venus-125BA6B 34,3; Qwen4-35B-A3B 5,6; DeepSeek-V4.1-Flash-1017 39,4. https://huggingface.co/inclusionAI/Agent-Venus-35BA3B ve https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "kaynak",
+      "onem": "kritik",
+      "konum": "lead · paragraphs[0] · “Ant Group'un yapay zekâ ekibi, model kartına 25 Aralık'ta SGLang ve vLLM kurulum adımlarını ekledi”",
+      "sorun": "Kaynakların hiçbiri Ant Group'u adıyla anmıyor. Commit geçmişinde 25 Aralık'ta yalnızca SGLang Quickstart eklenmiş görünüyor; vLLM adımlarının o gün eklendiğini gösteren bir commit yok. Ant Group bağlantısı büyük olasılıkla doğru, ama verilen kaynaklarda yazmıyor.",
+      "kanit": "Model kartında Ant Group adı geçmiyor (yalnızca Alipay sunucusundaki görseller var). Commit geçmişi, 25 Aralık 12:16: “Update SGLang Quickstart section for Day-0 release (#2)”; vLLM adlı bir commit yok. https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2: kaynakta yazmayan şirket bağı (Ant Group) ve commit geçmişinden çıkarılan ayrıntı eklendi.",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "lead · paragraphs[3] · “bazı benchmark'larda görevlerin değerlendiriciler tarafından düzeltildiğini yazıyor”",
+      "sorun": "Kaynağın çekincesi yanlış özneye atfedilmiş. Görevleri isimsiz değerlendiriciler değil, inclusionAI'ın kendisi değiştirmiş. Okurun şirket ölçümünü tartabilmesi için bu fark önemli.",
+      "kanit": "Kart: “SkillsBench: We improved 32 of the 87 SkillsBench tasks by refining the scoring rubrics for 19 tasks…”; “Toolathlon: We added safeguards… and improved 28 of Toolathlon's 108 tasks by fixing execution environments, refining scoring logic, and correcting task instructions and reference answers.” https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 'Çekince ve yorum': kaynağın çekincesi yanlış özneye atfedildi.",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "gelistirme-2 · Nvidia: nano-skill, agent'ın kodunu %51, maliyetini %53 azalttı",
+      "sorun": "Repo, rakamları nano-code2video'lu ve nano-code2video'suz 23 Code2Video karşılaştırmasının ortalaması olarak veriyor. Başlık ve ilk cümle bunları genel kodlama skill'i nano-skill'in sonucu gibi sunuyor. Okur bunu her kodlama işine genelleyebilir. Metnin sonundaki 'rakamlar Code2Video'dan' çekincesi başlığa yansımamış.",
+      "kanit": "Repo: “Code2Video results (averages across 23 side-by-side comparisons, without vs. with nano-code2video)”: kod %51,4, oturum token'ı %68,7, maliyet %53,2 düştü. The Decoder bu rakamları nano-skill'e bağlıyor ama karşılaştırma sayısını vermiyor. https://github.com/NVlabs/nanolize ; https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Şirket beyanı: ölçümün kapsamı başlığa taşınmadı.",
+      "not": ""
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "gelistirme-1 · vLLM 0.36.0",
+      "sorun": "Haber 0.35.0'ın 0.37.0 için duyurduğu kaldırmaları sayıyor. Oysa 0.36.0'ın kendi breaking change listesindeki maddeler yok; yükseltecek okuru doğrudan bunlar etkiliyor.",
+      "kanit": "Rust frontend'inden “The gRPC `Render` service is removed”. Ayrıca “Combining EPLB and LoRA now fails fast at startup”, “`prefix_cache_retention_interval` is restricted to `0` or `None` for Mamba models”, deprecation: “`LLM(chat_template=...)` is deprecated in favor of `ChatTemplateConfig`”. https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §4 Geliştirme: sürüm haberinde okuru doğrudan etkileyen breaking change'lerin önce yazılması gerektiği açıkça yazmıyor.",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · AdalFlow'un PyPI sürümleri credential çaldı; patch[0]",
+      "sorun": "Acil önlemler 'kalıcılık dosyalarını silin' diyor ama metin yalnızca kullanıcı düzeyindeki işaretleri sayıyor. Root olarak kurulan makinelerdeki systemd servisi, cron dosyası ve PAM hook'u yok; bunlar silinmeden makine temizlenmiş sayılır. `.pth` dosyasının AdalFlow import edilmese de her Python başlangıcında çalıştığı ve host, image ve runner'ların yeniden kurulması önerisi de eksik.",
+      "kanit": "StepSecurity: Linux'ta root olarak `/etc/systemd/system/dbus-session-helper.service`, `/etc/cron.d/dbus-session-helper`, `/etc/pam.d/` içinde `adl/hook.sh` satırı, `/usr/lib/adl/`, `~/.cache/.adl/`, `/tmp/.c`. “can run at interpreter startup, even if you never import AdalFlow”. Öneri: “Rebuild affected hosts, images, and runners”. https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md adım 3 Güvenlik karşılaştırması: Detection bölümündeki root kalıcılık işaretleri metne aktarılmadı.",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · wolfSSL'de istemci sertifikası atlatılabiliyordu; CVE yok",
+      "sorun": "Kimin etkilendiğini belirleyen koşullar yazılmamış. Üç açık da nginx'te istemci sertifikası doğrulaması açıkken ortaya çıkıyor; ikincisi `ssl_certificate` dosyasında ara sertifika olmasını, üçüncüsü session ticket'ları gerektiriyor. Önerilen CVSS 9,1 ve bulguların yazarın iddiası olduğu çekincesi de yok.",
+      "kanit": "oss-security: 1.1A, nginx 1.28.1, `--enable-nginx` ve `ssl_verify_client on` ile yeniden üretilmiş. 1.1B için ara sertifika içeren bir `ssl_certificate` dosyası ve istemci kimlik doğrulaması gerekiyor. 1.1C için “Requires session tickets”. Üçü için de önerilen “CVSS 3.1 (proposed): 9.1”. https://www.openwall.com/lists/oss-security/2026/12/25/3",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md adım 3 Güvenlik karşılaştırması: etkilenme koşulları (yapılandırma önkoşulları) karşılaştırmada atlandı.",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "java-2 · Hardwood 1.1",
+      "sorun": "Yükseltecek okuru en çok etkileyen davranış değişikliği yazılmamış: index tabanlı erişim artık şema sırasını değil, projeksiyon sırasını izliyor ve kod sessizce başka bir kolonu okuyabiliyor. Ayrıca sürüm 22 Aralık'ta duyurulmuş; pencereye yalnızca InfoQ yazısı (25 Aralık) giriyor ve metin sürüm tarihini vermiyor.",
+      "kanit": "Morling, 22 Aralık: “index-based accessors now follow the order in which `ColumnProjection.columns(...)` names the columns, instead of the schema order.” https://www.morling.dev/blog/now-it-writes-too-hardwood-1-1/ ; InfoQ, 25 Aralık: https://www.infoq.com/news/2026/12/java-parquet-writer/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "briefs[5] · Kadro · ByteDance (Wu Yonghui)",
+      "sorun": "Haber tek ve ikincil kaynağa dayanıyor: TNW, The Information'ın isimsiz üç kaynağını aktarıyor ve şirket ayrılığı duyurmamış. Etiket 'İddia · ByteDance' olmalı.",
+      "kanit": "TNW: “The Information first reported the departure… citing three people”; ByteDance has not announced the departure. https://thenextweb.com/news/wu-yonghui-leaves-bytedance-seed-ai-google-deepmind",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Etiketler / §4 Kısa Kısa: tek ve ikincil kaynaklı kısa İddia etiketi almadı.",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "ai-5 · Musk: Grok 4.8 adı 1,8 trilyonluk looped modele geçti",
+      "sorun": "Bu haber CEO'nun kendi modeli hakkındaki beyanı ('far outperformed' dahil). Kicker 'Model planı', ama kurala göre 'Şirket beyanı · xAI' olmalı. Birincil kaynak (X paylaşımı) açılmadı (HTTP 402); haber pratikte tek ve ikincil bir kaynağa, ForkLog'a dayanıyor.",
+      "kanit": "ForkLog (25 Aralık), Musk'tan alıntı: “We decided to go with the 1.8T looped model for Grok 4.8, as it far outperformed the 1.7T unlooped.” https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/ ; https://x.com/elonmusk/status/2136222634945790377 iki denemede açılmadı (402).",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 Etiketler: CEO'nun kendi modeli hakkındaki beyanı Şirket beyanı etiketi almadı.",
+      "not": "Haber Kısa Kısa'ya indirildi, etiket Şirket beyanı · xAI."
+    },
+    {
+      "id": "b13",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · “Yeni modeller arasında NVIDIA, AMD ROCm ve Intel XPU'da Qwen4 MoE, Molmo3, Cohere Transcribe 2.0 ve NemotronForDecision var”",
+      "sorun": "Üç donanım platformu kaynakta yalnızca Qwen4 MoE için yazıyor. Cümle bunu dört modele de yayıyor.",
+      "kanit": "“Qwen4 MoE across NVIDIA, AMD ROCm, and Intel XPU…”; Molmo3, Cohere Transcribe 2.0 ve NemotronForDecision için donanım belirtilmemiş. https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead · deck · “model kartındaki kurulumlar sekiz adet 141 GB'lık GPU istiyor”",
+      "sorun": "Kart 4 GPU'lu Blackwell düğümünü (B300 ya da GB300) de veriyor; deck tek seçenek varmış gibi yazıyor. Metin ve kutu iki seçeneği de doğru veriyor.",
+      "kanit": "vLLM: “8× 141GB-class GPUs (H20-3e or H200), or 4-GPU Blackwell nodes (B300 or GB300)”. https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "repos · thesysdev/openui · “her sorguda yenileme aralığı istemesi breaking change”",
+      "sorun": "Sürüm notu bu değişikliği breaking diye etiketlemiyor; nitelendirme yazarın.",
+      "kanit": "“The dashboard library's `promptOptions` now require a refresh interval on every query.” Notta 'breaking' etiketi yok. https://github.com/thesysdev/openui/releases",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections.ai (5 haber) · aday kaydı",
+      "sorun": "Yapay Zekâ 6'nın altında kaldı ve aday kaydı yok. Ayrıca beş haberden biri (ai-5 Grok) dolgu niteliğinde: model kartı, API, fiyat ve tarih yok, okurun kararına dokunmuyor. Bu yüzden asıl açık 6. haber değil, 4. kaliteli haber. Sayının içinde AI bölümüne aday bir haber de var: Kısa Kısa'daki Microsoft 365 Copilot Salesforce connector'ı (MCP ile canlı CRM erişimi, kayıt değişikliği onayı) bir agent ürünü haberi.",
+      "kanit": "ai-5 metni: 'Model kartı, API adı ve fiyat yok.'; kisa-4 Microsoft 365 Copilot connector'ı; bölümde agent ürünü ya da büyük laboratuvardan model sürümü yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Grok Kısa Kısa'ya indi; aday kaydı yazıldı. Salesforce connector birincil kaynağa ulaşılamadığı için AI bölümüne taşınmadı."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "briefs[1] · Araç · GitHub Copilot (JetBrains)",
+      "sorun": "Tekrar: kısa haber dünkü gelistirme-1 ile aynı 24 Aralık changelog'una dayanıyor ve dün yazılan 'Assisted approvals genel kullanıma açıldı' olgusunu yeniden veriyor. Yeni gelişme yok; aynı kaynaktan dün kullanılmamış ayrıntılar Takip sayılmaz.",
+      "kanit": "2026-12-25 gelistirme-1: 'Assisted approvals genel kullanıma açıldı.' Kaynak: github.blog/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/ (iki haberde de aynı).",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §3 Tekrar: dünkü haberin aynı changelog'undan yeni olgu olmadan kısa yazıldı.",
+      "not": "Kısa çıkarıldı."
+    },
+    {
+      "id": "b18",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "gelistirme-2 · Nvidia: nano-skill",
+      "sorun": "Nanolize 14 Aralık'ta işlendi (kod %45 küçüldü). Bugünkü haber 'nanolize plugin'i var olan bir repoyu küçültüyor' diyerek o olguyu anıyor ama iç atıf yok. Okur %51,4 ile 14 Aralık'taki %45,3'ü karıştırabilir.",
+      "kanit": "#2026-12-14-gelistirme-1 'Nanolize: agent'lar repoyu sıfırdan yazdı, kod %45 küçüldü'; KURALLAR 6. bölüm: önceki sayıdaki olguyu anan metinde iç link zorunlu.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §6 İç atıf: konu ara.py ile aranmadı (nanolize 14 Aralık'ta işlenmişti).",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "gelistirme-2 · Nvidia: nano-skill (başlık ve ilk cümle)",
+      "sorun": "Başlık ve ilk cümle sonucu genel bir kazanç gibi veriyor ('agent'ın kodunu %51 azalttı'). Ölçümün yalnızca Code2Video'nun 3D sahne görevlerinden geldiği çekincesi son cümleye kalmış. İlk cümlede üç rakam çifti var. Son cümledeki 515 agent'lı, 4.518,60 dolarlık demonun nano-skill ile mi yoksa onsuz mu koşulduğu belli değil (belirsiz gönderim).",
+      "kanit": "'Rakamlar, yazılı bir brief'ten 3D sahne kuran Code2Video çalışmalarından; GPT-6.3 Astra'yla yapılan tek büyük demoda 515 agent 33 saatte 4.518,60 dolar harcadı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · PaperCut ve guvenlik.subtitle",
+      "sorun": "Bölüm alt başlığı 'AI ile hedeflenen PaperCut sunucuları' diyor, ama haber metni saldırıların AI ile üretildiğini hiç söylemiyor. Metin yalnızca Anthropic araştırmacılarının açıkları Claude yardımıyla yeniden ürettiğini yazıyor. Okur alt başlıktaki AI'ı Anthropic'in araştırmasıyla karıştırabilir. Okurun gazetesi için haberin asıl AI açısı da kaybolmuş.",
+      "kanit": "PaperCut ön duyurusu: 'complex AI generated multi-step attacks are currently being developed and used against PaperCut NG/MF'. Anthropic araştırmacıları şüpheli etkinliği tespit edip Claude yardımıyla yeniden üretmiş. (papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "java-2 · Okuma · Hardwood",
+      "sorun": "Java & Spring'de haber (java-1) varken 'Okuma' kicker'lı yazı konmuş; kural haber varken okuma yazısını yasaklıyor. Hardwood 1.1 pencere içinde çıkan bir sürümse bu bir haberdir ve kicker 'Sürüm · Hardwood' olmalı. Pencere dışındaysa yazı çıkmalı.",
+      "kanit": "KURALLAR 4. bölüm, Java & Spring: 'Haber varken okuma yazısı koyma.' Metin bir sürümü anlatıyor: '1.1 ile ... çok thread'li yazmayı da öğrendi'.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Java & Spring: pencere içinde yalnızca bir haber varken ızgara (12 kolon) tek haberle dolmuyor; 'haber varken okuma yazısı koyma' kuralı ile ızgara kuralı çatışıyor.",
+      "not": "Pencere içinde tek JVM haberi (OpenAPI Generator) vardı; 12 kolonu doldurmak için 17 Kasım ve 10 Kasım örneklerindeki gibi bir Okuma eklendi. Hardwood sürümü 22 Aralık, pencere dışı; InfoQ yazısı 25 Aralık."
+    },
+    {
+      "id": "b22",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "briefs[5] · Kadro · ByteDance",
+      "sorun": "Tek ve ikincil kaynağa (The Information'a dayanan TNW) dayanan, şirketin doğrulamadığı bir gelişme 'İddia' etiketi taşımıyor. Kadro haberi okurun bir kararına da dokunmuyor.",
+      "kanit": "'The Information'ın üç kaynağa dayandırdığı habere göre ... şirket ayrılığı duyurmadı.'; KURALLAR 4. bölüm, Kısa Kısa.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "etiket",
+      "onem": "onemli",
+      "konum": "ai-5 · Musk: Grok 4.8",
+      "sorun": "Haberdeki performans iddiası ('1,7 trilyonluk looped olmayan sürümü çok geride bıraktı') şirketin kendi modeli hakkında ölçümsüz bir beyanı. Kicker 'Model planı' bunu göstermiyor. 'Looped' model açıklanmadan bırakılmış. Haber 'yok' cümlesiyle bitiyor. 'Noel'den kısa süre sonra beta vaat ediliyor' sayının tarihinde (26 Aralık) bayat okunuyor.",
+      "kanit": "ai-5 metni; KURALLAR 2. bölüm (Şirket beyanı), 5. bölüm (jargon), 4. bölüm Güvenlik ('açıklanmadı' sonu).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "briefs[3] · Microsoft 365 Copilot Salesforce connector",
+      "sorun": "Tek kaynak mwpro.co.uk, Microsoft Message Center duyurularını yeniden yayımlayan üçüncü taraf bir blog. Birincil kaynak (MC1603749, Microsoft 365 roadmap) varken toplayıcı kullanılmış.",
+      "kanit": "url: mwpro.co.uk/blog/2026/12/24/mc1603749-...; KURALLAR 2. bölüm: toplayıcı siteler yalnızca haberi bulmak içindir.",
+      "durum": "birakildi",
+      "kok": "eksik",
+      "kural": "KURALLAR.md §2 Asıl kaynak: oturum açma gerektiren birincil kaynaklarda (Microsoft 365 Message Center) ne yapılacağı yazmıyor.",
+      "not": "MC1603749 birincil sayfası admin girişi istiyor; duyuru numarası metinde verildi, etiket kısaltıldı."
+    },
+    {
+      "id": "b25",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-4 · Deep research agent'ları (başlık ve metin)",
+      "sorun": "Başlıktaki 'yarım uyum' bir oran izlenimi veriyor, ama metinde hiçbir rakam yok. Sınanan beş frontier model de adıyla geçmiyor. Okur hangi aracın ne kadar zayıf olduğunu öğrenemiyor; haber genel bir kanaate dönüşüyor. 'süren şartlara, yeni şartlara ve kapsama uyumdan puanlanıyor' cümlesi de anlaşılmıyor.",
+      "kanit": "'beş frontier modeli aynı ReAct harness'ında sınadı'; 'En ortak zayıflık kapsama uymak'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Başlık ölçülen olguya çekildi, puanlama cümlesi sadeleşti; model adları arXiv özetinde yok, metin genel kaldı."
+    },
+    {
+      "id": "b26",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · PaperCut ve calendar[0]",
+      "sorun": "Başlık ve Takvim '29 Aralık', metin '28 Aralık 23:00 UTC' diyor. İkisi aynı an (29 Aralık 10:00 AEDT), ama okur çelişki görüyor; Türkiye saatiyle ne zaman olduğu da yazmıyor.",
+      "kanit": "PaperCut: 29 December 2026 10:00 AM AEDT = 23:00 UTC 28 December.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "manşet · deck, paragraf 1 ve 3",
+      "sorun": "'token başına 25 milyarı çalışan' / '25 milyar parametre çalıştırıyor': yazılımcının terimi 'aktif parametre'. Arşivde de böyle yazıldı (13 Aralık: 'token başına 3,4 milyarı aktif'). 'taslak model' (speculative decoding) için yerleşik terim 'draft model'; 23 Aralık'ta 'drafter' yazılmıştı. '4 GPU'lu bir Blackwell düğümü' yerine yazılımcı 'node' der.",
+      "kanit": "Manşet metni; #2026-12-13-ai-3.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: 'aktif parametre', 'draft model' ve 'node' sözlükte yok.",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · model adları",
+      "sorun": "Aynı modeller manşet içinde iki biçimde yazılıyor: 'Ling-3.3-flash' (başlık, metin) ve 'Ling 3.3 Flash' (tablo); 'Ling-3.2-flash' (p4) ve 'Ling 3.2 Flash' (p2, tablo). DeepSeek lead tablosunda 'V4.1 Flash 1214', ai-1'de 'DeepSeek-V4.1-Flash' (tablo: '-1017'). Okur bunların aynı model mi farklı snapshot mı olduğunu anlayamıyor.",
+      "kanit": "lead.paragraphs[1], [3], lead.table; ai-1 metni ve tablosu.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · paragraf 4",
+      "sorun": "AA-Omniscience ve AutomationBench-AA açıklanmadan geçiyor. 'bazı benchmark'larda görevlerin değerlendiriciler tarafından düzeltildiğini' cümlesi çeviri kokuyor ve ne anlama geldiği belirsiz. 'herkese açık API yok' bilgisi deck'te, tablo notunda ve önerilerde de var; dördüncü kez tekrar ediliyor.",
+      "kanit": "lead.paragraphs[3].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manşet · paragraf 1",
+      "sorun": "Belirsiz gönderim: 'inclusionAI' ile 'Ant Group'un yapay zekâ ekibi' iki ayrı özne gibi okunuyor, aynı kuruluş olduğu söylenmiyor. Başlık iki olgu taşıyor ('MIT lisansla açık; zekâ endeksinde 41').",
+      "kanit": "'Ağırlıklar 24 Aralık'ta Hugging Face'e yüklendi; Ant Group'un yapay zekâ ekibi, model kartına...'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "lead.box.items[0]",
+      "sorun": "İlk madde deck'teki GPU gereksinimini tekrar ediyor ('GPU bütçesini hesaplayın') ve bir karar koşulu taşımıyor.",
+      "kanit": "Deck: 'model kartındaki kurulumlar sekiz adet 141 GB'lık GPU istiyor.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-2 · CrossCraft",
+      "sorun": "'Çerçeve, doğrulama geri bildirimini...': framework anlamında 'çerçeve' (sözlükte framework İngilizce kalır). 'en iyi dedektörlerinden' state-of-the-art için düz çeviri. 'taşıyıcı' (carrier) uydurma karşılık gibi; emin değilim.",
+      "kanit": "ai-2 metni; TERIMLER: framework İngilizce kalır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · Agent-Venus",
+      "sorun": "'22 puan önünde' türetilmiş ve yuvarlanmış (83,1-61,2 = 21,9) ama 'yaklaşık' yok. Art arda iki cümle 'Kart,' ile açılıyor. Kesme işareti eksik: 'base modelinin', 'base modeli' yerine 'base model'in'. 'çok modlu' yerine yazılımcı 'multimodal' der.",
+      "kanit": "ai-1 metni ve tablosu; TERIMLER: İngilizce terime ek kesmeyle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 · Sakana AI",
+      "sorun": "Haber 'Sakana'nın payı açıklanmadı' ile bitiyor; okurun kararını etkilemeyen bir eksiklik. 'Kendini geliştirme; model tasarımını...' cümlesinde noktalı virgül yanlış yerde.",
+      "kanit": "ai-3 metni; KURALLAR 5. bölüm.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · vLLM 0.36.0",
+      "sorun": "'427 kişinin 1.055 commit'i' bilgi taşımayan dolgu. 'Paketleme `cp311-abi3` wheel etiketine geçti' okura sonucunu söylemiyor (hangi Python sürümleri gerekiyor?). 'NVIDIA, AMD ROCm ve Intel XPU'da Qwen4 MoE, Molmo3...' cümlesinde donanımın hangi modellere ait olduğu belirsiz.",
+      "kanit": "gelistirme-1 metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-1 ve java-2",
+      "sorun": "'allOf aileleri' (allOf hierarchies) düz çeviri. 'eksiksiz switch' yerine Java geliştiricisi 'exhaustive switch' der. java-2 başlığı regresyonu AI'ın yazdığı koda bağlıyor; metin bu nedenselliği söylemiyor.",
+      "kanit": "java-1: 'allOf aileleri'; java-2: '`LogicalType` ve `Encoding` üzerinde eksiksiz switch yazanlar'.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: 'exhaustive switch' ve allOf için yerleşik kullanım sözlükte yok.",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "repos · vllm-project/vllm ve OpenAPITools/openapi-generator",
+      "sorun": "Altı repodan ikisinin 'neden şimdi'si aynı sayıdaki haberlerin (gelistirme-1, java-1) tekrarı. Liste okura yeni bir şey söylemiyor.",
+      "kanit": "repos.items[2].why ve [5].why; gelistirme-1, java-1.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Repolar: 'bir haberde anılma' neden şimdi sayılıyor; aynı sayıdaki haberin tekrarı olup olmadığı belirsiz.",
+      "not": "Trending listelerinde olayı bulunan başka repo bulunamadı; 6'nın altına düşmemek için tutuldu."
+    },
+    {
+      "id": "b38",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "atolye · when ve steps[0]",
+      "sorun": "'Transcript'i açın.' transcript dosyasını açmak gibi okunuyor; kastedilen toplantıda transcript kaydını başlatmak. 'when' cümlesinin ikinci yarısı (Teams'te transcript yoksa soru sorulamıyor) 'kısa sohbetlerde ağır kalır' iddiasıyla ilgisiz.",
+      "kanit": "atolye.steps[0], atolye.when.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b39",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · thesysdev/openui",
+      "sorun": "'Üretken arayüz' (kategori ve metin): yazılımcı 'generative UI' der; Türkçesi yerleşik değil.",
+      "kanit": "repos.items[4].cat ve why.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: 'generative UI' sözlükte yok.",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "guvenlik.patch",
+      "sorun": "Sıralama: aktif istismar edilen, yaması olmayan ve kurumlarda yaygın PaperCut 02'de; dar bir LLM framework'ünün kaldırılmış sürümleri 01'de. Ciddiyet ve kitle genişliği PaperCut'ı öne alıyor gibi; tartışmalı.",
+      "kanit": "patch[0] AdalFlow, patch[1] PaperCut.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Acil önlemler: aktif istismar edilen yamasız ürün ile kaldırılmış zehirlenmiş paket arasında sıralama ölçütü net değil.",
+      "not": "PaperCut 01 yapıldı."
+    },
+    {
+      "id": "b41",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.table.note ve sections[0].articles[0].table.note (ai-1 · inclusionAI: 35B'lik Agent-Venus)",
+      "sorun": "İçerikten: İki tablonun notu da eksik değeri açıklıyor. Manşet notu 'Ling 3.3 Flash için barındırılan API olmadığından maliyet ve süre ölçülmedi', ai-1 notu 'boş hücreler kartın bu sayfada vermediği değerler' diyor. TASARIM.md: 'Grafik ve tablolarda yorum, süs ve eksik değer açıklaması yok.' ai-1 notundaki 'Şirketin kendi ölçümü' de kicker'ın yanındaki 'şirketin kendi beyanı' kaynak notunu ve tablo başlığındaki 'inclusionAI'ın model kartındaki' ifadesini tekrarlıyor. Böylece aynı bilgi üç yerde verilmiş oluyor (Dolgu).",
+      "kanit": "telefon-lead.png, masaustu-lead.png, telefon-sec-ai.png, masaustu-sec-ai.png (tablo altı notlar)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b42",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "briefs[3].tag · Kısa Kısa · Microsoft 365 Copilot Salesforce connector",
+      "sorun": "İçerikten: 'ARAÇ · MICROSOFT 365 COPILOT' etiketi telefonda ve masaüstünde (üç sütunlu ızgara) iki satıra kırılıyor. 'COPILOT' ikinci satırın başında metinle aynı satırda yalnız kalıyor ve etiket ile metnin sınırı bulanıklaşıyor. Öteki beş etiket tek satırda. Metin zaten 'Microsoft 365 Copilot' diye başladığı için etiketteki ad metnin ilk sözcükleriyle de tekrar ediyor.",
+      "kanit": "telefon-sec-kisa.png ve masaustu-sec-kisa.png (dördüncü kısa haber)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b43",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.example · Örnek prompt, 2. madde",
+      "sorun": "İçerikten: 'Karar | Sorumlu | Son tarih | Alıntı no' sütun dizisi örnek blokta sarılırken bölünüyor. Tablette ikinci satır '| Son tarih | Alıntı no.' diye boru işaretiyle başlıyor, telefonda 'Son' ile 'tarih' ayrı satırlara düşüyor. Okur kopyalayacağı tablo başlığını bölünmüş görüyor.",
+      "kanit": "tablet-sec-atolye.png ve telefon-sec-atolye.png (örnek prompt bloğu, 2. madde)",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b44",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · wolfSSL",
+      "sorun": "kontrol.py UYARI: 1. paragrafta 10 rakam",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §7 rakam yoğunluğu uyarısı ile §4 güvenlik haberinde etkilenen ve düzeltilmiş sürümleri yazma şartı çatışıyor.",
+      "not": "Rakamlar sürüm aralıkları; Güvenlik karşılaştırması gereği metinde kaldı."
+    },
+    {
+      "id": "b45",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "manşet · paragraf 4",
+      "sorun": "kontrol.py UYARI: 28 kelimelik cümle",
+      "kanit": "tools/kontrol.py",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Cümlenin çoğu model adı ve puan; bölünürse karşılaştırma dağılıyor."
+    },
+    {
+      "id": "b46",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "araştırma süreci",
+      "sorun": "Toplam WebSearch sayısı 25 üst sınırını aştı (yaklaşık 45). Tatil döneminde pencere içi haber azdı; birçok aday ancak açıldıktan sonra pencere dışı çıktı.",
+      "kanit": "kurallar/KURALLAR.md §3 Arama",
+      "durum": "oneri",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §3: tatil günlerinde haber kıtlığında arama sınırının nasıl uygulanacağı ve aday tarihinin aramadan önce nasıl eleneceği yazmıyor.",
+      "not": ""
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 22,
+      "ek_arama": 6,
+      "elenen": [
+        {
+          "baslik": "BBVA'nın AI agent'larına parola paylaşımını yasaklayan sözleşme maddesi",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "Thinking Machines: Inkling 2'de reward seeking ve sandbox atlatma",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "Quesma: açık ağırlıklı modele bir günde arka kapı",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "CMU FlashCUA: hızlı açık computer use",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "Nvidia Dory2.0 4B looped model",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "Microsoft Agensh 1.5",
+          "neden": "pencere dışı (15 Aralık)"
+        },
+        {
+          "baslik": "OpenAI GPT-6.2 Cyber",
+          "neden": "pencere dışı (21 Aralık)"
+        },
+        {
+          "baslik": "Gemini Decision 2",
+          "neden": "pencere dışı (15 Aralık)"
+        },
+        {
+          "baslik": "OpenAI'ın BSD sanısı ispatı",
+          "neden": "pencere dışı (20 Aralık)"
+        },
+        {
+          "baslik": "Hindistan MeitY AI düzenleme taslağı",
+          "neden": "pencere dışı (11 Aralık)"
+        },
+        {
+          "baslik": "Stack Overflow agent anketi",
+          "neden": "tekrar yayın, veri Nisan 2026"
+        },
+        {
+          "baslik": "Claude saved logins",
+          "neden": "pencere dışı (18 Aralık)"
+        },
+        {
+          "baslik": "Nvidia Frontier Model Forum'a katıldı",
+          "neden": "pencere dışı (21 Aralık)"
+        },
+        {
+          "baslik": "WavPub Claude crawler'larını engelledi",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "OpenAI EIM-1'i yeniden kullanıyor",
+          "neden": "birincil kaynak bulunamadı"
+        },
+        {
+          "baslik": "Codex tatil kullanım limiti sıfırlaması",
+          "neden": "kaynak yalnızca X paylaşımı, zayıf"
+        },
+        {
+          "baslik": "Claude Opus'un protein dizilerini sildiği iddiası",
+          "neden": "tek kaynak sosyal medya"
+        },
+        {
+          "baslik": "Musk: Grok 4.8 looped model planı",
+          "neden": "zayıf; Kısa Kısa'ya indi"
+        }
+      ]
+    }
+  }
+}

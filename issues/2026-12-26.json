@@ -1,0 +1,504 @@
+{
+  "date": "2026-12-26",
+  "number": 54,
+  "dateLabel": "Cumartesi, 26 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-29",
+      "text": "PaperCut NG/MF 26.0.8 ve 25.0.15 yayımlanıyor",
+      "ref": "guvenlik-2"
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Copilot code review'da Adaptive modu indirimi bitiyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-03",
+      "text": "Claude'da 2 kata kadar artırılmış limit dönemi bitiyor",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Açık model · inclusionAI",
+    "alert": false,
+    "headline": "Ling-3.3-flash, zekâ endeksinde 41 puanla açık modellerde ikinci",
+    "deck": "inclusionAI'ın MIT lisanslı modeli 560 milyar parametreli, token başına 25 milyarı aktif. Artificial Analysis'in ölçümünde Benchmark sayfasındaki açık modellerden yalnızca Kimi K3.1 Pro önde. Barındırılan bir API henüz yok; model kartındaki kurulumlar sekiz adet 141 GB'lık GPU ya da 4 GPU'lu bir Blackwell node'u istiyor.",
+    "paragraphs": [
+      "inclusionAI'ın Ling-3.3-flash'ı MIT lisanslı açık ağırlıklarla geldi: 560 milyar parametreli modelin token başına 25 milyar parametresi aktif. Ağırlıklar 24 Aralık'ta Hugging Face'e yüklendi; model kartına 25 Aralık'ta SGLang hızlı kurulum adımları eklendi. Model metin, görsel ve video girdisi alıyor ve 1 milyon token'lık context window'u var. Thinking varsayılan olarak açık; kart temperature 1.0, top_p 0.95 ve top_k 20 öneriyor.",
+      "Bağımsız ölçüm modeli açık modellerin üst sırasına koyuyor. Artificial Analysis'in zekâ endeksinde 41 puanla, 150 milyar parametrenin üstündeki açık modeller arasında ikinci; aynı ölçüm önceki sürüm Ling 3.2 Flash'a 30 vermişti. Kapalı modellerle fark sürüyor: endeksin başındaki Claude Opus 5.6 65, GPT-6.3 Astra 61 puanda. Artificial Analysis modeli “biraz uzun konuşan” buluyor: endeksin bir görevi için 195 bin çıktı token'ı üretiyor, benzer açık modellerin medyanı 134 bin.",
+      "Çalıştırmanın bedeli parametre sayısında. Token başına 25 milyar parametre aktif olsa da 560 milyarın tamamı bellekte durmalı. Model kartı 1 milyon token'lık context için 8 adet 141 GB'lık GPU (H200 ya da B200) öneriyor. Alternatif, 4 GPU'lu bir Blackwell node'u (B300, GB300). Speculative decoding için ayrı bir draft model, Ling-3.3-flash-dspark, de yayımlandı.",
+      "Model kartındaki diğer rakamlar inclusionAI'ın kendi ölçümü. Bilgi doğruluğu testi AA-Omniscience'ta halüsinasyon oranı Ling-3.2-flash'taki %34,7'den %20,8'e indi. Kartın kendi tablosunda kapalı modeller kodlamada açık farkla önde. FrontierCode-AA 2.0'da Ling 23,9 puan alırken Claude Opus 5.5 46,9, GPT-6.2 Sol 44,4 alıyor. inclusionAI, SkillsBench'in 87 görevinden 32'sini ve Toolathlon'un 108 görevinden 28'ini kendisinin düzelttiğini de yazıyor."
+    ],
+    "table": {
+      "title": "Artificial Analysis zekâ endeksinde açık ağırlıklı modeller",
+      "cols": [
+        "Model",
+        "Zekâ endeksi",
+        "Görev başına maliyet ($)",
+        "Görev başına süre (dk)"
+      ],
+      "rows": [
+        [
+          "Kimi K3.1 Pro",
+          "43",
+          "4,55",
+          "40,7"
+        ],
+        {
+          "cells": [
+            "Ling 3.3 Flash",
+            "41",
+            "–",
+            "–"
+          ],
+          "highlight": true
+        },
+        [
+          "DeepSeek V4.1 Flash 1214",
+          "40",
+          "1,17",
+          "22,9"
+        ],
+        [
+          "Ling 3.2 Flash",
+          "30",
+          "4,06",
+          "40,8"
+        ]
+      ],
+      "note": "Artificial Analysis, 26 Aralık."
+    },
+    "sources": [
+      {
+        "label": "Hugging Face: Ling-3.3-flash model kartı",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      },
+      {
+        "label": "Artificial Analysis: Ling 3.3 Flash",
+        "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+      },
+      {
+        "label": "Hugging Face: Ling-3.3-flash commit geçmişi",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main"
+      }
+    ],
+    "box": {
+      "items": [
+        "Elinizde 8 adet 141 GB'lık GPU ya da 4 GPU'lu bir B300/GB300 node'u yoksa Ling-3.3-flash denemesini barındırılan bir API çıkana kadar erteleyin. Varsa 1 milyon token'lık context'i kartın SGLang ya da vLLM kurulumuyla deneyin.",
+        "Kendi görev setinizde Kimi K3.1 Pro ve DeepSeek V4.1 Flash 1214 ile yan yana koşun ve çıktı token'ını da kaydedin. Zekâ endeksindeki 43, 41 ve 40 arasındaki fark küçük; Ling'in görev başına 195 bin token'lık uzunluğu ise maliyeti doğrudan etkiliyor.",
+        "Thinking varsayılan açık geliyor; ilk denemeleri model kartının önerdiği temperature 1.0, top_p 0.95 ve top_k 20 ayarlarıyla yapın ki sonuçlarınız kartınkiyle karşılaştırılabilir olsun.",
+        {
+          "text": "vLLM ile gpt-oss servis ediyorsanız 0.36.0'a geçmeden önce çıktıları test ortamında deneyin: `oss-harmony` bağımlılığının yerini yerleşik Rust Harmony parser'ı aldı.",
+          "ref": "gelistirme-1"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Masaüstü agent modelleri, skill ve MCP'yi birleştiren saldırı, kendini geliştiren AI'a devlet desteği, deep research'te kapsam sorunu",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · inclusionAI",
+          "headline": "inclusionAI: 35B'lik Agent-Venus OSWorld-Verified'da %83,1",
+          "paragraphs": [
+            "inclusionAI'ın ölçümüne göre Qwen4-35B-A3B üzerine eğitilen Agent-Venus-35BA3B, bilgisayarda görev yapma testi OSWorld-Verified'da base model'in yaklaşık 22 puan önünde. Apache 2.0 lisanslı model, 125 milyar parametreli kardeşi Agent-Venus-125BA6B ile 25 Aralık'ta Hugging Face'e kondu. İkisi de araç, dosya, tarayıcı ve masaüstü uygulamalarıyla çalışan multimodal agent'lar; büyük model Qwen Community License ile geliyor. Karta göre 35B model 20 testin 19'unda base model'i geçiyor ve 10 davranış güvenliği testinin ortalamasında da karşılaştırılan modellerin önünde. Terminal-Bench 4.1'de ise iki model de DeepSeek-V4.1-Flash-1017'nin gerisinde."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: Agent-Venus-35BA3B",
+              "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
+            },
+            {
+              "label": "Hugging Face: Agent-Venus-125BA6B",
+              "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+            }
+          ],
+          "table": {
+            "title": "inclusionAI'ın model kartındaki ölçümler (%)",
+            "cols": [
+              "Model",
+              "OSWorld-Verified",
+              "Terminal-Bench 4.1"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Agent-Venus-35BA3B",
+                  "83,1",
+                  "12,1"
+                ],
+                "highlight": true
+              },
+              [
+                "Agent-Venus-125BA6B",
+                "85,9",
+                "34,3"
+              ],
+              [
+                "Qwen4-35B-A3B",
+                "61,2",
+                "5,6"
+              ],
+              [
+                "DeepSeek-V4.1-Flash-1017",
+                "–",
+                "39,4"
+              ]
+            ],
+            "note": "Model kartları, 25 Aralık."
+          }
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Agent güvenliği",
+          "headline": "Ayrı ayrı zararsız skill ve MCP aracı birlikte saldırıya dönüşüyor",
+          "paragraphs": [
+            "Tek tek zararsız görünen iki bileşen, aynı agent'ta birleşince yasak bir işi yaptırabiliyor. 24 Aralık'ta arXiv'e konan CrossCraft, hedeflenen ihlali parçalara ayırıp iki ayrı taşıyıcıya (carrier) gömüyor: skill, bellek ya da MCP aracı. Her parça kendi taşıyıcısının en güçlü tespit araçlarından geçiyor; ihlal ancak ikisi birlikte kullanılınca ortaya çıkıyor. Framework, doğrulama geri bildirimini biriktiren bir bellekle sonraki denemeleri yönlendiriyor. Saldırılar, geliştirmede kullanılmayan (held-out) bir modelde, üç taşıyıcı eşleşmesinde denemelerin %50,8'inde başarılı oldu. Değiştirilen bileşenlerin kendi görevlerini tamamlama oranı yalnızca 2,8 puan düştü. Yazarlar somut bir savunma önermiyor; taşıyıcılar arası etkileşimlere karşı savunma geliştirilmesi çağrısı yapıyor."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: CrossCraft, taşıyıcılar arası birleşim saldırıları",
+              "url": "https://arxiv.org/abs/2612.41397"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Politika · Japonya",
+          "headline": "Japonya kendini geliştiren AI projesini Sakana AI'a verdi",
+          "paragraphs": [
+            "Japonya'nın teknoloji ajansı NEDO, kendini geliştiren AI projesi için beş başvuru arasından Sakana AI'ı seçti. Sakana, agent'lar için sıfırdan bir dil modeli ve fiziksel dünyayı gerçek verilerle öğrenen bir dünya modeli kuracak; agent'lar iki modeli de geliştirecek. Kendini geliştirme model tasarımını, algoritmaları, eğitim verisini ve agent'ların kendisini kapsamalı. Sonuçlar drone ve robot kolu gibi makinelerde sınanacak. Proje 2026-2028 mali yıllarını kapsıyor ve çağrının 2026 bütçesi 22 milyar yene kadar."
+          ],
+          "sources": [
+            {
+              "label": "NEDO: proje çağrısı ve seçim sonucu",
+              "url": "https://www.nedo.go.jp/koubo/CD3_100447.html"
+            },
+            {
+              "label": "TNW: Sakana AI NEDO projesine seçildi",
+              "url": "https://thenextweb.com/news/sakana-ai-nedo-self-improving-physical-ai"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Deep research",
+          "headline": "Deep research agent'ları konu değişince kapsamı kaçırıyor",
+          "paragraphs": [
+            "Kullanıcı araştırmanın ortasında kapsamı değiştirdiğinde deep research agent'ları buna tutarlı uyum sağlayamıyor. 24 Aralık'ta yayımlanan EvolvingResearch, 150 çok turlu görev ve 543 işaretlenmiş turla beş frontier modeli aynı ReAct harness'ında sınadı. Senaryolar derinleştirme, bir şarttan vazgeçme, yön değiştirme ve bunların karışımı. Her rapor üç ölçütle puanlanıyor: önceki şartlar hâlâ karşılanıyor mu, yeni şartlar karşılanıyor mu, kapsam aşılıyor mu. En ortak zayıflık kapsama uymak, özellikle konu değiştiğinde. Görev değiştikçe önceki şartlara uyum düşüyor; kullanıcı eski bir şarta döndüğünde o şart yeniden karşılanmayabiliyor. Benchmark ve kod GitHub'da açık."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: EvolvingResearch",
+              "url": "https://arxiv.org/abs/2612.41016"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "vLLM'in yıl sonu sürümü, agent'a kısa kod yazdıran skill'ler",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · vLLM",
+          "headline": "vLLM 0.36.0'da `oss-harmony` yerine yerleşik Harmony parser'ı geldi",
+          "paragraphs": [
+            "vLLM 0.36.0'da gpt-oss için kullanılan `oss-harmony` bağımlılığı kaldırıldı; yerini Rust frontend'indeki yerleşik Harmony renderer ve birleşik parser aldı. 25 Aralık'ta çıkan sürümün breaking change'leri arasında Rust frontend'inden gRPC `Render` servisinin kalkması da var. EPLB ile LoRA birlikte açıldığında servis artık başlangıçta hata veriyor. Qwen4 MoE NVIDIA, AMD ROCm ve Intel XPU'da destekleniyor; Molmo3, Cohere Transcribe 2.0 ve NemotronForDecision da eklendi. 0.35.0'ın notlarına göre eski `grpc_server`, `api_server` ve `run_batch` giriş noktaları ile TorchAO quantization backend'i 0.37.0'da kaldırılacak."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: vLLM sürümleri",
+              "url": "https://github.com/vllm-project/vllm/releases"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · Nvidia",
+          "headline": "Nvidia: nano-code2video, 3D sahne kodunu %51, maliyeti %53 azalttı",
+          "paragraphs": [
+            "Nvidia'nın ölçümüne göre nano-code2video skill'i, yazılı bir brief'ten 3D sahne kuran 23 Code2Video karşılaştırmasında kodu ortalama %51,4 kısalttı. Aynı karşılaştırmalarda oturum token'ı %68,7, maliyet %53,2 düştü. Apache 2.0 lisanslı skill'ler NVlabs'ın nanolize reposunda; repo, agent'a ilk denemede kısa kod yazdırmak için genel bir nano-skill de içeriyor. Skill'ler Claude Code'da `~/.claude/skills/`, Codex'te `~/.codex/skills/` altına kopyalanarak kullanılıyor. Var olan repoyu küçülten nanolize plugin'i 14 Aralık'ta işlenmişti; yeni olan Code2Video skill'i ve sonuçları."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: NVlabs/nanolize",
+              "url": "https://github.com/NVlabs/nanolize"
+            },
+            {
+              "label": "The Decoder: Nvidia'nın nano-code2video agent'ı",
+              "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes"
+            },
+            {
+              "label": "14 Aralık sayısı: Nanolize repoyu sıfırdan yazdırıyor",
+              "url": "#2026-12-14-gelistirme-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "OpenAPI Generator'da record desteği Java istemcilerine yayıldı; AI ile yazılan bir Parquet kütüphanesinin dersleri",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · OpenAPI Generator",
+          "headline": "OpenAPI Generator 7.29.0, dört Java istemcisinde record üretiyor",
+          "paragraphs": [
+            "OpenAPI Generator'ın Jersey2, Apache HttpClient, WebClient ve RestClient istemci üreticileri 24 Aralık'taki 7.29.0 ile `useRecords` seçeneğini destekliyor; modeller Java record'u olarak üretilebiliyor. Spring üreticisinde allOf hiyerarşileri artık düz record'lardan oluşan bir interface'e dönüşüyor. `useSpringBuiltInValidation=true` ayarında request body doğrulaması geri geldi ve yeni bir `validateResponseEntity` seçeneği eklendi. Sürümdeki breaking change'lerden JVM'i ilgilendireni Kotlin'in 2.4.20'ye yükseltilmesi: üretilen Kotlin enum'larında `values()` deprecated, yerine `entries` kullanılmalı. Kotlin-Spring'de UUID alanlarındaki bean validation düzeltildi, jaxrs-spec üreticisindeki Quarkus 3.40.1.2 LTS'e çıktı. Kotlin Multiplatform'da bilinmeyen enum değerleri artık `unknown_default_open_api`'ye çözülüyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: OpenAPI Generator 7.29.0",
+              "url": "https://github.com/OpenAPITools/openapi-generator/releases/tag/v7.29.0"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Okuma · Hardwood",
+          "headline": "Hardwood 1.1 paralel yazıyor; regresyonu nightly benchmark yakaladı",
+          "paragraphs": [
+            "Gunnar Morling'in JVM için yazdığı bağımlılıksız Parquet kütüphanesi Hardwood, 1.1 ile okumanın yanında çok thread'li yazmayı da öğrendi; yerel diske ve S3'e paralel yazabiliyor. InfoQ'nun 25 Aralık'taki yazısına göre Morling kütüphaneyi AI ile geliştirdi, ama temiz tasarım, küçük bir public API ve regresyonları önlemek için insanın hâlâ gerektiğini söylüyor. Proje iki makinede nightly benchmark koşuyor; Apache Otava'nın değişim noktası tespiti, 10.000 kolonluk taramanın 101 ms'den 16,8 saniyeye çıktığı bir regresyonu sürümden önce yakaladı. Yükseltirken iki değişikliğe dikkat: projeksiyonlu okumada index tabanlı erişim artık şema sırasını değil projeksiyon sırasını izliyor, `LogicalType` ve `Encoding` üzerindeki exhaustive switch'lere yeni değerler eklenmeli."
+          ],
+          "sources": [
+            {
+              "label": "InfoQ: Hardwood 1.1 paralel yazma getirdi",
+              "url": "https://www.infoq.com/news/2026/12/java-parquet-writer/"
+            },
+            {
+              "label": "Gunnar Morling: Hardwood 1.1 çıktı",
+              "url": "https://www.morling.dev/blog/now-it-writes-too-hardwood-1-1/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "AI ile hedeflenen PaperCut sunucuları, LLM framework'ünde credential çalan sürümler, CVE'siz wolfSSL açıkları",
+      "patch": [
+        {
+          "text": "PaperCut NG/MF: internetten gelen erişimi bugün kesin; 29 Aralık'ta 26.0.8 ya da 25.0.15'e geçin",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "AdalFlow 1.1.5-1.1.13: kalıcılığı Python'sız silin, secret'ları yenileyin, runner ve image'ları yeniden kurun",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "kicker": "Zehirlenmiş paket · PyPI",
+          "alert": true,
+          "headline": "AdalFlow'un PyPI sürümleri credential çaldı",
+          "paragraphs": [
+            "AdalFlow'un PyPI'daki 1.1.5-1.1.13 sürümleri, import edilince cloud, AI sağlayıcı, Git ve CI secret'larını, SSH anahtarlarını ve tarayıcı verisini çalıyor. LLM framework'ünün bu sürümleri 24 Aralık'ta yüklendi; PyPI 25 Aralık 00:00 UTC civarında kaldırdı, güvenli sürüm 1.1.4. `.pth` dosyası AdalFlow import edilmese de her Python başlangıcında çalıştığından StepSecurity Python ve pip'i çalıştırmadan kontrol etmeyi öneriyor. Lockfile'da `adalflow-runtime` ve `adalflow-common` arayın; `zzzz_adlrt.pth`, `crontab -l`'de `adalflow`, root kurulumlarda `dbus-session-helper` servisi ve `/etc/pam.d/` içinde `adl/hook.sh` ele geçirilme işareti."
+          ],
+          "sources": [
+            {
+              "label": "StepSecurity: AdalFlow PyPI saldırısı",
+              "url": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Aktif istismar · PaperCut",
+          "alert": true,
+          "headline": "PaperCut NG/MF'te hedefli istismar; düzeltme 29 Aralık'ta",
+          "paragraphs": [
+            "PaperCut'a göre internetten erişilebilen NG ve MF sunucuları, AI ile üretilmiş çok adımlı saldırılarla hedefli olarak istismar ediliyor. Açıkları Anthropic'in araştırmacıları Claude yardımıyla laboratuvarda yeniden üretip bildirdi. Düzeltme 26.0.8 ve 25.0.15 ile 29 Aralık'ta Türkiye saatiyle 02:00'de çıkacak; 26.0.7 ve 25.0.14 yetmiyor, 24 ve öncesine backport yok. Hive, Pocket, Mobility Print ve Print Deploy etkilenmiyor. O güne kadar ters proxy dahil gelen internet erişimini kesin. `lib-ext`'te tanımadığınız plugin, bilinmeyen yönetici hesabı ve kısalmış `server.log` ele geçirilme işareti."
+          ],
+          "sources": [
+            {
+              "label": "PaperCut: 29 Aralık güvenlik güncellemesi ön duyurusu",
+              "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Kimlik doğrulama atlatma · wolfSSL",
+          "headline": "wolfSSL'de istemci sertifikası atlatılabiliyordu; CVE yok",
+          "paragraphs": [
+            "wolfSSL'in CVE vermeden kapattığı üç açık, istemci sertifikası doğrulaması açık (`ssl_verify_client on`) bir nginx'te doğrulamayı atlatmaya izin veriyordu. Araştırmacı Abhinav Agarwal 24 Aralık'ta oss-security'de her biri için CVSS 9,1 önerdi. İstemcinin gönderdiği CA'nın worker yeniden başlayana kadar güvenilir kalması 4.2.0-5.9.4'ü etkiliyor, düzeltme 5.9.6'da. `ssl_certificate` dosyasındaki ara sertifikaların CA sayılması (3.11.0-5.9.2) ve session ticket'la TLS 1.3 oturum devamında CertificateVerify'sız sertifika kabulü (5.2.0-5.9.2) 5.9.4'te kapandı. CVE olmadığından CVE'ye dayalı taramalar bunları göstermez; 5.9.6'ya geçin. OpenSSL uyumluluk katmanındaki iki açık 5.9.6'da da düzeltilmiş değil."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: wolfSSL'de CVE'siz düzeltmeler",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/25/3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "ekip-toplanti",
+    "kicker": "Ekip ve süreç",
+    "title": "Toplantı notundan karar kaydı çıkarmak: transcript, alıntı, doğrulama",
+    "intro": "AI'ın çıkardığı toplantı özeti akıcı okunur ama kimin neye karar verdiğini yanlış ya da eksik yazabilir. Özeti transcript'e dayandırıp her kararı bir alıntıya bağlamak, kaydı paylaşmadan önce kontrol edilebilir hale getirir.",
+    "when": "Kararların ve sorumluların sonradan aranacağı mimari, sürüm ve olay toplantılarında işe yarar. Kısa sohbetlerde ağır kalır: Google'a göre 15 dakikadan kısa toplantılarda Meet'in notu hiç oluşmayabiliyor.",
+    "steps": [
+      "Toplantıda transcript'i başlatın. Microsoft'un belgesine göre Teams'te Copilot'a toplantıdan sonra soru sormak için transcript gerekiyor; Copilot yanıtında toplantı sohbetini ve transcript'i kullanıyor ve hangi kaynağa dayandığını gösteriyor. Transcript artık yoksa Copilot o toplantı için kullanılamıyor ve önceki konuşma geçmişi siliniyor.",
+      "Önce alıntıları çıkartın. Anthropic'in belgeleri, 20 bin token'dan uzun belgelerde modelden önce kelimesi kelimesine alıntıları çıkarmasını, analizi yalnızca bu alıntılara dayandırmasını öneriyor. Karar kaydında bu, karar, sorumlu ve tarih geçen cümleleri önce olduğu gibi almak demek.",
+      "“Belirtilmedi” demesine izin verin. Aynı belgeye göre modele belirsizliği kabul etme izni vermek yanlış bilgiyi belirgin biçimde azaltıyor. Sorumlu ya da son tarih transcript'te geçmiyorsa modelin bunu uydurmak yerine boş bırakmasını açıkça isteyin.",
+      "Her maddeyi kaynağına bağlatın. Anthropic, taslak bittikten sonra her iddia için destekleyen alıntıyı buldurmayı, bulunamayan iddiayı geri çektirmeyi öneriyor. Karar kaydında bu, her satırın yanında alıntının numarası demek.",
+      "Paylaşmadan önce okuyun ve alıcıları kontrol edin. Google'ın yardım sayfası, “Take notes for me” özetinin eksik ya da hatalı olabileceğini yazıyor. Meet'te notlar, ayara göre şirket dışındakiler dahil bütün davetlilere gidebiliyor; gizli bir toplantıda bu seçeneği önceden daraltın."
+    ],
+    "example": {
+      "label": "Örnek prompt: transcript'ten karar kaydı",
+      "lang": "text",
+      "code": "Aşağıdaki toplantı transcript'inden bir karar kaydı çıkar.\n\n<transcript>\n{{TRANSCRIPT}}\n</transcript>\n\n1. Önce karar, sorumlu, son tarih ve açık soru içeren cümleleri kelimesi kelimesine alıntıla ve numarala. Uygun alıntı yoksa \"Alıntı bulunamadı\" yaz.\n2. Yalnızca bu alıntılara dayanarak dört sütunlu bir tablo doldur:\n   Karar | Sorumlu | Son tarih | Alıntı no\n3. Sorumlu ya da tarih alıntılarda geçmiyorsa hücreye \"belirtilmedi\" yaz; tahmin etme.\n4. Tabloyu bitirince her satır için destekleyen alıntıyı yeniden kontrol et. Destekleyen alıntı yoksa satırı sil ve yerine [] koy.\n5. Kararla sonuçlanmayan tartışmaları ayrı bir \"Açık sorular\" listesine yaz."
+    },
+    "pitfall": "Kaydı tek kaynak saymak. Google'ın belgesi özetin eksik, hatalı ya da hiç oluşmamış olabileceğini yazıyor; Anthropic de bu tekniklerin halüsinasyonu azalttığını ama sıfırlamadığını söylüyor.",
+    "sources": [
+      {
+        "label": "Anthropic: halüsinasyonu azaltmak",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "label": "Microsoft Support: Teams toplantılarında Copilot",
+        "url": "https://support.microsoft.com/en-us/office/use-copilot-in-microsoft-teams-meetings-0bf9dd3c-96f7-44e2-8bb8-790bedf066b1"
+      },
+      {
+        "label": "Google Meet Yardım: Take notes for me",
+        "url": "https://support.google.com/meet/answer/14754931?hl=en"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük, Python, Java ve trendshift listelerinden · yıldızlar 26 Aralık",
+    "items": [
+      {
+        "name": "pingdotgg/t3code",
+        "url": "https://github.com/pingdotgg/t3code",
+        "stars": "112.410",
+        "starsValue": 112410,
+        "lang": "TypeScript",
+        "cat": "Agent arayüzü",
+        "why": "Claude Code, Codex ve diğer kodlama agent'larını herhangi bir bilgisayardan ya da telefondan yöneten uygulama. 26 Aralık'taki v0.1.18 yerleşik GitHub Copilot girişini, pencere kapanınca agent'ları çalıştırmaya devam eden tray modunu ve anahtarı sohbete yapıştırmadan geçiren `/secret` komutunu getirdi.",
+        "meta": "TypeScript · Agent arayüzü"
+      },
+      {
+        "name": "ccch1mneyyy/dsh-Go",
+        "url": "https://github.com/ccch1mneyyy/dsh-Go",
+        "stars": "78.014",
+        "starsValue": 78014,
+        "lang": "Dart",
+        "cat": "Mobil agent",
+        "why": "Kodlama agent'larını telefonda çalıştırıp bilgisayarı uzaktan kontrol eden uygulama. 22 Aralık'taki 2.3.0 Windows'un yanına macOS ve Linux masaüstü sürümlerini ve Android'de ekranı ChatGPT ile paylaşıp telefonu ona kullandıran Skydive Lab'i ekledi.",
+        "meta": "Dart · Mobil agent"
+      },
+      {
+        "name": "vllm-project/vllm",
+        "url": "https://github.com/vllm-project/vllm",
+        "stars": "99.606",
+        "starsValue": 99606,
+        "lang": "Python",
+        "cat": "Inference",
+        "why": "LLM'leri yüksek throughput ve verimli bellek kullanımıyla servis eden inference motoru. 25 Aralık'taki 0.36.0 Qwen4 MoE desteğini getirdi ve gpt-oss için `oss-harmony` bağımlılığının yerine yerleşik Harmony parser'ını koydu.",
+        "meta": "Python · Inference"
+      },
+      {
+        "name": "0x0funky/agent-sprite-forge",
+        "url": "https://github.com/0x0funky/agent-sprite-forge",
+        "stars": "7.490",
+        "starsValue": 7490,
+        "lang": "Python",
+        "cat": "Oyun varlıkları",
+        "why": "Agent'lara 2D oyun görselleri ve tarayıcıda oynanan oyunlar ürettiren skill paketi. 24 Aralık'taki v1.0.0 tek dosyalık üç oynanabilir HTML oyunu ve Claude Code, Codex, Grok ve Antigravity CLI desteğini getirdi.",
+        "meta": "Python · Oyun varlıkları"
+      },
+      {
+        "name": "thesysdev/openui",
+        "url": "https://github.com/thesysdev/openui",
+        "stars": "26.123",
+        "starsValue": 26123,
+        "lang": "TypeScript",
+        "cat": "Generative UI",
+        "why": "Generative UI için açık bir standart ve React, Vue, Svelte ve Angular paketleri. 22 Aralık'taki react-ui 0.20.8 dashboard'lara sorguları model çağırmadan yeniden çalıştıran Refresh düğmesini ekledi; `promptOptions` artık her sorguda yenileme aralığı istiyor.",
+        "meta": "TypeScript · Generative UI"
+      },
+      {
+        "name": "OpenAPITools/openapi-generator",
+        "url": "https://github.com/OpenAPITools/openapi-generator",
+        "stars": "26.935",
+        "starsValue": 26935,
+        "lang": "Java",
+        "cat": "Kod üretimi",
+        "why": "OpenAPI belgelerinden API istemcisi, sunucu iskeleti ve doküman üreten araç. 24 Aralık'taki 7.29.0 dört Java istemcisine `useRecords` desteği ve n8n community node üreticisini getirdi.",
+        "meta": "Java · Kod üretimi"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending günlük",
+        "url": "https://github.com/trending?since=daily"
+      },
+      {
+        "label": "GitHub Trending Python",
+        "url": "https://github.com/trending/python?since=daily"
+      },
+      {
+        "label": "GitHub Trending Java",
+        "url": "https://github.com/trending/java?since=daily"
+      },
+      {
+        "label": "Trendshift",
+        "url": "https://trendshift.io/"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Şirket beyanı · xAI",
+      "text": "Elon Musk'ın 24 Aralık'taki paylaşımına göre Grok 4.8, daha önce Grok 4.9 için planlanan 1,8 trilyon parametreli looped (katmanları birden çok kez çalıştıran) model olacak. Musk bu modelin 1,7 trilyonluk looped olmayan sürümü çok geride bıraktığını söylüyor; Noel'den kısa süre sonra en az bir beta vaat etti.",
+      "url": "https://forklog.com/en/musk-revises-grok-4-8-plans-announces-beta-version/"
+    },
+    {
+      "tag": "Araç · Vercel",
+      "text": "Z.ai'ın GLM-5.4'ü 24 Aralık'tan itibaren Vercel Token Pass'te. Ekip başına aylık 5 dolarlık plan, yalnızca GLM-5.4'te kullanılırsa 75 dolarlık token içeriyor; 5 saatlik pencerede aylık hakkın %20'siyle sınırlı. 20 dolarlık Plus bu sınırı kaldırıyor.",
+      "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
+      "ref": "#2026-12-24-ai-1"
+    },
+    {
+      "tag": "Ürün · ChatGPT",
+      "text": "OpenAI'ın yardım sayfasına göre ChatGPT web aramasında sorguyu konuşmadan, konumdan ve Memory'deki tercihlerden kuruyor. Memory'yi kapatmak kişiselleştirmeyi tamamen kaldırmıyor; geçici sohbette “Unpersonalized” seçeneği custom instructions'ı da kapatıyor.",
+      "url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization"
+    },
+    {
+      "tag": "Araç · Salesforce",
+      "text": "Microsoft'un 24 Aralık'ta güncellenen MC1603749 duyurusuna göre Microsoft 365 Copilot'ın Salesforce connector'ı public preview'da; genel kullanıma açılması 30 Ocak 2027 hedefleniyor. Connector canlı Salesforce verisine Salesforce'un beta MCP sunucusuyla, kullanıcının kendi yetkileriyle erişiyor ve her kayıt değişikliği için onay istiyor.",
+      "url": "https://mwpro.co.uk/blog/2026/12/24/mc1603749-microsoft-copilot-adds-salesforce-integration-with-live-crm-data-and-sales-skills-in-public-preview-2"
+    },
+    {
+      "tag": "Politika · Japonya",
+      "text": "Japonya hükümeti çip, AI ve robot dahil 17 alanı kapsayan yaklaşık 160 trilyon yenlik büyüme planını onayladı. Rakam devlet ve özel yatırımın toplam tahmini; devletin payı şimdilik yaklaşık 27 trilyon yen, plan Nisan 2027'den itibaren beş yılı kapsıyor.",
+      "url": "https://thenextweb.com/news/japan-chip-plan-160-trillion-yen-ai-robots-rapidus"
+    },
+    {
+      "tag": "İddia · ByteDance",
+      "text": "The Information'ın üç kaynağa dayandırdığı habere göre ByteDance'in AI modellerinden sorumlu yöneticisi Wu Yonghui şirketten ayrıldı. Google'da Gemini üzerinde de çalışan Wu, Şubat 2025'te ByteDance'e geçmişti; şirket ayrılığı duyurmadı.",
+      "url": "https://thenextweb.com/news/wu-yonghui-leaves-bytedance-seed-ai-google-deepmind"
+    }
+  ]
+}
