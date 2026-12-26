@@ -6,6 +6,13 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Ara sürüm (v1.1):** yeni özellik ya da tasarım değişikliği
 - **Düzeltme (v1.0.1):** hata düzeltmeleri
 
+## v1.4 · 26 Aralık 2026
+
+- **Hakkında akışı:** sayfa, kaydırdıkça kendini çizen 11 mürekkep sahnesine dönüştü; sahneleri bir ip bağlar. Koyu temada kedi beyaz olur. Hareketi azalt tercihine uyar, JavaScript yoksa metin okunur kalır.
+- **Paylaş:** haber sonundaki işaret tonsuz açık kutu ve ok oldu; haber başına paylaşım sayfaları (`h/`).
+- **Masthead:** yalnızca “Her sabah derlenir”.
+- **Yapışkan menü:** kademeli bulanık geçiş; telefonda ve tablette ekranın iki kenarına kadar uzanır.
+
 ## v1.3 · 13 Aralık 2026
 
 ### Logo

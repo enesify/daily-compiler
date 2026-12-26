@@ -1227,15 +1227,46 @@ CF_BEACON = ("<script type=\"module\" src=\"https://static.cloudflareinsights.co
              "data-cf-beacon='{\"token\": \"52328894630244f9a20ec542dba93012\"}'></script>")
 
 
+# Hakkında akışı: (çizim no, kırpma, başlık, metin). Çizimler tools/akis/kartlar.js içinde; metin burada durur.
+AKIS = [
+    (4, '0 408 1080 822', 'Gece kaynaklar taranır',
+     '<p>Model son 24–48 saatin haberlerini tarar ve asıl kaynakları okur.</p>'),
+    (5, '70 400 950 805', 'Haberleri bir yapay zekâ modeli yazar',
+     '<p>Her sayı otomatik olarak hazırlanır. Model, haberleri kendi cümleleriyle özetler.</p>'),
+    (6, '70 372 950 783', 'Üç yapay zekâ editörü denetler',
+     '<p>Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler.</p>'),
+    (7, '70 358 950 794', 'Yanlışlar yayından önce düzeltilir',
+     '<p>19 Aralık taslağındaki bu cümle kaynakla uyuşmuyordu; doğruluk editörü yayından önce yakaladı. Sayı, bu düzeltmelerden sonra yayımlanır.</p>'),
+    (11, '90 340 890 800', 'Her şirkete aynı ölçü uygulanır',
+     '<p>Gazeteyi yazan modeli geliştiren şirket de gazetede haberleri çıkan yapay zekâ şirketlerinden biri olduğu için o şirketin haberlerinde bir çıkar çatışması vardır. Bu haberlere de diğer şirketlerle aynı etiketler, çekinceler ve ölçütler uygulanır; övgü sıfatı kullanılmaz.</p><p>Manşete ya da büyük habere çıkan ürün duyurularında, hangi şirketten olursa olsun, şartlar ve sınırlar şirket dışındaki bir kaynakta da aranır.</p>'),
+    (12, '90 480 950 710', 'Yayından önce bir insan okumaz',
+     '<p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir.</p>'),
+    (10, '60 340 960 870', 'Kaynak hep elinizin altında',
+     '<p>Bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>'),
+    (3, '25 205 1040 1020', 'Bir sayıda neler var?',
+     '<p>Yazılım, yapay zekâ ve güvenlik haberleri. Her sayının Atölye bölümü okura hemen deneyebileceği bir yöntemi adım adım gösterir; <a href="{benchmark}">Benchmark</a> sayfası modellerin bağımsız tablolardaki güncel sıralamasını verir.</p>'),
+    (19, '100 410 920 800', 'Reklam, üyelik, çerez yok',
+     '<p>Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>'),
+    (20, '0 310 1080 870', 'Yarın sabah yenisi kapıda',
+     '<p><a href="{index}">Son sayıyı okuyun</a> ya da <a href="{arsiv}">arşive</a> göz atın.</p>'),
+]
+
+
+def akis_cizim(k, vb):
+    return f'<svg class="cizim{" gece" if k == 4 else ""}" data-kart="{k}" viewBox="{vb}" aria-hidden="true"></svg>'
+
+
 def render_about(ctx):
-    return f"""<main id="issue" class="about">
-<h2>Hakkında</h2>
-<p>The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir. Her sayının Atölye bölümü okura hemen deneyebileceği bir yöntemi adım adım gösterir; Benchmark sayfası modellerin bağımsız tablolardaki güncel sıralamasını verir. Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>
-<h3>Nasıl hazırlanıyor?</h3>
-<p>Her sayı otomatik olarak, bir yapay zekâ modeli tarafından hazırlanır. Model son 24–48 saatin haberlerini tarar, asıl kaynakları okur ve haberleri kendi cümleleriyle özetler. Yayından önce üç ayrı yapay zekâ editörü taslağı inceler. Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler. Sayı, bu düzeltmelerden sonra yayımlanır.</p>
-<p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir: bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>
-<p>Gazeteyi yazan modeli geliştiren şirket de gazetede haberleri çıkan yapay zekâ şirketlerinden biri olduğu için o şirketin haberlerinde bir çıkar çatışması vardır. Bu haberlere de diğer şirketlerle aynı etiketler, çekinceler ve ölçütler uygulanır; övgü sıfatı kullanılmaz. Manşete ya da büyük habere çıkan ürün duyurularında, hangi şirketten olursa olsun, şartlar ve sınırlar şirket dışındaki bir kaynakta da aranır.</p>
-</main>"""
+    links = {"benchmark": esc(ctx.href("benchmark.html")), "arsiv": esc(ctx.href("arsiv.html")), "index": esc(ctx.href("index.html"))}
+    out = [f'<link rel="stylesheet" href="{esc(asset(ctx, "assets/akis.css"))}">'
+           '<noscript><style>.cizim,.ip{display:none!important}</style></noscript>'
+           '<main id="issue" class="akis"><section class="sahne ilk"><div class="soz"><h2>Hakkında</h2>'
+           '<p class="spot">The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir.</p>'
+           f'</div>{akis_cizim(1, "60 385 1000 850")}</section>']
+    for i, (k, vb, h, p) in enumerate(AKIS):
+        out.append('<svg class="ip" aria-hidden="true"><path/></svg>'
+                   f'<section class="sahne{"" if i % 2 else " ters"}"><div class="soz"><h3>{h}</h3>{p.format(**links)}</div>{akis_cizim(k, vb)}</section>')
+    return "\n".join(out) + "</main>"
 
 
 def render_feed(issues, base):
@@ -1382,7 +1413,8 @@ def main():
     write("arsiv.html", page(ctx, f"Arşiv · {SITE_NAME}", "Tüm sayılar", render_archive(ctx),
                              base + "arsiv.html" if base else None, base=base))
     write("hakkinda.html", page(ctx, f"Hakkında · {SITE_NAME}", "The Daily Compiler nasıl hazırlanıyor: kaynaklar, seçim ve üç editörlü inceleme",
-                                render_about(ctx), base + "hakkinda.html" if base else None, base=base))
+                                render_about(ctx), base + "hakkinda.html" if base else None, base=base,
+                                scripts=f'<script src="{esc(asset(ctx, "assets/akis.js"))}" defer></script>'))
     if models:
         write("benchmark.html", page(ctx, f"Benchmark · {SITE_NAME}", "Yapay zekâ modelleri: bağımsız ölçümlerle zekâ, kodlama, maliyet ve süre sıralaması",
                                     render_models(ctx), base + "benchmark.html" if base else None, base=base,

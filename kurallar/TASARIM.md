@@ -4,9 +4,9 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 
 ## Dil
 
-- Görsel yok; tek istisna 404 sayfasındaki çizgi çizim (yayıncı onaylı). Kimlik tipografi, ince çizgiler, kâğıt zemin ve tek vurgu rengiyle (petrol) kurulur. Emoji, stok görsel, gölge, gradyan ve süs öğesi kullanılmaz; ikonlar sitenin çizgi ikonlarıdır.
+- Görsel yok; iki istisna var, ikisi de yayıncı onaylı: 404 sayfasındaki çizgi çizim ve Hakkında akışı (aşağıda). Sayılara, arşive ve Benchmark'a çizim girmez. Kimlik tipografi, ince çizgiler, kâğıt zemin ve tek vurgu rengiyle (petrol) kurulur. Emoji, stok görsel, gölge, gradyan ve süs öğesi kullanılmaz; ikonlar sitenin çizgi ikonlarıdır.
 - Yazı tipleri: başlık ve metin Newsreader, etiketler IBM Plex Sans Condensed, kod IBM Plex Mono. Etiket büyük harf ve harf aralıklı, metin serif.
-- Hareket yalnızca okurun bir eylemine yanıt olarak (açma, kopyalama onayı) kullanılır.
+- Hareket yalnızca okurun bir eylemine yanıt olarak (açma, kopyalama onayı, Hakkında'da kaydırma) kullanılır.
 
 ## Seyreklik ve tutarlılık
 
@@ -46,6 +46,13 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 - Yalnızca manşette, bölüm haberlerinde ve Atölye'de; Kısa Kısa'da yok. Telefonda katlı haberde görünmez, "Devamı" ile açılınca görünür.
 - Renk mürekkep (koyu temada kâğıt); ton dolgusu kullanılmaz. Petrol yalnızca fareyle üstüne gelince ve "kopyalandı" anında; kopyalanınca kutu söner, yerinde ✓ çizilir. Yeni renk, ikinci simge ya da etiket eklenmez. Kaynak okuna (↗) benzeyen çapraz ok kullanılmaz.
 - 0,706em kare yuva, alt kenar taban çizgisinde; satır yüksekliği değişmez. Çizgi 4/3 px (3× ekranda tam piksel), 1× ekranda 1 px'lik ayrı çizim. Son sözcükle birlikte satır sonunda bölünmez.
+
+## Hakkında akışı
+
+- Hakkında, okur kaydırdıkça çizilen sahnelerden oluşur (26 Aralık 2026, yayıncı onaylı). Her sahne bir başlık, kısa bir metin ve bir çizimdir; bilgi her zaman gerçek metinde durur, çizim onu tekrar eder ya da şakasını yapar, tek başına bilgi taşımaz.
+- Çizim dili: kalınlığı değişen mürekkep hatlar, kâğıt dolgular, tek vurgu petrol. Kırmızı, gölge ve gradyan yok. Kedi mürekkebin rengini alır: açık temada siyah, koyu temada beyaz; gece sahnesi iki temada da koyudur.
+- El yazısı (Mansalva) yalnızca çizimlerin içindeki notlarda kullanılır; başlık ve metin Newsreader'dır. Sitenin başka hiçbir yerinde el yazısı kullanılmaz.
+- Çizim sahne görününce bir kez, en çok 2,6 saniyede çizilir; dokununca yeniden çizilir. Kendi kendine dönen hareket yoktur. Hareketi azalt tercihinde her şey hazır görünür, JavaScript yoksa yalnızca metin kalır.
 
 ## Ekranlar
 
