@@ -4,9 +4,9 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 
 ## Dil
 
-- Görsel yok; iki istisna var, ikisi de yayıncı onaylı: 404 sayfasındaki çizgi çizim ve Hakkında akışı (aşağıda). Sayılara, arşive ve Benchmark'a çizim girmez. Kimlik tipografi, ince çizgiler, kâğıt zemin ve tek vurgu rengiyle (petrol) kurulur. Emoji, stok görsel, gölge, gradyan ve süs öğesi kullanılmaz; ikonlar sitenin çizgi ikonlarıdır.
+- Görsel yok; iki istisna var, ikisi de yayıncı onaylı: 404 sayfasındaki çizim ve Hakkında akışı (ikisi de aynı el çizimi dilinde; aşağıda). Sayılara, arşive ve Benchmark'a çizim girmez. Kimlik tipografi, ince çizgiler, kâğıt zemin ve tek vurgu rengiyle (petrol) kurulur. Emoji, stok görsel, gölge, gradyan ve süs öğesi kullanılmaz; ikonlar sitenin çizgi ikonlarıdır.
 - Yazı tipleri: başlık ve metin Newsreader, etiketler IBM Plex Sans Condensed, kod IBM Plex Mono. Etiket büyük harf ve harf aralıklı, metin serif.
-- Hareket yalnızca okurun bir eylemine yanıt olarak (açma, kopyalama onayı, Hakkında'da kaydırma) kullanılır.
+- Hareket yalnızca okurun bir eylemine yanıt olarak (açma, kopyalama onayı, Hakkında'da kaydırma) kullanılır. Tek istisna 404: çizim sayfa açılınca bir kez çizilir.
 
 ## Seyreklik ve tutarlılık
 
@@ -51,7 +51,8 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 
 - Hakkında, okur kaydırdıkça çizilen sahnelerden oluşur (26 Aralık 2026, yayıncı onaylı). Her sahne bir başlık, kısa bir metin ve bir çizimdir; bilgi her zaman gerçek metinde durur, çizim onu tekrar eder ya da şakasını yapar, tek başına bilgi taşımaz.
 - Çizim dili: kalınlığı değişen mürekkep hatlar, kâğıt dolgular, tek vurgu petrol. Kırmızı, gölge ve gradyan yok. Kedi mürekkebin rengini alır: açık temada siyah, koyu temada beyaz; gece sahnesi iki temada da koyudur.
-- El yazısı (Mansalva) yalnızca çizimlerin içindeki notlarda kullanılır; başlık ve metin Newsreader'dır. Sitenin başka hiçbir yerinde el yazısı kullanılmaz.
+- El yazısı (Mansalva) yalnızca Hakkında ve 404 çizimlerinin içindeki notlarda kullanılır; başlık ve metin Newsreader'dır. Sitenin başka hiçbir yerinde el yazısı kullanılmaz.
+- Siyah kedi sitenin maskotudur; yalnızca bu çizimlerde görünür. 404'te büyük 404'ün sıfırında oturur, çevresinde aranıp bırakılmış sayfalar vardır. Çizim sayfanın neden bulunamadığını anlatmaz; nedenler metinde kalır.
 - Çizim sahne görününce bir kez, en çok 2,6 saniyede çizilir; dokununca yeniden çizilir. Kendi kendine dönen hareket yoktur. Hareketi azalt tercihinde her şey hazır görünür, JavaScript yoksa yalnızca metin kalır.
 
 ## Ekranlar

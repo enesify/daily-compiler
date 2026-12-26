@@ -9,7 +9,7 @@ export const rr=(a,b)=>a+(b-a)*R();
 const nz=(t,p)=>Math.sin(t*.9+p)*.5+Math.sin(t*2.3+p*1.7)*.32+Math.sin(t*5.3+p*.6)*.18;
 export function el(t,a={},p=cur){const e=document.createElementNS(NS,t);for(const k in a)k==='fill'?e.style.fill=a[k]:e.setAttribute(k,a[k]);p.appendChild(e);if(t!=='g'&&t!=='clipPath'&&p.nodeName!=='clipPath')(p.ownerSVGElement||p)._ops.push(e);return e}
 export function start(svg,s){cur=svg;svg._ops=[];seed=s*7919+13}
-export function G(x,y,rot,sc,fn){const old=cur;cur=el('g',{transform:`translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})`});fn();cur=old}
+export function G(x,y,rot,sc,fn,a={}){const old=cur;cur=el('g',{transform:`translate(${x} ${y}) rotate(${rot||0}) scale(${sc||1})`,...a});fn();cur=old}
 const col=c=>C[c]||c;
 function cr(p,closed){const o=[],n=p.length,g=i=>closed?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];
   for(let i=0;i<(closed?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);const L=Math.hypot(c[0]-b[0],c[1]-b[1]),k=Math.max(3,Math.ceil(L/7));

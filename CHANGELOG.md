@@ -9,6 +9,7 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 ## v1.4 · 26 Aralık 2026
 
 - **Hakkında akışı:** sayfa, kaydırdıkça kendini çizen 11 mürekkep sahnesine dönüştü; sahneleri bir ip bağlar. Koyu temada kedi beyaz olur. Hareketi azalt tercihine uyar, JavaScript yoksa metin okunur kalır.
+- **404:** aynı el çizimi diliyle yenilendi: 404'ün sıfırında oturan maskot kedi ve aranıp bırakılmış sayfalar; açılışta bir kez çizilir.
 - **Paylaş:** haber sonundaki işaret tonsuz açık kutu ve ok oldu; haber başına paylaşım sayfaları (`h/`).
 - **Masthead:** yalnızca “Her sabah derlenir”.
 - **Yapışkan menü:** kademeli bulanık geçiş; telefonda ve tablette ekranın iki kenarına kadar uzanır.
