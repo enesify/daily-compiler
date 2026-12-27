@@ -62,8 +62,8 @@ BOLUNEN = r"""async () => {
     e.parentElement.appendChild(k); const g = k.getBoundingClientRect().width; k.remove();
     if (g <= e.parentElement.clientWidth) out.push('“' + e.textContent.trim().slice(0, 40) + '” (' + ((e.closest('section[id]') || {}).id || '') + ')');
   }
-  // Düz metinde sürümlü adlar (“Opus 5.5”, “Gemini 4 Neon”, “JDK 28”) ve büyük harfli kısa adlar (“ML-KEM-768”)
-  const re = /\b[A-Z][\w-]*[ \u00a0][A-Z]?\d+(?:[.,]\d+)*(?:[ \u00a0][A-Z][a-z]{2,9}\b)?|(?<![\w-])[A-Z]{2,5}(?:-[A-Z]{2,5})+(?:-\d+)?(?![\w-])/g;
+  // Düz metinde sürümlü adlar (“Opus 5.5”, “Gemini 4 Neon”, “JDK 28”; “Forumu 25 Aralık” tarih, sürüm değil) ve büyük harfli kısa adlar (“ML-KEM-768”)
+  const re = /\b[A-Z][\w-]*[ \u00a0][A-Z]?\d+(?:[.,]\d+)*(?![.,]?\d|[ \u00a0](?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık))(?:[ \u00a0][A-Z][a-z]{2,9}\b)?|(?<![\w-])[A-Z]{2,5}(?:-[A-Z]{2,5})+(?:-\d+)?(?![\w-])/g;
   const w = document.createTreeWalker(document.querySelector('main') || document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = w.nextNode()) && out.length < 8;) {
     if (!n.parentElement.offsetParent || n.parentElement.closest('pre, code, script, style')) continue;

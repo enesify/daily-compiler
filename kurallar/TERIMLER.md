@@ -8,7 +8,7 @@ Türkçe ek İngilizce terime kesme işaretiyle gelir: secret'lar, branch'te, en
 
 ## İngilizce kalır
 
-secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat, recipe (eğitim), compute, prefill, baseline, bounding box, parser, parse, instance (bulut), string, tag manager, cookie banner, issue (GitHub), allowlist, blocklist, mirror, seed (yatırım turu), CMEK, rotate (secret), non-deterministic, managed settings (ürün ayarı adı), admin (yalnızca ürünlerdeki rol adı: “GitHub'ın admin rolü”), preview (public preview), credential, command injection, production (prod; “production ortamı”), time horizon (METR'in ölçüsü; ilk geçtiği yerde kısaca açıklanır), lockfile, substring, binding (dil binding'i), agent, race condition, gateway, serialization, deserialization, human-in-the-loop, best-effort, snapshot, post-quantum (PQC), KV cache, attention, Zero Data Retention (ZDR), repo, build, fragment, honeypot, incident response ve postmortem (süreç adı olarak), subagent, deep research (ürün özelliği), research preview, DoS.
+secret, token, runtime, event, branch, merge, pull request, commit, workflow, pipeline, shell, reverse proxy, thinking (süre ve seviye), endpoint, backend, frontend, control plane, data plane, framework, adapter, plugin, extension (ürün adı olarak: Copilot Extensions, VS Code extension), hook, skill, harness, sandbox, breaking change, deprecated, release candidate, heap dump, thread dump, allocation, garbage collector (GC), transcript (agent ya da sohbet dökümü), log, loglama, trace, rollout, checkpoint, alignment, speech-to-speech, read-your-writes, fine-tuning, inference, context window, prompt, benchmark, trust store, keystore, container, cluster (altyapıda), load balancer, rate limit, feature flag, stealth (şirket için), redaksiyon (redaction), handshake, header (HTTP ve protokol başlığı), script, stateless, stateful, full precision, judge (LLM judge, judge model), CTF (capture the flag), distillation, chunking (chunk'lara ayırmak), embedding, vault (parola yöneticisinde), sampling, warm-up, recursive self-improvement, medyan, reasoning (reasoning seviyesi, reasoning metni), pretraining, registry, code golf, computer use, zero-day, frontier model, base model, flag (komut satırı, JVM), polling, backtracking, slow path, foreign key, window function, seat, recipe (eğitim), compute, prefill, baseline, bounding box, parser, parse, instance (bulut), string, tag manager, cookie banner, issue (GitHub), allowlist, blocklist, mirror, seed (yatırım turu), CMEK, rotate (secret), non-deterministic, managed settings (ürün ayarı adı), admin (yalnızca ürünlerdeki rol adı: “GitHub'ın admin rolü”), preview (public preview), credential, command injection, production (prod; “production ortamı”), time horizon (METR'in ölçüsü; ilk geçtiği yerde kısaca açıklanır), lockfile, substring, binding (dil binding'i), agent, race condition, gateway, serialization, deserialization, human-in-the-loop, best-effort, snapshot, post-quantum (PQC), KV cache, attention, Zero Data Retention (ZDR), repo, build, fragment, honeypot, incident response ve postmortem (süreç adı olarak), subagent, deep research (ürün özelliği), research preview, DoS.
 
 ## Türkçesi yerleşik, Türkçe yazılır
 
@@ -36,7 +36,7 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\b(heap|thread) döküm\w*` | heap dump, thread dump |
 | `\bayırma(sı|lar)?\b` | allocation |
 | `\bkayıt (tutma|kodu|düzeni)\b` | loglama, log kodu |
-| `\bhizalama\w*` | alignment |
+| `\bhizal(a|ıyor|an)\w*` | alignment |
 | `\bkarart\w*` | redaksiyon (redaction) |
 | `\banı(lar|ları|ların|ya|yı|sı|nın)?\b` | bellek kaydı (agent belleğinde) |
 | `\bemekli\w*` | arşive kaldırılan (Apache Attic), desteği sona eren |
@@ -63,7 +63,11 @@ Sol sütundaki kalıp `tools/kontrol.py` tarafından uyarı olarak yakalanır. B
 | `\bkod golf\w*` | code golf |
 | `\bön kimlik\w*` | kimlik doğrulamasız (pre-auth) |
 | `\börnekl(iyor|eyip|eyen|enen|enir)\w*` | nesnesini oluşturmak (instantiate) |
-| `\bbilgisayar kullanım\w*` | computer use |
+| `\bbilgisayar kullan(ım|ma)\w*` | computer use |
+| `\bizleme hatt\w*` | pipeline (izleme pipeline'ı) |
+| `\bters proxy\w*` | reverse proxy |
+| `\bdüşünme süre\w*` | thinking süresi |
+| `\bkabu(k|ğu|ğunu|ğa|kta)\b` | shell |
 | `\bsıfırıncı gün\w*` | zero-day |
 | `\böncü model\w*` | frontier model |
 | `\b(temel|taban) model\w*` | base model |

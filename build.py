@@ -122,6 +122,9 @@ def ref_label(label):
     return f'<span class="nw"><i class="xi xr" aria-hidden="true"></i>{t[0]}</span>' + (" " + keep_ids(t[1]) if len(t) > 1 else "")
 
 
+AYLAR = "(?:Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)"
+
+
 def keep_ids(h):
     """Kimlikler ve sürümlü adlar satır sonunda tireden bölünmesin: CVE/GHSA kimlikleri (“(CVE-” | “2026-76466”),
     tireden sonra rakam gelen model ve ürün adları (“GPT-” | “6.2”, “Ling-3.2-” | “air”). Türkçe eki de birlikte tutulur."""
@@ -130,7 +133,7 @@ def keep_ids(h):
     # Büyük harfli kısa adlar (ML-KEM, ML-KEM-768, SLH-DSA): “ML-” | “KEM” diye bölünmesin
     h = re.sub(r"(?<![\w&#\-])([A-Z]{2,5}(?:-[A-Z]{2,5})+(?:-\d+)?" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
     # Boşlukla ayrılan sürüm: ad ile numara bir arada (“Opus 5.5”, “Kimi K3”, “JDK 28”)
-    h = re.sub(r"(?<![\w&#])([A-Z][\w\-]*) ([A-Z]?\d+(?:[.,]\d+)*" + ek + r")(?![\w\-])",
+    h = re.sub(r"(?<![\w&#])([A-Z][\w\-]*) ([A-Z]?\d+(?:[.,]\d+)*" + ek + r")(?![\w\-]|\u00a0" + AYLAR + ")",   # “Forumu 25 Aralık” sürüm değil
                lambda m: (f'<span class="nw">{m.group(1)} {m.group(2)}</span>' if "-" in m.group(1)
                           else f"{m.group(1)}\u00a0{m.group(2)}"), h)   # “Terminal-Bench 4.1” tireden de bölünmesin
     # Harfle devam eden ara parçalar da (“V4.1-Flash-1214”: “V4.1-” | “Flash-1214” diye bölünmesin)
@@ -139,12 +142,18 @@ def keep_ids(h):
     # Sıfırla başlayan build numarası olan sürümler (“12.4.3-03670”): “12.4.3-” | “03670” diye bölünmesin
     h = re.sub(r"(?<![\w.\-])(\d+(?:\.\d+)+-0\d+" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
     # Büyük harfli önekli tireli adlar (“HIPAA-ready”, “AI-native”): “HIPAA-” | “ready” diye bölünmesin
-    h = re.sub(r"(?<![\w&#\-])([A-Z]{2,6}-[a-z]{2,12}" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
+    h = re.sub(r"(?<![\w&#\-])([A-Z]{1,6}-[a-z]{2,12}" + ek + r")(?![\w\-])", r'<span class="nw">\1</span>', h)
+    # Tireden sonra büyük harfle süren adlar (“GPT-Ada”, “T-Head”) ve küçük harfli paket adları (“claude-code”)
+    h = re.sub(r"(?<![\w&#\-/.>])([A-Z][A-Za-z0-9]*(?:-[A-Z][A-Za-z0-9]*)+" + ek + r")(?![\w\-])",
+               lambda m: m.group(1) if len(m.group(1)) > 26 else f'<span class="nw">{m.group(1)}</span>', h)
+    h = re.sub(r"(?<![\w&#\-/.>])([a-z][a-z0-9]*(?:-[a-z0-9]+)+" + ek + r")(?![\w\-])",
+               lambda m: m.group(1) if len(m.group(1)) > 20 else f'<span class="nw">{m.group(1)}</span>', h)
     # İki sözcüklü adlar: kısa büyük harfli sözcük ile yanındaki ad (“VS Code”, “Jakarta EE 11”, “Spring AI”)
     h = re.sub(r"(?<![\w&#])([A-Z]{2,3}) (?=[A-Z][a-z]{2,10}\b)", "\\1\u00a0", h)
     h = re.sub(r"(?<![\w&#])([A-Z][a-z]{2,10}) (?=[A-Z]{2,3}(?:\u00a0\d|’|\b))", "\\1\u00a0", h)
-    # Rakam ile birimi (“32 KiB”, “230 ms”)
-    h = re.sub(r"(?<![\w.,])(\d+(?:[.,]\d+)?) (?=(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|ms|µs|ns)(?:’|\b))", "\\1\u00a0", h)
+    # Rakam ile birimi (“32 KiB”, “230 ms”, “16 Gbps”, “1,64 dolara”, “8 katmanlı”)
+    h = re.sub(r"(?<![\w.,])(\d+(?:[.,]\d+)?) (?=(?:KiB|MiB|GiB|TiB|KB|MB|GB|TB|ms|µs|ns|[KMGT]bps|[GT]B/s|[KMG]Hz|[kMG]W)(?:’|\b)"
+               r"|(?:dolar|euro|sent|milyon|milyar|katman)[a-zçğıöşü]*\b)", "\\1\u00a0", h)
     # Üç parçalı adlar: sürümden sonra gelen kısa ad da bağlanır (“Gemini 4 Neon”, “GPT-6.2 Astra”)
     return re.sub(r"(\u00a0[A-Z]?\d+(?:[.,]\d+)*|<span class=\"nw\">[^<]*-\d[^<]*</span>) (?=[A-Z][a-z]{2,9}\b)", "\\1\u00a0", h)
 

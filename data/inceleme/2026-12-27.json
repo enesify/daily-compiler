@@ -553,7 +553,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py tipografi adımı: rakam ile birimi (GB, Gbps, dolar) bölünmez boşlukla bağlamıyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-27 · keep_ids: rakam Gbps/GB/s/GHz/kW birimleri, dolar/euro/sent, milyon/milyar ve katman sözcükleriyle bölünmez boşlukla bağlanır"
     }
   ],
   "aday": {

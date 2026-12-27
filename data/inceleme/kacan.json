@@ -468,6 +468,24 @@
       "sorun": "Telefonda (iOS Safari) kaydırırken yapışkan menünün kenarında, mühürün sol üstünde ve satır başı harflerin köşesinde nokta beliriyordu (açık ve koyu tema).",
       "neden": "olcum-yok",
       "cozum": "Menü ve bulanık geçiş katmanları metin sütunu genişliğindeydi; iOS Safari bu kenarı hatalı çiziyordu. Menü ≤1180px'te ekranın iki kenarına uzatıldı, içerik ve alt çizgi sütunla hizalı kaldı (kullanıcının önerisi). Logo geçişi ve kırpma denemeleri etkisizdi, geri alındı. ekran.py yalnız Chrome'da ölçüyor."
+    },
+    {
+      "tarih": "2026-12-27",
+      "sayi": 55,
+      "bulan": "haftalik",
+      "kategori": "terim",
+      "sorun": "Dil taraması son yedi sayıda 12 terim bulgusu buldu; kontrol.py hiçbirini yakalamadı: izleme hattı (pipeline, 24 Aralık manşetinde 3 kez), bilgisayar kullanma (computer use, 25 Aralık), hizalıyoruz (alignment, 22 Aralık), ters proxy (26 Aralık), düşünme süresi (21 Aralık), kabuğu (shell, 27 Aralık), safety case'in iki sayıda ters yönde yazılması.",
+      "neden": "kural-yok",
+      "cozum": "TERIMLER.md tablosuna 4 yeni kalıp (izleme hattı, ters proxy, düşünme süresi, kabuk); hizalama ve bilgisayar kullanım kalıpları çekimleri de yakalayacak biçimde genişletildi. shell, reverse proxy, thinking İngilizce kalır listesine eklendi. safety case yanlış pozitif riski yüksek olduğu için yayıncı kararına bırakıldı."
+    },
+    {
+      "tarih": "2026-12-27",
+      "sayi": 55,
+      "bulan": "haftalik",
+      "kategori": "kod",
+      "sorun": "build.py ad ile sürümü bağlayan kural tarihi de sürüm sanıyordu: “AI Forumu 25 Aralık’taki Personal AI Agenda 2026’da” tek bölünmez öbek oldu, 27 Aralık Kısa Kısa'da ilk satır her ekranda yarı boş kaldı (Japonya maddesi). ekran.py de “Forumu 25 Aral”ı bölünmemesi gereken sürümlü ad sayıyordu.",
+      "neden": "olcum-yok",
+      "cozum": "keep_ids ve ekran.py: sürümden sonra ay adı geliyorsa (“Forumu 25 Aralık”, “Esser 24 Aralık”) bağlama yapılmaz, bölünme uyarısı verilmez. ekran.py yarı boş satırı hâlâ ölçmüyor (rapor, öneri)."
     }
   ]
 }

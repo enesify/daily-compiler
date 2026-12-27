@@ -517,7 +517,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "build.py keep_ids(): tireden sonra büyük harfle süren adlar (GPT-Ada, T-Head) korunmuyor.",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-27 · keep_ids: tireden sonra büyük harfle süren adlar (GPT-Ada, T-Head), tek harfli önekler (M-teorisi) ve küçük harfli paket adları (claude-code) bölünmez"
     },
     {
       "id": "b43",
