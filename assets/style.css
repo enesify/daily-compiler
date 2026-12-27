@@ -706,16 +706,19 @@ a[aria-label="Haber"]>.xc{margin-left:0}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Haftalık 20 Aralık: açık görünüm bulguları */
 /* Tablette manşet metni iki sütun tam genişlik; Editörün önerileri kutusu da onunla hizalı, maddeler tek sütun (15 Ara b38) */
-@media (min-width:561px) and (max-width:900px){.lead>aside.box{max-width:none}}
+@media (min-width:561px) and (max-width:900px){.lead>aside.box,.patch{max-width:none}.lead>aside.box ol>li,.patch ol>li{max-width:68ch;text-wrap:pretty}}   /* Acil önlemler de (24 Ara b39); satır ≤95 karakter */
+/* Kutuda tek madde varsa ızgara tek sütun: madde sol yarıya sıkışmaz (25 Ara b29) */
+@media (min-width:901px){.lead>aside.box ol:has(>li:only-child),.patch ol:has(>li:only-child){grid-template-columns:minmax(0,1fr)}.lead>aside.box ol>li:only-child,.patch ol>li:only-child{max-width:92ch;text-wrap:pretty}}
 /* Tek sütunda Atölye örneği metin sütunundan geniş olmaz (yatay telefon, 14 Ara b39) */
 @media (max-width:900px){.at-side{max-width:62ch}}
 /* Telefonda örnek kod sözcük ortasından kırılmaz (18 Ara b35): girinti boşlukları gizlenir, yerine yarım genişlikte
-   iç boşluk gelir; satırın sarılan kısmı kendi başlangıcından 2ch içeriden devam eder. Tek başına sığmayan çok uzun
+   iç boşluk gelir; satırın sarılan kısmı kendi başlangıcından 1ch içeriden devam eder (iki boşluklu gerçek devam satırıyla
+   aynı hiza, 25 Ara b30). Tek başına sığmayan çok uzun
    sözcük yine kırılır. */
 @media (max-width:560px){
   .at-ex pre code{overflow-wrap:break-word}
   .at-ex .i{display:none}
-  .at-ex .l{padding-left:calc(var(--w,0ch) / 2 + 2ch);text-indent:-2ch}
+  .at-ex .l{padding-left:calc(var(--w,0ch) / 2 + 1ch);text-indent:-1ch}
 }
 /* Telefonda Atölye'de de sıra haberlerdeki gibi: metin, Kapat, kaynaklar (20 Ara b32) */
 @media (max-width:560px){

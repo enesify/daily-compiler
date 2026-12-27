@@ -19,7 +19,8 @@ Bunlar yayıncının verdiği kararlardır; bulgular aksini gösterse bile deği
 2. **Veri.** Şunları çalıştır ve çıktıları sakla:
    - `python3 tools/inceleme.py --ozet 14` (tekrar eden kategori ve kök nedenler);
    - `python3 tools/inceleme.py --acik` (açık kod bulguları);
-   - `python3 tools/inceleme.py --kacan 14` (günlük editörlerin kaçırdıkları).
+   - `python3 tools/inceleme.py --kacan 14` (günlük editörlerin kaçırdıkları);
+   - önceki haftanın raporu (`data/inceleme/haftalik/`): “Onay bekleyen öneriler”in her birinin bugünkü durumuna ilgili dosyada ve `git log`'da bak. Uygulanmış ya da reddedilmiş öneri yeniden yazılmaz; hâlâ açık olan, neden açık kaldığıyla yazılır.
 3. **Site geneli inceleme.** Agent aracıyla (subagent_type "general-purpose") iki inceleyiciyi aynı anda başlat:
    - **Tasarım koordinatörü:** `kurallar/TASARIM.md` ilkeleriyle siteyi baştan sona gezer: `index.html`, son üç sayı, `arsiv.html`, `benchmark.html`, `hakkinda.html`, `404.html`. Dört ekranda (390, 844 yatay, 820, 1440 px), açık ve karanlık temada bakar; yerel sunucu `python3 -m http.server` ve Playwright ile. Tek sayıda görülemeyen sorunları arar: bileşenler arası tutarsızlık, eskimiş metin, gözden kaçan bağlantı, dolgu, renge dayanan ayrım.
    - **Dil editörü:** Son yedi sayının bütün metnini `kurallar/TERIMLER.md` ölçütüyle tarar: çevrilmiş İngilizce terimler, çevrilmiş şirket, ürün ya da özellik adları, sayılar arası terim tutarsızlığı.

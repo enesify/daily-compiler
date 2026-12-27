@@ -481,7 +481,8 @@
    "durum": "oneri",
    "kok": "kod",
    "kural": "assets/style.css:725: 561-900 px kuralı yalnızca .lead>aside.box'a uygulanmış, .patch'e uygulanmamış",
-   "not": ""
+   "not": "",
+   "kapandi": "2026-12-27 · tablette Acil önlemler de tam genişlik (style.css)"
   },
   {
    "id": "b40",

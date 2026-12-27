@@ -6,6 +6,12 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Ara sürüm (v1.1):** yeni özellik ya da tasarım değişikliği
 - **Düzeltme (v1.0.1):** hata düzeltmeleri
 
+## v1.4.1 · 27 Aralık 2026
+
+- **Acil önlemler:** tablette tam genişlik; tek madde varsa tek satır. Telefonda Atölye örneğinin sarılan satırları gerçek devam satırlarıyla aynı hizada.
+- **Güvenlik karşılaştırması:** sabah görevindeki adım dört soruya ayrıldı (kim etkileniyor, hangi koşulda, önlem neyi çözmüyor, etkilenen ne yapacak).
+- **Terimler ve adlar:** olay müdahalesi, ön baskı, tıklamasız, imaj, test kapsamı; safety case İngilizce. Benchmark'ta Moonshot AI ve Ling-3.3-flash.
+
 ## v1.4 · 26 Aralık 2026
 
 - **Hakkında akışı:** sayfa, kaydırdıkça kendini çizen 11 mürekkep sahnesine dönüştü; sahneleri bir ip bağlar. Çay ve “yok” çarpıları kırmızı. Kapanışta kedi gazeteyi ağzında getirip kapıya bırakır. Koyu temada kedi beyaz olur. Hareketi azalt tercihine uyar, JavaScript yoksa metin okunur kalır.

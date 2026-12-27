@@ -361,7 +361,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: Koddan: Masaüstünde kutunun maddeleri iki sütunlu ızgarada diziliyor. Bugün kutuda tek madde var ve bu madde yalnızca so",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-27 · tek maddede ızgara tek sütun (style.css)"
     },
     {
       "id": "b30",
@@ -373,7 +374,8 @@
       "durum": "oneri",
       "kok": "kod",
       "kural": "assets/style.css: Koddan: Telefonda örnek bloktaki sarılan satırlar asılı girintiyle 2ch içeriden devam ediyor (style.css:734). uvx komutu",
-      "not": ""
+      "not": "",
+      "kapandi": "2026-12-27 · sarılan satır 1ch içeriden, gerçek devam satırıyla aynı hizada (style.css)"
     },
     {
       "id": "b31",

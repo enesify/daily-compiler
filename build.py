@@ -622,7 +622,7 @@ COPY_ICO = ('<svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5
 
 def code_lines(src):
     """Örnek bloğun her satırı ayrı bir span: alt satıra sarılan kısım satırın kendi girintisinden (ve varsa liste
-    işaretinden) sonra başlar. Telefonda girinti yarıya iner ve sarılan kısım 2ch içeriden devam eder.
+    işaretinden) sonra başlar. Telefonda girinti yarıya iner ve sarılan kısım 1ch içeriden devam eder.
     Kopyalama satırları yeniden \\n ile birleştirir."""
     out = []
     for line in src.rstrip().split("\n"):

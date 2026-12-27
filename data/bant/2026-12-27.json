@@ -197,7 +197,7 @@
   {
    "ad": "Kimi K3.2 Flash",
    "kisa": "Kimi K3.2 Flash",
-   "saglayici": "Kimi",
+   "saglayici": "Moonshot AI",
    "ayar": "max",
    "acik": false,
    "zeka": 44,
@@ -221,7 +221,7 @@
   {
    "ad": "Kimi K3.1 Pro",
    "kisa": "Kimi K3.1 Pro",
-   "saglayici": "Kimi",
+   "saglayici": "Moonshot AI",
    "ayar": "max",
    "acik": true,
    "zeka": 43,
@@ -231,8 +231,8 @@
    "kod_maliyet": null
   },
   {
-   "ad": "Ling 3.3 Flash",
-   "kisa": "Ling 3.3 Flash",
+   "ad": "Ling-3.3-flash",
+   "kisa": "Ling-3.3-flash",
    "saglayici": "inclusionAI",
    "ayar": "",
    "acik": true,

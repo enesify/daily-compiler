@@ -33,7 +33,7 @@ Her sekme ilk `ilk` (şu an 20) modeli gösterir. Veri iki listeden oluşur:
 4. **Eksik sekme:** `tools/modeller.py` bir sekmede 20'den az model görürse `GÜNCELLE` der. Kaynak tablosunda gerçekten yeterli satır yoksa (ör. CursorBench'te 20'den az model), dosyanın köküne `"eksik_onaylandi": "<updated ile aynı tarih>"` yazılır; uyarı aynı veri için tekrar `GÜNCELLE` demez.
 5. **Eksik değer:** Tabloda “--” olan ya da hiç bulunmayan her değer `null`. Tahmin, yuvarlama ya da başka kaynaktan tamamlama yok.
 6. **Sıra:** `models` dizisinde önce ana liste zekâ endeksine göre büyükten küçüğe, sonra `yalniz` modeller kodlama puanına göre.
-7. **Adlar:** `ad` tablodaki tam ad (ayar parantezi olmadan), `kisa` sayı içindeki bantta görünecek ad (en çok 22 karakter; “Claude” ön eki atılır), `saglayici` şirket adı, `acik` açık ağırlıklı ise `true`.
+7. **Adlar:** `ad` tablodaki tam ad (ayar parantezi olmadan), `kisa` sayı içindeki bantta görünecek ad (en çok 22 karakter; “Claude” ön eki atılır), `saglayici` şirket adı (marka değil: Kimi modellerinde “Moonshot AI”). Tablonun yazımı üreticinin model kartındaki addan ayrılıyorsa üreticininki yazılır (“Ling-3.3-flash”); sayılarda da aynı yazım kullanılır; `acik` açık ağırlıklı ise `true`.
 8. Anthropic modelleri dahil hiçbir model kural dışında eklenmez, çıkarılmaz ya da öne alınmaz. Sayfaya “en iyi model” türü yorum eklenmez.
 
 ## Adımlar

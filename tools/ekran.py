@@ -80,6 +80,29 @@ BOLUNEN = r"""async () => {
   return out.slice(0, 6);
 }"""
 
+# Bölünmez öbek (nbsp ya da .nw ile bağlı, 24 karakterden uzun) alt satıra inince önceki satırın sağında kalan boşluk
+SEYREK = r"""() => {
+  const out = [], kutu = (n, i) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); return r.getBoundingClientRect(); };
+  for (const e of document.querySelectorAll('main p, main li')) {
+    if (!e.offsetParent || e.matches('.src') || e.closest('pre, figure, nav, .dial') || e.querySelector('p, li')) continue;
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), h = [];
+    for (let n; (n = w.nextNode());) {
+      const bagli = !!n.parentElement.closest('.nw, code');
+      for (let i = 0; i < n.data.length; i++) h.push([n, i, n.data[i], n.data[i] === ' ' && !bagli, bagli && !!n.parentElement.closest('code')]);
+    }
+    const sag = e.getBoundingClientRect().right, gen = e.clientWidth;
+    for (let a = 0, b; a < h.length; a = b + 1) {
+      for (b = a; b < h.length && !h[b][3]; b++);
+      const g = h.slice(a, b), t = g.map(x => x[2]).join('');
+      if (g.length <= 24 || a < 2 || g.some(x => x[4]) || !/[ \u00a0]/.test(t)) continue;
+      const ilk = kutu(h[a][0], h[a][1]), son = kutu(h[a - 2][0], h[a - 2][1]);
+      if (ilk.top > son.top + 6 && (sag - son.right) / gen > .35)
+        out.push('“' + t.replace(/\u00a0/g, ' ') + '” (' + ((e.closest('section[id]') || {}).id || '') + ', boşluk %' + Math.round((sag - son.right) / gen * 100) + ')');
+    }
+  }
+  return out.slice(0, 6);
+}"""
+
 # Satır uzunluğu: paragraf ve liste maddelerinde satır başına yaklaşık karakter (ortalama harf genişliği ölçülür)
 SATIR = r"""() => {
   const c = document.createElement('canvas').getContext('2d'), out = [];
@@ -189,6 +212,7 @@ async def main(a):
                 o = await pg.evaluate(OLC)
                 bolunen = await pg.evaluate(BOLUNEN)
                 satir = await pg.evaluate(SATIR)
+                seyrek = await pg.evaluate(SEYREK)
                 # Görüntü yalnızca günden güne değişen bölümlerden alınır (başlık ve Benchmark bandı sabit bileşen)
                 secs = ["section.lead", "section.cal-list"] + [f"#{i}" for i in await pg.evaluate(
                     "[...document.querySelectorAll('main section.sec[id]')].map(s => s.id)") if i != "sec-benchmark"]
@@ -223,6 +247,8 @@ async def main(a):
                 if katlama and katlama["gorunen"]:
                     g, z = katlama["gorunen"], katlama["gizlenen"]
                     print(f"{'':9} bilgi · katlama: {katlama['katli']} haber katlı; görünen {min(g)}–{max(g)} satır, gizlenen {min(z)}–{max(z)} satır")
+                if seyrek:
+                    print(f"{'':9} bilgi · uzun bölünmez öbek satırı seyrek bırakıyor: " + ", ".join(seyrek))
                 await ctx.close()
             await b.close()
     finally:
