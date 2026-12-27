@@ -11,7 +11,7 @@ function kur(){
     const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 1080 1350');s.dataset.kart=k;d.appendChild(s);
     const b=document.createElement('h2');if(!i)b.className='ilk';b.innerHTML=h.map(x=>`<span>${x}</span>`).join('');d.appendChild(b);
     start(s,k);cards[k]();
-    let t=0;const q=s._ops.map(e=>{const p=e._s,tar=e.parentNode.hasAttribute('clip-path'),D=p?Math.min(tar?200:520,60+p.len*.8):170,o={e,s:p,t0:t,d:D,g:-1};t+=tar?5:p?D*(p.len>120?.42:.2):14;return o});
+    let t=0,uc=0;const q=s._ops.map(e=>{if(e._dur)t=Math.max(t,uc)+e._dur;const p=e._s,tar=e.parentNode.hasAttribute('clip-path'),D=p?Math.min(tar?200:520,60+p.len*.8):170,o={e,s:p,t0:t,d:D,g:-1};uc=Math.max(uc,t+D);t+=tar?5:p?D*(p.len>120?.42:.2):14;return o});
     // Sıra numarasıyla seçilen hatlar: sahne çizimi değişirse aşağıdaki numaralar yeniden bulunmalı
     if(i==2&&q.length!==148||i==4&&q.length!==182)throw Error(`sahne ${k}: ${q.length} hat; video.js içindeki sıra numaralarını güncelleyin`);
     // 19 Aralık: yanlış cümle okunacak kadar bekler, sonra çizilir

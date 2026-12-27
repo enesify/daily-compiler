@@ -11,8 +11,8 @@ function oynat(svg){const f=svg._film;let bas=0;const k=now=>{bas=bas||now;const
 // sinir: çizimin yalnızca başı (0-1) yapılır, kalanı svg._devam() ile sürer
 function ciz(svg,sinir=1){
   cancelAnimationFrame(svg._raf);svg._devam=null;gizle(svg);
-  let t=0;const q=svg._ops.map(e=>{const s=e._s,tar=e.parentNode.hasAttribute('clip-path'),d=s?Math.min(tar?200:520,60+s.len*.8):170,o={e,s,t0:t,d};t+=tar?5:s?d*(s.len>120?.42:.2):14;return o});
-  const son=Math.max(...q.map(o=>o.t0+o.d)),hiz=Math.max(1,son/(svg.dataset.kart==404?2600:1600));let once=0,T=0,i0=0;
+  let t=0,uc=0;const q=svg._ops.map(e=>{if(e._dur)t=Math.max(t,uc)+e._dur;const s=e._s,tar=e.parentNode.hasAttribute('clip-path'),d=s?Math.min(tar?200:520,60+s.len*.8):170,o={e,s,t0:t,d};uc=Math.max(uc,t+d);t+=tar?5:s?d*(s.len>120?.42:.2):14;return o});
+  const son=Math.max(...q.map(o=>o.t0+o.d)),hiz=Math.max(1,son/({404:2600,19:2300}[svg.dataset.kart]||1600));let once=0,T=0,i0=0;
   const kare=now=>{T+=(once?now-once:0)*hiz;once=now;if(sinir<1&&T>son*sinir){T=son*sinir;svg._devam=()=>{svg._devam=null;sinir=1;once=0;svg._raf=requestAnimationFrame(kare)};return}let bitti=true;
     for(let i=i0;i<q.length;i++){const o=q[i];if(o.t0>T){bitti=false;break}
       if(o.ok)continue;const p=Math.min(1,(T-o.t0)/o.d);

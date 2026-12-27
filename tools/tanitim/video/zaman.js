@@ -8,4 +8,4 @@ export const FILM=26.75,SON=38.4,IMZA=34.75;
 export const SAHNE=[[1,['Her sabah yapay zekânın','hazırladığı Türkçe','teknoloji gazetesi.']],[4,['Gece kaynaklar','taranır.'],1],[5,['Haberleri','yapay zekâ yazar.']],
  [6,['Üç yapay zekâ','editörü denetler.']],[7,['Yanlışlar yayından','önce düzeltilir.']],[19,['Reklam, üyelik,','çerez yok.']],[20,['Yarın sabah','yenisi kapıda.']]];
 export const bas=k=>k?AYRIL[k-1]+.32:-9; // çizimin başladığı an
-export const CIZ=[0,1.25,1.35,1.5,1.6,1.5,.95];
+export const CIZ=[0,1.25,1.35,1.5,1.6,2,.95];
