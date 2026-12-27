@@ -9,7 +9,8 @@ Keskin vuruşlar yansıma efektinden geçmez, yankı gibi duyulur.
 """
 import json, os, sys, wave
 import numpy as np
-from scipy.signal import butter,find_peaks,sosfilt
+from scipy.ndimage import minimum_filter1d,uniform_filter1d
+from scipy.signal import butter,find_peaks,lfilter,sosfilt
 os.chdir(sys.argv[1]); KAYIT=sys.argv[2] if len(sys.argv)>2 else None
 J=json.load(open('anlar.json')); A=J['S']; Z=J['Z']
 SR=48000; SON=Z['SON']; N=int(SR*SON); M=np.zeros((N+SR*2,2)); R=np.random.default_rng(7)
@@ -36,7 +37,7 @@ def adim(f): # pati: kısa, tiz ve tok; gürültüsüz tahta tıkı
     return nrm((np.sin(w)*np.exp(-t/.017)+.35*np.sin(2.7*w)*np.exp(-t/.006)+.5*np.sin(.5*w)*np.exp(-t/.022))*zar(n,.0012,.02))
 def tus():
     n=int(.07*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),1800,6500)*np.exp(-t/.006)+.55*np.sin(2*np.pi*R.uniform(280,360)*t)*np.exp(-t/.016); y=np.zeros(n); k=int(.026*SR); y[k:]=(bp(R.standard_normal(n),2500,7000)*np.exp(-t/.004))[:n-k]*.35; return nrm(x+y)
-def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=1150-650*u**1.4; return nrm(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
+def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=640-310*u**1.3; w=2*np.pi*np.cumsum(f)/SR; return nrm((np.sin(w)+.12*np.sin(2*w))*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
 def prrt(): # kedinin selam sesi: titrek başlar, sonu yukarı kıvrılır; tonlu, gürültüsüz (gürültüden yapılan mırıltı sürtünme gibi duyuldu)
     s=.52; n=int(s*SR); t=np.arange(n)/SR; u=t/s; f=285+30*np.sin(u*3)+230*np.clip((u-.45)/.55,0,1)**1.6; w=2*np.pi*np.cumsum(f)/SR
     x=np.sin(w)+.55*np.sin(2*w)+.22*np.sin(3*w)+.08*np.sin(4*w); titre=np.clip(1-(u-.5)/.25,0,1)*.88
@@ -47,7 +48,7 @@ koy(prrt(),.28,.142,-.1)                                 # uykudan uyanırken
 koy(tok(330,.05,.3),.72,.10,-.1)                       # gözler
 koy(tok(240,.07),.3+.95,.30,-.2)                        # pati
 for i,z in enumerate((0,.16,.3,.42,.51)): koy(tok(200+14*i,.04,.15),1.27+z,.07,-.25-.05*i)
-koy(dusus(.55),1.8,.17,-.45);
+koy(dusus(.55),1.8,.10,-.45)
 koy(tok(170,.09),2.68,.16,-.45)
 # kamera ve ip
 for a in AY:
@@ -94,10 +95,7 @@ for t in GZ['SATIR'][1:]:
 koy(pit(440,.03),g0+GZ['KIRP']+.02,.10,0); koy(pit(659.3,.05),g0+GZ['KIRP']+.13,.10,0)
 # 5 · kurabiye
 c=min(bas(5)+q['t']*CIZ[5] for q in A[5] if q['y']>800 and q['w']>200)+.25
-for i in range(4):
-    n=int(.075*SR); x=np.zeros(n); 
-    for _ in range(9): s=R.integers(0,n-400); x[s:s+400]+=R.standard_normal(400)*np.exp(-np.arange(400)/70)
-    koy(nrm(bp(x,500,2600)),c+i*.085,.13-.015*i,-.2)
+for z,f,g in((0,520,.12),(.085,455,.09),(.20,575,.075)): koy(tok(f,.02,.12),c+z,g,-.2)   # kıt, kıt: tok ve tonlu, çıtırtı gürültüsü yok
 # 6 · kapanış filmi
 Fz=lambda x:F0+x/H
 P=np.arange(0,3.1,.004); u=P/3.1; gi=np.where(u<.8,u/.9,(.8+(u-.8)-(u-.8)**2/.4)/.9); p=700*(gi-1)/1.25/112+.12
@@ -111,8 +109,8 @@ koy(tok(120,.1,.45),Fz(3.79),.42,-.05)   # gazete paspasa düşer: tek, tok ses
 koy(tok(150,.09,.6),Fz(4.72),.10,-.3)
 for i in range(4):
     z=5.3+2.05*(i+.42)/4; n=int(.11*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),600,1700)*np.sin(np.pi*t/.11)**1.5; koy(nrm(x),Fz(z),.055,-.3)
-D=7.95; koy(dusus(.5/H+.02),Fz(D),.16,-.15)
-for t,g,f in((D+.5,.42,165),(D+1,.24,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
+D=7.95; koy(dusus(.5/H+.02),Fz(D),.10,-.15)
+for t,g,f in((D+.5,.30,165),(D+1,.19,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
 koy(prrt(),Fz(9.95)-.28,.158,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
 # kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
@@ -162,4 +160,15 @@ if os.environ.get('MUZIK'):
     zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); m=muzik()*10**(float(os.environ.get('MUZIK_SEVIYE','-34'))/20)
     k=int(1.0*SR); m[-k:]*=np.linspace(1,0,k)[:,None]; M=np.clip(M+m*kis[:,None],-.98,.98)
     print('muzik dB',round(20*np.log10(np.sqrt((m**2).mean())),1),'efekt dB',round(20*np.log10(np.sqrt(((M-m*kis[:,None])**2).mean())),1))
+# Son düzey -18 LUFS: telefonda rahat duyulur. -16 denendi, klavye ve gazete diğer seslerin gerisine düştü. Yalnızca kısa tepeler tutulur.
+def lufs(x):
+    y=lfilter([1.53512485958697,-2.69169618940638,1.19839281085285],[1,-1.69065929318241,.73248077421585],x,axis=0); y=lfilter([1,-2,1],[1,-1.99004745483398,.99007225036621],y,axis=0)
+    b,h=int(.4*SR),int(.1*SR); c=np.vstack([[0,0],np.cumsum(y**2,0)]); e=((c[b::h]-c[:-b:h][:len(c[b::h])])/b).sum(1); L=-.691+10*np.log10(e+1e-12)
+    e=e[L>-70]; k=-.691+10*np.log10(e.mean())-10; return -.691+10*np.log10(e[-.691+10*np.log10(e)>k].mean())
+def tut(x,T=.82): # ileri bakan sınırlayıcı
+    g=np.minimum(1,T/np.maximum(np.abs(x).max(1),1e-9)); n=int(.0035*SR)|1; g=uniform_filter1d(minimum_filter1d(g,2*n-1),n); return x*g[:,None],g
+HEDEF=float(os.environ.get('LUFS','-18')); kaz=1.
+for _ in range(8): X,g=tut(M*kaz); kaz*=10**((HEDEF-lufs(X))/20)
+M,g=tut(M*kaz); print('lufs',round(lufs(M),1),'kazanc dB',round(20*np.log10(kaz),1),'en cok tutma dB',round(20*np.log10(g.min()),1),'tutulan sure %',round(100*(g<.98).mean(),1))
+np.save('tutma.npy',g[::480])
 with wave.open('efekt.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(M,-1,1)*32767).astype('<i2').tobytes())
