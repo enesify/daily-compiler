@@ -81,8 +81,16 @@ if KAYIT: KL,KT=klavye(KAYIT)
 else:
     KL,KT=np.zeros(int(2.8*SR)),min(VUR)
     for v in VUR: x=tus(); i=int((v-KT+.03)*SR); KL[i:i+len(x)]+=x*R.uniform(.34,.46)
+# 3 · üç editör: gözler do-mi-sol ile açılır, satır başlarında çok hafif tık, sonda birlikte göz kırpma
+def pit(f,d=.05): # küçük, yuvarlak ses
+    n=int(d*5*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(1+.3*np.exp(-t/.010)))/SR; return nrm((np.sin(w)+.18*np.sin(2*w)*np.exp(-t/.015))*np.exp(-t/d)*zar(n,.003,.05))
+g0=bas(3)+CIZ[3]; GZ=Z['GOZ']
+for t,f,p in zip(GZ['AC'],(523.3,659.3,784),(0,-.45,.45)): koy(pit(f),g0+t+.02,.11,p)
+for t in GZ['SATIR'][1:]:
+    for d,f,p in((-.05,620,0),(-.02,560,-.45),(.02,590,.45)): koy(tok(f,.018,.1),g0+t+d,.035,p)
+koy(pit(440,.03),g0+GZ['KIRP']+.02,.10,0); koy(pit(659.3,.05),g0+GZ['KIRP']+.13,.10,0)
 # 5 · kurabiye
-c=bas(5)+.60*CIZ[5]
+c=min(bas(5)+q['t']*CIZ[5] for q in A[5] if q['y']>800 and q['w']>200)+.25
 for i in range(4):
     n=int(.075*SR); x=np.zeros(n); 
     for _ in range(9): s=R.integers(0,n-400); x[s:s+400]+=R.standard_normal(400)*np.exp(-np.arange(400)/70)
