@@ -2,10 +2,10 @@
 // Kedi eklemli bir figürdür: her duruş bir sayı listesi, ara kareler duruşların karışımıdır. Yerel ölçü: zemin y=0, sağa bakar.
 import {C} from './motor.js';
 const NS='http://www.w3.org/2000/svg',K=1.25,YER=1150,VARIS=275,YOL=700,ADIM=112,BAS=.62;
-const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)k==='fill'||k==='stroke'?e.style[k]=a[k]:e.setAttribute(k,a[k]);p.appendChild(e);return e};
-const kar=(a,b,t)=>a+(b-a)*t,sin=Math.sin,PI=Math.PI;
-const yumus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-const oran=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+export const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)k==='fill'||k==='stroke'?e.style[k]=a[k]:e.setAttribute(k,a[k]);p.appendChild(e);return e};
+export const kar=(a,b,t)=>a+(b-a)*t,sin=Math.sin,PI=Math.PI;
+export const yumus=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+export const oran=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
 // h kalça, s omuz, k kafa (a açı), ö1/ö2 ön, r1/r2 arka patiler, d1 ön dirsek, q1-3 kuyruk, yon 1 yandan 0 karşıdan, göz 1 açık
 const AYAKTA={hx:-58,hy:-100,hr:31,sx:46,sy:-104,sr:29,bel:3,kx:90,ky:-140,a:0,o1x:52,o1y:0,o2x:36,o2y:0,d1x:42,d1y:-50,r1x:-66,r1y:0,r2x:-48,r2y:0,q1x:-108,q1y:-112,q2x:-134,q2y:-158,q3x:-118,q3y:-198,yon:1,goz:1,but:0,dil:0};
 const EGIL={...AYAKTA,sx:52,sy:-72,kx:92,ky:-58,a:16,o1x:66,o2x:44,d1x:46,d1y:-36,hy:-102,q2y:-170,q3x:-130,q3y:-210};
@@ -23,13 +23,13 @@ function yol(p,f,koseli){const q=p.map((a,i)=>{const w=titre(i*.55,f)*.7;return[
   if(koseli)return'M'+q.map(y).join('L')+'Z';
   const o=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],n=q.length;return'M'+y(o(q[n-1],q[0]))+q.map((a,i)=>'Q'+y(a)+' '+y(o(a,q[(i+1)%n]))).join('')+'Z'}
 // orta çizgisi eğri, kalınlığı değişen uzuv: [x,y,yarıçap]
-function uzuv(P,f){const o=[],n=P.length,g=i=>P[Math.max(0,Math.min(n-1,i))];
+export function uzuv(P,f){const o=[],n=P.length,g=i=>P[Math.max(0,Math.min(n-1,i))];
   for(let i=0;i<n-1;i++)for(let j=0;j<8;j++){const t=j/8,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);o.push([0,1,2].map(q=>q==2?kar(b[2],c[2],t):.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t)))}
   o.push(P[n-1]);const sol=[],sag=[];let a0,a1;
   o.forEach((q,i)=>{const b=o[Math.max(0,i-1)],c=o[Math.min(o.length-1,i+1)],w=Math.atan2(c[1]-b[1],c[0]-b[0]);if(!i)a0=w;a1=w;sol.push([q[0]+sin(w)*q[2],q[1]-Math.cos(w)*q[2]]);sag.push([q[0]-sin(w)*q[2],q[1]+Math.cos(w)*q[2]])});
   const uc=(q,w)=>{const r=[];for(let i=1;i<7;i++){const t=w-PI/2+PI*i/7;r.push([q[0]+Math.cos(t)*q[2],q[1]+sin(t)*q[2]])}return r};
   return yol([...sol,...uc(P[n-1],a1),...sag.reverse(),...uc(P[0],a0+PI)],f)}
-const daire=(x,y,rx,ry,f)=>{const p=[];for(let i=0;i<26;i++){const t=i/26*2*PI;p.push([x+Math.cos(t)*rx,y+sin(t)*ry])}return yol(p,f)};
+export const daire=(x,y,rx,ry,f)=>{const p=[];for(let i=0;i<26;i++){const t=i/26*2*PI;p.push([x+Math.cos(t)*rx,y+sin(t)*ry])}return yol(p,f)};
 export function film(svg,gazete){
   const id='kf'+svg.dataset.kart,df=mk('defs',{},svg),gr=mk('linearGradient',{id:id+'g',gradientUnits:'userSpaceOnUse',x1:0,x2:56,y1:0,y2:0},df);
   mk('stop',{offset:0,'stop-color':'#000'},gr);mk('stop',{offset:1,'stop-color':'#fff'},gr);

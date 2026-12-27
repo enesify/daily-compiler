@@ -10,6 +10,8 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 
 - **Acil önlemler:** tablette tam genişlik; tek madde varsa tek satır. Telefonda Atölye örneğinin sarılan satırları gerçek devam satırlarıyla aynı hizada.
 - **Güvenlik karşılaştırması:** sabah görevindeki adım dört soruya ayrıldı (kim etkileniyor, hangi koşulda, önlem neyi çözmüyor, etkilenen ne yapacak).
+- **Hakkında'ya erişim:** masthead'de sloganın altında (telefonda yanında) bağlantı.
+- **Hakkında akışı:** kedi uyanıp yumağı aşağı iter; iplerin ucundaki yumak okuru sonraki sahneye götürür.
 - **Terimler ve adlar:** olay müdahalesi, ön baskı, tıklamasız, imaj, test kapsamı; safety case İngilizce. Benchmark'ta Moonshot AI ve Ling-3.3-flash.
 
 ## v1.4 · 26 Aralık 2026

@@ -1,6 +1,7 @@
 // Hakkında sahnelerinin çizimleri. Anahtar = sahne numarası (build.py AKIS). Koordinatlar 1080×1350'lik LinkedIn kartından gelir; sayfada viewBox ile kırpılır.
 import * as m from './motor.js';
 import {film} from './film.js';
+import {itme} from './yumak.js';
 // Logo, sayfanın üst logosundan okunur; ayrı kopyası yoktur.
 const lg=document.querySelector('header.mast h1 svg'),VB=lg.getAttribute('viewBox'),DS=[...lg.querySelectorAll('path')].map(p=>p.getAttribute('d'));
 const {C,L,S,F,E,PL,box,T,TT,G,rows,kedi,cay,arrow,hatch,arc,el,rr,R,dumbuhar}=m;
@@ -27,10 +28,10 @@ const rk=(x,y,w,h,r)=>{const p=[];for(const[cx,cy,a]of[[x+w-r,y+r,-90],[x+w-r,y+
 export const cards={
 1(){H(['Her sabah yapay zekânın','hazırladığı Türkçe','teknoloji gazetesi.']);
   // pencere ışığı
-  zemin(1120,0,1080,{w:6});for(let i=0;i<5;i++)L(rr(0,300),1150+i*16,rr(500,1080),1150+i*16,{w:2,c:'rule'});
-  golge(480,1132,400,16);gazete(120,640,690,470,-4,{});
-  kedi(545,609,1.35,'uyku');T(735,452,'z',{s:44,c:'soft',r:-8});T(700,487,'z',{s:32,c:'soft',r:6});T(778,412,'z',{s:58,c:'soft',r:8});
-  golge(925,1128,95,10);cay(920,1122,1.35);alt(1)},
+  zemin(1120,136,1080,{w:6});for(let i=0;i<5;i++)L(rr(150,380),1150+i*16,rr(500,1080),1150+i*16,{w:2,c:'rule'});
+  golge(496,1132,340,16);gazete(120,640,690,470,-4,{});
+  kedi(545,609,1.35,'uyku');const svg=lg0(),z0=svg._ops.length;T(735,452,'z',{s:44,c:'soft',r:-8});T(700,487,'z',{s:32,c:'soft',r:6});T(778,412,'z',{s:58,c:'soft',r:8});const zler=svg._ops.slice(z0);
+  golge(925,1128,95,10);cay(920,1122,1.35);svg._film=itme(svg,{kx:545,ky:609,k:1.35,zler})},
 3(){H(['Bir sayıda neler var?']);
   sayfa(270,225,540,975,-.6,(w,h)=>{logo(135,20,270);L(20,76,520,76,{w:3.4});['MANŞET','YAPAY ZEKÂ','GÜVENLİK','ATÖLYE'].forEach((s,i)=>T([24,122,252,372][i],103,s,{f:'Plex',b:600,s:19}));L(20,116,520,116,{w:2.6});
     box(20,134,330,60,{w:0});T(20,172,'Günün en önemli',{f:'News',b:640,s:39});T(20,212,'gelişmesi burada',{f:'News',b:640,s:39});rows(20,240,150,7,21,{});rows(196,240,150,7,21,{});L(183,232,183,372,{w:1.8,c:'rule'});

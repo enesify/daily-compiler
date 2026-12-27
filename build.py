@@ -813,8 +813,10 @@ def masthead(ctx, cur=None, title=""):
         # Sayı dışı sayfalarda bugünün tarihi tarayıcıda yazılır (site.js); sayfa her gün yeniden üretilmez
         left = '<div class="mast-date" data-today></div>'
         btn = ""
+    # Sloganın altında (telefonda yanında) Hakkında: soldaki tarih ve günle aynı iki satırlık düzen; sayfanın kendisinde bağlantı değil
+    hak = '<span class="tag-a">Hakkında</span>' if title.startswith("Hakkında") else f'<a class="tag-a" href="{esc(ctx.href("hakkinda.html"))}">Hakkında</a>'
     head = (f'<header class="mast">{left}<h1><a href="{esc(ctx.href("index.html"))}">{logo("a2")}</a></h1>'
-            f'<div class="tag"><span class="tag-t"><b>{esc(TAGLINE)}</b></span>{btn}</div></header>')
+            f'<div class="tag"><span class="tag-t"><b>{esc(TAGLINE)}</b><span class="tag-s"> · </span>{hak}</span>{btn}</div></header>')
     if cur:
         return head
     # Sayı dışı sayfalar (Arşiv, Hakkında, Benchmark): sayı sayfasındaki kadran satırıyla aynı bileşen;

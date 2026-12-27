@@ -53,7 +53,7 @@ The Daily Compiler bir gazete: sakin, editoryal, tipografiyle konuşan bir sayfa
 - Çizim dili: kalınlığı değişen mürekkep hatlar, kâğıt dolgular, vurgu petrol. Kırmızı (`--alert`) yalnızca çayda, “yok” çarpılarında ve kedinin dilinde (koyu temada çay, demli görünsün diye daha koyu bir kırmızı: `--k-cay`); gölge ve gradyan yok. Kedi mürekkebin rengini alır: açık temada siyah, koyu temada beyaz; gece sahnesi iki temada da koyudur.
 - El yazısı (Mansalva) yalnızca Hakkında ve 404 çizimlerinin içindeki notlarda kullanılır; başlık ve metin Newsreader'dır. Sitenin başka hiçbir yerinde el yazısı kullanılmaz.
 - Siyah kedi sitenin maskotudur; yalnızca bu çizimlerde görünür. 404'te büyük 404'ün sıfırında oturur, çevresinde aranıp bırakılmış sayfalar vardır. Çizim sayfanın neden bulunamadığını anlatmaz; nedenler metinde kalır.
-- Çizim sahne görününce bir kez, en çok 2,6 saniyede çizilir; dokununca yeniden çizilir. Kapanış sahnesi tek filmdir: kapı çizilir, kedi gazeteyi getirip bırakır, patisini yalar ve durur (yaklaşık 8 saniye, bir kez). Kendi kendine dönen hareket yoktur. Hareketi azalt tercihinde her şey hazır görünür, JavaScript yoksa yalnızca metin kalır.
+- Çizim sahne görününce bir kez, en çok 2,6 saniyede çizilir; dokununca yeniden çizilir. Açılışta kedi uyanır, yumağı gazeteden aşağı iter; sahneleri bağlayan ipin ucundaki yumak okuru aşağı götürür ve kaydırdıkça çözülür. Kaydırma için ayrıca ok ya da yazı konmaz. Kapanış sahnesi tek filmdir: kapı çizilir, kedi gazeteyi getirip bırakır, patisini yalar ve durur (yaklaşık 8 saniye, bir kez). Kendi kendine dönen hareket yoktur. Hareketi azalt tercihinde her şey hazır görünür, JavaScript yoksa yalnızca metin kalır.
 
 ## Ekranlar
 

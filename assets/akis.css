@@ -10,6 +10,7 @@
 :root[data-theme="dark"] .akis .gece{--k-ink:#0C1115;--k-paper:#E6E9E4;--k-rule:#98A3A9;--k-teal:#2B7C80}
 .sahne{display:grid;gap:18px;align-items:center}
 .cizim{display:block;width:100%;height:auto;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sahne.ilk .cizim{overflow:visible}
 .cizim text{-webkit-user-select:none;user-select:none}
 .akis h2{font-size:34px;font-weight:600;margin:0 0 10px;line-height:1.1}
 .akis h3{font-size:27px;font-weight:600;line-height:1.16;margin:0 0 10px;text-wrap:balance}
