@@ -32,9 +32,8 @@ def damga(f): # üstünü çizme ve çarpı: gürültüsüz, yuvarlak, tonlu vur
     return nrm((np.sin(w)*np.exp(-t/.055)+.22*np.sin(2*w)*np.exp(-t/.022)+.35*np.sin(.5*w)*np.exp(-t/.07))*zar(n,.004,.06))
 def tok(f,d=.09,g=.5): # yumuşak vuruş
     n=int(d*2.2*SR); t=np.arange(n)/SR; fr=f*(1+.9*np.exp(-t/.018)); return nrm(np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t/d*2.4)+g*lp(R.standard_normal(n),1400)*np.exp(-t/.018))
-def adim(f): # pati: kısa, tiz ve tok; gürültüsüz tahta tıkı
-    n=int(.09*SR); t=np.arange(n)/SR; fr=f*(1+.35*np.exp(-t/.006)); w=2*np.pi*np.cumsum(fr)/SR
-    return nrm((np.sin(w)*np.exp(-t/.017)+.35*np.sin(2.7*w)*np.exp(-t/.006)+.5*np.sin(.5*w)*np.exp(-t/.022))*zar(n,.0012,.02))
+def adim(f): # kedi adımı: yuvarlak kabarcık, "bıp"
+    n=int(.08*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(1+.9*np.clip(t/.035,0,1)))/SR; return nrm(np.sin(w)*np.sin(np.pi*np.clip(t/.05,0,1))**1.2)
 def tus():
     n=int(.07*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),1800,6500)*np.exp(-t/.006)+.55*np.sin(2*np.pi*R.uniform(280,360)*t)*np.exp(-t/.016); y=np.zeros(n); k=int(.026*SR); y[k:]=(bp(R.standard_normal(n),2500,7000)*np.exp(-t/.004))[:n-k]*.35; return nrm(x+y)
 def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=640-310*u**1.3; w=2*np.pi*np.cumsum(f)/SR; return nrm((np.sin(w)+.12*np.sin(2*w))*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
@@ -95,7 +94,23 @@ for t in GZ['SATIR'][1:]:
 koy(pit(440,.03),g0+GZ['KIRP']+.02,.10,0); koy(pit(659.3,.05),g0+GZ['KIRP']+.13,.10,0)
 # 5 · kurabiye
 c=min(bas(5)+q['t']*CIZ[5] for q in A[5] if q['y']>800 and q['w']>200)+.25
-for z,f,g in((0,520,.12),(.085,455,.09),(.20,575,.075)): koy(tok(f,.02,.12),c+z,g,-.2)   # kıt, kıt: tok ve tonlu, çıtırtı gürültüsü yok
+# Kedi kurabiyeyi çarpılardan sonra, "ben yemedim" derken yer: bir hart, ardından ağız dolusu hapur hupur.
+# Kıtırlık sürekli gürültü değildir: yüzlerce minik çatlak; ağız boşluğu her çiğneyişte kapanır.
+def cigne(r,d,adet,agiz,ust,govde):
+    n=int((d+.06)*SR); x=np.zeros(n); t=np.arange(n)/SR
+    for z in np.concatenate([r.beta(1.2,3.2,int(adet*.7))*d,d*(.55+.4*r.random(adet-int(adet*.7)))]):
+        m=int(r.uniform(.0012,.006)*SR); u=np.arange(m)/SR; f=np.exp(r.uniform(np.log(700),np.log(ust))); c=(np.sin(2*np.pi*f*u+r.uniform(0,6))+.7*r.standard_normal(m))*np.exp(-u/(m/SR/4.5)); i=int(z*SR); a=.12+r.pareto(2.2)*.25; e=min(m,n-i); x[i:i+e]+=c[:e]*min(a,1.6)
+    y=np.zeros(n)
+    for k,(f,b,a) in enumerate(agiz): y+=a*bp(x,f*(1-b),f*(1+b))
+    y=nrm(y+.30*lp(x,ust)); return nrm(y+govde*np.sin(2*np.pi*np.cumsum(150+90*np.exp(-t/.02))/SR)*np.exp(-t/.035))
+def nyam(d,f0): # ağız kapalı "nyam": genizden, kısa
+    n=int(d*SR); t=np.arange(n)/SR; u=t/d; w=2*np.pi*np.cumsum(f0*(1+.18*np.sin(np.pi*u)))/SR; x=sum(np.sin(h*w)/h**.8*np.exp(-((h*f0-(330+520*np.sin(np.pi*u)**2))/260)**2) for h in range(1,10)); return nrm(x*np.sin(np.pi*u)**.8)
+YE=os.environ.get('YE','1'); r=np.random.default_rng(12); y0=max(t for t,_ in CARPI)+.42
+AG=((700,.35,.8),(1700,.3,1),(3300,.3,.8)); KAP=((520,.35,1),(1150,.3,.8),(2300,.3,.35))
+koy(cigne(r,.17,150,AG,7000,.4),y0,.26,-.15)
+for i,(z,g) in enumerate(((.27,.17),(.40,.15),(.52,.17),(.65,.14),(.77,.15),(.90,.11))):
+    ac=YE!='3' and i%2==0; koy(cigne(r,.085,70,AG if ac else KAP,6000 if ac else 3600,.25),y0+z,g,-.15)
+    if YE=='2': koy(nyam(.12,(205,180)[i%2]),y0+z+.01,.065,-.15)
 # 6 · kapanış filmi
 Fz=lambda x:F0+x/H
 P=np.arange(0,3.1,.004); u=P/3.1; gi=np.where(u<.8,u/.9,(.8+(u-.8)-(u-.8)**2/.4)/.9); p=700*(gi-1)/1.25/112+.12
@@ -104,7 +119,7 @@ for d in(0,.25,.5,.75):
     for i in np.nonzero(np.diff(f)>0)[0]:
         z=P[i]/3.1
         if z<.12: continue
-        koy(adim((610,540,660,575)[int(d*4)]*R.uniform(.97,1.03)),Fz(P[i]),(.10+.13*z)*(1 if d in(.25,.75) else .8),-.75+.5*z)
+        R.uniform(); koy(adim((330,290,360,310)[int(d*4)]),Fz(P[i]),(.048+.062*z)*(1 if d in(.25,.75) else .8),-.75+.5*z)
 koy(tok(120,.1,.45),Fz(3.79),.42,-.05)   # gazete paspasa düşer: tek, tok ses
 koy(tok(150,.09,.6),Fz(4.72),.10,-.3)
 for i in range(4):
@@ -124,8 +139,9 @@ ZIL=Fz(10.25); koy(zil(659.3,.42),ZIL,.17,.05); koy(zil(523.3,.62),ZIL+.6,.18,.0
 # küçük oda: kısa, sessiz yansıma
 Y=np.zeros_like(M)
 for ms,g in((23,.16),(37,.12),(53,.09),(71,.06),(97,.04)): k=int(ms*SR/1000); Y[k:]+=M[:-k][:,::(-1 if ms%2 else 1)]*g
-M=M+np.stack([lp(Y[:,0],3800),lp(Y[:,1],3800)],1); koy(KL,KT,1,-.2); M=M[:N]; k=int(.35*SR); M[-k:]*=np.linspace(1,0,k)[:,None]
-M/=np.abs(M).max(); M*=.72; M=np.tanh(M*1.35)/np.tanh(1.35)*.8
+M=M+np.stack([lp(Y[:,0],3800),lp(Y[:,1],3800)],1); koy(KL,KT,.45,-.2); M=M[:N]; k=int(.35*SR); M[-k:]*=np.linspace(1,0,k)[:,None]
+# sabit çarpan: tek bir ses kısılınca diğerlerinin müzikle dengesi oynamasın
+M*=1.483; M=np.tanh(M*1.35)/np.tanh(1.35)*.8
 
 # Zemin müziği (MUZIK=1): 100 vuruş/dk, sallantılı ritim; kısa, yuvarlak synth notaları. Do majör; kapı zilinin mi-do'suyla biter.
 # Efekt çalınca kendini kısar, klavye sahnesinde melodi susar. Parça bu dosyada yazılmıştır, telifli değildir.
