@@ -17,15 +17,16 @@ function kur(){
     // 19 Aralık: yanlış cümle okunacak kadar bekler, sonra çizilir
     if(i==4)q.forEach((x,n)=>{if(n>=128)x.t0+=1.4/CIZ[4]*Math.max(...q.map(o=>o.g0=o.g0||o.t0+o.d))});
     // Daktilo: 27 tuş, klavye kaydındaki 13 vuruşun ritmiyle belirir (sn); kedi ve sandalye o sırada çizilir
-    if(i==2){const top=Math.max(...q.map(o=>o.t0+o.d)),br=top/CIZ[2],b0=q[56].t0,k=q.slice(56,110),ritim=[2.135,2.294,2.416,2.603,2.848,2.981,3.119,3.319,3.644,3.805,3.938,4.164,4.482].map(x=>x-2.135);q.forEach(o=>o.g0=top);
+    if(i==2){const top=Math.max(...q.map(o=>o.t0+o.d)),br=top/CIZ[2],b0=q[55].t0,k=q.slice(55,109),ritim=[2.135,2.294,2.416,2.603,2.848,2.981,3.119,3.319,3.644,3.805,3.938,4.164,4.482].map(x=>x-2.135);q.forEach(o=>o.g0=top);
       const el=[];k.forEach(o=>{if(!o.s||!el.length)el.push([]);el[el.length-1].push(o)});el.forEach((g,n)=>{const h=Math.floor(n/2);g.forEach(o=>{o.t0=b0+ritim[Math.min(12,h)]*br+(o.s?10:0);o.d=Math.min(o.d,60)});if(n%2==0&&h<13)g[0].vur=1});
-      q.slice(110).forEach(o=>o.t0+=.55*br)}
+      q.slice(109).forEach(o=>o.t0+=.55*br)}
     S.push({s,q,son:Math.max(...q.map(o=>o.g0||o.t0+o.d)),sp:[...b.children],film:s._film})});
   // ipler
   const ip=document.createElementNS(NS,'svg');ip.id='ip';ip.setAttribute('viewBox',`0 0 1080 ${G*7}`);W.appendChild(ip);
   const yol=[[88,1243,300,G-6],[300,1350,760,G+36],[540,1236,250,G+36],[540,1262,800,G+36],[520,1236,300,G+36],[540,1236,590,G+36]];
   yol.forEach(([x,y,X,Y],i)=>{const p=document.createElementNS(NS,'path'),o=i*G,h=Y-y;p.setAttribute('d',`M${x} ${y+o}C${x} ${y+h*.62+o} ${X} ${y+h*.38+o} ${X} ${Y+o}`);ip.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;p._L=L;S[i].ip=p;S[i].top=yumak(ip)});
-  S[6].film.dis.removeAttribute('mask');S[0].s._iner=p=>{S[0].in=p}}
+  S[6].film.perde.remove(); // karede sol kenar gerçek kenardır, perdeye gerek yok
+  S[0].s._iner=p=>{S[0].in=p}}
 function seek(t){
   W.style.transform=`translateY(${-yer(t).toFixed(2)}px)`;
   S.forEach((o,i)=>{const T=(t-bas(i))/CIZ[i||1]*o.son;

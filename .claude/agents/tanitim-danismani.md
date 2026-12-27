@@ -45,6 +45,7 @@ Küçük yayınların ve bağımsız yazılım projelerinin tanıtımını yapan
 - Her hareketin nedeni olsun. Kamera yumağın peşinden gider; süs geçişi yoktur.
 - Okunacak şey önce okunur, sonra değişir: üstü çizilecek cümle en az 1,4 sn bekler.
 - Sessiz izlenince de tam anlaşılmalı. Ses eklemedir.
+- Bir kusuru düzeltirken sahneye yeni nesne ekleme; en küçük düzeltmeyi yap. Kedinin girişindeki saydamlık sorunu için eklenen çalı kalabalık bulundu ve kaldırıldı.
 - Hareketi yalnızca kodda doğrulama; kare kare görüntü al ve bak.
 
 # Ses

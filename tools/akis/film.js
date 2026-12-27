@@ -36,10 +36,11 @@ export function uzuv(P,f){const o=[],n=P.length,g=i=>P[Math.max(0,Math.min(n-1,i
   return yol([...sol,...uc(P[n-1],a1),...sag.reverse(),...uc(P[0],a0+PI)],f)}
 export const daire=(x,y,rx,ry,f)=>{const p=[];for(let i=0;i<26;i++){const t=i/26*2*PI;p.push([x+Math.cos(t)*rx,y+sin(t)*ry])}return yol(p,f)};
 export function film(svg,gazete){
-  const id='kf'+svg.dataset.kart,df=mk('defs',{},svg),gr=mk('linearGradient',{id:id+'g',gradientUnits:'userSpaceOnUse',x1:0,x2:56,y1:0,y2:0},df);
-  mk('stop',{offset:0,'stop-color':'#000'},gr);mk('stop',{offset:1,'stop-color':'#fff'},gr);
-  mk('rect',{x:-10,y:0,width:1200,height:1400,fill:`url(#${id}g)`},mk('mask',{id,maskUnits:'userSpaceOnUse',x:-10,y:0,width:1200,height:1400},df));
-  const dis=mk('g',{mask:`url(#${id})`},svg);dis.appendChild(gazete);
+  // Sol kenardan giriş: kedi hep tam doludur, üstünü sayfa renginde yumuşak bir perde örter. Kedinin kendisi
+  // saydamlaştırılmaz (mask, opacity); parçaları üst üste binen yerlerde birbirinin içinden görünür.
+  const id='kf'+svg.dataset.kart,gr=mk('linearGradient',{id,gradientUnits:'userSpaceOnUse',x1:0,x2:56,y1:0,y2:0},mk('defs',{},svg));
+  for(const[o,a]of[[0,1],[.15,1],[1,0]]){const d=mk('stop',{offset:o},gr);d.style.stopColor=C.paper;d.style.stopOpacity=a}
+  const dis=mk('g',{},svg),perde=mk('rect',{x:-12,y:700,width:68,height:500,fill:`url(#${id})`},svg);dis.appendChild(gazete);
   const kedi=mk('g',{},dis),m={};
   for(const k of['kuyruk','r2','o2','govde','r1','boyun','o1'])m[k]=mk('path',{fill:C.ink},kedi);
   m.but=mk('path',{fill:'none',stroke:C.paper,'stroke-width':2.2,'stroke-linecap':'round'},kedi);
@@ -100,4 +101,4 @@ export function film(svg,gazete){
     const[ax,ay]=agiz(o,X),r=5+sin((YOL*(git-1)/K/ADIM)*4*PI)*2.2*(1-oran(t,Y-.3,Y)),w=r*PI/180,tx=ax-(16*Math.cos(w)-40*sin(w)),ty=ay-(16*sin(w)+40*Math.cos(w));
     const i=yumus(oran(t,Y+.1,3.6)),d=oran(t,3.62,3.8);
     if(t<3.62)gz(kar(tx,SON[0],i),kar(ty,SON[1]-16,i),kar(r,SON[2]-3,i));else gz(SON[0],SON[1]-16*(1-d*d),SON[2]-3*(1-d))}
-  return{sure,kare,dis}}
+  return{sure,kare,dis,perde}}
