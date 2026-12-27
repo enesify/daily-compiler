@@ -3,7 +3,8 @@
 
 Kullanım: python3 ses.py <çalışma klasörü> [klavye.wav]
 Çizim anları anlar.json'dan gelir (cek.py an). Klavye kaydı yayıncınındır ve repoda DURMAZ; verilmezse tuş sesi sentezlenir.
-Dersler: gürültü temelli sesler (kalem, ip, oda sesi) üst üste binince cızırtı olur, çok az kullanılır. Zil yalnızca kapıda çalar.
+Dersler: gürültü temelli sesler (kalem, keçe, kâğıt, ip, oda sesi) kulak tırmalar, müziğin yanında daha da sırıtır; çizim hareketleri
+ya sessizdir ya da müzikle aynı tonda kısa bir vuruştur. Zil yalnızca kapıda çalar.
 Keskin vuruşlar yansıma efektinden geçmez, yankı gibi duyulur.
 """
 import json, os, sys, wave
@@ -25,9 +26,9 @@ def koy(x,t,g=1,pan=0):
 gur=lambda d:R.standard_normal(int(d*SR))
 px=lambda x:float(np.clip((x-540)/540,-1,1))*.55
 def nrm(x): return x/(np.abs(x).max()+1e-9)
-def kalem(d,sert=1): # kurşun kalem: dokulu, hızla değişen hışırtı
-    n=int(d*SR); x=bp(gur(d),900,2800); m=lp(np.abs(gur(d)),38); m=m/(m.max()+1e-9); return nrm(x*(.35+.65*m)*zar(n,.008,.05))*sert
-def kececi(d): n=int(d*SR); x=bp(gur(d),500,2100); e=np.sin(np.linspace(0,np.pi,n))**.6; return nrm(x*e)
+def damga(f): # üstünü çizme ve çarpı: gürültüsüz, yuvarlak, tonlu vuruş (müzikle aynı seste)
+    n=int(.26*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(1+.22*np.exp(-t/.014)))/SR
+    return nrm((np.sin(w)*np.exp(-t/.055)+.22*np.sin(2*w)*np.exp(-t/.022)+.35*np.sin(.5*w)*np.exp(-t/.07))*zar(n,.004,.06))
 def tok(f,d=.09,g=.5): # yumuşak vuruş
     n=int(d*2.2*SR); t=np.arange(n)/SR; fr=f*(1+.9*np.exp(-t/.018)); return nrm(np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t/d*2.4)+g*lp(R.standard_normal(n),1400)*np.exp(-t/.018))
 def adim(f): # pati: kısa, tiz ve tok; gürültüsüz tahta tıkı
@@ -38,7 +39,6 @@ def cin(f,d,ps=((1,1),(2.76,.45),(5.4,.18))):
 def tus():
     n=int(.07*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),1800,6500)*np.exp(-t/.006)+.55*np.sin(2*np.pi*R.uniform(280,360)*t)*np.exp(-t/.016); y=np.zeros(n); k=int(.026*SR); y[k:]=(bp(R.standard_normal(n),2500,7000)*np.exp(-t/.004))[:n-k]*.35; return nrm(x+y)
 def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=1150-650*u**1.4; return nrm(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
-def kagit(d): n=int(d*SR); t=np.arange(n)/SR; x=bp(gur(d),900,7000); m=lp(np.abs(gur(d)),60); return nrm(x*(m/m.max())**1.5*np.exp(-t/d*3))
 def mirilti(d): n=int(d*SR); t=np.arange(n)/SR; x=bp(gur(d),110,620); am=np.clip(np.sin(2*np.pi*24*t),0,1)**1.5; return nrm(x*am*(.75+.25*np.sin(2*np.pi*.9*t))*zar(n,.12,.22))
 
 # 0 · açılış
@@ -52,19 +52,17 @@ koy(tok(170,.09),2.68,.16,-.45)
 for a in AY:
     for i,z in enumerate((-.1,.1,.27,.41,.52)): koy(tok(205-9*i,.045,.12),a+z,.085-.008*i,.2-.4*z)   # yumağın yumuşak yuvarlanışı
 # çizimler: her hat kendi anında
-VUR=[]
+VUR=[]; CARPI=[]; USTU=[]
 for k in range(1,7):
     for q in A[k]:
         t=bas(k)+q['t']*CIZ[k]; d=max(.045,q['d']*CIZ[k])
         if q.get('vur'):
             VUR.append(t); continue
         if q['yz'] or q['y']<-500: continue
-        if 'alert' in q['c']: koy(kececi(.17),t,.25,px(q['x'])); continue
-        if k==4 and 'teal' in q['c'] and q['s'] and q['y']<760 and q['w']>200: koy(kececi(.2),t,.42,px(q['x'])); continue
-        if k==2 and q['s'] and 15<q['w']<30 and 770<q['y']<860 and q['x']<520: 
-            continue
-        if q['tar'] or not q['s'] or q['len']<330: continue
-        koy(kalem(min(d*1.1,.3)),t,.028,px(q['x']))
+        if 'alert' in q['c']: CARPI.append((t,q['x']))
+        elif k==4 and 'teal' in q['c'] and q['s'] and q['y']<760 and q['w']>200: USTU.append((t,q['x']))
+for i,(t,x) in enumerate(CARPI): koy(damga((329.6,261.6)[i%2]),t+.05*(i%2),.13,px(x))   # mi-do: "yok"
+for i,(t,x) in enumerate(USTU): koy(damga((349.2,293.7)[i%2]),t+.09*(i%2),.13,px(x))     # fa-re: o andaki akor re minör
 # 1 · gece böcekleri
 def bocek(f):
     x=np.zeros(int(.2*SR))
@@ -90,7 +88,7 @@ c=bas(5)+.60*CIZ[5]
 for i in range(4):
     n=int(.075*SR); x=np.zeros(n); 
     for _ in range(9): s=R.integers(0,n-400); x[s:s+400]+=R.standard_normal(400)*np.exp(-np.arange(400)/70)
-    koy(nrm(bp(x,700,5200)),c+i*.085,.17-.02*i,-.2)
+    koy(nrm(bp(x,500,2600)),c+i*.085,.13-.015*i,-.2)
 # 6 · kapanış filmi
 Fz=lambda x:F0+x/H
 P=np.arange(0,3.1,.004); u=P/3.1; gi=np.where(u<.8,u/.9,(.8+(u-.8)-(u-.8)**2/.4)/.9); p=700*(gi-1)/1.25/112+.12
@@ -100,10 +98,10 @@ for d in(0,.25,.5,.75):
         z=P[i]/3.1
         if z<.12: continue
         koy(adim((610,540,660,575)[int(d*4)]*R.uniform(.97,1.03)),Fz(P[i]),(.10+.13*z)*(1 if d in(.25,.75) else .8),-.75+.5*z)
-koy(kagit(.32),Fz(3.72),.36,-.05); koy(tok(120,.1,.9),Fz(3.79),.42,-.05)
+koy(tok(120,.1,.45),Fz(3.79),.42,-.05)   # gazete paspasa düşer: tek, tok ses
 koy(tok(150,.09,.6),Fz(4.72),.10,-.3)
 for i in range(4):
-    z=5.3+2.05*(i+.42)/4; n=int(.11*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),900,3200)*np.sin(np.pi*t/.11)**1.5; koy(nrm(x),Fz(z),.075,-.3)
+    z=5.3+2.05*(i+.42)/4; n=int(.11*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),600,1700)*np.sin(np.pi*t/.11)**1.5; koy(nrm(x),Fz(z),.055,-.3)
 D=7.95; koy(dusus(.5/H+.02),Fz(D),.16,-.15)
 for t,g,f in((D+.5,.42,165),(D+1,.24,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
