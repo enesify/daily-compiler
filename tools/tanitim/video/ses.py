@@ -37,10 +37,13 @@ def adim(f): # pati: kısa, tiz ve tok; gürültüsüz tahta tıkı
 def tus():
     n=int(.07*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),1800,6500)*np.exp(-t/.006)+.55*np.sin(2*np.pi*R.uniform(280,360)*t)*np.exp(-t/.016); y=np.zeros(n); k=int(.026*SR); y[k:]=(bp(R.standard_normal(n),2500,7000)*np.exp(-t/.004))[:n-k]*.35; return nrm(x+y)
 def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=1150-650*u**1.4; return nrm(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
-def mirilti(d): n=int(d*SR); t=np.arange(n)/SR; x=bp(gur(d),110,620); am=np.clip(np.sin(2*np.pi*24*t),0,1)**1.5; return nrm(x*am*(.75+.25*np.sin(2*np.pi*.9*t))*zar(n,.12,.22))
+def prrt(): # kedinin selam sesi: titrek başlar, sonu yukarı kıvrılır; tonlu, gürültüsüz (gürültüden yapılan mırıltı sürtünme gibi duyuldu)
+    s=.52; n=int(s*SR); t=np.arange(n)/SR; u=t/s; f=285+30*np.sin(u*3)+230*np.clip((u-.45)/.55,0,1)**1.6; w=2*np.pi*np.cumsum(f)/SR
+    x=np.sin(w)+.55*np.sin(2*w)+.22*np.sin(3*w)+.08*np.sin(4*w); titre=np.clip(1-(u-.5)/.25,0,1)*.88
+    x=lp(x*(1-titre*(.5+.5*np.cos(2*np.pi*27*t))),2100)*np.clip(t/.05,0,1)**1.3*np.clip((s-t)/.13,0,1)**1.3; return nrm(x)
 
 # 0 · açılış
-koy(mirilti(.95),0,.30,-.1)
+koy(prrt(),.28,.30,-.1)                                 # uykudan uyanırken
 koy(tok(330,.05,.3),.72,.10,-.1)                       # gözler
 koy(tok(240,.07),.3+.95,.30,-.2)                        # pati
 for i,z in enumerate((0,.16,.3,.42,.51)): koy(tok(200+14*i,.04,.15),1.27+z,.07,-.25-.05*i)
@@ -111,7 +114,7 @@ for i in range(4):
 D=7.95; koy(dusus(.5/H+.02),Fz(D),.16,-.15)
 for t,g,f in((D+.5,.42,165),(D+1,.24,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
-koy(mirilti(1.5),Fz(9.95),.26,-.2)
+koy(prrt(),Fz(9.95)-.28,.26,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
 # kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
 # İki nota müziğin son iki vuruşudur (aralık .6 sn); dong kapanış akoruyla birlikte basar ve onunla söner.
 def zil(f,d):
