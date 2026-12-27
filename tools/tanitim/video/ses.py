@@ -34,8 +34,6 @@ def tok(f,d=.09,g=.5): # yumuşak vuruş
 def adim(f): # pati: kısa, tiz ve tok; gürültüsüz tahta tıkı
     n=int(.09*SR); t=np.arange(n)/SR; fr=f*(1+.35*np.exp(-t/.006)); w=2*np.pi*np.cumsum(fr)/SR
     return nrm((np.sin(w)*np.exp(-t/.017)+.35*np.sin(2.7*w)*np.exp(-t/.006)+.5*np.sin(.5*w)*np.exp(-t/.022))*zar(n,.0012,.02))
-def cin(f,d,ps=((1,1),(2.76,.45),(5.4,.18))):
-    n=int(d*SR); t=np.arange(n)/SR; return nrm(sum(a*np.sin(2*np.pi*f*k*t)*np.exp(-t/d*4*k**.5) for k,a in ps)*zar(n,.002,.05))
 def tus():
     n=int(.07*SR); t=np.arange(n)/SR; x=bp(R.standard_normal(n),1800,6500)*np.exp(-t/.006)+.55*np.sin(2*np.pi*R.uniform(280,360)*t)*np.exp(-t/.016); y=np.zeros(n); k=int(.026*SR); y[k:]=(bp(R.standard_normal(n),2500,7000)*np.exp(-t/.004))[:n-k]*.35; return nrm(x+y)
 def dusus(d): n=int(d*SR); t=np.arange(n)/SR; u=t/d; f=1150-650*u**1.4; return nrm(np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.clip(u*1.02,0,1))**.8)
@@ -106,9 +104,14 @@ D=7.95; koy(dusus(.5/H+.02),Fz(D),.16,-.15)
 for t,g,f in((D+.5,.42,165),(D+1,.24,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
 koy(mirilti(1.5),Fz(9.95),.26,-.2)
-# kapı zili
-def zil(f,d): return cin(f,d,((1,1),(2,.32),(3,.16),(4.2,.07)))
-koy(zil(659.3,1.5),Fz(10.25),.17,.05); koy(zil(523.3,2.0),Fz(10.25)+.42,.17,.05)
+# kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
+# İki nota müziğin son iki vuruşudur (aralık .6 sn); dong kapanış akoruyla birlikte basar ve onunla söner.
+def zil(f,d):
+    n=int(d*2.6*SR); t=np.arange(n)/SR; x=np.zeros(n)
+    for k,a,s in((1,1,1),(.5,.38,.7),(2,.20,.42),(2.76,.15,.16),(4.2,.035,.07)): x+=a*np.sin(2*np.pi*f*k*t)*np.exp(-t/(d*s))
+    x+=.30*np.sin(2*np.pi*185*t)*np.exp(-t/.022)                       # tokmağın vuruşu
+    return nrm(lp(x,3000)*zar(n,.003,.25))
+ZIL=Fz(10.25); koy(zil(659.3,.42),ZIL,.17,.05); koy(zil(523.3,.62),ZIL+.6,.18,.05)
 # küçük oda: kısa, sessiz yansıma
 Y=np.zeros_like(M)
 for ms,g in((23,.16),(37,.12),(53,.09),(71,.06),(97,.04)): k=int(ms*SR/1000); Y[k:]+=M[:-k][:,::(-1 if ms%2 else 1)]*g
@@ -125,7 +128,7 @@ def synth(m,d,v,parlak=1.0): # üçgen + biraz kare; süzgeç hızla kapanır, n
         a=(1/h**2 if h%2 else .10/h)*(1+.5*(h%2)*(h>1)); x+=a*np.sin(h*w)/(1+(f*h/kes)**4)
     return x*(1-np.exp(-t/.0035))*np.exp(-t/(.10+.55*d))*np.clip((d+.12-t)/.10,0,1)*v
 def muzik():
-    g=np.random.default_rng(5); V=.6; T0=34.95-58*V; B=np.zeros((N+SR*2,2)); sal=lambda k:np.floor(k)+(.64 if k%1 else 0)   # 58. vuruş kapı zilidir
+    g=np.random.default_rng(5); V=.6; T0=ZIL-58*V; B=np.zeros((N+SR*2,2)); sal=lambda k:np.floor(k)+(.64 if k%1 else 0)   # 58. ve 59. vuruş kapı zilidir
     def cal(m,olcu,k,d,v,kz,pan,p=1.0):
         i=int((T0+(olcu*4+sal(k))*V+g.normal(0,.004))*SR); x=synth(m,d,v*g.uniform(.9,1.06),p); a=(pan+1)*np.pi/4; i=max(0,i); x=x[:len(B)-i]; B[i:i+len(x),0]+=x*kz*np.cos(a); B[i:i+len(x),1]+=x*kz*np.sin(a)
     C_,Am,F_,G_,Dm=(48,(64,67)),(45,(64,69)),(53,(65,69)),(55,(62,67)),(50,(65,69))
@@ -139,7 +142,8 @@ def muzik():
             for m,p in zip(ak,(-.35,.35)): cal(m,b,k,.06,.5,.20,p,.6)
         for k,m in EZ.get(b,[]): cal(m,b,k,.11 if b!=2 else .22,.8,.34,.12)
     cal(55,14,0,.16,.9,.42,0,.35); [cal(m,14,k,.06,.5,.20,p,.6) for k in(.5,1.5) for m,p in((62,-.35),(65,.35))]; cal(71,14,0,.11,.8,.34,.12); cal(74,14,1,.11,.8,.34,.12)
-    cal(48,14,2,.9,.8,.40,0,.35); [cal(m,14,2,.75,.45,.20,p,.5) for m,p in((60,-.3),(64,.3),(67,0))]
+    cal(55,14,2,.16,.8,.38,0,.35); [cal(m,14,2,.09,.5,.20,p,.5) for m,p in((64,-.35),(67,.35))]      # ding: kısa, askıda
+    cal(48,14,3,1.5,.9,.42,0,.35); [cal(m,14,3,1.4,.55,.22,p,.45) for m,p in((60,-.3),(64,.3),(67,0))]   # dong: kapanış akoru
     Y=np.zeros_like(B)
     for ms,k in((31,.14),(59,.11),(97,.08),(139,.05)): i=int(ms*SR/1000); Y[i:]+=B[:-i][:,::(-1 if ms%4==3 else 1)]*k
     B=B+np.stack([lp(Y[:,0],2200),lp(Y[:,1],2200)],1); B=B[:N]; return B/np.sqrt((B**2).mean())
