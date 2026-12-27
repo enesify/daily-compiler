@@ -13,6 +13,7 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Hakkında'ya erişim:** masthead'de sloganın altında (telefonda yanında) bağlantı.
 - **Hakkında akışı:** kedi uyanıp yumağı aşağı iter, sayfa üç kez yaylanıp devamını gösterir; kapanışta yumak kediye geri döner; iplerin ucundaki yumak okuru sonraki sahneye götürür.
 - **Hakkında metni ve sırası:** açılış tek cümle; “Bir sayıda neler var?” ikinci sırada; 19 Aralık örneği metinde de yazıyor; notlar telefonda büyüdü; sahneler daha hızlı çiziliyor.
+- **Tanıtım:** film ve LinkedIn kartlarının kaynağı `tools/tanitim/` altında; tanıtım danışmanı ajanı eklendi.
 - **Terimler ve adlar:** olay müdahalesi, ön baskı, tıklamasız, imaj, test kapsamı; safety case İngilizce. Benchmark'ta Moonshot AI ve Ling-3.3-flash.
 
 ## v1.4 · 26 Aralık 2026

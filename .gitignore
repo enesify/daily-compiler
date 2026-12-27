@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# Tanıtım çıktıları ve ses kayıtları repoya girmez (tools/tanitim/README.md)
+*.mp4
+*.wav
+*.m4a
