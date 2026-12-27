@@ -36,5 +36,6 @@ python3 tools/tanitim/kartlar/cek.py 8,18     # yalnızca bu kartlar (genel-baki
 
 Çıktı `dc-kartlar/`. Paylaşmadan önce yenilenecekler:
 
-- **8. kart:** sayı ve bulgu adedi, kritik sayısı, tarih aralığı (18 Kasım – 25 Aralık 2026 verisi)
 - **18. kart:** takvim tarihi (14 Ocak 2027)
+
+8. kartın sayı, bulgu, kritik ve tarih rakamlarını `cek.py` her çalıştığında `data/inceleme/` dosyalarından hesaplar.

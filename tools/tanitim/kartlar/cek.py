@@ -4,7 +4,7 @@
 Kullanım: python3 tools/tanitim/kartlar/cek.py [1,2,3]   (numara verilmezse hepsi)
 Çıktı $TMPDIR/dc-kartlar altındadır; repoya görüntü eklenmez.
 """
-import functools, http.server, os, re, subprocess, sys, tempfile, threading
+import functools, glob, http.server, json, os, re, subprocess, sys, tempfile, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
@@ -18,13 +18,24 @@ if not os.path.isdir(f"{B}/node_modules/perfect-freehand"):
     subprocess.run(["npm", "i", "--silent", "--no-save", "esbuild@0.25", "perfect-freehand@1.2"], cwd=B, check=True)
 subprocess.run([f"{B}/node_modules/.bin/esbuild", f"{BURA}/kartlar.js", "--bundle", "--format=iife", "--charset=utf8", f"--outfile={OUT}/k.js", "--log-level=error"],
                env={**os.environ, "NODE_PATH": f"{B}/node_modules"}, check=True)
+
+
+def rakam():
+    """8. kartın rakamları: editör incelemesi olan bütün sayılar."""
+    ay = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
+    f = sorted(glob.glob(os.path.join(KOK, "data", "inceleme", "20??-??-??.json")))
+    b = [x for y in f for x in json.load(open(y, encoding="utf-8"))["bulgular"]]
+    gun = lambda y: f"{int(y[-7:-5])} {ay[int(y[-10:-8]) - 1]}"
+    return {"sayi": len(f), "bulgu": f"{len(b):,}".replace(",", "."), "ort": round(len(b) / len(f)), "kritik": sum(x["onem"] == "kritik" for x in b), "aralik": f"{gun(f[0])} – {gun(f[-1])}"}
+
+
 h = open(os.path.join(KOK, "404.html"), encoding="utf-8").read()
 css = "".join(f'<link rel="stylesheet" href="/{c}">' for c in re.findall(r'href="/(assets/[^"]+\.css[^"]*)"', h))
 logo = re.search(r'<svg class="logo".*?</svg>', h, re.S).group(0)
 open(f"{OUT}/index.html", "w", encoding="utf-8").write(
     f'<!DOCTYPE html><html lang="tr" data-theme="light"><head><meta charset="utf-8">{css}<style>html,body{{margin:0;padding:0;max-width:none;width:1080px;height:1350px;overflow:hidden;background:var(--paper)}}'
     f'svg[data-kart]{{position:absolute;left:0;top:0;display:block}}header.mast{{position:absolute;left:-9999px}}</style></head><body><header class="mast"><h1>{logo}</h1></header>'
-    '<div class="akis" style="padding:0"></div><script src="k.js"></script></body></html>')
+    '<div class="akis" style="padding:0"></div><script>window.RAKAM=' + json.dumps(rakam(), ensure_ascii=False) + '</script><script src="k.js"></script></body></html>')
 
 
 class Sunucu(http.server.SimpleHTTPRequestHandler):
