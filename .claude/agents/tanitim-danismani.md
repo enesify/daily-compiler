@@ -45,6 +45,7 @@ Küçük yayınların ve bağımsız yazılım projelerinin tanıtımını yapan
 - Her hareketin nedeni olsun. Kamera yumağın peşinden gider; süs geçişi yoktur.
 - Okunacak şey önce okunur, sonra değişir: üstü çizilecek cümle en az 1,4 sn bekler.
 - Sessiz izlenince de tam anlaşılmalı. Ses eklemedir.
+- Film adı ve sloganı iri biçimde söyleyerek biter. Yeni bir öğe gerekiyorsa eklemek yerine işi bitmiş bir öğenin yerine koy (son başlık silinir, logo gelir).
 - Bir kusuru düzeltirken sahneye yeni nesne ekleme; en küçük düzeltmeyi yap. Kedinin girişindeki saydamlık sorunu için eklenen çalı kalabalık bulundu ve kaldırıldı.
 - Hareketi yalnızca kodda doğrulama; kare kare görüntü al ve bak.
 
@@ -53,7 +54,7 @@ Küçük yayınların ve bağımsız yazılım projelerinin tanıtımını yapan
 - Ses azdır ve hepsinin görüntüde bir karşılığı vardır. Müzik yok.
 - Gürültü temelli efektler (kalem, kumaş, ortam sesi) üst üste binince cızırtı olur; çoğunu çıkar.
 - Gerçek kayıt sentezden iyidir. Kaydı kesip dizmek yerine doğal ritmini koru, görüntüyü ona eşle. Oda yankısını ve aşırı tizi temizle, yansıma efektinden geçirme.
-- Zil bir kez, yalnızca sondaki kapıda çalar.
+- Zil bir kez, yalnızca sondaki kapıda çalar; logo ve slogan o anda belirir.
 - Sen dinleyemezsin. Seviye, zamanlama ve tayfı ölç; “kulağa hoş geliyor” deme, yayıncıya neye bakacağını söyle.
 - Yalnızca kendi ürettiğimiz ya da yayıncının verdiği ses kullanılır.
 

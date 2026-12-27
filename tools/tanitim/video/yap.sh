@@ -1,5 +1,5 @@
 #!/bin/sh
-# Tanıtım filmini üretir (1080×1350, 30 kare/sn, ~37 sn): sh tools/tanitim/video/yap.sh [klavye-kaydı]
+# Tanıtım filmini üretir (1080×1350, 30 kare/sn, ~38 sn): sh tools/tanitim/video/yap.sh [klavye-kaydı]
 # Çıktı ve ara dosyalar $TMPDIR/dc-tanitim altında kalır; repoya video ya da ses eklenmez (.gitignore).
 # Yalnız ses değiştiyse: SES=1 sh tools/tanitim/video/yap.sh [klavye-kaydı]  (görüntü yeniden çekilmez)
 set -e

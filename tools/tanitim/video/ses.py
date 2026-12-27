@@ -59,7 +59,7 @@ for k in range(1,7):
         if q.get('vur'):
             VUR.append(t); continue
         if q['yz'] or q['y']<-500: continue
-        if 'alert' in q['c']: koy(kececi(.17),t,.42,px(q['x'])); continue
+        if 'alert' in q['c']: koy(kececi(.17),t,.25,px(q['x'])); continue
         if k==4 and 'teal' in q['c'] and q['s'] and q['y']<760 and q['w']>200: koy(kececi(.2),t,.42,px(q['x'])); continue
         if k==2 and q['s'] and 15<q['w']<30 and 770<q['y']<860 and q['x']<520: 
             continue
@@ -116,4 +116,43 @@ Y=np.zeros_like(M)
 for ms,g in((23,.16),(37,.12),(53,.09),(71,.06),(97,.04)): k=int(ms*SR/1000); Y[k:]+=M[:-k][:,::(-1 if ms%2 else 1)]*g
 M=M+np.stack([lp(Y[:,0],3800),lp(Y[:,1],3800)],1); koy(KL,KT,1,-.2); M=M[:N]; k=int(.35*SR); M[-k:]*=np.linspace(1,0,k)[:,None]
 M/=np.abs(M).max(); M*=.72; M=np.tanh(M*1.35)/np.tanh(1.35)*.8
+
+# Zemin müziği (MUZIK=1): 75 vuruş/dk, 12 ölçü = 38,4 sn. Keçeli piyano ve kontrbas; do majör, kapı zilinin mi-do'suna çözülür.
+# Efekt çalınca kendini kısar. Parça bu dosyada yazılmıştır, telifli değildir.
+def piyano(m,d,v):
+    f=440*2**((m-69)/12); n=int((d+1.6)*SR); t=np.arange(n)/SR; x=np.zeros(n)
+    for h in range(1,9):
+        fh=f*h*np.sqrt(1+.00035*h*h)
+        if fh>5000: break
+        a=(1/h**1.7)*(.75+.25*np.cos(h*1.3)); T=max(.25,2.6*(220/f)**.45/h**.75)
+        for dt in(-.35,.4): x+=.5*a*np.sin(2*np.pi*(fh+dt*h**.3)*t+h)*(.65*np.exp(-t/(T*.35))+.35*np.exp(-t/T))
+    son=np.clip((d+.25-t)/.25,0,1)**1.5; son=np.where(t<d,1,np.maximum(son,0)); at=1-np.exp(-t/(.007+.006*(1-v)))
+    return lp(x*at*np.where(t<d,1,np.exp(-(t-d)/.28)),900+1500*v)*v
+def bas_teli(m,d,v):
+    f=440*2**((m-69)/12); n=int((d+.5)*SR); t=np.arange(n)/SR
+    x=sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-t/(1.1/h**.8)) for h,a in((1,1),(2,.42),(3,.2),(4,.08)))
+    return x*(1-np.exp(-t/.009))*np.where(t<d,1,np.exp(-(t-d)/.12))*v
+def muzik():
+    g=np.random.default_rng(11); V=.8; B=np.zeros((N+SR*4,2))
+    def cal(x,t,k,pan):
+        i=max(0,int((t+g.normal(0,.007))*SR)); a=(pan+1)*np.pi/4; B[i:i+len(x),0]+=x*k*np.cos(a); B[i:i+len(x),1]+=x*k*np.sin(a)
+    AK=[(36,(55,60,64)),(45,(57,60,64)),(41,(57,60,65)),(43,(55,59,62)),(36,(55,60,64)),(40,(55,59,64)),(41,(57,60,64)),(38,(57,62,65)),(45,(57,60,64)),(41,(57,60,65)),(43,(53,59,62)),(36,(55,60,64))]
+    EZ=[[(0,64),(2,67)],[(0,72),(1.5,71),(2,69)],[(0,69),(2,72)],[(0,71),(2,67)],[(0,76),(1.5,74),(2,72)],[(0,71),(2,67)],[(0,69),(1.5,72),(2,76)],[(0,74),(2,71)],[(0,72),(2,76)],[(0,69),(1.5,67),(2,65)],[(0,65),(2,67)],[]]
+    for b,((kok,ak),ez) in enumerate(zip(AK,EZ)):
+        t0=b*4*V; son=b==len(AK)-1
+        cal(bas_teli(kok+(12 if kok<40 else 0),(3.0 if son else 1.45),.8),t0,.34,0)
+        if not son: cal(bas_teli(kok+(12 if kok<40 else 0)+7,.6,.5),t0+2*V,.26,0)
+        if son:
+            for k,m in enumerate(ak): cal(piyano(m,2.6,.34),t0+k*.05,.30,-.15+.15*k)
+        else:
+            for k,m in((.5,ak[0]),(1,ak[1]),(1.5,ak[2]),(2.5,ak[1]),(3,ak[2]),(3.5,ak[1])): cal(piyano(m,.7,g.uniform(.24,.33)),t0+k*V,.24,-.28+.2*(k%2))
+        for k,m in ez: cal(piyano(m,1.25,g.uniform(.42,.52)),t0+k*V,.36,.18)
+    Y=np.zeros_like(B)                                                       # yumuşak oda
+    for ms,k in((41,.20),(67,.17),(103,.14),(151,.11),(211,.08),(283,.055)): i=int(ms*SR/1000); Y[i:]+=B[:-i][:,::(-1 if ms%4==3 else 1)]*k
+    B=B+np.stack([lp(Y[:,0],1800),lp(Y[:,1],1800)],1); B=B[:N]; B/=np.abs(B).max()
+    B[:int(.5*SR)]*=np.linspace(0,1,int(.5*SR))[:,None]; return B
+if os.environ.get('MUZIK'):
+    zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); m=muzik()*float(os.environ.get('MUZIK_SEVIYE','.11'))
+    k=int(1.0*SR); m[-k:]*=np.linspace(1,0,k)[:,None]; M=np.clip(M+m*kis[:,None],-.98,.98)
+    print('muzik dB',round(20*np.log10(np.sqrt((m**2).mean())),1),'efekt dB',round(20*np.log10(np.sqrt(((M-m*kis[:,None])**2).mean())),1))
 with wave.open('efekt.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(M,-1,1)*32767).astype('<i2').tobytes())

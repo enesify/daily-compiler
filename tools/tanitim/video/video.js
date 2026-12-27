@@ -2,7 +2,7 @@
 import {start,outline} from '../../akis/motor.js';
 import {cards} from '../../akis/kartlar.js';
 import {yumak} from '../../akis/yumak.js';
-import {G,KAY,ACIL,HIZ,AYRIL,FILM,SON,SAHNE,bas,CIZ} from './zaman.js';
+import {G,KAY,ACIL,HIZ,AYRIL,FILM,SON,IMZA,SAHNE,bas,CIZ} from './zaman.js';
 const NS='http://www.w3.org/2000/svg',W=document.getElementById('dunya'),yum=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(6*t-15)+10)},or=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=t=>1-(1-t)*(1-t);
 const yer=t=>{let y=0;AYRIL.forEach((a,k)=>y+=G*yum((t-a)/KAY));return y};
 const S=[];
@@ -38,5 +38,8 @@ function seek(t){
     if(o.ip){const a=AYRIL[i],git=yum(or(t,a-.3,a+.82)),bek=i?.1*yum(or(t,bas(i)+CIZ[i]*.75,bas(i)+CIZ[i]+.35)):.3*(o.in||0),p=Math.max(bek,git*1);
       const g=i||o.in>0;o.ip.style.strokeDashoffset=o.ip._L*(1-p);o.ip.style.opacity=p>0?1:0;const n=o.ip.getPointAtLength(o.ip._L*p),r=(i?30:34)*(1-.35*p);
       o.top(n.x,n.y,r,-n.y*1.3+n.x*.6,g&&p>0?Math.min(1,(1-p)/.06,i?p/.03:1):0)}});
+  // İmza: kedi okura bakıp zil çalarken başlık silinir, yerine logo ve slogan gelir (öğe sayısı artmaz)
+  if(t>=IMZA)S[6].sp.forEach((e,j)=>{const v=yum(or(t,IMZA+j*.08,IMZA+.35+j*.08));e.style.clipPath=`inset(-20% -5% -20% ${v*110-5}%)`});
+  const im=document.getElementById('imza').children;[0,1].forEach(j=>{const v=yum(or(t,IMZA+.3+j*.35,IMZA+.95+j*.35));im[j].style.clipPath=`inset(-20% ${100-v*106}% -20% -5%)`});
   const u=document.getElementById('url'),z=yum(or(t,FILM+3.8/HIZ,FILM+3.8/HIZ+.6));u.style.clipPath=`inset(-20% ${100-z*104}% -20% -5%)`}
 window.hazir=Promise.all(['600 20px Newsreader','italic 400 20px Newsreader','600 20px "IBM Plex Sans Condensed"','500 20px "IBM Plex Mono"','400 20px Mansalva'].map(f=>document.fonts.load(f,'ağıİşŞ{}a'))).then(()=>{kur();seek(0);return SON});window.seek=seek;window.S=S;window.ZAMAN={AYRIL,CIZ,FILM,HIZ,SON};
