@@ -1,6 +1,7 @@
 // Yumak: sahneleri bağlayan ipin ucu. Açılışta kedi uyanır, yumağı gazetenin kenarından iter; yumak ipi çözerek aşağı iner
 // ve okuru sonraki sahneye götürür. Sonraki iplerde yumağı kaydırma yürütür (akis.js).
 import {C} from './motor.js';
+const PI=Math.PI;
 import {mk,uzuv,daire,yumus,oran,kar} from './film.js';
 export const IPX=88; // yumağın düştüğü x (sahne 1'in ölçüsünde); ilk ip burada başlar
 export const YCAP=34;
@@ -14,7 +15,9 @@ export function itme(svg,{kx,ky,k,zler}){
   const kedi=mk('g',{transform:`translate(${kx} ${ky}) scale(${k})`},dis),pati=mk('path',{fill:C.ink},kedi);
   const goz=[-106,-74].map(x=>{mk('ellipse',{cx:x,cy:-33,rx:11,ry:8,fill:C.ink},kedi);
     return[mk('path',{d:`M${x-8} -34Q${x} -27 ${x+8} -34`,fill:'none',stroke:C.paper,'stroke-width':2.6,'stroke-linecap':'round'},kedi),mk('ellipse',{cx:x,cy:-35,rx:8.5,fill:C.paper},kedi),mk('ellipse',{fill:C.ink},kedi),x]});
-  const ust=x=>640-(x-120)*.0699,B0=292,T0=.95,T1=1.5,T2=2.05,sure=3;
+  const ust=x=>640-(x-120)*.0699,B0=292,T0=.95,T1=1.5,T2=2.05,Z=2.5,sure=4.5;
+  // yumak indikten sonra sayfa da peşinden üç kez, giderek azalarak aşağı iner ve geri yaylanır (0-1)
+  const zipla=t=>{let b=Z;for(const[d,g]of[[.82,1],[.66,.6],[.5,.28]]){if(t<b)return 0;if(t<b+d)return g*Math.pow(Math.sin(PI*(t-b)/d),1.25);b+=d}return 0};
   function kare(t){t=Math.min(t,sure);
     const m=svg.getScreenCTM(),s=svg._ip?.getBoundingClientRect(),son=m&&s?(s.top-m.f)/m.d:1245;
     const ac=yumus(oran(t,.4,.55));zler.forEach((z,i)=>z.style.opacity=1-oran(t,.35+i*.08,.6+i*.08));
@@ -32,6 +35,6 @@ export function itme(svg,{kx,ky,k,zler}){
     const ax=342;if(t<T0)ip.setAttribute('d','');
     else if(t<T1||y<690)ip.setAttribute('d',`M${ax} ${ust(ax)-3}L${Math.max(x,122).toFixed(1)} ${(ust(Math.max(x,122))-3).toFixed(1)}`+(x<122?`L${x.toFixed(1)} ${y.toFixed(1)}`:''));
     else ip.setAttribute('d',`M${ax} ${ust(ax)-3}L128 ${ust(128)-3}Q${IPX} ${ust(100)} ${IPX} 690L${IPX} ${Math.min(y,son+2).toFixed(1)}`);
-    // sahnenin altından sonrası sayfadaki ipin: yarıya kadar iner, hafifçe geri yaylanır
-    const w=oran(t,T2,sure);svg._iner?.(w<=0?0:w>=1?1:1-Math.pow(1-w,2.4)*Math.cos(w*5),t>=sure)}
+    // sahnenin altından sonrası sayfadaki ipin
+    const w=oran(t,T2,Z+.12);svg._iner?.(1-(1-w)*(1-w),zipla(t),t>=sure)}
   return{sure,kare,dis}}
