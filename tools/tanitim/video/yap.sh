@@ -1,5 +1,5 @@
 #!/bin/sh
-# Tanıtım filmini üretir (1080×1350, 30 kare/sn, ~38 sn): sh tools/tanitim/video/yap.sh [klavye-kaydı]
+# Tanıtım filmini üretir (1080×1350, 60 kare/sn, ~38 sn; KPS=30 ile 30): sh tools/tanitim/video/yap.sh [klavye-kaydı]
 # Çıktı ve ara dosyalar $TMPDIR/dc-tanitim altında kalır; repoya video ya da ses eklenmez (.gitignore).
 # Yalnız ses değiştiyse: SES=1 sh tools/tanitim/video/yap.sh [klavye-kaydı]  (görüntü yeniden çekilmez)
 set -e
@@ -10,7 +10,7 @@ python3 "$D/cek.py" "$O" an
 K=""; [ -z "$1" ] || { K="$O/klavye.wav"; ffmpeg -y -loglevel error -i "$1" -ac 1 -ar 48000 "$K"; }
 python3 "$D/ses.py" "$O" $K
 if [ -z "$SES" ]; then
-  N=$(python3 -c "import json;print(round(json.load(open('$O/anlar.json'))['Z']['SON']*30))"); Y=$((N/2))
+  N=$(python3 -c "import json;print(round(json.load(open('$O/anlar.json'))['Z']['SON']*${KPS:-60}))"); Y=$((N/2))
   python3 "$D/cek.py" "$O" bir 0 $Y & P=$!
   python3 "$D/cek.py" "$O" iki $Y $N; wait $P
 fi

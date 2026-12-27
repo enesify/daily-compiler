@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT, MOD = os.path.abspath(sys.argv[1]), sys.argv[2]
+KPS = int(os.environ.get("KPS", "60"))  # kare/sn
 ANLAR = """()=>({Z:ZAMAN,S:S.map(o=>o.q.map(x=>{const b=x.e.getBBox?x.e.getBBox():{x:0,y:0,width:0,height:0},m=x.e.getCTM(),X=b.x+b.width/2,Y=b.y+b.height/2;
   return{t:x.t0/o.son,d:x.d/o.son,s:!!x.s,len:x.s?x.s.len:0,tar:x.e.parentNode.hasAttribute('clip-path'),c:x.e.style.fill||x.e.style.stroke||'',x:m.a*X+m.c*Y+m.e,y:m.b*X+m.d*Y+m.f,w:b.width,yz:x.e.textContent||'',vur:x.vur||0}}))})"""
 
@@ -51,10 +52,10 @@ with sync_playwright() as p:
         o.save(os.path.join(OUT, "bak.jpg"))
     else:
         yol = os.path.join(OUT, MOD)
-        f = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", "30", "-i", "-", "-c:v", "libx264", "-crf", "16",
+        f = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(KPS), "-i", "-", "-c:v", "libx264", "-crf", "16",
                               "-preset", "medium", "-pix_fmt", "yuv420p", "-color_range", "tv", "-vf", "scale=out_range=tv", "-threads", "1", yol + ".part.mp4"], stdin=subprocess.PIPE)
         for i in range(int(sys.argv[3]), int(sys.argv[4])):
-            g.evaluate("t=>seek(t)", i / 30)
+            g.evaluate("t=>seek(t)", i / KPS)
             f.stdin.write(g.screenshot(type="jpeg", quality=94))
         f.stdin.close()
         assert f.wait() == 0, "ffmpeg hata verdi"

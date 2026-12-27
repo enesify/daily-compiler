@@ -14,7 +14,7 @@ MUZIK=1 sh tools/tanitim/video/yap.sh kayit.m4a  # zemin müziğiyle (ses.py iç
 python3 tools/tanitim/video/cek.py "${TMPDIR:-/tmp}/dc-tanitim" bak 0,3.2,15.9   # seçilen anlara bakmak için
 ```
 
-1080×1350, 30 kare/sn, 38,4 sn; `dc-tanitim/dailycompiler-tanitim.mp4`.
+1080×1350, 60 kare/sn (`KPS=30` ile 30), 38,4 sn; `dc-tanitim/dailycompiler-tanitim.mp4`.
 
 | Dosya | İçinde |
 |---|---|
