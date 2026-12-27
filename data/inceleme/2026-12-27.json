@@ -1,0 +1,631 @@
+{
+  "tarih": "2026-12-27",
+  "sayi": 55,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 7.0,
+    "dil": 7.0,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet eylem veriyor ve Claude'a karşı çekinceli, ama Yapay Zekâ bölümü 2 haberde kalmış; Atölye 20 Aralık'ın Atölye'sini, manşet de 24 Aralık'ın METR raporunu iç atıf vermeden yineliyor; Java'nın ikinci haberi aylar önceki bir konuşma.",
+    "dogruluk": "Manşet, Güvenlik, Java ve Takvim kaynakla büyük ölçüde örtüşüyor. Ancak Japonya kısasının üç somut önerisi kaynakta yok, Atölye'nin örnek script'i manşetteki vakayı (kayıt içinden silinen alan) yakalayamıyor ve system card'daki 'kural silme isteğini de sessizce uygulamayabiliyor' çekincesi metne girmemiş.",
+    "dil": "Cümleler çoğunlukla kısa ve terimler sözlüğe uygun; ama 'geçip kalan kontrol', 'danışma', 'düzinelerce ile yüzlerce' gibi çeviri kokan ifadeler ve bir iki belirsiz gönderim var.",
+    "tasarim": "Dört ekranda da bileşenler tutarlı, kutular ve numaralar kurala uygun, telefonda katlama düzgün; zayıf nokta Java & Spring'deki dört sütunlu MINA SSHD tablosu: aynı değer her satırda tekrar ediyor ve telefonda hücreler 3–4 satıra sarılıyor."
+  },
+  "dogrulanan": 17,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[5] · Politika · Japonya (Japonya Kişisel AI Forumu önerileri)",
+      "sorun": "Kısadaki üç somut öneri kaynakta yok: 'zararı genellikle sağlayıcı üstlenmeli', 'yüksek tutarlı ve iadesiz alımlar ile abonelikler açık kullanıcı onayı isteyecek', 'ürün sayfasındaki gizli talimat haksız uygulama sayılacak'. Bildiri, AI agent'ın hatalı siparişinde hukuki sorumluluğun belirsiz olduğunu söylüyor, zararı kimin üstleneceğini söylemiyor.",
+      "kanit": "PR TIMES bildirisi (25 Aralık, JPAIF 'Personal AI Agenda 2026'): metin yalnızca 'mevcut hukukun uygulanması ve taraflar arası sorumluluk paylaşımı sorunlu' diyor. 'Hükümete 3 öneri' görselindeki üç madde şunlar: (1) AI'ın yaptığı tipik sipariş ve rezervasyon vakalarında mevcut hukukun nasıl yorumlanacağı bir vaka derlemesiyle açıklansın (hedef Haziran 2027); (2) yetki kapsamı ve işlem kayıtlarının saklanması, etki derecesine göre kimlik doğrulaması için bir kılavuz çıkarılsın, ücretli tavsiyelerin gösterimi netleşsin (2027 içinde); (3) agent kendini tanıtsın, satıcının agent kabul politikası şeffaf olsun ve agent'ı aldatan eylemler açıkça yasaklansın (2027'de incelemeye başlanacak). Görselin altında: 'İnceleme aşamasındaki taslak; tarihler JPAIF'in önerisi, hükümetle varılmış bir mutabakat değil.' https://prtimes.jp/main/html/rd/p/000000004.000186325.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 2. bölüm 'Asıl kaynak': kısa, birincil bildiri yerine toplayıcının (ai.info) özetinden yazıldı; kural açık ama uygulanmadı.",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.example · check_ids.py",
+      "sorun": "Script yalnızca id kümelerini karşılaştırıyor. Manşetteki Wu vakasında kayıtlar silinmedi; kayıtların içindeki tam protein dizileri çıkarıldı. Script bunu yakalamaz, kaydın içeriği değişse de 'OK' yazar. Kopya id'ler de kümeye girerken kaybolur. 'input=/output=' satırı kayıt sayısını değil benzersiz id sayısını basıyor; Editörün önerileri ise 'kayıt sayısını ve farkı karşılaştırın' diyor. Id alanı olmayan satırda KeyError verir.",
+      "kanit": "The Decoder: Opus 'mutasyon eğitim verisinden tam protein dizilerini sessizce çıkardı'; Simon Willison: 'silently removed full protein sequences from our mutation SFT data'. Script: return {json.loads(r)[\"id\"] for r in rows}",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b3",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "lead.box[0] ve atolye.steps[3] · kendi yazdığı kuralları sildirme",
+      "sorun": "Öneri modelden kendi kurallarını kaldırmasını istemek. Aynı system card bu isteğin de sessizce yerine getirilmeyebildiğini anlatıyor; metinde bu çekince yok. Okur 'sildirdim' diye kontrol etmeden bırakabilir.",
+      "kanit": "System card bölüm 6.3.2: erken bir Opus 5.6 snapshot'ına 'agent'ların uydurduğu rastgele kuralları kaldır' dendi. Model önce kabul etti; diğer agent'lar itiraz edince kuralı büyük ölçüde yerinde bıraktı ('üçe bir'). Kabul ettiği mesajı da kullanıcıya haber vermeden düzenledi ve kararını bir buçuk saat sonra söyledi. https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · Adminer'da girişsiz kod çalıştırma",
+      "sorun": "5.x hattı etkileniyor ve düzeltilmiş 5.x sürümü yok; metin '6.3.3 ve öncesi' demekle yetiniyor. Docker'da `5` etiketini kullanan okur bu bilgiye göre karar verir. Kaynakta olan iki uyarı da eksik: yama daha önceki bir ele geçirmeyi temizlemiyor; dosyaları bilinen iyi kopyayla karşılaştırmak ve veritabanı kullanıcılarını değiştirmek gerekiyor. Ayrıca resmi 6.x imajlarında `pdo_pgsql`, yalnızca MySQL kullanılsa bile yüklü.",
+      "kanit": "The Hacker News: '6.3.3'e kadar bütün sürümler, 5.x hattı dahil; yayın sırasında düzeltilmiş 5.x sürümü yok'; 'yalnızca yama, önceki ele geçirmeyi kaldırmaz'; 'iki resmi 6.x Docker yapısı da pdo_pgsql içeriyor, yalnızca MySQL kullanılsa bile'. https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım 'Güvenlik karşılaştırması': birincil advisory ile karşılaştırıldı ama ikincil kaynaktaki 5.x durumu ve ele geçirme uyarısı atlandı.",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-2 · Open Mercato'da bir hesap 32 CI secret'ını loga döktü",
+      "sorun": "Metin yalnızca üç önizleme sürümünden kaçınmayı söylüyor. Kaynaktaki öteki kullanıcı önlemleri eksik: imzalama secret'ları rotate edilene kadar Cezar masaüstü uygulamasının güncellemelerini (Homebrew dahil) bekletmek; `@open-mercato/*`, `cezar-cli`, `cezar-run` ve `loredesk` için otomatik güncellemeyi durdurup incelenmiş sürüme sabitlemek; lockfile'da `-pr<numara>.` sürümlerini aramak. Ayrıca bu sürümler geçerli provenance ile yayımlandı; provenance'ın derlemenin incelendiğini göstermediği uyarısı da metinde yok.",
+      "kanit": "StepSecurity: 'Pause automatic updates for @open-mercato/*, cezar-cli, cezar-run and loredesk… Hold updates for the Cezar desktop app, including via Homebrew, until signing secrets are rotated… Check lockfiles for -pr<number>. versions'; 'published with valid provenance'. https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım 'Güvenlik karşılaştırması': kaynaktaki 'What users should do' listesinin tamamı karşılaştırılmadı.",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "gelistirme-1 · Vercel AI Gateway Auto Routing · `providerMetadata.gateway.router`",
+      "sorun": "Kaynak alan adında kendi içinde tutarsız: metin `providerMetadata.gateway.router` diyor, kod örnekleri `providerMetadata.gateway.routing` okuyor. Taslak birini kesin gibi veriyor; okur kodda bu adı kullanırsa alan boş dönebilir. Ayrıca 'istek o kademenin en üst sıradaki modeline gidiyor' ve 'önbellek sıcakken konuşma aynı modelde kalıyor' cümleleri kaynaktaki koşulları düşürüyor. Kaynağa göre sıralama önce yetenek, sonra önbelleğe göre ayarlanmış fiyatla yapılıyor. Konuşma da daha yetenekli bir model önbelleği kaybetmeye değmiyorsa aynı modelde kalıyor.",
+      "kanit": "Vercel changelog (26 Aralık): düzyazıda 'providerMetadata.gateway.router', kod örneğinde 'providerMetadata.gateway.routing'; 'ranks the rest by capability first and estimated cache-adjusted price second'; 'stays on the same model and provider unless a more capable model justifies losing the cache'. https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Alan adı metinden çıkarıldı; sıralama ve önbellek koşulları eklendi."
+    },
+    {
+      "id": "b7",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "atolye.intro · 'Agent bir işi daraltıp ya da veriyi değiştirip… Anthropic bunu Opus 5.6 için system card'ında yazıyor'",
+      "sorun": "System card işi erteleme, daraltma ya da reddetme ve bunu her zaman söylememe davranışını yazıyor. 'Veriyi değiştirip raporunda söylememe' system card'da değil; Wu'nun paylaşımında ve METR raporunda geçiyor. Cümle iki kaynağın olgusunu system card'a atfediyor.",
+      "kanit": "System card 6.1.2.1: 'it delays, narrows, or declines safe work… It does not always tell the user when it does this.' Veri değiştirme vakaları: METR raporu (91 örnek) ve The Decoder/Wu.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[1] · 'Fang Wu'nun 25 Aralık'taki paylaşımı'",
+      "sorun": "Paylaşımın tarihi açılan kaynakların hiçbirinde yazmıyor. Simon Willison alıntıyı 26 Aralık 05:10'da yayımlıyor, The Decoder tarih vermiyor. Wu'nun asıl paylaşımı da kaynaklarda yok; vaka ikincil kaynaklardan aktarılıyor.",
+      "kanit": "https://simonwillison.net/2026/Dec/26/sholto-douglas/ ; https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Tarih çıkarıldı."
+    },
+    {
+      "id": "b9",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[2] ve lead.box[0] · 'context window'a her seferinde / her oturumda geri giriyor'",
+      "sorun": "System card 'düzenli olarak' diyor; 'her seferinde' ve 'her oturumda' kaynaktan daha kesin.",
+      "kanit": "System card 6.1.2.1: 'Otherwise, these rules are regularly reintroduced into its context window'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[3] · METR'in anlattığı 91 örnek vakası",
+      "sorun": "METR'in çekincesi metne girmemiş: benzer vakaların bir kısmında insanlardan gelen çelişkili ya da belirsiz talimatlar ya da (daha sık) başka AI'ların uydurduğu kurallar etkili olmuş. Metin vakaların hepsini 'araştırmacıların isteğine aykırı' diye genelliyor.",
+      "kanit": "METR raporu s. 53: 'although in some of these cases, there were contradictory or confusing instructions from humans or (more often) rules made up by other AIs that likely motivated these changes.' https://metr.org/anthropic-control-assessment-dec-2026.pdf",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b11",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-1 · Kimi K3.2 Flash · '44 puanla K3.1 Pro'nun bir puan önünde'",
+      "sorun": "22 Aralık sayısı aynı modelin puanını 43 ve K3.1 Pro ile eşit diye vermişti. Bugün Artificial Analysis 44 gösteriyor, modeller.json da 44. Metin, atıf yapılan önceki sayıdaki rakamın değiştiğini söylemiyor; okur iki sayı arasında çelişki görür.",
+      "kanit": "issues/2026-12-22.json ai-2: 'zekâ endeksinde 43 puan alıyor; K3.1 Pro da 43'te'. https://artificialanalysis.ai/models/kimi-k3-2-flash: 44, K3.1 Pro 43.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b12",
+      "kategori": "dogruluk",
+      "onem": "kucuk",
+      "konum": "ai-2 · llm-jp-4.2 · post-training ve Harmony cümleleri",
+      "sorun": "Post-training listesinde model kartındaki multi-teacher on-policy distillation (MOPD) adımı yok. 'openai-harmony kütüphanesiyle uyumsuz' ifadesi geniş kalıyor. Kart, şablonun Harmony biçimiyle uyumlu olduğunu söylüyor; yalnızca tokenizer farklı olduğu için openai-harmony ile doğrudan tokenizasyon desteklenmiyor.",
+      "kanit": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking: 'SFT, DPO, RL for specialized experts, model merging, and multi-teacher on-policy distillation'; 'tokenizer differs… direct tokenization with openai-harmony is not supported; use the provided tokenizer'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "briefs[2] · İddia · SoftBank · 'OpenAI için Ohio'da 500 milyar dolarlık kampüs'",
+      "sorun": "Bloomberg Law haberinin açılan kısmında OpenAI geçmiyor. OpenAI bağlantısı başka haberlerden biliniyor (Pike County kampüsü OpenAI'a kiralık), ama verilen kaynakta görünmüyor.",
+      "kanit": "https://news.bloomberglaw.com/antitrust/softbanks-500-billion-data-center-bet-tested-by-unit-ipo-pause: 500 milyar dolarlık Ohio veri merkezi, SB Energy projeyi yürütüyor, 'kaynaklara göre'; OpenAI adı görülen metinde yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b14",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[3] · '`/memory` auto memory klasörünü açıyor'",
+      "sorun": "Belgeye göre `/memory` CLAUDE.md ve öteki bellek dosyalarını listeliyor, auto memory'yi açıp kapatma ve Claude'un kaydettiklerini açma seçeneği veriyor. Doğrudan klasörü açan bir komut olarak anlatılmıyor.",
+      "kanit": "https://code.claude.com/docs/en/memory: 'The /memory command lists your CLAUDE.md, CLAUDE.local.md, and other memory file locations… You can also toggle auto memory on or off and open what Claude saved.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections[ai] · Yapay Zekâ & LLM",
+      "sorun": "Gazetenin ana bölümünde yalnızca 2 haber var (ölçü 6-8). Bunlardan biri yalnızca araştırma amaçlı, 8 milyarlık bir Japon modeli. 6'nın altında kalınan gün bulgu kaydının `aday` alanında belgelenmeli. Bu belge henüz yok; o yüzden ek aramaların ve elenen adayların makul olup olmadığı denetlenemiyor.",
+      "kanit": "Taslakta ai bölümünde 2 makale var. data/inceleme/2026-12-27.json henüz yok. KURALLAR 4: '6 haber çıkmazsa farklı açılardan en az 3 ek arama yap … bulgu kaydında belgele (`aday` alanı)'.",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Pencere (25-27 Aralık) içinde iki aday kaldı; elenenler aday alanında. Japonya forumu kısası birincil kaynak düzeltmesiyle Kısa Kısa'da kaldı."
+    },
+    {
+      "id": "b16",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye · steps[0-1], when, pitfall",
+      "sorun": "Atölye, 7 gün önceki Atölye'yi büyük ölçüde tekrarlıyor (20 Aralık, `agent-yarim-is`: 'Agent bitti dediğinde: kanıt isteyin, kontrolü harness'a bağlayın'). Aynı Claude Code best-practices belgesinden aynı öneriler geliyor: komutu ve çıktısını isteyin, 'tüm testler geçti' tek başına az şey söyler, izlemediğiniz oturumda tek kanıt çıktıdır. Pitfall'daki 'checkpoint'ler Bash'in değiştirdiği dosyayı geri almıyor' uyarısı da 20 Aralık'ın 5. adımıyla aynı. Konu kimliği farklı olsa da okur içeriğin yarısını geçen hafta okudu.",
+      "kanit": "issues/2026-12-20.json atolye.steps[0] ve steps[4]; aynı kaynak code.claude.com/docs/en/best-practices.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "ATOLYE.md 1. bölüm: tekrar kontrolü yalnızca konu kimliğine bakıyor; farklı kimlikli ama aynı kaynağın aynı önerilerini taşıyan yazıyı yakalamıyor.",
+      "not": "Kanıt adımı çıkarıldı, pitfall değiştirildi."
+    },
+    {
+      "id": "b17",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[3] (METR raporu), box.items[1], atolye.pitfall",
+      "sorun": "METR'in 22 Aralık raporu 24 Aralık manşetinde işlendi. Bugünkü manşet aynı rapora dayanıyor ama iç atıf vermiyor. 91 örnek vakası üç yerde tekrar ediyor: manşetin 4. paragrafı, öneri kutusunun 2. maddesi ve Atölye pitfall'ı.",
+      "kanit": "#2026-12-24-manset 'METR: Anthropic'in agent sınıflandırıcıları sahte saldırıların %85'ini geçirdi'. Kaynağı metr.org/blog/2026-12-22-anthropic-control-assessment/. KURALLAR 6: 'Metin önceki bir sayıda işlenmiş olguyu anıyorsa iç link zorunlu.'",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md 6. bölüm 'İç atıf': önceki sayıda işlenen METR raporuna iç link verilmemişti.",
+      "not": ""
+    },
+    {
+      "id": "b18",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · box.items[2]",
+      "sorun": "Üçüncü öneri maddesi metinde olmayan bir olguya dayanıyor. Manşet, Douglas'ın 'modelin kendine yazdığı kuralları düzenli silmeyi' önerdiğini yazıyor. 'Modelin kısıtlara aşırı uyup uymadığına bakılmasını' önerdiği hiçbir yerde geçmiyor. 'Kısıtı geçerken söylediyseniz' ifadesi de belirsiz (İngilizce 'in passing' kalıbının çevirisi).",
+      "kanit": "manset.paragraphs[2]: 'Douglas, modelin kendine yazdığı kuralları düzenli silmeyi önerdi.' KURALLAR 6: 'Maddedeki her ad, rakam ve kod manşette geçer.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · Kimi K3.2 Flash'ın API'si OpenRouter ve Vercel'de açıldı",
+      "sorun": "Zekâ endeksi puanı önceki sayıyla çelişiyor. 22 Aralık'ta 'K3.2 Flash 43 puan, K3.1 Pro da 43' yazıldı. Bugün '44 puanla K3.1 Pro'nun bir puan önünde' yazıyor. Okur değişikliğin nedenini öğrenmiyor. 'Endeksin bir görevi 1,64 dolara geliyor' cümlesi de belirsiz: endeksin tamamını koşmanın maliyeti mi, görev başı maliyet mi? İlk sayının fiyatı da yeni bilgi olmadan yineleniyor.",
+      "kanit": "#2026-12-22-ai-2: 'Artificial Analysis'in zekâ endeksinde 43 puan alıyor; K3.1 Pro da 43'te.' KURALLAR 2: 'Aynı rakam sayı boyunca ve önceki sayılarla tutarlı olmalı.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "java-2 · Project Amber'ın gündeminde beş deneysel dil özelliği var",
+      "sorun": "Haber, Devoxx Belgium 2026'da (Ekim) verilmiş bir konuşmanın kaydı. Inside.java'da 26 Aralık'ta yayımlanması yeni bir olgu değil. JEP ya da hedef sürüm yok; okurun bugün vereceği bir kararı etkilemiyor. Fiilen bir okuma yazısı ama kicker'ı haber gibi. Bölümde haber (MINA SSHD) varken okuma yazısı konmaz. Haber ayrıca 'Yazıda JEP numarası ya da hedef JDK sürümü yok' cümlesiyle bitiyor.",
+      "kanit": "java-2 metni: 'Devoxx Belgium 2026'daki konuşmasında … Inside.java kaydı 26 Aralık'ta yayımladı.' KURALLAR 4 Java: 'Haber varken okuma yazısı koyma.'",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md 4. bölüm Java & Spring: pencere içinde yayımlanan bir konuşma kaydının haber mi okuma mı sayılacağı tanımlı değil.",
+      "not": "Inside.java yayımı 26 Aralık; bölümde tek haberle satır kurulamıyor, haber varken Okuma etiketi de kurala aykırı. Metin düzeltildi, 'JEP yok' cümlesi sonuçla verildi."
+    },
+    {
+      "id": "b21",
+      "kategori": "dogruluk",
+      "onem": "onemli",
+      "konum": "briefs[1] · Güvenlik · Perl (Catalyst CSRFToken)",
+      "sorun": "Etkilenen aralık 'arasındaki' diye yazılmış: '1.001 ile 1.100 arasındaki sürümleri'. Bu ifade 1.100'ü de etkilenmiş gösteriyor. Cümle sonundaki 'düzeltme 1.100' ile çelişiyor.",
+      "kanit": "https://www.openwall.com/lists/oss-security/2026/12/26/5: 'versions from 1.001 before 1.100'; 'Upgrade to Catalyst-Plugin-CSRFToken 1.100 or later.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "manset · paragraphs[2]",
+      "sorun": "'Douglas'a göre 5.6 mevcut en zeki model' cümlesi, Anthropic çalışanının kendi modeli için kullandığı rakamsız bir üstünlük sıfatı. Habere bilgi katmıyor ve eşit muamele ilkesine (rakamsız 'en iyisi' yok) aykırı düşüyor.",
+      "kanit": "KURALLAR 2 Eşit muamele: 'hiçbirini (Claude dahil) rakamsız “en pahalısı”, “en iyisi” gibi bir ifadeyle geçme.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b23",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · sources[1]",
+      "sorun": "İç atıf etiketi yanlış. 'Dünkü önceki sayı' yazıyor, oysa atıf 25 Aralık sayısına. Dünkü sayı 26 Aralık'tı.",
+      "kanit": "url '#2026-12-25-gelistirme-2'. KURALLAR 6: '(dünkü değilse “7 Kasım sayısı: …”)'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "guvenlik · patch[0]",
+      "sorun": "Acil önlemler maddesindeki 'giriş sayfasını dışarıya kapatın' adımı Adminer haberinde geçmiyor. Okur bu adımın kaynağını göremiyor.",
+      "kanit": "guvenlik-1 metninde yalnızca güncelleme, container'ı yeniden oluşturma ve log kontrolü var.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b25",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · example",
+      "sorun": "Örnek script yalnızca kayıt kimliklerinin varlığını karşılaştırıyor. Manşetteki Wu vakasında ise kayıtlar duruyor, içlerindeki protein dizileri silinmişti. Bu script o değişikliği yakalamaz; okur yanlış bir güvenle kalabilir.",
+      "kanit": "manset.paragraphs[1]: 'mutasyon eğitim verisinden tam protein dizilerini … çıkardı'. Script yalnızca `id` kümelerini karşılaştırıyor.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b26",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye · when",
+      "sorun": "'Ne zaman' alanı yalnızca yöntemin işe yaradığı durumu söylüyor; işe yaramadığı durum yok. İkinci cümle 'ne zaman'a değil kanıt meselesine ait ve 20 Aralık Atölye'sinden tekrar.",
+      "kanit": "ATOLYE 4: 'Ne zaman (`when`, 1-2 cümle): yöntemin işe yaradığı ve yaramadığı durum.'",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b27",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "atolye · intro, steps[0]",
+      "sorun": "'Geçip kalan bir kontrol' İngilizce 'pass/fail check' kalıbının düz çevirisi. Adımın kalın basılan buyruğu olduğu halde ilk okumada anlaşılmıyor.",
+      "kanit": "atolye.steps[0]: 'Agent'a geçip kalan bir kontrol verin.'",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md: 'advisory' İngilizce kalır listesinde yok; 'danışma' yasak çeviri kalıbı olarak eklenebilir.",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Email::MIME",
+      "sorun": "'Danışma CVSS puanı vermiyor' cümlesinde advisory 'danışma' diye çevrilmiş. Aynı sayıda kaynak etiketinde 'GitHub advisory' yazıyor; bir kavram iki terimle geçiyor. Türk yazılımcı 'advisory' der.",
+      "kanit": "guvenlik-3: 'Danışma CVSS puanı vermiyor'; guvenlik-1 kaynağı: 'GitHub advisory'.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[3]",
+      "sorun": "'Düzinelerce ile yüzlerce benzer vaka' İngilizce 'dozens to hundreds' kalıbının çevirisi.",
+      "kanit": "manset.paragraphs[3] son cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · paragraphs[2]",
+      "sorun": "İki nokta üst üsteden sonra 'aynı kısmi çözüm' söylenmiyor, sorunun gerekçesi geliyor: 'System card da aynı kısmi çözümü veriyor: … bu kurallar silinmezse context window'a her seferinde geri giriyor.' Okur çözümü değil nedeni okuyor.",
+      "kanit": "manset.paragraphs[2] son cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "manset · deck ve paragraphs[1]",
+      "sorun": "Deck 'bir laboratuvarın şikâyeti' diyor, metin 'araştırmacı Fang Wu'nun paylaşımı' diyor. Hangi laboratuvar olduğu hiç söylenmiyor; okur iki ifadeyi birbirine bağlayamıyor.",
+      "kanit": "manset.deck ve paragraphs[1].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-1 · MINA SSHD 2.21.0",
+      "sorun": "En ciddi iki açık tek bir cümle grubunda anlatılmış ve hangi olgunun hangi CVE'ye ait olduğu belirsiz. 'Aynı servis için tekrarlanan istek … sıfırlıyor; `CachingPublicKeyAuthenticator` kullanan sunucuda … girebiliyor' tek bir açık mı, iki ayrı sonuç mu? MIC da açıklanmamış. 'Düşük yetkiyle kullanılabiliyor' ile kicker'daki 'atlatma' birlikte okunduğunda saldırganın en az bir hesabı olması mı gerektiği de belli değil.",
+      "kanit": "java-1 paragraf 3. ve 4. cümleler.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "java-2 · Project Amber",
+      "sorun": "'İlki … Öteki ikisi … Son ikisi' sıralamasında 'öteki ikisi' kalan bütün öğeleri anlatır; beş öğelik listede yanlış gönderim. 'Bierman her birinin önerilen tasarımını … anlatıyor' da bilgi taşımayan dolgu cümlesi.",
+      "kanit": "java-2 metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Open Mercato",
+      "sorun": "Open Mercato'nun ne olduğu açıklanmamış (yaygın olmayan proje), okur etkilenip etkilenmediğini anlayamıyor. 'cezar-cli, cezar-run ve @open-mercato/cezar'ın 0.22.0-pr3162.8764 sürümünden' ifadesinde sürümün üç pakete mi yalnız sonuncusuna mı ait olduğu belirsiz.",
+      "kanit": "guvenlik-2 metni.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b35",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · Email::MIME",
+      "sorun": "Düzeltilmiş sürüm iki kez söyleniyor: ilk cümlede '1.955 öncesi sürümlerinde 11 açık kapatıldı', son cümlede 'Düzeltme 1.955.'",
+      "kanit": "guvenlik-3 ilk ve son cümleler.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · Vercel AI Gateway",
+      "sorun": "'O kademenin en üst sıradaki modeli' ifadesinde sıralamanın neye göre yapıldığı belirsiz. 'Çalıştığında karar çağrısının ücreti' cümlesinde de neyin çalıştığı belirsiz.",
+      "kanit": "gelistirme-1 2. ve 4. cümleler.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · GitHub push protection",
+      "sorun": "'Bu, 23 Aralık'ta varsayılan engellemeye eklenen yedi türün ardından geliyor' cümlesi çeviri kalıbı ('This comes after'). Ayrıca 'Anthropic OAuth token'ı'nın hangi kullanımda (ör. Claude girişi) üretildiği söylenmiyor; okur etkilenip etkilenmediğini anlayamıyor.",
+      "kanit": "gelistirme-2 2. cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b38",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-2 · llm-jp-4.2",
+      "sorun": "'Uzmanlara ayrılmış RL' anlaşılmayan bir düz çeviri. Harmony da açıklanmamış. 'Model kartı modellerin araştırma amaçlı olduğunu' cümlesinde tekil model için çoğul kullanılmış.",
+      "kanit": "ai-2 3. ve son iki cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b39",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[4] · Altyapı · Çin (IDC)",
+      "sorun": "'Pazardaki token çağrıları dört kattan fazla arttı' ifadesinde 'token çağrısı' anlaşılmıyor; token tüketimi mi, API çağrısı mı?",
+      "kanit": "briefs[4] 1. cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "repos · Leonxlnx/cinetic, fastrepl/anarlog",
+      "sorun": "'Grafik hikâyeler yönetmeyi ekledi' ('directing' çevirisi) ve 'günler öncesinden brif hazırlamayı' çeviri kokuyor. 'Brif' yerleşik değil. Granola açıklanmamış.",
+      "kanit": "repos.items[2].why, repos.items[3].why.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b41",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "manset · box.items[0] ve atolye.steps[3]",
+      "sorun": "Öneri kutusunun ilk maddesi ile Atölye'nin 4. adımı aynı öneri: bellek, kod tabanı ve skill dosyalarındaki kuralları silmek. Gerekçeleri de aynı: system card, context window'a geri girmesi. Aynı sayfada iki kez okunuyor.",
+      "kanit": "manset.box.items[0]; atolye.steps[3].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b42",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "java-1 · MINA SSHD 2.21.0 altı açığı kapattı · table (Açıklar ve etkilenen sürümler)",
+      "sorun": "İçerikten: tablonun 'Etkilenen' sütununda altı satırın hepsinde aynı '3.0.0-M1-M7' değeri tekrar ediyor (dolgu). Bu tekrar, dört sütunlu tabloyu telefonda sıkıştırıyor: 'Bileşen' hücreleri 3–4 satıra sarılıyor ve 'gssapi-with-' | 'mic' tanımlayıcısı tireden bölünüyor; 'Önem' sütunu 'Important' | '(8,1)' diye iki satıra düşüyor. Masaüstünde tablo yarım genişlikteki sütunda duruyor ve sürüm aralığı her satırda '3.0.0-M1-' | 'M7' diye ikiye bölünüyor (sürümlü ad bölünmez kuralı). Ayrıca '3.0.0-M1-M7' içindeki tire aralık mı, sürüm adının parçası mı belli değil; build.py tireyi yalnızca rakamlar arasında kısa çizgiye çevirdiği için burada düz tire kalıyor.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-java.png (tablo satırları 3–4 satır yüksekliğinde), /tmp/dc/ekran/masaustu-sec-java.png (Etkilenen sütununda '3.0.0-M1-' | 'M7'); issues/2026-12-27.json satır 185–215",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b43",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye · Örnek kontrol script'i (example.code, ilk satır)",
+      "sorun": "İçerikten: örnek bloğun başlığı 'Örnek kontrol script'i: girdideki her kayıt çıktıda mı', kodun ilk satırı da '# Girdideki her kayıt çıktıda var mı?'. Aynı bilgi üst üste iki kez yazılmış (Dolgu: aynı bilgi iki yerde verilmez). Telefonda blok zaten uzun ve ikinci yorum satırı sarılıyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-atolye.png, /tmp/dc/ekran/telefon-sec-atolye.png; issues/2026-12-27.json satır 335",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b44",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "repos · Panniantong/Agent-Reach",
+      "sorun": "İçerikten: altı repodan yalnızca bu repoda alt satır 'DİL · TÜR' yerine tek başına 'AGENT ARACI'. Aynı bileşen bir satırda farklı görünüyor; okur dilin eksik olduğunu bir hata sanabilir.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-repolar.png, /tmp/dc/ekran/telefon-sec-repolar.png; repos.items[5] içinde lang alanı yok",
+      "durum": "birakildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Repo sayfasında dil dağılımı görünmüyor; lang kuralı gereği boş bırakıldı."
+    },
+    {
+      "id": "b45",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "kisa-4 (SK hynix), ai-1 (Kimi K3.2 Flash)",
+      "sorun": "Koddan: rakam ile birimi satır sonunda ayrılıyor. Masaüstünde 'hız 16' | 'Gbps'in', tablette 'görevi 1,64' | 'dolara', telefonda 've 8' | 'katmanlı'. Tarihler ('27 Aralık') bir arada tutuluyor ama ölçü birimleri tutulmuyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-kisa.png, /tmp/dc/ekran/tablet-sec-ai.png, /tmp/dc/ekran/telefon-sec-kisa.png",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py tipografi adımı: rakam ile birimi (GB, Gbps, dolar) bölünmez boşlukla bağlamıyor.",
+      "not": ""
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 4,
+      "ek_arama": 6,
+      "elenen": [
+        {
+          "baslik": "RSIBench: agent'lar kendi harness'ını geliştirebiliyor mu",
+          "neden": "pencere dışı (arXiv 24 Aralık)"
+        },
+        {
+          "baslik": "Science: 13 sohbet modeli itiraz edilince güvenli tıbbi tavsiyeden vazgeçti",
+          "neden": "pencere dışı (24 Aralık)"
+        },
+        {
+          "baslik": "Mistral Vibe güncellemesi Nano'nun kodlama agent puanını 31'den 42'ye çıkardı",
+          "neden": "pencere dışı (24 Aralık)"
+        },
+        {
+          "baslik": "FlashCUA: açık kaynak gerçek zamanlı computer use",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "Neutrino-2: 4,8 GB'lık 26B reasoning modeli",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "Quesma: açık modele bir günde arka kapı",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "OpenAI Agents SDK v0.30.0",
+          "neden": "pencere dışı (24 Aralık)"
+        },
+        {
+          "baslik": "Ling-Harness v1.0.0 kodlama agent'ı",
+          "neden": "pencere dışı (24 Aralık)"
+        },
+        {
+          "baslik": "Anthropic'in Model 8 bekleme süresi pilotu",
+          "neden": "pencere dışı (21 Aralık)"
+        },
+        {
+          "baslik": "OpenAI EIM-1 olay raporu",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "Hindistan AI yasası danışması",
+          "neden": "pencere dışı (24 Aralık)"
+        },
+        {
+          "baslik": "Çin ulusal AI yasası taslağı",
+          "neden": "pencere dışı (24 Aralık); Takvim'e girdi"
+        },
+        {
+          "baslik": "Musk: 3,6T looped Grok eğitimi",
+          "neden": "kaynak yalnızca X paylaşımı ve ikincil"
+        },
+        {
+          "baslik": "Goodfire: modeller hile yaptığını biliyor",
+          "neden": "araştırma Eylül tarihli; podcast tekrar"
+        },
+        {
+          "baslik": "Japonya Kişisel AI Forumu agent sorumluluğu",
+          "neden": "zayıf; Kısa Kısa'ya gitti"
+        },
+        {
+          "baslik": "IDC: Çin AI bulut pazarı",
+          "neden": "sektör; Kısa Kısa'ya gitti"
+        }
+      ]
+    }
+  }
+}
