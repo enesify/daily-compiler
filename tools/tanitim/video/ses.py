@@ -43,7 +43,7 @@ def prrt(): # kedinin selam sesi: titrek başlar, sonu yukarı kıvrılır; tonl
     x=lp(x*(1-titre*(.5+.5*np.cos(2*np.pi*27*t))),2100)*np.clip(t/.05,0,1)**1.3*np.clip((s-t)/.13,0,1)**1.3; return nrm(x)
 
 # 0 · açılış
-koy(prrt(),.28,.30,-.1)                                 # uykudan uyanırken
+koy(prrt(),.28,.142,-.1)                                 # uykudan uyanırken
 koy(tok(330,.05,.3),.72,.10,-.1)                       # gözler
 koy(tok(240,.07),.3+.95,.30,-.2)                        # pati
 for i,z in enumerate((0,.16,.3,.42,.51)): koy(tok(200+14*i,.04,.15),1.27+z,.07,-.25-.05*i)
@@ -114,7 +114,7 @@ for i in range(4):
 D=7.95; koy(dusus(.5/H+.02),Fz(D),.16,-.15)
 for t,g,f in((D+.5,.42,165),(D+1,.24,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
-koy(prrt(),Fz(9.95)-.28,.26,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
+koy(prrt(),Fz(9.95)-.28,.158,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
 # kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
 # İki nota müziğin son iki vuruşudur (aralık .6 sn); dong kapanış akoruyla birlikte basar ve onunla söner.
 def zil(f,d):
