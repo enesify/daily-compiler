@@ -12,7 +12,7 @@ function oynat(svg){const f=svg._film;let bas=0;const k=now=>{bas=bas||now;const
 function ciz(svg,sinir=1){
   cancelAnimationFrame(svg._raf);svg._devam=null;gizle(svg);
   let t=0;const q=svg._ops.map(e=>{const s=e._s,tar=e.parentNode.hasAttribute('clip-path'),d=s?Math.min(tar?200:520,60+s.len*.8):170,o={e,s,t0:t,d};t+=tar?5:s?d*(s.len>120?.42:.2):14;return o});
-  const son=Math.max(...q.map(o=>o.t0+o.d)),hiz=Math.max(1,son/(svg._film?1500:2600));let once=0,T=0,i0=0;
+  const son=Math.max(...q.map(o=>o.t0+o.d)),hiz=Math.max(1,son/(svg.dataset.kart==404?2600:1600));let once=0,T=0,i0=0;
   const kare=now=>{T+=(once?now-once:0)*hiz;once=now;if(sinir<1&&T>son*sinir){T=son*sinir;svg._devam=()=>{svg._devam=null;sinir=1;once=0;svg._raf=requestAnimationFrame(kare)};return}let bitti=true;
     for(let i=i0;i<q.length;i++){const o=q[i];if(o.t0>T){bitti=false;break}
       if(o.ok)continue;const p=Math.min(1,(T-o.t0)/o.d);
@@ -44,18 +44,21 @@ function birak(){if(!zipHak)return;zipHak=false;if(kayma){B.style.transition='tr
 for(const o of['touchstart','wheel','keydown','pointerdown'])addEventListener(o,birak,{passive:true});
 addEventListener('scroll',()=>{if(scrollY>8)birak()},{passive:true});
 function zipla(z,son){if(!zipHak)return;
-  if(z>0&&!pay){if(scrollY>8||!ikinci)return birak();const alt=ikinci.getBoundingClientRect().top;
-    pay=Math.max(56,Math.min(innerHeight*.18,alt+90-innerHeight));if(ikinci._ops&&alt>innerHeight*.6)ciz(ikinci,.45)}
+  if(z>0&&!pay){if(scrollY>8||!ikinci)return birak();const alt=ikinci.getBoundingClientRect().top,bas=ikinci.closest('.sahne').querySelector('h3').getBoundingClientRect().bottom;
+    // sonraki çizimin başı ya da (telefonda önce gelen) başlık görünecek kadar; ekranın en çok %30'u
+    pay=Math.max(innerHeight*.13,Math.min(innerHeight*.3,Math.min(alt+90,bas+24)-innerHeight));if(ikinci._ops&&alt>innerHeight*.6)ciz(ikinci,.45)}
   kayma=z*pay;B.style.transform=kayma?`translateY(${-kayma.toFixed(2)}px)`:'';if(son&&pay){zipHak=false;kayma=0;B.style.transform='';yeniden()}}
 if(ilk&&ipler[0]){ilk._ip=ipler[0];ilk._iner=(p,z,son)=>{inen=p;zip=z;indi=son||sakin;if(!sakin)zipla(z,son);ipCek()}}
 function ipKur(){const m=ilk?.getScreenCTM();ipler.forEach((s,i)=>{const w=s.clientWidth,h=s.clientHeight,genis=innerWidth>=820,bas=!i&&m;let a=genis?(i%2?.27:.73):.5;const b=genis?1-a:.5,k=genis?0:46*(i%2?-1:1);
-  if(bas)a=(m.a*IPX+m.e-s.getBoundingClientRect().left)/w;const x=a*w,y=bas?x-(genis?w*.08:0):b*w;
+  if(bas)a=(m.a*IPX+m.e-s.getBoundingClientRect().left)/w;
+  // Kaynak sahnesinde ip, sahnedeki yumağın altından başlar; gezici yumak biraz sonra belirir
+  const on=s.previousElementSibling?.querySelector('svg[data-kart="10"]');s._gec=!!on;if(on){const n=on.getScreenCTM();a=(n.a*815+n.e-s.getBoundingClientRect().left)/w}const x=a*w,y=bas?x-(genis?w*.08:0):b*w;
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);const p=s.firstElementChild;s._top=s._top||yumak(s);s._r=m?YCAP*m.a:16;
   p.setAttribute('d',bas?`M${x} 0C${x} ${h*.62} ${y-(genis?0:12)} ${h*.5} ${y} ${h}`:genis?`M${x} 0C${x} ${h*.75} ${x+(y-x)*.3} ${h*.45} ${x+(y-x)*.45} ${h*.5}S${y+(x-y)*.12} ${h*.2} ${y} ${h}`:`M${x} 0C${x+k} ${h*.3} ${x+k} ${h*.45} ${x} ${h*.5}S${x-k} ${h*.72} ${x} ${h}`);
   const L=p.getTotalLength();p.style.strokeDasharray=L;s._L=L});ipCek()}
 function ipCek(){ipler.forEach((s,i)=>{if(!s._L)return;const r=s.getBoundingClientRect();let p=sakin?1:Math.max(0,Math.min(1,(innerHeight*.86-r.top)/(innerHeight*.34+r.height*.4)));
   const bekliyor=!i&&ilk&&!sakin;if(bekliyor){const g=indi||r.top<innerHeight*.45?p:0;p=Math.min(1,Math.max(g,inen*(indi?.6:Math.max(.6,p))+zip*.2))}
   s.firstElementChild.style.strokeDashoffset=s._L*(1-p);const q=s.firstElementChild.getPointAtLength(s._L*p),c=s._r*(1-.45*p);
-  s._top(q.x,q.y,c,(q.x-q.y)/s._r*57.3,sakin||bekliyor&&p<=0?0:Math.min(1,(1-p)/.08))})}
+  s._top(q.x,q.y,c,(q.x-q.y)/s._r*57.3,sakin||bekliyor&&p<=0?0:Math.min(1,(1-p)/.08,s._gec?Math.max(0,p-.12)/.1:1))})}
 let bekle=0;addEventListener('scroll',()=>{if(!bekle){bekle=1;requestAnimationFrame(()=>{bekle=0;ipCek()})}},{passive:true});
 let gw=0;new ResizeObserver(()=>{if(innerWidth!==gw){gw=innerWidth;ipKur()}}).observe(document.documentElement);ipKur();

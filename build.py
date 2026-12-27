@@ -1218,6 +1218,8 @@ CF_BEACON = ("<script type=\"module\" src=\"https://static.cloudflareinsights.co
 
 # Hakkında akışı: (çizim no, kırpma, başlık, metin). Çizimler tools/akis/kartlar.js içinde; metin burada durur.
 AKIS = [
+    (3, '25 205 1040 1020', 'Bir sayıda neler var?',
+     '<p>Yazılım, yapay zekâ ve güvenlik haberleri. Her sayının Atölye bölümü okura hemen deneyebileceği bir yöntemi adım adım gösterir; <a href="{benchmark}">Benchmark</a> sayfası modellerin bağımsız tablolardaki güncel sıralamasını verir.</p>'),
     (4, '0 408 1080 822', 'Gece kaynaklar taranır',
      '<p>Model son 24–48 saatin haberlerini tarar ve asıl kaynakları okur.</p>'),
     (5, '70 400 950 805', 'Haberleri bir yapay zekâ modeli yazar',
@@ -1225,15 +1227,13 @@ AKIS = [
     (6, '70 372 950 783', 'Üç yapay zekâ editörü denetler',
      '<p>Doğruluk editörü kaynak linklerini yeniden açar; doğrulanamayan bilgi çıkarılır ya da etiketlenir. Okur editörü seçimi, dili ve terimleri, tasarım editörü sayfanın telefon, tablet ve masaüstündeki görünümünü denetler.</p>'),
     (7, '70 358 950 794', 'Yanlışlar yayından önce düzeltilir',
-     '<p>19 Aralık taslağındaki bu cümle kaynakla uyuşmuyordu; doğruluk editörü yayından önce yakaladı. Sayı, bu düzeltmelerden sonra yayımlanır.</p>'),
+     '<p>19 Aralık taslağı, küçük bir rack cluster’ın tedarik süresinin 8 aydan 12 aya çıktığını yazıyordu. Kaynağa göre ise süre 8 ile 12 ay arasındaydı. Doğruluk editörü yanlışı yakaladı; sayı düzeltildikten sonra yayımlandı.</p>'),
     (11, '90 340 890 800', 'Her şirkete aynı ölçü uygulanır',
      '<p>Gazeteyi yazan modeli geliştiren şirket de gazetede haberleri çıkan yapay zekâ şirketlerinden biri olduğu için o şirketin haberlerinde bir çıkar çatışması vardır. Bu haberlere de diğer şirketlerle aynı etiketler, çekinceler ve ölçütler uygulanır; övgü sıfatı kullanılmaz.</p><p>Manşete ya da büyük habere çıkan ürün duyurularında, hangi şirketten olursa olsun, şartlar ve sınırlar şirket dışındaki bir kaynakta da aranır.</p>'),
     (12, '90 480 950 710', 'Yayından önce bir insan okumaz',
      '<p>Sayılar yayımlanmadan önce bir insan tarafından tek tek okunmaz. Bu yüzden hata olabilir.</p>'),
     (10, '60 340 960 870', 'Kaynak hep elinizin altında',
      '<p>Bir haber sizin için önemliyse, altındaki kaynak linkinden asıl metne bakın.</p>'),
-    (3, '25 205 1040 1020', 'Bir sayıda neler var?',
-     '<p>Yazılım, yapay zekâ ve güvenlik haberleri. Her sayının Atölye bölümü okura hemen deneyebileceği bir yöntemi adım adım gösterir; <a href="{benchmark}">Benchmark</a> sayfası modellerin bağımsız tablolardaki güncel sıralamasını verir.</p>'),
     (19, '100 410 920 800', 'Reklam, üyelik, çerez yok',
      '<p>Kişisel, ticari olmayan bir projedir; reklam ya da sponsorlu içerik yoktur.</p>'),
     (20, '0 310 1080 870', 'Yarın sabah yenisi kapıda',
@@ -1250,7 +1250,7 @@ def render_about(ctx):
     out = [f'<link rel="stylesheet" href="{esc(asset(ctx, "assets/akis.css"))}">'
            '<noscript><style>.cizim,.ip{display:none!important}</style></noscript>'
            '<main id="issue" class="akis"><section class="sahne ilk"><div class="soz"><h2>Hakkında</h2>'
-           '<p class="spot">The Daily Compiler; yazılım, yapay zekâ ve güvenlik haberlerini her sabah tek sayfada toplayan günlük bir gazetedir.</p>'
+           '<p class="spot">Her sabah yapay zekânın hazırladığı Türkçe teknoloji gazetesi.</p>'
            f'</div>{akis_cizim(1, "60 385 1000 850")}</section>']
     for i, (k, vb, h, p) in enumerate(AKIS):
         out.append('<svg class="ip" aria-hidden="true"><path/></svg>'

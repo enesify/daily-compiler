@@ -33,17 +33,15 @@ export const cards={
   kedi(545,609,1.35,'uyku');const svg=lg0(),z0=svg._ops.length;T(735,452,'z',{s:44,c:'soft',r:-8});T(700,487,'z',{s:32,c:'soft',r:6});T(778,412,'z',{s:58,c:'soft',r:8});const zler=svg._ops.slice(z0);
   golge(925,1128,95,10);cay(920,1122,1.35);svg._film=itme(svg,{kx:545,ky:609,k:1.35,zler})},
 3(){H(['Bir sayıda neler var?']);
-  sayfa(270,225,540,975,-.6,(w,h)=>{logo(135,20,270);L(20,76,520,76,{w:3.4});['MANŞET','YAPAY ZEKÂ','GÜVENLİK','ATÖLYE'].forEach((s,i)=>T([24,122,252,372][i],103,s,{f:'Plex',b:600,s:19}));L(20,116,520,116,{w:2.6});
+  sayfa(270,225,540,975,-.6,(w,h)=>{logo(135,20,270);L(20,76,520,76,{w:3.4});['MANŞET','YAPAY ZEKÂ','GÜVENLİK'].forEach((s,i)=>T([24,158,340][i],106,s,{f:'Plex',b:600,s:26}));L(20,116,520,116,{w:2.6});
     box(20,134,330,60,{w:0});T(20,172,'Günün en önemli',{f:'News',b:640,s:39});T(20,212,'gelişmesi burada',{f:'News',b:640,s:39});rows(20,240,150,7,21,{});rows(196,240,150,7,21,{});L(183,232,183,372,{w:1.8,c:'rule'});
     rows(380,160,140,2,20);L(380,196,520,196,{w:1.8,c:'rule'});rows(380,216,140,2,20);L(380,252,520,252,{w:1.8,c:'rule'});for(let i=0;i<3;i++){T(380,300+i*34,['26','31','3'][i],{f:'News',b:640,s:26});rows(424,292+i*34,96,1,20)}
     box(20,402,500,104,{fill:'p2',w:0});L(20,402,20,506,{w:8,c:'teal',over:0});for(let i=0;i<3;i++){box(38,416+i*29,20,20,{fill:'teal',w:1});rows(70,427+i*29,rr(330,430),1,20)}
     for(let s=0;s<2;s++){const Y=540+s*158;L(20,Y,520,Y,{w:3.4});for(let k=0;k<3;k++){const X=20+k*172;L(X,Y+24,X+130,Y+24,{w:8,wob:.8,taper:.2});L(X,Y+42,X+90,Y+42,{w:8,wob:.8,taper:.2});rows(X,Y+66,150,4,20)}}
     L(20,860,520,860,{w:3.4});for(let i=0;i<4;i++){const q=[420,350,270,190][i];box(20,876+i*21,q,13,{fill:i?'rule':'teal',w:1.6})}});
-  not(50,365,['manşet:','günün en','önemlisi'],{s:36});arrow([[150,455],[190,480],[276,432]]);
-  not(835,360,['yaklaşan','tarihler'],{s:36});arrow([[880,415],[880,470],[806,512]]);
-  not(40,700,['editörün','önerileri'],{s:36});arrow([[188,728],[228,718],[276,688]]);
-  not(832,830,['bölümler:','AI, yazılım,','Java, güvenlik'],{s:34});arrow([[880,935],[860,985],[806,975]]);
-  not(40,1050,['AI modellerinin','sıralaması'],{s:32});arrow([[205,1092],[240,1106],[276,1130]]);
+  not(34,350,['manşet:','günün en','önemlisi'],{s:43});arrow([[150,462],[190,488],[276,436]]);
+  not(832,770,['bölümler:','AI, yazılım,','Java,','güvenlik'],{s:43});arrow([[880,945],[862,992],[806,978]]);
+  not(34,1000,['AI','modellerinin','sıralaması'],{s:43});arrow([[196,1112],[232,1128],[276,1132]]);
   kedi(925,1210,.72,'sirt');zemin(1212,820,1010,{w:4});alt(3)},
 4(){el('rect',{width:1080,height:1350,fill:C.ink});H(['Gece herkes uyurken','kaynaklar taranır.'],{c:'paper'});
   E(640,610,192,192,{fill:'paper',w:0});for(const[a,b,r]of[[520,560,24],[755,640,34],[700,490,20],[560,480,13]])E(a,b,r,r*.85,{w:3,c:'rule'});
@@ -94,7 +92,8 @@ export const cards={
   // ip
   S([[262,862],[330,872],[390,868],[470,900],[600,1000],[520,1080],[380,1040],[420,960],[600,1030],[700,1130],[790,1130]],{w:6,c:'teal',taper:.3,wob:2});
   zemin(1190);golge(815,1192,110,8);
-  E(815,1120,72,70,{fill:'paper',w:6,c:'teal'});for(let i=0;i<6;i++)arc(815+rr(-8,8),1120+rr(-8,8),66,20+i*8,-20+i*31,150+i*31,{w:3.6,c:'teal'});
+  // iplerin ucundaki yumakla aynı çizim (yumak.js), daha iri
+  E(815,1120,70,69,{fill:'teal',w:6});G(815,1120,20,2.05,()=>{for(const q of[[[-27,-12],[-4,-24],[22,-19]],[[-31,2],[-4,-12],[29,-6]],[[-28,14],[0,1],[31,8]],[[-6,29],[-13,8],[2,-8]],[[8,29],[4,14],[14,0]]])S(q,{w:2.8,c:'paper',op:.85,wob:.3,taper:.2})});
   kedi(560,1186,1.2,'on');
   not(705,470,['ipin ucu','okurda:','inanmazsanız','çekin, bakın'],{s:46});arrow([[790,685],[780,790],[700,880],[530,915]]);alt(10)},
 11(){H(['Doğrulanmadıysa','üstünde yazar.']);

@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mast .tag-t{display:block}
 .mast .tag-s{display:none}
 .mast a.tag-a{position:relative;color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;transition:color .15s}
-.mast a.tag-a::after{content:"";position:absolute;inset:-12px -14px}
+.mast a.tag-a::after{content:"";position:absolute;inset:-14px}
 @media (hover:hover){.mast a.tag-a:hover{color:var(--accent);text-decoration-color:currentColor}}
 
 .theme{flex:none;display:inline-grid;place-items:center;padding:2px;color:var(--ink-soft);vertical-align:-4px;transition:color .15s}
