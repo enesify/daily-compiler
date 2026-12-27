@@ -103,14 +103,11 @@ def cigne(r,d,adet,agiz,ust,govde):
     y=np.zeros(n)
     for k,(f,b,a) in enumerate(agiz): y+=a*bp(x,f*(1-b),f*(1+b))
     y=nrm(y+.30*lp(x,ust)); return nrm(y+govde*np.sin(2*np.pi*np.cumsum(150+90*np.exp(-t/.02))/SR)*np.exp(-t/.035))
-def nyam(d,f0): # ağız kapalı "nyam": genizden, kısa
-    n=int(d*SR); t=np.arange(n)/SR; u=t/d; w=2*np.pi*np.cumsum(f0*(1+.18*np.sin(np.pi*u)))/SR; x=sum(np.sin(h*w)/h**.8*np.exp(-((h*f0-(330+520*np.sin(np.pi*u)**2))/260)**2) for h in range(1,10)); return nrm(x*np.sin(np.pi*u)**.8)
-YE=os.environ.get('YE','1'); r=np.random.default_rng(12); y0=max(t for t,_ in CARPI)+.42
+r=np.random.default_rng(12); y0=bas(5)+CIZ[5]
 AG=((700,.35,.8),(1700,.3,1),(3300,.3,.8)); KAP=((520,.35,1),(1150,.3,.8),(2300,.3,.35))
-koy(cigne(r,.17,150,AG,7000,.4),y0,.26,-.15)
-for i,(z,g) in enumerate(((.27,.17),(.40,.15),(.52,.17),(.65,.14),(.77,.15),(.90,.11))):
-    ac=YE!='3' and i%2==0; koy(cigne(r,.085,70,AG if ac else KAP,6000 if ac else 3600,.25),y0+z,g,-.15)
-    if YE=='2': koy(nyam(.12,(205,180)[i%2]),y0+z+.01,.065,-.15)
+for i,(z,g) in enumerate(zip(Z['ISIR'],(.26,.18,.16,.18))): # kurabiye.js'deki ısırıklarla aynı anda
+    if i==0: koy(cigne(r,.17,150,AG,7000,.4),y0+z,g,-.15)
+    else: ac=i%2; koy(cigne(r,.10,80,AG if ac else KAP,6000 if ac else 3600,.25),y0+z,g,-.15)
 # 6 · kapanış filmi
 Fz=lambda x:F0+x/H
 P=np.arange(0,3.1,.004); u=P/3.1; gi=np.where(u<.8,u/.9,(.8+(u-.8)-(u-.8)**2/.4)/.9); p=700*(gi-1)/1.25/112+.12

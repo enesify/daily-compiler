@@ -3,6 +3,7 @@ import * as m from './motor.js';
 import {film} from './film.js';
 import {itme} from './yumak.js';
 import {gozler} from './goz.js';
+import {kurabiye} from './kurabiye.js';
 // Logo, sayfanın üst logosundan okunur; ayrı kopyası yoktur.
 const lg=document.querySelector('header.mast h1 svg'),VB=lg.getAttribute('viewBox'),DS=[...lg.querySelectorAll('path')].map(p=>p.getAttribute('d'));
 const {C,L,S,F,E,PL,box,T,TT,G,rows,kedi,cay,arrow,hatch,arc,el,rr,R,dumbuhar}=m;
@@ -116,11 +117,10 @@ export const cards={
 19(){H(['Reklam yok.','Üyelik yok.','Çerez yok.']);
   G(250,585,-10,1,()=>{F([[-60,-34],[90,-110],[90,110],[-60,34]],{fill:'white',w:7});box(-112,-34,52,68,{fill:'ink',w:5});F([[-40,42],[-6,52],[8,120],[-26,124]],{fill:'p2',w:5});for(const[a,b]of[[-60,-34],[0,0],[60,34]])L(116,a*.7,160,a*1.3,{w:7,c:'soft'})});
   sayfa(600,450,330,270,3,()=>{T(28,60,'E-posta',{s:38});box(28,78,270,50,{w:4});T(28,172,'Şifre',{s:38});box(28,190,270,50,{w:4});for(let i=0;i<5;i++)E(52+i*24,215,5,5,{fill:'ink',w:1})});
-  // ısırılmış kurabiye
-  F([[420,900],[510,910],[560,960],[530,985],[545,1020],[515,1040],[530,1075],[570,1090],[540,1150],[450,1190],[350,1170],[290,1100],[292,1000],[340,925]],{fill:'white',curve:true,w:7});for(const[a,b,r]of[[380,980,17],[460,960,13],[350,1070,14],[440,1050,18],[420,1130,13],[490,1110,11]])E(a,b,r,r*.85,{fill:'ink',w:2});for(const[a,b]of[[600,1000],[625,1040],[598,1070],[650,1010]])E(a,b,5,4,{fill:'ink',w:1});
+  const ye=kurabiye(m.tuval()); // bütün çizilir; çarpılardan sonra her kırtta bir ısırık eksilir (kurabiye.js)
   kedi(810,1190,1.2,'on',true);zemin(1192,660,1010,{w:4});not(690,865,['kurabiyeyi','ben yemedim'],{s:42});
   // çarpılar en son: önce ne olduğu görülür, sonra üstü çizilir
-  capraz(270,585,150);capraz(765,585,150);alt(19)},
+  capraz(270,585,150);capraz(765,585,150);{const svg=m.tuval();svg._film=ye()}alt(19)},
 20(){H(['Yarın sabah','yenisi kapıda.']);
   // kapı
   box(330,330,430,760,{fill:'white',w:8});box(372,372,346,676,{fill:'teal',fop:.92,w:6});box(412,412,116,230,{w:4,c:'paper'});box(562,412,116,230,{w:4,c:'paper'});box(412,700,116,290,{w:4,c:'paper'});box(562,700,116,290,{w:4,c:'paper'});E(695,690,15,15,{fill:'paper',w:4});box(490,655,110,24,{fill:'paper',w:3});

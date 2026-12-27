@@ -3,6 +3,7 @@ import {start,outline} from '../../akis/motor.js';
 import {cards} from '../../akis/kartlar.js';
 import {yumak} from '../../akis/yumak.js';
 import {AC,SATIR,KIRP} from '../../akis/goz.js';
+import {ISIR} from '../../akis/kurabiye.js';
 import {G,KAY,ACIL,HIZ,AYRIL,FILM,SON,IMZA,SAHNE,bas,CIZ} from './zaman.js';
 const NS='http://www.w3.org/2000/svg',W=document.getElementById('dunya'),yum=t=>{t=Math.max(0,Math.min(1,t));return t*t*t*(t*(6*t-15)+10)},or=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))),ease=t=>1-(1-t)*(1-t);
 const yer=t=>{let y=0;AYRIL.forEach((a,k)=>y+=G*yum((t-a)/KAY));return y};
@@ -43,4 +44,4 @@ function seek(t){
   if(t>=IMZA)S[6].sp.forEach((e,j)=>{const v=yum(or(t,IMZA+j*.08,IMZA+.35+j*.08));e.style.clipPath=`inset(-20% -5% -20% ${v*110-5}%)`});
   const im=document.getElementById('imza').children;[0,1].forEach(j=>{const v=yum(or(t,IMZA+.3+j*.35,IMZA+.95+j*.35));im[j].style.clipPath=`inset(-20% ${100-v*106}% -20% -5%)`});
   const u=document.getElementById('url'),z=yum(or(t,FILM+3.8/HIZ,FILM+3.8/HIZ+.6));u.style.clipPath=`inset(-20% ${100-z*104}% -20% -5%)`}
-window.hazir=Promise.all(['600 20px Newsreader','italic 400 20px Newsreader','600 20px "IBM Plex Sans Condensed"','500 20px "IBM Plex Mono"','400 20px Mansalva'].map(f=>document.fonts.load(f,'ağıİşŞ{}a'))).then(()=>{kur();seek(0);return SON});window.seek=seek;window.S=S;window.ZAMAN={AYRIL,CIZ,FILM,HIZ,SON,GOZ:{AC,SATIR,KIRP}};
+window.hazir=Promise.all(['600 20px Newsreader','italic 400 20px Newsreader','600 20px "IBM Plex Sans Condensed"','500 20px "IBM Plex Mono"','400 20px Mansalva'].map(f=>document.fonts.load(f,'ağıİşŞ{}a'))).then(()=>{kur();seek(0);return SON});window.seek=seek;window.S=S;window.ZAMAN={AYRIL,CIZ,FILM,HIZ,SON,GOZ:{AC,SATIR,KIRP},ISIR};
