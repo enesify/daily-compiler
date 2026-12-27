@@ -10,7 +10,7 @@ Gerekenler: Node, Python (`playwright`, `numpy`, `scipy`, `Pillow`), Google Chro
 sh tools/tanitim/video/yap.sh                    # tuş sesi sentezlenir
 sh tools/tanitim/video/yap.sh kayit.m4a          # yayıncının klavye kaydıyla
 SES=1 sh tools/tanitim/video/yap.sh kayit.m4a    # yalnızca sesler yenilenir
-MUZIK=1 sh tools/tanitim/video/yap.sh kayit.m4a  # zemin müziğiyle (ses.py içinde yazılmıştır; seviye MUZIK_SEVIYE)
+MUZIK=1 sh tools/tanitim/video/yap.sh kayit.m4a  # zemin müziğiyle (ses.py içinde yazılmıştır; seviye MUZIK_SEVIYE, dB, varsayılan -34)
 python3 tools/tanitim/video/cek.py "${TMPDIR:-/tmp}/dc-tanitim" bak 0,3.2,15.9   # seçilen anlara bakmak için
 ```
 

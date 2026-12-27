@@ -117,42 +117,36 @@ for ms,g in((23,.16),(37,.12),(53,.09),(71,.06),(97,.04)): k=int(ms*SR/1000); Y[
 M=M+np.stack([lp(Y[:,0],3800),lp(Y[:,1],3800)],1); koy(KL,KT,1,-.2); M=M[:N]; k=int(.35*SR); M[-k:]*=np.linspace(1,0,k)[:,None]
 M/=np.abs(M).max(); M*=.72; M=np.tanh(M*1.35)/np.tanh(1.35)*.8
 
-# Zemin müziği (MUZIK=1): 75 vuruş/dk, 12 ölçü = 38,4 sn. Keçeli piyano ve kontrbas; do majör, kapı zilinin mi-do'suna çözülür.
-# Efekt çalınca kendini kısar. Parça bu dosyada yazılmıştır, telifli değildir.
-def piyano(m,d,v):
-    f=440*2**((m-69)/12); n=int((d+1.6)*SR); t=np.arange(n)/SR; x=np.zeros(n)
-    for h in range(1,9):
-        fh=f*h*np.sqrt(1+.00035*h*h)
-        if fh>5000: break
-        a=(1/h**1.7)*(.75+.25*np.cos(h*1.3)); T=max(.25,2.6*(220/f)**.45/h**.75)
-        for dt in(-.35,.4): x+=.5*a*np.sin(2*np.pi*(fh+dt*h**.3)*t+h)*(.65*np.exp(-t/(T*.35))+.35*np.exp(-t/T))
-    son=np.clip((d+.25-t)/.25,0,1)**1.5; son=np.where(t<d,1,np.maximum(son,0)); at=1-np.exp(-t/(.007+.006*(1-v)))
-    return lp(x*at*np.where(t<d,1,np.exp(-(t-d)/.28)),900+1500*v)*v
-def bas_teli(m,d,v):
-    f=440*2**((m-69)/12); n=int((d+.5)*SR); t=np.arange(n)/SR
-    x=sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-t/(1.1/h**.8)) for h,a in((1,1),(2,.42),(3,.2),(4,.08)))
-    return x*(1-np.exp(-t/.009))*np.where(t<d,1,np.exp(-(t-d)/.12))*v
+# Zemin müziği (MUZIK=1): 100 vuruş/dk, sallantılı ritim; kısa, yuvarlak synth notaları. Do majör; kapı zilinin mi-do'suyla biter.
+# Efekt çalınca kendini kısar, klavye sahnesinde melodi susar. Parça bu dosyada yazılmıştır, telifli değildir.
+# Denenip bırakılan: keçeli piyano ve kontrbas (sahneye ağır geldi). Zil gibi çınlayan tınıdan kaçınılır.
+def synth(m,d,v,parlak=1.0): # üçgen + biraz kare; süzgeç hızla kapanır, nota kısa kalır
+    f=440*2**((m-69)/12); n=int((d+.12)*SR); t=np.arange(n)/SR; vib=1+.0022*np.sin(2*np.pi*5.2*t)*np.clip(t/.25-.4,0,1); w=2*np.pi*np.cumsum(f*vib)/SR
+    kes=(600+2300*parlak*np.exp(-t/.055)); x=np.zeros(n)
+    for h in range(1,10):
+        a=(1/h**2 if h%2 else .10/h)*(1+.5*(h%2)*(h>1)); x+=a*np.sin(h*w)/(1+(f*h/kes)**4)
+    return x*(1-np.exp(-t/.0035))*np.exp(-t/(.10+.55*d))*np.clip((d+.12-t)/.10,0,1)*v
 def muzik():
-    g=np.random.default_rng(11); V=.8; B=np.zeros((N+SR*4,2))
-    def cal(x,t,k,pan):
-        i=max(0,int((t+g.normal(0,.007))*SR)); a=(pan+1)*np.pi/4; B[i:i+len(x),0]+=x*k*np.cos(a); B[i:i+len(x),1]+=x*k*np.sin(a)
-    AK=[(36,(55,60,64)),(45,(57,60,64)),(41,(57,60,65)),(43,(55,59,62)),(36,(55,60,64)),(40,(55,59,64)),(41,(57,60,64)),(38,(57,62,65)),(45,(57,60,64)),(41,(57,60,65)),(43,(53,59,62)),(36,(55,60,64))]
-    EZ=[[(0,64),(2,67)],[(0,72),(1.5,71),(2,69)],[(0,69),(2,72)],[(0,71),(2,67)],[(0,76),(1.5,74),(2,72)],[(0,71),(2,67)],[(0,69),(1.5,72),(2,76)],[(0,74),(2,71)],[(0,72),(2,76)],[(0,69),(1.5,67),(2,65)],[(0,65),(2,67)],[]]
-    for b,((kok,ak),ez) in enumerate(zip(AK,EZ)):
-        t0=b*4*V; son=b==len(AK)-1
-        cal(bas_teli(kok+(12 if kok<40 else 0),(3.0 if son else 1.45),.8),t0,.34,0)
-        if not son: cal(bas_teli(kok+(12 if kok<40 else 0)+7,.6,.5),t0+2*V,.26,0)
-        if son:
-            for k,m in enumerate(ak): cal(piyano(m,2.6,.34),t0+k*.05,.30,-.15+.15*k)
-        else:
-            for k,m in((.5,ak[0]),(1,ak[1]),(1.5,ak[2]),(2.5,ak[1]),(3,ak[2]),(3.5,ak[1])): cal(piyano(m,.7,g.uniform(.24,.33)),t0+k*V,.24,-.28+.2*(k%2))
-        for k,m in ez: cal(piyano(m,1.25,g.uniform(.42,.52)),t0+k*V,.36,.18)
-    Y=np.zeros_like(B)                                                       # yumuşak oda
-    for ms,k in((41,.20),(67,.17),(103,.14),(151,.11),(211,.08),(283,.055)): i=int(ms*SR/1000); Y[i:]+=B[:-i][:,::(-1 if ms%4==3 else 1)]*k
-    B=B+np.stack([lp(Y[:,0],1800),lp(Y[:,1],1800)],1); B=B[:N]; B/=np.abs(B).max()
-    B[:int(.5*SR)]*=np.linspace(0,1,int(.5*SR))[:,None]; return B
+    g=np.random.default_rng(5); V=.6; T0=34.95-58*V; B=np.zeros((N+SR*2,2)); sal=lambda k:np.floor(k)+(.64 if k%1 else 0)   # 58. vuruş kapı zilidir
+    def cal(m,olcu,k,d,v,kz,pan,p=1.0):
+        i=int((T0+(olcu*4+sal(k))*V+g.normal(0,.004))*SR); x=synth(m,d,v*g.uniform(.9,1.06),p); a=(pan+1)*np.pi/4; i=max(0,i); x=x[:len(B)-i]; B[i:i+len(x),0]+=x*kz*np.cos(a); B[i:i+len(x),1]+=x*kz*np.sin(a)
+    C_,Am,F_,G_,Dm=(48,(64,67)),(45,(64,69)),(53,(65,69)),(55,(62,67)),(50,(65,69))
+    AK=[C_,C_,Am,F_,G_,C_,Am,Dm,G_,C_,F_,C_,Am,Dm]
+    EZ={1:[(0,76),(.5,74),(1,72),(2,67),(2.5,69),(3,72)],2:[(0,69),(1.5,72),(3,71)],5:[(0,76),(.5,74),(1,72),(2,79),(3,76)],6:[(0,72),(.5,74),(1,76),(2,72),(3,69)],
+        7:[(1,74),(1.5,72),(2,74)],8:[(0,71),(1,74),(2,79),(2.5,77)],10:[(0,69),(.5,72),(1,77),(2,76),(3,74)],
+        11:[(0,60),(1,64),(2,67),(3,64)],12:[(0,69),(1,72),(2,76),(3,72)],13:[(0,74),(1,77),(1.5,76),(2,74),(3,77)]}
+    for b,(kok,ak) in enumerate(AK):
+        cal(kok,b,0,.16,.9,.42,0,.35); cal(kok+(7 if kok<53 else -5),b,2,.13,.75,.36,0,.35)
+        for k in(.5,1.5,2.5,3.5) if b not in(2,3,4,7) else(1.5,3.5):
+            for m,p in zip(ak,(-.35,.35)): cal(m,b,k,.06,.5,.20,p,.6)
+        for k,m in EZ.get(b,[]): cal(m,b,k,.11 if b!=2 else .22,.8,.34,.12)
+    cal(55,14,0,.16,.9,.42,0,.35); [cal(m,14,k,.06,.5,.20,p,.6) for k in(.5,1.5) for m,p in((62,-.35),(65,.35))]; cal(71,14,0,.11,.8,.34,.12); cal(74,14,1,.11,.8,.34,.12)
+    cal(48,14,2,.9,.8,.40,0,.35); [cal(m,14,2,.75,.45,.20,p,.5) for m,p in((60,-.3),(64,.3),(67,0))]
+    Y=np.zeros_like(B)
+    for ms,k in((31,.14),(59,.11),(97,.08),(139,.05)): i=int(ms*SR/1000); Y[i:]+=B[:-i][:,::(-1 if ms%4==3 else 1)]*k
+    B=B+np.stack([lp(Y[:,0],2200),lp(Y[:,1],2200)],1); B=B[:N]; return B/np.sqrt((B**2).mean())
 if os.environ.get('MUZIK'):
-    zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); m=muzik()*float(os.environ.get('MUZIK_SEVIYE','.11'))
+    zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); m=muzik()*10**(float(os.environ.get('MUZIK_SEVIYE','-34'))/20)
     k=int(1.0*SR); m[-k:]*=np.linspace(1,0,k)[:,None]; M=np.clip(M+m*kis[:,None],-.98,.98)
     print('muzik dB',round(20*np.log10(np.sqrt((m**2).mean())),1),'efekt dB',round(20*np.log10(np.sqrt(((M-m*kis[:,None])**2).mean())),1))
 with wave.open('efekt.wav','wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(M,-1,1)*32767).astype('<i2').tobytes())
