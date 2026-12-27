@@ -4,6 +4,7 @@ import {film} from './film.js';
 import {itme} from './yumak.js';
 import {gozler} from './goz.js';
 import {kurabiye} from './kurabiye.js';
+import {daktilo} from './daktilo.js';
 // Logo, sayfanın üst logosundan okunur; ayrı kopyası yoktur.
 const lg=document.querySelector('header.mast h1 svg'),VB=lg.getAttribute('viewBox'),DS=[...lg.querySelectorAll('path')].map(p=>p.getAttribute('d'));
 const {C,L,S,F,E,PL,box,T,TT,G,rows,kedi,cay,arrow,hatch,arc,el,rr,R,dumbuhar}=m;
@@ -65,14 +66,13 @@ export const cards={
   // masa
   box(90,880,560,28,{fill:'p2',w:5});L(130,910,118,1188,{w:7});L(610,910,622,1188,{w:7});box(410,912,170,86,{w:4,fill:'white'});E(495,955,9,9,{w:4});
   // daktilo
-  G(350,880,0,1,()=>{F([[-190,0],[-160,-120],[160,-120],[190,0]],{fill:'white',w:6});box(-175,-172,350,48,{fill:'p2',w:6});E(-190,-148,16,24,{fill:'ink',w:4});E(190,-148,16,24,{fill:'ink',w:4});
-    F([[-120,-170],[-128,-430],[118,-440],[120,-170]],{fill:'white',w:5});T(-96,-372,'Bu sabah',{f:'News',b:640,s:42});rows(-96,-336,190,6,25,{});L(-150,-170,150,-170,{w:6});
-    for(let r=0;r<3;r++)for(let k=0;k<9;k++)E(-128+k*32-r*3,-92+r*30,10,8,{w:3,fill:'paper'})});
+  let dk;G(350,880,0,1,()=>{F([[-190,0],[-160,-120],[160,-120],[190,0]],{fill:'white',w:6});box(-175,-172,350,48,{fill:'p2',w:6});E(-190,-148,16,24,{fill:'ink',w:4});E(190,-148,16,24,{fill:'ink',w:4});
+    dk=daktilo(m.tuval().ownerSVGElement);L(-150,-170,150,-170,{w:6});dk.tuslar()});{const svg=m.tuval();svg._tus=svg._ops.length} // _tus: tuşlar bitti, tanıtım filminde yazma buradan başlar
   
   // sandalye ve kedi
   L(760,1010,745,1188,{w:7});L(930,1010,945,1188,{w:7});box(735,985,220,28,{fill:'p2',w:5});L(945,985,960,700,{w:8});F([[925,690],[975,690],[978,800],[930,800]],{fill:'p2',w:5});
   kedi(835,988,1.15,'on',true);
-  not(655,430,['sandalye boş sayılır,','kedi de yazmıyor'],{s:38});arrow([[830,490],[850,560],[838,690]]);alt(5)},
+  not(655,430,['sandalye boş sayılır,','kedi de yazmıyor'],{s:38});arrow([[830,490],[850,560],[838,690]]);m.tuval()._film=dk.film();alt(5)},
 6(){H(['Üç yapay zekâ editörü','yayından önce denetler.']);
   // üç gözlük aynı sayfaya bakar; gözleri filmle açılır, okur, birlikte kırpar (goz.js)
   golge(540,1138,215,11);sayfa(352,572,376,560,-1,(w,h)=>{logo(90,24,196);L(24,64,352,64,{w:4});L(24,94,316,94,{w:11,wob:.8,taper:.2});L(24,124,226,124,{w:11,wob:.8,taper:.2});
@@ -86,7 +86,7 @@ export const cards={
   golge(520,1130,400,14);sayfa(110,390,850,720,-1.5,(w,h)=>{T(60,75,'TASLAK · 19 ARALIK',{f:'Plex',b:600,s:27,c:'soft'});L(60,96,790,96,{w:3});
     TT(60,185,['Küçük bir rack cluster’ın','tedarik süresi 8 aydan','12 aya çıktı.'],84,{f:'News',s:64,b:560});
     const o={f:'News',s:64,b:560},q=T(0,-9999,'tedarik süresi ',o).getComputedTextLength(),q2=T(0,-9999,'tedarik süresi 8 aydan',o).getComputedTextLength(),q3=T(0,-9999,'12 aya çıktı',o).getComputedTextLength();
-    L(60+q+8,250,60+q2+14,246,{w:6,c:'teal',taper:.4});L(52,334,66+q3,330,{w:6,c:'teal',taper:.4});
+    L(60+q+8,250,60+q2+14,246,{w:6,c:'red',taper:.4});L(52,334,66+q3,330,{w:6,c:'red',taper:.4});
     not(60,470,['kaynak öyle demiyor:','8 ile 12 ay arasında sürüyor'],{s:54,r:0});S([[60,548],[300,556],[560,544],[706,552]],{w:5,c:'teal'});rows(60,610,720,3,30)});
   kalem(775,1010,-30,.85);
   not(110,1190,['yayından önce doğruluk editörü yakaladı'],{s:38,c:'soft'});alt(7)},

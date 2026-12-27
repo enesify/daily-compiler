@@ -24,7 +24,7 @@ python3 tools/tanitim/video/cek.py "${TMPDIR:-/tmp}/dc-tanitim" bak 0,3.2,15.9  
 | `ses.py` | Sesler; anlar çizimden okunur, elle yazılmaz |
 | `cek.py` | Kareleri çeker |
 
-- Klavye kaydı yayıncıya aittir ve repoda durmaz. Başka bir kayıt kullanılırsa vuruş anları `video.js` içindeki `ritim` dizisinde, kesit `ses.py` içindeki `klavye()` işlevinde yenilenir.
+- Klavye kaydı yayıncıya aittir ve repoda durmaz. Başka bir kayıt kullanılırsa vuruş anları `tools/akis/daktilo.js` içindeki `VURUS` dizisinde, kesit `ses.py` içindeki `klavye()` işlevinde yenilenir.
 - `video.js` iki sahnede hatları sıra numarasıyla seçer. Daktilo ya da 19 Aralık çizimi değişirse betik hata verip durur; numaralar yeniden bulunur.
 
 ## Kartlar: `kartlar/`

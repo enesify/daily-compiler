@@ -53,15 +53,12 @@ koy(tok(170,.09),2.68,.16,-.45)
 for a in AY:
     for i,z in enumerate((-.1,.1,.27,.41,.52)): koy(tok(205-9*i,.045,.12),a+z,.085-.008*i,.2-.4*z)   # yumağın yumuşak yuvarlanışı
 # çizimler: her hat kendi anında
-VUR=[]; CARPI=[]; USTU=[]
+VUR=Z['VUR']; CARPI=[]; USTU=[]
 for k in range(1,7):
     for q in A[k]:
         t=bas(k)+q['t']*CIZ[k]; d=max(.045,q['d']*CIZ[k])
-        if q.get('vur'):
-            VUR.append(t); continue
         if q['yz'] or q['y']<-500: continue
-        if 'alert' in q['c']: CARPI.append((t,q['x']))
-        elif k==4 and 'teal' in q['c'] and q['s'] and q['y']<760 and q['w']>200: USTU.append((t,q['x']))
+        if 'alert' in q['c']: (USTU if k==4 else CARPI).append((t,q['x']))
 for i,(t,x) in enumerate(CARPI): koy(damga((329.6,261.6)[i%2]),t+.05*(i%2),.13,px(x))   # mi-do: "yok"
 for i,(t,x) in enumerate(USTU): koy(damga((349.2,293.7)[i%2]),t+.09*(i%2),.13,px(x))     # fa-re: o andaki akor re minör
 # 1 · gece böcekleri
@@ -71,7 +68,7 @@ def bocek(f):
         n=int(.02*SR); s=int(i*.036*SR); x[s:s+n]+=np.sin(2*np.pi*f*np.arange(n)/SR)*np.hanning(n)
     return x
 for t in np.arange(4.35,6.95,.52): koy(bocek(4250),t,.030*min(1,(t-4.0)*1.2),.45); koy(bocek(3900),t+.27,.018,-.5)
-# 2 · klavye: yayıncının kaydı doğal ritmiyle, tek parça; ekrandaki tuşlar bu ritme göre çizilir
+# 2 · klavye: yayıncının kaydı doğal ritmiyle, tek parça; ekrandaki tuşlar bu ritimle basılır (daktilo.js)
 def klavye(yol):
   w=wave.open(yol); kl=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float); a,z=2.105,4.80
   kl=sosfilt(butter(2,170,'high',fs=SR,output='sos'),kl)[int(a*SR):int(z*SR)]
@@ -79,7 +76,7 @@ def klavye(yol):
   # her vuruş (basış ve bırakış) ayrı ayrı: 2 ms'de açılır, ~20 ms sabit kalır, sonra hızla söner; odanın yankısı kesilir
   ev=np.sqrt(np.convolve(kl**2,np.ones(144)/144,'same')); pk,_=find_peaks(ev,height=ev.max()*.10,distance=int(.045*SR)); kp=np.zeros(len(kl)); nn=np.arange(len(kl))/SR
   for p in pk: u=nn-(p/SR-.007); kp=np.maximum(kp,np.where(u<0,np.exp(-(u/.002)**2),np.where(u<.02,1,np.exp(-(u-.02)/.011))))
-  kl=kl*kp*zar(len(kl),.012,.05); return nrm(kl)*.5,min(VUR)+.03-(2.135-a)
+  kl=kl*kp*zar(len(kl),.012,.05); return nrm(kl)*.5,min(VUR)+.005-(2.135-a)
 if KAYIT: KL,KT=klavye(KAYIT)
 else:
     KL,KT=np.zeros(int(2.8*SR)),min(VUR)

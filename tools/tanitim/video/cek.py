@@ -10,7 +10,7 @@ KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT, MOD = os.path.abspath(sys.argv[1]), sys.argv[2]
 KPS = int(os.environ.get("KPS", "60"))  # kare/sn
 ANLAR = """()=>({Z:ZAMAN,S:S.map(o=>o.q.map(x=>{const b=x.e.getBBox?x.e.getBBox():{x:0,y:0,width:0,height:0},m=x.e.getCTM(),X=b.x+b.width/2,Y=b.y+b.height/2;
-  return{t:x.t0/o.son,d:x.d/o.son,s:!!x.s,len:x.s?x.s.len:0,tar:x.e.parentNode.hasAttribute('clip-path'),c:x.e.style.fill||x.e.style.stroke||'',x:m.a*X+m.c*Y+m.e,y:m.b*X+m.d*Y+m.f,w:b.width,yz:x.e.textContent||'',vur:x.vur||0}}))})"""
+  return{t:x.t0/o.son,d:x.d/o.son,s:!!x.s,len:x.s?x.s.len:0,tar:x.e.parentNode.hasAttribute('clip-path'),c:x.e.style.fill||x.e.style.stroke||'',x:m.a*X+m.c*Y+m.e,y:m.b*X+m.d*Y+m.f,w:b.width,yz:x.e.textContent||''}}))})"""
 
 
 def sayfa():

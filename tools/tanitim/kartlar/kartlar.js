@@ -91,7 +91,7 @@ window.cards={
   golge(520,1130,400,14);sayfa(110,390,850,720,-1.5,(w,h)=>{T(60,75,'TASLAK · 19 ARALIK',{f:'Plex',b:600,s:27,c:'soft'});L(60,96,790,96,{w:3});
     TT(60,185,['Küçük bir rack cluster’ın','tedarik süresi 8 aydan','12 aya çıktı.'],84,{f:'News',s:64,b:560});
     const o={f:'News',s:64,b:560},q=T(0,-9999,'tedarik süresi ',o).getComputedTextLength(),q2=T(0,-9999,'tedarik süresi 8 aydan',o).getComputedTextLength(),q3=T(0,-9999,'12 aya çıktı',o).getComputedTextLength();
-    L(60+q+8,250,60+q2+14,246,{w:6,c:'teal',taper:.4});L(52,334,66+q3,330,{w:6,c:'teal',taper:.4});
+    L(60+q+8,250,60+q2+14,246,{w:6,c:'red',taper:.4});L(52,334,66+q3,330,{w:6,c:'red',taper:.4});
     not(60,470,['kaynak öyle demiyor:','8 ile 12 ay arasında sürüyor'],{s:54,r:0});S([[60,548],[300,556],[560,544],[706,552]],{w:5,c:'teal'});rows(60,610,720,3,30)});
   kalem(775,1010,-30,.85);
   not(110,1190,['yayından önce doğruluk editörü yakaladı'],{s:38,c:'soft'});alt(7)},
