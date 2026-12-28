@@ -78,7 +78,7 @@ window.cards={
   L(760,1010,745,1188,{w:7});L(930,1010,945,1188,{w:7});box(735,985,220,28,{fill:'p2',w:5});L(945,985,960,700,{w:8});F([[925,690],[975,690],[978,800],[930,800]],{fill:'p2',w:5});
   kedi(835,988,1.15,'on',true);
   not(655,430,['sandalye boş sayılır,','kedi de yazmıyor'],{s:38});arrow([[830,490],[850,560],[838,690]]);alt(5)},
-6(){H(['Üç yapay zekâ editörü','yayından önce denetler.']);
+6(){H(['Her haber üç yapay zekânın','kontrolünden geçer.']);
   // sitedeki sahnenin duran hali (tools/akis/kartlar.js 6, gözler goz.js)
   golge(540,1138,215,11);sayfa(352,572,376,560,-1,()=>{logo(90,24,196);L(24,64,352,64,{w:4});L(24,94,316,94,{w:11,wob:.8,taper:.2});L(24,124,226,124,{w:11,wob:.8,taper:.2});
     rows(24,169,158,12,28,{w:2.6});box(203,157,150,101,{w:3.4,hatch:{a:-40,gap:12,w:2,op:.5}});rows(203,293,150,8,28,{w:2.6})});
