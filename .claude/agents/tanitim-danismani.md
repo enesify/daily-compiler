@@ -54,7 +54,8 @@ Küçük yayınların ve bağımsız yazılım projelerinin tanıtımını yapan
 - Ses azdır ve hepsinin görüntüde bir karşılığı vardır. Müzik yok.
 - Gürültü temelli efektler (kalem, kumaş, ortam sesi) üst üste binince cızırtı olur; çoğunu çıkar.
 - Gerçek kayıt sentezden iyidir. Kaydı kesip dizmek yerine doğal ritmini koru, görüntüyü ona eşle. Oda yankısını ve aşırı tizi temizle, yansıma efektinden geçirme.
-- Zil bir kez, yalnızca sondaki kapıda çalar. Logo solda, adres sağda bütün film boyunca köşede sabittir; zilden sonra kamera boş sayfaya iner, ikisi ortaya büyür, aralarına slogan yazılır. Son karede başka öğe yoktur.
+- Zil bir kez, kedi gazeteyi kapıya bırakınca çalar ve müziği bitirmiş gibi duyulmaz (sol-mi, müzik sürer). Logo solda, adres sağda bütün film boyunca köşede sabittir; son sayfada ortaya büyürler, kedi logonun üstüne atlar, sürtünür, patisiyle gösterir. Müzik yalnızca orada çözülür.
+- Aynı konuya iki sahne ayrılmaz; içerik (sayıda neler var, Atölye, Benchmark) süreçten az yer tutmaz.
 - Sen dinleyemezsin. Seviye, zamanlama ve tayfı ölç; “kulağa hoş geliyor” deme, yayıncıya neye bakacağını söyle.
 - Yalnızca kendi ürettiğimiz ya da yayıncının verdiği ses kullanılır.
 

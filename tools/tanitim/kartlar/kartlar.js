@@ -1,6 +1,8 @@
 // LinkedIn kartları (1080×1350, 20 kart). Çizim motoru sitenin motorudur (tools/akis/motor.js); Hakkında sahneleri bu kartlardan doğdu.
 // Paylaşmadan önce yenilenecek olgu: 18. karttaki takvim tarihi (README).
 import * as m from '../../akis/motor.js';
+import '../video/icerik.js';
+import {cards as filmden} from '../../akis/kartlar.js';
 const lg=document.querySelector('header.mast h1 svg'),VB=lg.getAttribute('viewBox'),DS=[...lg.querySelectorAll('path')].map(p=>p.getAttribute('d'));
 const {C,L,S,F,E,PL,box,T,TT,G,rows,kedi,cay,arrow,hatch,arc,el,rr,R,dumbuhar}=m;
 const [vx,vy,vw,vh]=VB.split(' ').map(Number);
@@ -151,21 +153,7 @@ window.cards={
     box(-115,-75,230,200,{fill:'teal',w:8});E(0,5,24,24,{fill:'ink',w:3});F([[-11,14],[11,14],[18,70],[-18,70]],{fill:'ink',w:3});
     G(52,-28,-28,1,()=>{box(-58,-17,116,34,{fill:'paper',w:4});box(-18,-17,36,34,{w:3});for(const q of[-8,0,8])E(q,0,1.6,1.6,{w:2})})});
   not(722,1040,['okurdan iş bekleyen','açıklar burada'],{s:34});alt(14)},
-15(){H(['Atölye: her gün','denenecek bir yöntem.']);
-  box(90,340,900,560,{fill:'white',w:6});for(let i=0;i<16;i++)for(let j=0;j<9;j++)E(130+i*55,385+j*60,2,2,{w:2.4,c:'rule'});
-  // çekiç
-  G(215,430,-8,1,()=>{box(-14,20,28,300,{fill:'p2',w:5});F([[-78,-36],[50,-36],[86,-10],[50,22],[-78,22]],{fill:'ink',w:4})});
-  // anahtar
-  G(395,430,6,1,()=>{F([[-20,60],[-52,20],[-46,-30],[-18,-52],[-18,-6],[18,-6],[18,-52],[46,-30],[52,20],[20,60],[20,270],[44,310],[0,350],[-44,310],[-20,270]],{fill:'p2',w:5});E(0,308,13,13,{fill:'white',w:4})});
-  // testere
-  G(600,775,-6,1,()=>{const p=[[0,0],[250,-28],[250,30]];const d=[];for(let i=10;i>=0;i--){d.push([i*25,60-(10-i)*0]);d.push([i*25-12,80])}F([[0,0],[262,-10],[262,34],...d.slice(1)],{fill:'white',w:4,wob:.6});F([[-96,-26],[0,-10],[4,76],[-84,96],[-112,40]],{fill:'teal',curve:true,w:5});E(-54,36,24,26,{fill:'white',w:4})});
-  // etiketler
-  L(870,390,870,430,{w:3});G(800,430,3,1,()=>{box(0,0,150,96,{fill:'ink',w:4});T(24,64,'>_',{f:'Mono',s:52,c:'paper'})});
-  L(850,560,850,592,{w:3});G(765,592,-4,1,()=>{box(0,0,170,110,{fill:'paper',w:4});T(26,72,'{ }',{f:'Mono',s:54,c:'teal'})});
-  box(50,1010,980,36,{fill:'p2',w:6});L(120,1048,110,1200,{w:9});L(960,1048,970,1200,{w:9});
-  sayfa(170,930,230,76,0,()=>{for(let i=0;i<3;i++){T(18+0,28+i*21,(i+1)+'.',{s:22,c:'teal'});rows(46,20+i*21,150,1,20)}});
-  kedi(620,1010,.62,'uyku');cay(860,1008,.6);
-  not(170,1110,['adımlarıyla, örneğiyle,','birkaç dakikada okunur'],{s:44});alt(15)},
+15(){H(['Atölye: her gün','denenecek bir yöntem.']);const svg=m.tuval();filmden.atolye();svg._film.kare(99);alt(15)}, // çizimi filmden: ../video/icerik.js
 16(){H(['Modeller sıraya dizilir,','yorum okura kalır.']);
   const s=['Zekâ','Kodlama','Maliyet','Süre'];s.forEach((q,i)=>{const x=70+i*240;G(x,350,0,1,()=>{box(0,0,215,72,{fill:i?'white':'teal',w:5});T(107,50,q,{s:42,a:'middle',c:i?'ink':'paper'})})});
   const W=[800,742,690,655,560,505,420];W.forEach((w,i)=>{const y=620+i*82;T(112,y+42,String(i+1),{s:44,a:'end',c:'soft'});box(135,y,w,52,{fill:i?'white':'teal',w:5,hatch:i?{a:-45,gap:13,w:2.2,op:.45}:undefined})});

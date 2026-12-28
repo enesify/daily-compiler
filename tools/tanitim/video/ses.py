@@ -15,7 +15,7 @@ os.chdir(sys.argv[1]); KAYIT=sys.argv[2] if len(sys.argv)>2 else None
 J=json.load(open('anlar.json')); A=J['S']; Z=J['Z']
 SR=48000; SON=Z['SON']; N=int(SR*SON); M=np.zeros((N+SR*2,2)); R=np.random.default_rng(7)
 AY=Z['AYRIL']; CIZ=Z['CIZ']; F0=Z['FILM']; H=Z['HIZ']
-bas=lambda k:AY[k-1]+.32
+NE=Z['SIRA']; bas=lambda k:AY[k-1]+.32   # NE: sahnenin filmdeki sırası (zaman.js SIRA)
 def bp(x,lo,hi,o=2): return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
 def lp(x,f): return sosfilt(butter(2,f,'low',fs=SR,output='sos'),x)
 def zar(n,a=.004,b=.03):
@@ -27,7 +27,7 @@ def koy(x,t,g=1,pan=0):
 gur=lambda d:R.standard_normal(int(d*SR))
 px=lambda x:float(np.clip((x-540)/540,-1,1))*.55
 def nrm(x): return x/(np.abs(x).max()+1e-9)
-def damga(f): # üstünü çizme ve çarpı: gürültüsüz, yuvarlak, tonlu vuruş (müzikle aynı seste)
+def damga(f): # çarpı: gürültüsüz, yuvarlak, tonlu vuruş (müzikle aynı seste)
     n=int(.26*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(1+.22*np.exp(-t/.014)))/SR
     return nrm((np.sin(w)*np.exp(-t/.055)+.22*np.sin(2*w)*np.exp(-t/.022)+.35*np.sin(.5*w)*np.exp(-t/.07))*zar(n,.004,.06))
 def tok(f,d=.09,g=.5): # yumuşak vuruş
@@ -50,24 +50,16 @@ for i,z in enumerate((0,.16,.3,.42,.51)): koy(tok(200+14*i,.04,.15),1.27+z,.07,-
 koy(dusus(.55),1.8,.10,-.45)
 koy(tok(170,.09),2.37,.12,-.45)                         # ipin ucunda durur
 # kamera ve ip
-for a in AY:
+for a in AY[:-1]:
     for i,z in enumerate((-.1,.1,.27,.41,.52)): koy(tok(205-9*i,.045,.12),a+z,.085-.008*i,.2-.4*z)   # yumağın yumuşak yuvarlanışı
 # çizimler: her hat kendi anında
-VUR=Z['VUR']; CARPI=[]; USTU=[]
-for k in range(1,7):
+VUR=Z['VUR']; CARPI=[]
+for k in range(1,len(A)):
     for q in A[k]:
         t=bas(k)+q['t']*CIZ[k]; d=max(.045,q['d']*CIZ[k])
         if q['yz'] or q['y']<-500: continue
-        if 'alert' in q['c']: (USTU if k==4 else CARPI).append((t,q['x']))
-for i,(t,x) in enumerate(CARPI): koy(damga((329.6,261.6)[i%2]),t+.05*(i%2),.13,px(x))   # mi-do: "yok"
-for i,(t,x) in enumerate(USTU): koy(damga((349.2,293.7)[i%2]),t+.09*(i%2),.13,px(x))     # fa-re: o andaki akor re minör
-# 1 · gece böcekleri
-def bocek(f):
-    x=np.zeros(int(.2*SR))
-    for i in range(4):
-        n=int(.02*SR); s=int(i*.036*SR); x[s:s+n]+=np.sin(2*np.pi*f*np.arange(n)/SR)*np.hanning(n)
-    return x
-for t in np.arange(4.35,6.95,.52): koy(bocek(4250),t,.030*min(1,(t-4.0)*1.2),.45); koy(bocek(3900),t+.27,.018,-.5)
+        if k==NE['19'] and 'alert' in q['c']: CARPI.append((t,q['x']))
+for i,(t,x) in enumerate(CARPI): koy(damga((293.7,246.9)[i%2]),t+.05*(i%2),.13,px(x))   # re-si: "yok"
 # 2 · klavye: yayıncının kaydı doğal ritmiyle, tek parça; ekrandaki tuşlar bu ritimle basılır (daktilo.js)
 def klavye(yol):
   w=wave.open(yol); kl=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float); a,z=2.105,4.80
@@ -81,16 +73,32 @@ if KAYIT: KL,KT=klavye(KAYIT)
 else:
     KL,KT=np.zeros(int(2.8*SR)),min(VUR)
     for v in VUR: x=tus(); i=int((v-KT+.03)*SR); KL[i:i+len(x)]+=x*R.uniform(.34,.46)
-# 3 · üç editör: gözler do-mi-sol ile açılır, satır başlarında çok hafif tık, sonda birlikte göz kırpma
+# 3 · üç editör: gözler si-re-sol ile açılır, satır başlarında çok hafif tık, sonda birlikte göz kırpma
 def pit(f,d=.05): # küçük, yuvarlak ses
     n=int(d*5*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(1+.3*np.exp(-t/.010)))/SR; return nrm((np.sin(w)+.18*np.sin(2*w)*np.exp(-t/.015))*np.exp(-t/d)*zar(n,.003,.05))
-g0=bas(3)+CIZ[3]; GZ=Z['GOZ']
-for t,f,p in zip(GZ['AC'],(523.3,659.3,784),(0,-.45,.45)): koy(pit(f),g0+t+.02,.11,p)
+g0=bas(NE['6'])+CIZ[NE['6']]; GZ=Z['GOZ']
+for t,f,p in zip(GZ['AC'],(493.9,587.3,784),(0,-.45,.45)): koy(pit(f),g0+t+.02,.11,p)
 for t in GZ['SATIR'][1:]:
     for d,f,p in((-.05,620,0),(-.02,560,-.45),(.02,590,.45)): koy(tok(f,.018,.1),g0+t+d,.035,p)
-koy(pit(440,.03),g0+GZ['KIRP']+.02,.10,0); koy(pit(659.3,.05),g0+GZ['KIRP']+.13,.10,0)
-# 5 · kurabiye
-c=min(bas(5)+q['t']*CIZ[5] for q in A[5] if q['y']>800 and q['w']>200)+.25
+koy(pit(392,.03),g0+GZ['KIRP']+.02,.10,0); koy(pit(659.3,.05),g0+GZ['KIRP']+.13,.10,0)
+# 4 · bir sayıda neler var: rulo açılırken çok hafif, gitgide pesleşen tıklar; her not için bir ses
+def pitx(f,z,g,p=0,d=.06): koy(pit(f,d),z,g,p)
+i0=bas(NE['icerik']); IC=Z['ICERIK']
+for i in range(15): koy(tok(300-9*i,.03,.1),i0+.25+i*.17,.045,.1*(-1)**i)
+for z,f,p in zip(IC['NOTLAR'],(261.6,329.6,392,440,523.3),(-.45,.45,-.45,.45,-.45)): pitx(f,i0+z+.05,.10,p)
+# 5 · atölye: alet asılır, komut yazılır, sonuç gelir, adımlar işaretlenir, kedi uyanır
+i0=bas(NE['atolye'])
+for z,f,p in zip(IC['ALET'],(220,293.7,349.2,440,587.3),(-.4,-.2,0,.2,.4)): koy(tok(f,.05,.14),i0+z+.11,.15,p)
+for i in range(6): koy(tok((640,590,680,610,660,600)[i],.016,.12),i0+IC['KOMUT'][0]+i*IC['KOMUT'][1],.085,-.05)
+for z,f in zip(IC['ADIMI'],(392,493.9,587.3)): pitx(f,i0+z+.03,.075,-.45,.045)
+pitx(587.3,i0+IC['OLDU'],.09); pitx(784,i0+IC['OLDU']+.1,.08); koy(adim(330),i0+IC['UYAN']+.03,.07,.4)
+def kabar(f): # çubuk büyürken yukarı kayan kısa ses
+    n=int(.2*SR); t=np.arange(n)/SR; w=2*np.pi*np.cumsum(f*(.72+.28*np.clip(t/.09,0,1)))/SR; return nrm((np.sin(w)+.15*np.sin(2*w))*np.clip(t/.012,0,1)*np.exp(-np.clip(t-.08,0,1)/.035))
+# 6 · benchmark: çubuklar kısadan uzuna büyür ; birincisi kediyi taşır
+i0=bas(NE['benchmark'])
+for z,f in zip(IC['CUBUK'][:0:-1],(220,261.6,329.6,392,440,523.3)): koy(kabar(f),i0+z,.075,-.1)
+koy(kabar(659.3),i0+IC['CUBUK'][0],.085,.1); pitx(880,i0+IC['CUBUK'][0]+.42,.06,.35)
+# 7 · kurabiye
 # Kedi kurabiyeyi çarpılardan sonra, "ben yemedim" derken yer: bir hart, ardından ağız dolusu hapur hupur.
 # Kıtırlık sürekli gürültü değildir: yüzlerce minik çatlak; ağız boşluğu her çiğneyişte kapanır.
 def cigne(r,d,adet,agiz,ust,govde):
@@ -100,12 +108,12 @@ def cigne(r,d,adet,agiz,ust,govde):
     y=np.zeros(n)
     for k,(f,b,a) in enumerate(agiz): y+=a*bp(x,f*(1-b),f*(1+b))
     y=nrm(y+.30*lp(x,ust)); return nrm(y+govde*np.sin(2*np.pi*np.cumsum(150+90*np.exp(-t/.02))/SR)*np.exp(-t/.035))
-r=np.random.default_rng(12); y0=bas(5)+CIZ[5]
+r=np.random.default_rng(12); y0=bas(NE['19'])+CIZ[NE['19']]
 AG=((700,.35,.8),(1700,.3,1),(3300,.3,.8)); KAP=((520,.35,1),(1150,.3,.8),(2300,.3,.35))
 for i,(z,g) in enumerate(zip(Z['ISIR'],(.26,.18,.16,.18))): # kurabiye.js'deki ısırıklarla aynı anda
     if i==0: koy(cigne(r,.17,150,AG,7000,.4),y0+z,g,-.15)
     else: ac=i%2; koy(cigne(r,.10,80,AG if ac else KAP,6000 if ac else 3600,.25),y0+z,g,-.15)
-# 6 · kapanış filmi
+# 8 · kapanış filmi
 Fz=lambda x:F0+x/H
 P=np.arange(0,3.1,.004); u=P/3.1; gi=np.where(u<.8,u/.9,(.8+(u-.8)-(u-.8)**2/.4)/.9); p=700*(gi-1)/1.25/112+.12
 for d in(0,.25,.5,.75):
@@ -123,13 +131,19 @@ for t,g,f in((D+.5,.30,165),(D+1,.19,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
 koy(prrt(),Fz(9.95)-.28,.158,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
 # kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
-# İki nota müziğin son iki vuruşudur (aralık .6 sn); dong kapanış akoruyla birlikte basar ve onunla söner.
+# Kedi gazeteyi bırakınca, müziğin ilk vuruşunda çalar. sol-mi (la minör üstünde): açık kalan bir aralık; mi-do ve kapanış akoru müziği bitmiş gösterdi.
 def zil(f,d):
     n=int(d*2.6*SR); t=np.arange(n)/SR; x=np.zeros(n)
     for k,a,s in((1,1,1),(.5,.38,.7),(2,.20,.42),(2.76,.15,.16),(4.2,.035,.07)): x+=a*np.sin(2*np.pi*f*k*t)*np.exp(-t/(d*s))
     x+=.30*np.sin(2*np.pi*185*t)*np.exp(-t/.022)                       # tokmağın vuruşu
     return nrm(lp(x,3000)*zar(n,.003,.25))
-ZIL=Fz(10.25); koy(zil(659.3,.42),ZIL,.17,.05); koy(zil(523.3,.62),ZIL+.6,.18,.05)
+T0=.15; V=.6                                               # müziğin başı ve vuruşu (100 vuruş/dk)
+ZIL=T0+np.ceil((Fz(3.79)+.08-T0)/V)*V; koy(zil(784,.34),ZIL,.115,.05); koy(zil(659.3,.46),ZIL+V,.13,.05)
+# 9 · son sayfa: kedi logonun üstüne atlar, sürtünür, patisiyle iki kez dokunur
+KP=Z['KAPAN']; I0=KP['IMZA']
+koy(adim(300),I0+KP['INIS']-.6,.08,-.6); koy(tok(150,.10,.3),I0+KP['INIS'],.17,-.35); koy(adim(330),I0+KP['INIS']+.09,.06,-.3)
+koy(prrt(),I0+KP['SURT'][0]+.1,.10,-.3)
+for z,f in zip(KP['GOSTER'],(659.3,784)): pitx(f,I0+z,.09,-.2,.07)
 # küçük oda: kısa, sessiz yansıma
 Y=np.zeros_like(M)
 for ms,g in((23,.16),(37,.12),(53,.09),(71,.06),(97,.04)): k=int(ms*SR/1000); Y[k:]+=M[:-k][:,::(-1 if ms%2 else 1)]*g
@@ -137,7 +151,7 @@ M=M+np.stack([lp(Y[:,0],3800),lp(Y[:,1],3800)],1); koy(KL,KT,.45,-.2); M=M[:N]; 
 # sabit çarpan: tek bir ses kısılınca diğerlerinin müzikle dengesi oynamasın
 M*=1.483; M=np.tanh(M*1.35)/np.tanh(1.35)*.8
 
-# Zemin müziği (MUZIK=1): 100 vuruş/dk, sallantılı ritim; kısa, yuvarlak synth notaları. Do majör; kapı zilinin mi-do'suyla biter.
+# Zemin müziği (MUZIK=1): 100 vuruş/dk, sallantılı ritim; kısa, yuvarlak synth notaları. Do majör; yalnızca son sayfada çözülür, zil çalarken kısılmaz.
 # Efekt çalınca kendini kısar, klavye sahnesinde melodi susar. Parça bu dosyada yazılmıştır, telifli değildir.
 # Denenip bırakılan: keçeli piyano ve kontrbas (sahneye ağır geldi). Zil gibi çınlayan tınıdan kaçınılır.
 def synth(m,d,v,parlak=1.0): # üçgen + biraz kare; süzgeç hızla kapanır, nota kısa kalır
@@ -147,27 +161,26 @@ def synth(m,d,v,parlak=1.0): # üçgen + biraz kare; süzgeç hızla kapanır, n
         a=(1/h**2 if h%2 else .10/h)*(1+.5*(h%2)*(h>1)); x+=a*np.sin(h*w)/(1+(f*h/kes)**4)
     return x*(1-np.exp(-t/.0035))*np.exp(-t/(.10+.55*d))*np.clip((d+.12-t)/.10,0,1)*v
 def muzik():
-    g=np.random.default_rng(5); V=.6; T0=ZIL-58*V; B=np.zeros((N+SR*2,2)); sal=lambda k:np.floor(k)+(.64 if k%1 else 0)   # 58. ve 59. vuruş kapı zilidir
+    g=np.random.default_rng(5); B=np.zeros((N+SR*2,2)); sal=lambda k:np.floor(k)+(.64 if k%1 else 0)
     def cal(m,olcu,k,d,v,kz,pan,p=1.0):
         i=int((T0+(olcu*4+sal(k))*V+g.normal(0,.004))*SR); x=synth(m,d,v*g.uniform(.9,1.06),p); a=(pan+1)*np.pi/4; i=max(0,i); x=x[:len(B)-i]; B[i:i+len(x),0]+=x*kz*np.cos(a); B[i:i+len(x),1]+=x*kz*np.sin(a)
     C_,Am,F_,G_,Dm=(48,(64,67)),(45,(64,69)),(53,(65,69)),(55,(62,67)),(50,(65,69))
-    AK=[C_,C_,Am,F_,G_,C_,Am,Dm,G_,C_,F_,C_,Am,Dm]
-    EZ={1:[(0,76),(.5,74),(1,72),(2,67),(2.5,69),(3,72)],2:[(0,69),(1.5,72),(3,71)],5:[(0,76),(.5,74),(1,72),(2,79),(3,76)],6:[(0,72),(.5,74),(1,76),(2,72),(3,69)],
-        7:[(1,74),(1.5,72),(2,74)],8:[(0,71),(1,74),(2,79),(2.5,77)],10:[(0,69),(.5,72),(1,77),(2,76),(3,74)],
-        11:[(0,60),(1,64),(2,67),(3,64)],12:[(0,69),(1,72),(2,76),(3,72)],13:[(0,74),(1,77),(1.5,76),(2,74),(3,77)]}
+    AK=[C_,C_,Am,F_,G_,C_,Am,Dm,G_,Am,F_,G_,C_,F_,Am,Dm,F_,G_]   # 2. ölçüde klavye, 14. ölçüde kapı zili çalar: melodi susar, ritim sürer
+    EZ={1:[(0,76),(.5,74),(1,72),(2,67),(2.5,69),(3,72)],3:[(0,69),(1,72),(2,77),(3,76)],4:[(0,74),(1.5,71),(2,67)],5:[(0,76),(.5,74),(1,72),(2,79),(3,76)],6:[(0,72),(.5,74),(1,76),(2,72),(3,69)],
+        7:[(1,74),(1.5,72),(2,74)],8:[(0,71),(1,74),(2,79),(2.5,77)],9:[(0,72),(.5,76),(1,81),(2,79),(3,76)],10:[(0,77),(1,76),(1.5,74),(2,72),(3,69)],11:[(0,71),(1,74),(1.5,76),(2,79),(3,74)],
+        12:[(0,76),(.5,74),(1,72),(2,67),(2.5,69),(3,72)],13:[(0,69),(.5,72),(1,77),(2,76),(3,74)],14:[(2.5,72),(3,69)],15:[(0,74),(1,77),(1.5,76),(2,74),(3,69)],16:[(0,72),(.5,76),(1,77),(2,81),(3,77)],17:[(0,79),(1,77),(2,74),(3,71)]}
     for b,(kok,ak) in enumerate(AK):
         cal(kok,b,0,.16,.9,.42,0,.35); cal(kok+(7 if kok<53 else -5),b,2,.13,.75,.36,0,.35)
-        for k in(.5,1.5,2.5,3.5) if b not in(2,3,4,7) else(1.5,3.5):
+        for k in(.5,1.5,2.5,3.5) if b not in(2,7) else(1.5,3.5):
             for m,p in zip(ak,(-.35,.35)): cal(m,b,k,.06,.5,.20,p,.6)
-        for k,m in EZ.get(b,[]): cal(m,b,k,.11 if b!=2 else .22,.8,.34,.12)
-    cal(55,14,0,.16,.9,.42,0,.35); [cal(m,14,k,.06,.5,.20,p,.6) for k in(.5,1.5) for m,p in((62,-.35),(65,.35))]; cal(71,14,0,.11,.8,.34,.12); cal(74,14,1,.11,.8,.34,.12)
-    cal(55,14,2,.16,.8,.38,0,.35); [cal(m,14,2,.09,.5,.20,p,.5) for m,p in((64,-.35),(67,.35))]      # ding: kısa, askıda
-    cal(48,14,3,1.5,.9,.42,0,.35); [cal(m,14,3,1.4,.55,.22,p,.45) for m,p in((60,-.3),(64,.3),(67,0))]   # dong: kapanış akoru
+        for k,m in EZ.get(b,[]): cal(m,b,k,.11,.8,.34,.12)
+    # kapanış: son do, kedinin patisini logoya dokundurduğu andır
+    cal(48,18,0,1.2,.9,.42,0,.35); [cal(m,18,0,1.1,.55,.22,p,.45) for m,p in((60,-.3),(64,.3),(67,0),(72,.1))]
     Y=np.zeros_like(B)
     for ms,k in((31,.14),(59,.11),(97,.08),(139,.05)): i=int(ms*SR/1000); Y[i:]+=B[:-i][:,::(-1 if ms%4==3 else 1)]*k
     B=B+np.stack([lp(Y[:,0],2200),lp(Y[:,1],2200)],1); B=B[:N]; return B/np.sqrt((B**2).mean())
 if os.environ.get('MUZIK'):
-    zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); m=muzik()*10**(float(os.environ.get('MUZIK_SEVIYE','-34'))/20)
+    zf=lp(np.abs(M).max(1),7).clip(0); kis=1/(1+7*zf); kis[int(ZIL*SR):int((ZIL+1.6)*SR)]=np.maximum(kis[int(ZIL*SR):int((ZIL+1.6)*SR)],.85); m=muzik()*10**(float(os.environ.get('MUZIK_SEVIYE','-34'))/20)
     k=int(1.0*SR); m[-k:]*=np.linspace(1,0,k)[:,None]; M=np.clip(M+m*kis[:,None],-.98,.98)
     print('muzik dB',round(20*np.log10(np.sqrt((m**2).mean())),1),'efekt dB',round(20*np.log10(np.sqrt(((M-m*kis[:,None])**2).mean())),1))
 # Son düzey -18 LUFS: telefonda rahat duyulur. -16 denendi, klavye ve gazete diğer seslerin gerisine düştü. Yalnızca kısa tepeler tutulur.
