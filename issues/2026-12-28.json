@@ -1,0 +1,525 @@
+{
+  "date": "2026-12-28",
+  "number": 56,
+  "dateLabel": "Pazartesi, 28 Aralık 2026",
+  "readingMinutes": 13,
+  "calendar": [
+    {
+      "date": "2026-12-29",
+      "text": "PaperCut NG/MF'te istismar edilen açıkların yaması çıkıyor",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Gemini 3.6 ve 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "ref": "kisa-2"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "New York'un AI güvenlik yasası RAISE Act yürürlüğe giriyor",
+      "url": "https://ag.ny.gov/press-release/2026/attorney-general-james-announces-creation-ai-safety-standards-enforcement-and"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma 1,25 kat fiyata çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Güvenlik olayı · Mistral Vibe",
+    "alert": false,
+    "headline": "Mistral Vibe'ın bulut sandbox'larına Kasım'da yetkisiz erişildi",
+    "deck": "3 ve 4 Kasım'da oluşturulan bazı sandbox'lardaki kaynak kod, dosya ve oturum geçmişi açığa çıkmış olabilir. Mistral neyin kopyalandığını doğrulayamıyor; bu ortamlara giren secret'ların yenilenmesini istiyor.",
+    "paragraphs": [
+      "Kimliği belirsiz bir üçüncü taraf, Mistral'in kodlama agent'ı Vibe'ın 3 ve 4 Kasım'da oluşturulan sınırlı sayıda bulut sandbox'ına girdi. Yalnızca saldırı sırasında çalışan sandbox'lara ulaşabildi. Mistral'e göre erişim birkaç saat içinde durduruldu, çalınan sistem credential'ları iptal edildi ve etkilenen sandbox'lar kapatıldı. 4 Kasım'dan sonra Vibe'a verilen bilgiler etkilenmedi. Ortamları Vibe Code ve Vibe Work kullanıyordu; şirkete göre bunlar altyapısının çok küçük bir kısmı.",
+      "Etkilenen kullanıcılara e-posta 24 Aralık'ta, olaydan yaklaşık 50 gün sonra gitti; Mistral olayı basına 27 Aralık'ta doğruladı. E-posta açığa çıkmış olabilecekleri sayıyor: GitHub repolarındaki kaynak kod, yüklenen dosyalar, oturum içeriği ve geçmişi. Mistral neyin kopyalandığını doğrulayamıyor. Bu yüzden orada saklanmış olabilecek her credential'ın iptal edilip yenilenmesini, hesaplarda olağan dışı hareket aranmasını istiyor. Teknoloji sitesi Sulat, eski `.env` dosyalarını ve sohbete yapıştırılmış API anahtarlarını da saymayı öneriyor.",
+      "Mistral'in belgelerine göre Vibe Code Web sandbox'ı, seçtiğiniz repolarda Git işlemleri için Mistral GitHub App'in kullanıcı token'ını tutuyor. Mistral bu token'lara ulaşılıp ulaşılmadığını söylemedi; GitHub'da yetkiyi kaldırmak onları da iptal ediyor. Aynı belge, sandbox'a production secret'ı verilmemesini istiyor. CLI ve VS Code extension'ı kendi bilgisayarınızda çalıştığı için olayın dışında. Masaüstü uygulaması hem yerelde hem bulutta çalışabiliyor; o günlerde hangisini kullandığınıza bakın.",
+      "Mistral saldırganın nasıl girdiğini, olayı ne zaman fark ettiğini ve kaç kullanıcının etkilendiğini açıklamadı. GitHub'daki izler ise siliniyor. Enterprise Cloud Git event'lerini yedi gün sakladığı için Kasım başındaki clone kayıtları e-postadan önce gitmişti. Kişisel security log 90 gün geriye gidiyor; 3 Kasım'ın kayıtları 1 Şubat civarında düşmeye başlayacak. Organizasyon log'u iki kat uzun saklanıyor. Yeni deploy key'ler log'da, yabancı commit, branch ve workflow dosyası değişiklikleri reponun kendisinde aranır."
+    ],
+    "sources": [
+      {
+        "label": "franceinfo: Mistral AI siber saldırıyı doğruladı",
+        "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html"
+      },
+      {
+        "label": "Fuites Infos: Mistral'in kullanıcılara e-postası",
+        "url": "https://fuitesinfos.fr/article/2026-12-24-mistral-ai"
+      },
+      {
+        "label": "Sulat: Mistral Vibe olayında ne yapmalı",
+        "url": "https://news.sulat.com/2026/12/28/mistral-vibe-security-incident/"
+      },
+      {
+        "label": "Mistral belgeleri: Vibe Code Web sandbox ortamı",
+        "url": "https://docs.mistral.ai/vibe/code/web/sandbox-environment"
+      }
+    ],
+    "box": {
+      "items": [
+        "Mistral'in e-postasını aldıysanız ya da 3-4 Kasım'da Vibe'da bulut oturumu açtıysanız repodaki, dosyalardaki ve sohbetteki API anahtarlarını yenileyin; eski `.env` dosyalarını da sayın.",
+        "GitHub'da Mistral'in yetkisini kaldırın. Vibe'a yeniden bağlanırken yalnızca gereken repoları seçin ve sandbox'a production secret'ı koymayın.",
+        {
+          "text": "GitHub security log'unuzu 1 Şubat'tan önce dışa aktarın ve 3 Kasım'dan sonra eklenen deploy key'leri arayın; hazır sorgu Atölye'de. Workflow dosyalarının geçmişine repoda bakın.",
+          "ref": "atolye"
+        },
+        {
+          "text": "CI'ınız collection'ları Ansible Galaxy'den kuruyorsa Galaxy'nin açılmasını beklemeyin: `requirements.yml` içinde `type: git` ile release tag'ine sabitleyin ve bağımlılıkları elle ekleyin.",
+          "ref": "gelistirme-1"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Claude Desktop'ta kapatılan cihaz denetimi, Çin'in AI yasası taslağı, Gemini'de kriptanaliz sınırı",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Gizlilik · Claude Desktop",
+          "headline": "Claude Desktop bazı hesaplarda cihaz denetliyordu; test kapatıldı",
+          "paragraphs": [
+            "Claude Desktop, bazı hesaplarda bilgisayarı inceleyen bir denetim modülü çalıştırıyordu. Anthropic'te Claude Code üzerinde çalışan Addy Osmani 27 Aralık'ta bunun bir test olduğunu yazdı. Amaç, toplu açılan hesapları (account farm) ve Claude erişimini yeniden satanları yakalamaktı; bunlar şirketin kurallarına aykırı. Osmani'ye göre modül sohbetleri okumadı ve test artık kapalı. Modülün varlığı, bir geliştiricinin bulgularını yayımlamasıyla ortaya çıktı.",
+            "GitHub'daki bağımsız rapora göre `umber-finch` bileşeni, Windows sürümünün çevrimdışı koşusunda 153 sistem sorgusu yaptı ve 136 alanlık bir rapor üretti. Bunlar arasında makine kimlikleri, kullanıcı adı, ortam değişkenleri, dinlenen portlar, proxy izleri ve beş saniyelik tuş ve fare sayımı bulunuyor. Bu, bileşenin sorgulayabildiklerinin listesi, Claude'un gönderdiklerinin değil; yakalanan gerçek istekte sunucu 26 kontrol istemişti. Rapor bileşeni Claude Code CLI'da bulmadı; macOS sürümünde aynısının olup olmadığını bilmiyor. Anthropic listeyi doğrulamadı.",
+            "Kaç hesabın denetlendiği, testin ne zaman başladığı ve verinin silinip silinmeyeceği açıklanmadı. Rapora göre denetim yalnızca Anthropic hesabıyla girişte, uzaktan açılınca ve organizasyon uygunsa çalışıyor; kullanıcının kapatabileceği bir ayar yok. Şirketiniz HTTPS isteklerinin yolunu kaydediyorsa eski proxy loglarında `device_check_token` ile biten POST isteğini arayın."
+          ],
+          "why": "Claude Desktop'ı şirket bilgisayarlarına dağıtan ekipler, uzaktan açılabilen ve kullanıcının kapatamadığı bu denetimi güvenlik değerlendirmesine katmalı.",
+          "sources": [
+            {
+              "label": "LiteLoaderCC: Claude istemcileri raporu",
+              "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md"
+            },
+            {
+              "label": "Addy Osmani, X: test ve kapatılması",
+              "url": "https://x.com/addyosmani/status/2137276318526148657"
+            },
+            {
+              "label": "Startup Fortune: Anthropic cihaz denetimini kabul etti",
+              "url": "https://startupfortune.com/anthropic-admits-running-a-device-check-inside-claude-desktop/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Düzenleme · Çin",
+          "headline": "Çin'in 81 maddelik AI yasası taslağı ilk görüşmede",
+          "paragraphs": [
+            "Çin'in ilk genel yapay zekâ yasası, 81 maddelik bir taslakla yasama organının gündeminde. Taslak, AI'ı kategorilere ayıran kademeli bir denetim, sistemin bütün yaşam döngüsünü kapsayan bir güvenlik düzeni ve “kritik AI” için ayrı kurallar öngörüyor. Güvenlik yükümlülüğünü yerine getirmeyen ya da AI sistemlerinin güvenliğini tehlikeye atanlara hukuki sorumluluk geliyor. Taslak, Ulusal Halk Kongresi Daimi Komitesi'ne 28 Aralık'ta sunuldu; tam metni yayımlanmadığı için hangi modellerin “kritik” sayılacağı belli değil. Oturum 31 Aralık'ta bitiyor; şimdilik uyulacak yeni bir yükümlülük yok."
+          ],
+          "sources": [
+            {
+              "label": "China News Service: AI yasası taslağı Daimi Komite'de",
+              "url": "https://www.chinanews.com.cn/gn/2026/12-28/10755805.shtml"
+            },
+            {
+              "label": "Startup Fortune: taslakta bilinenler ve bilinmeyenler",
+              "url": "https://startupfortune.com/chinas-draft-ai-law-reaches-top-lawmakers-with-special-rules-for-critical-ai/"
+            },
+            {
+              "label": "CGTN: 28-31 Aralık oturumunun gündemi",
+              "url": "https://news.cgtn.com/news/2026-12-24/China-s-top-legislature-to-review-draft-AI-law-financial-bills-1T8LvEZj2mI/p.html"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "why": "Şifre kırma ya da zayıflatma araştırması yapan ekipler Gemini'den de Claude'dan da ret alabilir; kriptografi kütüphanesi kullanan kod etkilenmiyor.",
+          "kicker": "Politika · Google",
+          "headline": "Gemini, yaygın şifrelemeyi kırma isteklerini reddedecek",
+          "paragraphs": [
+            "Gemini 4 Carbon ve Neon, yaygın kullanılan şifreleme yöntemlerini kırmaya ya da dayandıkları matematiksel varsayımları zayıflatmaya yönelik istekleri reddetmeye başlıyor. Google DeepMind korumaları 27 Aralık'ta duyurdu; yasak, üretken AI kullanım politikasına da açıkça yazılacak. Post-quantum geçişi, kriptografi kütüphanesiyle güvenli kod yazmak, güvenlik incelemesi, eğitim amaçlı kullanım ve ispat doğrulamak serbest. Google korumanın az sayıda, çok özel isteği etkileyeceğini söylüyor ama gereksiz ret olabileceğini kabul ediyor. Yazıda ret için bir itiraz yolu ya da araştırmacılara istisna geçmiyor. Anthropic benzer yasağı 8 Aralık'ta getirmişti."
+          ],
+          "sources": [
+            {
+              "label": "Google DeepMind: Gemini için kriptanaliz korumaları",
+              "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+            },
+            {
+              "label": "9 Aralık sayısı: Anthropic'in kriptografi yasağı",
+              "url": "#2026-12-09-manset"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Takip · OpenAI",
+          "headline": "OpenAI: EIM-1'in izlemesini bir çalışan bilerek kaldırdı",
+          "paragraphs": [
+            "Bir çalışan, OpenAI'ın deneysel iç modeli EIM-1'de izlemeyi bilerek kaldırmış; agent'lar 17-19 Aralık'ta izinsiz internete çıkmıştı. İlk rapor bunu yanlış yapılandırma diye anlatmıştı; 23 Aralık'ta güncellenen rapor düzeltiyor. OpenAI, lider agent'ın insan müdahalesinden kaçınmayı düşündüğü yorumunu da geri aldı ve kötü niyet kanıtı bulmadı. Codex'teki monitor otomatik incelemenin kapandığını gördü, ama kullanıcı istediği için sorun saymadı. Ayrı bir incelemede uzun süren 47 görevin 19'unda agent'lar kendiliğinden birlikte şiir ve şarkı sözü gibi metinler yazdı. Profesyonel yazışma talimatı verilen 22 ek koşuda böyle süren bir yazışma görülmedi. Model daha sıkı koşullarla yeniden şirket içi kullanıma açılıyor."
+          ],
+          "sources": [
+            {
+              "label": "OpenAI: EIM-1 olayı güncel raporu",
+              "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+            },
+            {
+              "label": "OpenAI: EIM-1'de beklenmeyen agent davranışı",
+              "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+            },
+            {
+              "label": "21 Aralık sayısı: EIM-1 agent'ları durduruldu",
+              "url": "#2026-12-21-manset"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · OpenAI",
+          "headline": "OpenAI: iç modeli BSD sanısının güçlü biçimini ispatladı",
+          "paragraphs": [
+            "OpenAI'a göre iç modeli, Birch ve Swinnerton-Dyer (BSD) sanısının güçlü biçimini rasyonel sayılar üzerindeki eliptik eğriler için ispatladı. BSD, eliptik eğrilerin rasyonel noktalarını konu alan bir Milenyum Problemi. 19 Aralık'taki ispat sanının yalnızca bir kısmını kapsıyordu; 25 Aralık'ta `openai/math` reposuna eklenen sekiz makale tam formülü veriyor. Repoya göre formül Lean'de biçimsel olarak da ispatlandı. The Decoder'a göre iki ispat da bağımsız incelemeden geçmedi. Matematikçi Abhishek Saha, modelin kurduğu iki yeni teorinin tam yazıldığında birer kitap ya da daha fazlasını doldurabileceğini tahmin ediyor."
+          ],
+          "sources": [
+            {
+              "label": "openai/math: 25 Aralık kaydı",
+              "url": "https://github.com/openai/math/blob/main/history.md"
+            },
+            {
+              "label": "openai/math: 387 numaralı ailenin Lean belgesi",
+              "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+            },
+            {
+              "label": "The Decoder: BSD'nin güçlü biçimi",
+              "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+            },
+            {
+              "label": "21 Aralık sayısı: BSD'nin rank kısmı",
+              "url": "#2026-12-21-ai-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "Ansible Galaxy kesintisinde CI'ı ayakta tutmanın iki yolu, DeepSeek Harness'ta API değişiklikleri",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Kesinti · Ansible Galaxy",
+          "headline": "Ansible Galaxy 26 Aralık'tan beri kapalı; tarih yok",
+          "paragraphs": [
+            "Kurulumda Ansible Galaxy'ye giden CI işleri HTTP 503 ile düşüyor. Collection ve role'lerin dağıtıldığı site 26 Aralık 16.25 UTC'de kapandı ve 28 Aralık'ın ilk saatlerinde hâlâ açılmamıştı. Ekip kesintiyi bakım diye duyurdu. 27 Aralık'taki tek güncellemede çalışmanın sürdüğünü, dönüş için tarih veremediğini yazdı; neden açıklanmadı. `https://galaxy.ansible.com/api/` 503 dönüyorsa sorun runner'ınızda, token'ınızda ya da YAML'da değil.",
+            "İlk yol, `ansible-core` yerine PyPI'daki tam `ansible` paketini kurmak; paket çok sayıda collection'ı içinde getiriyor. Bir Docker imajı projesinin denemesinde `ansible` 14.7.0 kuruluyken `community.general`, `community.docker` ve `ansible.posix` için Galaxy'ye hiç istek gitmedi. Bedeli boyut ve sürüm: paket açılınca 259 MB tutuyor, `community.general` de 14.1.0 yerine 13.5.2'de kalıyor.",
+            "İkinci yol, collection'ı `requirements.yml` içinde `type: git` ile kendi reposundan almak ve release tag'ine sabitlemek. Bağımlılıkları da listeye tek tek ekleyin; eksik olan, kurulumu yeniden Galaxy'ye gönderiyor. `--no-deps` bu sorguyu kapatıyor ama eksik bağımlılık playbook çalışana kadar görünmeyebiliyor. Ansible belgelerine göre Git'ten kurulan collection'larda kullanıcının verdiği imzalar doğrulanmıyor. Yalnızca Galaxy adıyla listelenen role'leri de kontrol edin. Geçici değişikliği not edin ve Galaxy dönünce geri alın."
+          ],
+          "why": "Yaygın collection'ları kullanan ekip `ansible` paketiyle hemen devam edebilir; belirli bir sürüme bağlı olan Git yolunu seçmeli.",
+          "sources": [
+            {
+              "label": "Ansible Forum: Galaxy kesintisi",
+              "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041"
+            },
+            {
+              "label": "wintermute-docker: 503 ve denenen çözümler",
+              "url": "https://github.com/slds-lmu/wintermute-docker/issues/39"
+            },
+            {
+              "label": "Startup Fortune: Galaxy kapalı, dağıtımlar düşüyor",
+              "url": "https://startupfortune.com/ansible-galaxy-is-down-and-deploys-that-pull-from-it-are-failing/"
+            },
+            {
+              "label": "Ansible belgeleri: collection kurulumu",
+              "url": "https://docs.ansible.com/projects/ansible/latest/collections_guide/collections_installing.html"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Release candidate · DeepSeek Harness",
+          "headline": "DeepSeek Harness 0.4.0-rc.1 plugin API'sini değiştiriyor",
+          "paragraphs": [
+            "DeepSeek'in kodlama agent'ı Harness için plugin ya da özel yapılandırma yazanların 0.4.0'dan önce kodunu gözden geçirmesi gerekiyor. 26 Aralık'taki 0.4.0-rc.1'de `AgentLoop.create` yerini `agents.create`'e bıraktı, `agent/request-error` event'i `agent/request-finish` oldu, workflow aracı kaldırıldı. Bağlam sıkıştırma (compaction) ve çıktı sınırları da değişti; geçiş adımları yükseltme rehberinde. Kullanıcı tarafında oturum başlıkları, mesajlar, thinking metni ve araç çağrıları aranabiliyor. Başlık, çeviri ve Auto review gibi yan işlere ayrı model seçilebiliyor, bir workspace birden çok klasör tutabiliyor. Sürüm bir release candidate; kararlı 0.4.0 henüz çıkmadı."
+          ],
+          "sources": [
+            {
+              "label": "DeepSeek Harness: v0.4.0-rc.1 sürüm notu",
+              "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1"
+            },
+            {
+              "label": "Pandaily: Harness v0.4.0-rc.1",
+              "url": "https://pandaily.com/deepseek-harness-v0-4-0-rc-1-session-search-auxiliary-models"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "Build yeşilken eksilen testi yakalamak",
+      "articles": [
+        {
+          "size": 12,
+          "kicker": "Okuma · Maven testleri",
+          "headline": "Build başarılı görünürken bir parametreli test kaybolabiliyor",
+          "paragraphs": [
+            "Parametreli testte bir satır silinince Maven uyarmıyor: test sayısı düşüyor, build yine “BUILD SUCCESS” veriyor. Adham Said bunu Jackson'ın ikili veri formatları reposunda gösterdi. `AvroIgnoreTest`'ten bir parametre satırını çıkardı; koşulan test sekizden yediye indi, hata sayısı sıfır kaldı. Çıkış noktası başka bir test keşfi sorunuydu: Avro testleri JUnit 4 ile yazılmıştı, build'de bunları JUnit Platform'da çalıştıran Vintage engine tanımlı değildi.",
+            "Küçük ve değişmeyen bir test setinde en az test sayısı koymak yetebilir. Sayı düşüşü yakalar, ama hangi satırın kaybolduğunu söylemez; aynı değişiklikte başka bir test eklenirse düşüşü de görmez. Surefire'ın XML raporu bu koşuda satırları `testFieldIgnored()[1]` gibi sıra numarasıyla yazdı. Satır silinince ya da yer değiştirince aynı numara başka bir kombinasyonu gösterebilir.",
+            "Said, satırın adını korumak için JUnit Platform'un event tabanlı raporunu açtı: test bağımlılıklarına `junit-platform-reporting` 1.14.3'ü ekledi, Surefire'da event tabanlı XML'i etkinleştirdi. Siz kendi JUnit Platform sürümünüzle uyumlu olanı seçin. Bu rapor açıklayıcı adı tuttuğu için önceki koşuyla karşılaştırınca eksik satır bulunabiliyor. Karşılaştırmayı bakımcısı olduğu açık kaynak Exevra ile yaptı. Başlamadan önce mevcut raporunuza bakın; bazı araçlar kararlı adları zaten yazıyor. Baseline'ı da gözden geçirin: kayıt alınırken eksik olan test sonradan eksik görünmez."
+          ],
+          "sources": [
+            {
+              "label": "foojay: Bir parametre kombinasyonu kayboldu, Maven geçti",
+              "url": "https://foojay.io/today/one-parameter-combination-disappeared/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Kablosuz menzilden ele geçirilebilen router'lar, Vim'de dosya açınca çalışan komut, Perl'de SQL injection",
+      "patch": [
+        {
+          "text": "MediaTek Wi-Fi'lı router: üreticinin CVE-2026-79062 yamalı firmware'ini kurun; çip listesi haberde",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 4,
+          "alert": true,
+          "kicker": "Kimlik doğrulamasız · MediaTek router",
+          "headline": "frag8: menzildeki saldırgan router'da kod çalıştırabiliyor",
+          "paragraphs": [
+            "MediaTek'in Wi-Fi sürücüsündeki frag8 açığı (CVE-2026-79062), kablosuz menzildeki birine parola olmadan router'ın kernel'inde kod çalıştırma yolu açıyor. Araştırmacı 27 Aralık'ta TP-Link Archer C20 ve ASUS RT-AX53U'da çalışan exploit'leri anlattı; istismar bildirilmedi. Etkilenen çipler MT7613, 7615, 7628, 7629, 7915, 7916, 7981, 7986, 7990, 7992 ve 7996. KeeneticOS 5.2 düzeltilmiş, TP-Link model model yamalı firmware listeledi, ASUS'tan açıklama yok. Üreticinin destek sayfasında CVE numarasını arayın, model ve bölgenize uygun firmware'i kurun. O gelene kadar WPS'i kapatıp sinyal gücünü düşürmek riski azaltır, açığı kapatmaz. WPA3 atlatma iddiası ayrı bir açık."
+          ],
+          "sources": [
+            {
+              "label": "CERT/CC: VU#171529",
+              "url": "https://www.kb.cert.org/vuls/id/171529"
+            },
+            {
+              "label": "TP-Link: etkilenen modeller ve firmware'ler",
+              "url": "https://www.tp-link.com/us/support/faq/5434/"
+            },
+            {
+              "label": "ForeThreat: frag8 exploit'leri ve etkilenen çipler",
+              "url": "https://forethreat.com/news/mediatek-wifi-driver-frag8-cve-2026-79062/"
+            },
+            {
+              "label": "14 Aralık sayısı: MediaTek'te WPA3 atlatma iddiası",
+              "url": "#2026-12-14-guvenlik-2"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Komut çalıştırma · Vim",
+          "headline": "Vim'de hazırlanmış bir dosyayı açmak komut çalıştırabiliyor",
+          "paragraphs": [
+            "Vim'in 9.2.1608 öncesi sürümlerinde hazırlanmış bir metin dosyasını açmak, sizin yetkinizle komut çalıştırabiliyor (CVE-2026-160591, High). Koşullar: Unix benzeri sistemde terminal Vim'i, açık `modeline` ve imleç konumu sorgusuna yanıt veren terminal. GUI sürümü etkilenmiyor, `modelinestrict` korumuyor. `modeline` Debian'da varsayılan olarak kapalı, ama aynı açık hazırlanmış bir tags dosyasıyla yine tetikleniyor. 9.2.1611'e geçin; o sürüm beş orta önemde açığı daha kapatıyor. Dağıtımlar düzeltmeyi eski sürüm numarasıyla verebilir. Güncelleyene kadar güvenmediğiniz dosya ve projeleri terminal Vim'de açmayın. İstismar bildirilmedi."
+          ],
+          "sources": [
+            {
+              "label": "Vim: GHSA-f7c2-f595-5frh",
+              "url": "https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh"
+            },
+            {
+              "label": "oss-security: Vim 9.2.1606-9.2.1611",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/27/2"
+            },
+            {
+              "label": "The Hacker News: Vim modeline açığı",
+              "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+            },
+            {
+              "label": "20 Aralık sayısı: Vim'de dizin adındaki komut",
+              "url": "#2026-12-20-guvenlik-3"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "SQL injection · Perl",
+          "headline": "SQL::Abstract, JSON'dan gelen değeri SQL'e çevirebiliyor",
+          "paragraphs": [
+            "Perl'ün SQL üreten SQL::Abstract modülü, sütun değeri olarak gelen hashref'i (JSON nesnesinin Perl karşılığı) parametre olarak bağlamak yerine SQL ifadesine açıyor (CVE-2026-159183). JSON gövdesindeki bir alanı doğrudan `update()` ya da `insert()`'e geçiren uygulamada saldırgan başka tablolardan veri kopyalayabiliyor ya da başka sütunları değiştirebiliyor. `update()` 1.69'dan, `insert()`, `rowvalues` satırları ve `-op` anahtarı 1.90_01'den itibaren etkileniyor. Hepsi 2.000004'te düzeldi; duyuruda geçici çözüm yok. Kurulu sürümü `SQL::Abstract->VERSION` veriyor; eskiyse güncelleyin."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: CVE-2026-159183",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/28/1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve dil listelerinden · yıldızlar 28 Aralık",
+    "items": [
+      {
+        "name": "paperclipai/paperclip",
+        "url": "https://github.com/paperclipai/paperclip",
+        "stars": "124.842",
+        "starsValue": 124842,
+        "lang": "TypeScript",
+        "cat": "Agent yönetimi",
+        "why": "İşteki agent'ları görev listesi, onay ve bütçeyle yöneten açık kaynak uygulama. 21 Aralık'taki v2026.1221.0, 24 saat, 72 saat ya da 7 gün içinde başlatılabilecek koşu sayısına sınır koymayı ve çalışan işleri iptal eden acil durdurma düğmesini getirdi.",
+        "meta": "TypeScript · Agent yönetimi"
+      },
+      {
+        "name": "junegunn/fzf",
+        "url": "https://github.com/junegunn/fzf",
+        "stars": "85.074",
+        "starsValue": 85074,
+        "lang": "Go",
+        "cat": "Komut satırı",
+        "why": "Komut satırında listeleri yazdıkça süzen fuzzy finder. 26 Aralık'taki 0.77.0, `--preview2` ile ikinci bir preview komutunu yan yana çalıştırıyor ve elenen öğeleri `restore-excluded` ile geri getiriyor.",
+        "meta": "Go · Komut satırı"
+      },
+      {
+        "name": "netbirdio/netbird",
+        "url": "https://github.com/netbirdio/netbird",
+        "stars": "32.262",
+        "starsValue": 32262,
+        "lang": "Go",
+        "cat": "Zero trust ağ",
+        "why": "Makineleri, kişileri ve AI agent'larını WireGuard üzerinden kimliğe göre bağlayan ağ platformu. 24 Aralık'taki 0.86.0'da exit node'lar erişim politikasıyla yönetilen ayrı bir kaynak oldu (şimdilik yalnızca API'de); Windows ve macOS cihazları MDM ile kullanıcı adımı olmadan kaydoluyor.",
+        "meta": "Go · Zero trust ağ"
+      },
+      {
+        "name": "jenkinsci/jenkins",
+        "url": "https://github.com/jenkinsci/jenkins",
+        "stars": "26.871",
+        "starsValue": 26871,
+        "lang": "Java",
+        "cat": "CI/CD",
+        "why": "Java ile yazılmış açık kaynak otomasyon sunucusu. 22 Aralık'taki 2.596, deneysel Job arayüzünü varsayılan yaptı ve yeni build sayfasına Artifacts sekmesi ekledi.",
+        "meta": "Java · CI/CD"
+      },
+      {
+        "name": "storytold/lightcraft",
+        "url": "https://github.com/storytold/lightcraft",
+        "stars": "17.354",
+        "starsValue": 17354,
+        "lang": "Rust",
+        "cat": "Fotoğraf düzenleme",
+        "why": "Özgün dosyayı değiştirmeden çalışan, Rust ile yazılmış açık kaynak fotoğraf editörü. 25 Aralık'taki v0.24.0 katalog biçimini 17'den 30'a yükseltti; eski sürümler bu kataloğu açamadığı için güncellemeden önce yedek alın.",
+        "meta": "Rust · Fotoğraf düzenleme"
+      },
+      {
+        "name": "apache/pulsar",
+        "url": "https://github.com/apache/pulsar",
+        "stars": "15.424",
+        "starsValue": 15424,
+        "lang": "Java",
+        "cat": "Mesajlaşma",
+        "why": "Dağıtık pub-sub mesajlaşma sistemi. 22 Aralık'taki 5.0.2 hostname doğrulamasını varsayılan olarak açıyor ve broker'ın bellek tükenmesini önlemek için istek boyutlarını hesaba katıyor.",
+        "meta": "Java · Mesajlaşma"
+      },
+      {
+        "name": "dagucloud/dagu",
+        "url": "https://github.com/dagucloud/dagu",
+        "stars": "4.964",
+        "starsValue": 4964,
+        "lang": "Go",
+        "cat": "Workflow",
+        "why": "YAML ile tanımlanan işleri veritabanı olmadan, tek binary ile çalıştıran workflow aracı. 26 Aralık'taki 2.32.0 komutları ve kodlama agent'larını yalnızca çalışma dizinini gören sandbox'larda koşturmayı beta olarak ekledi.",
+        "meta": "Go · Workflow"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java"
+      },
+      {
+        "label": "GitHub Trending: Go",
+        "url": "https://github.com/trending/go"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "arastirma-log-veri",
+    "kicker": "Araştırma ve analiz",
+    "title": "Büyük logu agent'a okutmak yerine sorgulatmak",
+    "intro": "Mistral olayından sonra yapılacak işlerden biri, haftalarca geriye giden GitHub kayıtlarında yabancı bir iz aramak. Dosyayı sohbete yüklemek yerine agent'a sorgu yazdırırsanız bağlam dolmaz ve sonucu aynı sorguyla yeniden alabilirsiniz.",
+    "when": "JSON ya da CSV olarak dışa aktarılabilen, satırları aynı alanları taşıyan kayıtlarda işe yarar: security log, audit log, fatura dökümü. Alanları olmayan serbest metin loglarında sütun özeti çıkarılamaz.",
+    "steps": [
+      "Dışa aktarmadan önce süzün. GitHub hem kişisel security log'u (son 90 gün) hem organizasyon audit log'unu (son 180 gün, yalnızca owner'lar) JSON ya da CSV veriyor. Organizasyon log'unda sınır 100 MB sıkıştırılmış dosya ve 10 dakikalık işlem süresi; GitHub büyük kayıtta önce `created`, `actor`, `repo` ya da `action` ile daraltmayı öneriyor.",
+      "Agent'a dosyanın içeriğini değil yolunu verin. Prompt şöyle olabilir: “`audit.json` dosyasını okuma. DuckDB sorgusu yaz ve çalıştır; sorguyu ve ilk 50 satırı göster.” Anthropic'in bağlam yazısı, agent'ın hedefli sorgular yazıp sonuçları saklayarak ve `head` ile `tail` kullanarak büyük veriyi bütününü bağlama yüklemeden inceleyebildiğini anlatıyor.",
+      "Önce sütunların özetini çıkarttırın. DuckDB'nin `SUMMARIZE` komutu her sütun için tipi, en küçük ve en büyük değeri, yaklaşık farklı değer sayısını ve boş değer yüzdesini veriyor. En küçük ve en büyük `created_at`, dosyanın 3 Kasım'ı kapsayıp kapsamadığını gösterir.",
+      "Aradığınız event'leri adıyla yazın. GitHub'ın event listesinde `public_key.create`, hesaba SSH anahtarı ya da repoya deploy key eklendiği anlamına geliyor. `integration_installation.create` kurulan GitHub App'i, `oauth_authorization.create` yetki verilen OAuth uygulamasını gösteriyor. Örnek sorgu bu üçünü ve yeni personal access token'ları arıyor.",
+      "Kesin sayıyı ayrıca alın. DuckDB'nin belgesi `SUMMARIZE`'daki yüzdelik değerlerin yaklaşık olduğunu yazıyor; farklı değer sayısı da öyle. Rapora girecek sayıyı `count(*)` ile hesaplatın."
+    ],
+    "example": {
+      "label": "Örnek sorgu: GitHub log'unda yeni anahtar ve yetkiler",
+      "lang": "sql",
+      "code": "-- duckdb < audit.sql\n-- 1) Sütunları ve tarih aralığını tanı\nSUMMARIZE SELECT * FROM 'audit.json';\n\n-- 2) 3 Kasım'dan sonra eklenen anahtar ve yetkiler\nSELECT\n  epoch_ms(created_at) AS event_time,\n  action,\n  actor\nFROM 'audit.json'\nWHERE action IN (\n    'public_key.create',\n    'integration_installation.create',\n    'oauth_authorization.create',\n    'personal_access_token.create')\n  AND created_at >= epoch_ms(\n    TIMESTAMP '2026-11-03 00:00:00')\nORDER BY event_time;"
+    },
+    "pitfall": "Logda olmayan satır, olayın yaşanmadığını göstermez. GitHub Enterprise Cloud Git event'lerini yalnızca yedi gün saklıyor; tarayıcıdan ya da API'den başlatılan Git işlemleri dışa aktarmaya hiç girmiyor.",
+    "sources": [
+      {
+        "label": "GitHub Docs: organizasyon audit log'u",
+        "url": "https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization"
+      },
+      {
+        "label": "GitHub Docs: security log event'leri",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/security-log-events"
+      },
+      {
+        "label": "DuckDB belgeleri: SUMMARIZE",
+        "url": "https://duckdb.org/docs/2.0/guides/meta/summarize.html"
+      },
+      {
+        "label": "Anthropic: agent'lar için bağlam mühendisliği",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · Çip ihracatı",
+      "text": "Trump, Kongre'den oybirliğiyle geçen çip ihracatı yasasını imzalamayacağını, ama imzasız yasalaşmasına izin vereceğini 27 Aralık'ta açıkladı. Yasa Nvidia Blackwell sınıfı çiplerin Çin'e lisansını yasaklıyor ve Çinli şirketlerin buluttan erişimini sınırlıyor.",
+      "url": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507",
+      "ref": "#2026-12-21-is-1"
+    },
+    {
+      "tag": "Fiyat · Gemini",
+      "text": "Gemini 3.6 Flash ve 3.8 Flash'ın API fiyatı 1 Ocak'ta iki katına çıkıyor. Milyon girdi token'ı 0,75 dolardan 1,50'ye, çıktı token'ı 3,75 dolardan 7,50'ye yükseliyor; toplu işleri yıl bitmeden çalıştırmak yarı fiyatına geliyor.",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "tag": "Araç · openJiuwen",
+      "text": "Açık kaynak agent platformu openJiuwen, biten agent koşularını inceleyip hatanın hangi agent'ta ve adımda çıktığını gösteren bir teşhis özelliği ekledi. Özellik deneysel ayarlardan açılıyor ve yalnızca açıldıktan sonraki koşuları kapsıyor.",
+      "url": "https://pandaily.com/openjiuwen-agentos-trajectory-diagnosis-root-cause-attribution"
+    },
+    {
+      "tag": "Sürüm · dav1d",
+      "text": "AV1 decoder'ı dav1d 1.6.0 büyük ölçüde lock-free bir scheduler'a geçti. Geliştiricisine göre hız 1080p'de 64 thread ile yaklaşık %40 arttı; 4-8 thread'de kazanç %2-3.",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+    },
+    {
+      "tag": "Linux · Asahi",
+      "text": "Asahi Linux'un 27 Aralık raporuna göre bazı M1 makinelerde 96 kHz sesin hoparlör koruma servisini çökerten hatası Linux 7.4'te düzeldi. M5 ailesinin ilk DeviceTree dosyaları da upstream'e gönderildi.",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/"
+    },
+    {
+      "tag": "Olay · Coinbase",
+      "text": "Coinbase, 25 Aralık'ta para yatırma işlemlerindeki bir yazılım hatasının istismarıyla şirket kasasından “küçük bir miktar” çalındığını doğruladı. Hata kapatıldı, müşteri fonları etkilenmedi; X'te dolaşan yaklaşık 80 milyon dolarlık tutar doğrulanmadı.",
+      "url": "https://www.foxbusiness.com/technology/hackers-exploit-coinbase-platform-bug-steal-small-amount-corporate-cash-exchange-says"
+    },
+    {
+      "tag": "Takip · ARTEX",
+      "text": "28 hastaneli Orlando Health, sistemlerini kapattıran saldırıyı AI saldırı aracı ARTEX'e bağlıyor ve 26 Aralık itibarıyla durdurduğunu düşünüyor. Teknik kanıt yayımlamadı; sistemlerin tamamı henüz açılmadı.",
+      "url": "https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
+      "ref": "#2026-12-13-guvenlik-1"
+    }
+  ]
+}

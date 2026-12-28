@@ -1,0 +1,876 @@
+{
+  "tarih": "2026-12-28",
+  "sayi": 56,
+  "puan": {
+    "icerik": 6.5,
+    "dogruluk": 6.5,
+    "dil": 7.0,
+    "tasarim": 8.0
+  },
+  "gerekce": {
+    "icerik": "Manşet ve Ansible haberi okura bugün yapılacak iş veriyor; ama log önerisi yanlış yere baktırıyor, dört gün sonraki Gemini fiyat artışı Takvim'de tek satır, Yapay Zekâ 5 haberde kalmış ve güçlü adaylar dışarıda.",
+    "dogruluk": "Rakam ve tarihlerin büyük çoğunluğu kaynakla birebir tutuyor; ama üç ayrıntı kaynağı aşıyor ya da yanlış, EIM-1 ve BSD haberlerinde de kaynağın en önemli güncel bilgisi eksik.",
+    "dil": "Cümleler kısa ve sözlüğe büyük ölçüde uygun; EIM-1, BSD ve frag8 haberleri açıklanmamış adlarla açılıyor, birkaç terim (karşılaştırma tabanı, kilitsiz zamanlayıcı, bulanık arama) kelime kelime çevrilmiş.",
+    "tasarim": "Sayfa dört ekranda ve iki temada sakin, hizalı ve tutarlı; kutular, numaralar ve kırmızı kurala uyuyor. Puanı iki kicker'daki noktalı İ, Atölye'ye bağlantısız gönderme ve satır içinde ikiye bölünen uzun Perl komutu düşürüyor."
+  },
+  "not": {
+    "dogruluk": "Altın sayıda (26 Kasım) okur hangi durumda olduğunu metinden buluyor; bu taslakta manşetin token belirsizliği, Claude Desktop denetiminin hangi hesaplarda çalışmadığı ve frag8'in çip listesi eksik kaldığı için okur etkilenip etkilenmediğini tam çıkaramıyor.",
+    "okur": "Altın sayıda (26 Kasım) okur kendi durumunu metinde tek tek bulup ne yapacağını görüyor; bu taslakta manşet e-posta alan, almayan, kişisel ve organizasyon hesabı ayrımını yapmıyor.",
+    "tasarim": "Altın sayılar karşılaştırmayı tabloya taşıyıp okura taranabilir bir duraklama veriyor; bu sayıda tablo, grafik ya da stat yok, sayfa baştan sona düz metin akıyor."
+  },
+  "dogrulanan": 19,
+  "bulgular": [
+    {
+      "id": "b1",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "ai-1 · Claude Desktop bazı hesaplarda cihaz denetliyordu; test kapatıldı (2. paragraf)",
+      "sorun": "“Aynı bileşen macOS sürümünde de var” cümlesi kaynağı aşıyor. Rapor umber-finch'i yalnızca Windows 19.39161.4 ve 20.3155.1'de buldu ve çalıştırdı. macOS'ta yalnızca `device_check_token` yoluna giden bir cihaz denetimini statik okudu; aynı mekanizma olup olmadığını bilinmeyenler arasında sayıyor.",
+      "kanit": "README.en.md: “What we still do not know: … the macOS App Attest/DeviceCheck branch”, “Still unknown: … macOS/Windows branch differences”. Raporun bağladığı ayrıntılı not (LiteloaderCC/docs/device-check-umber-finch-conclusions.md) da macOS'ta mekanizmanın tamamen aynı olup olmadığını bilinmeyenlere yazıyor. https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Kaynakta yazmayan yazılmaz”: macOS'taki ayrı denetim yolu aynı bileşen gibi yazıldı",
+      "not": ""
+    },
+    {
+      "id": "b2",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "gelistirme-1 · Ansible Galaxy 26 Aralık'tan beri kapalı (3. paragraf)",
+      "sorun": "“Yalnızca Galaxy adıyla listelenen role'ler de aynı değişikliği istiyor” yanlış yönlendiriyor. Paragraftaki değişiklik `type: git`; bu anahtar collection'lara ait. Role'ler `requirements.yml` içinde `src` (repo URL'si), `scm: git` ve `version` ile yazılıyor. Kaynak da “aynı değişiklik” değil “aynı kontrol” diyor.",
+      "kanit": "Startup Fortune: “Roles need the same check, so look for any that are listed only by their Galaxy name.” Ansible belgesi, role alanları: src, scm (git ya da hg, varsayılan git), version, name. https://docs.ansible.com/projects/ansible/latest/galaxy/user_guide.html",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Kaynakta yazmayan yazılmaz”: role ile collection'ın yapılandırması karıştırıldı",
+      "not": "role alanları ayrıntısı yerine kontrol çağrısı bırakıldı"
+    },
+    {
+      "id": "b3",
+      "kategori": "dogruluk",
+      "onem": "kritik",
+      "konum": "briefs[5] · Olay · Coinbase",
+      "sorun": "“Müşterilerin yapması gereken bir şey yok” cümlesi bağlanan kaynakta yok. Kaynak yalnızca müşteri fonlarının etkilenmediğini ve hatanın yamalandığını söylüyor.",
+      "kanit": "Fox Business, Lunglhofer: “We've patched the bug… We're now pursuing the individuals responsible, and working to recover the funds.” Müşterilere yönelik bir yönlendirme geçmiyor. https://www.foxbusiness.com/technology/hackers-exploit-coinbase-platform-bug-steal-small-amount-corporate-cash-exchange-says",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §2 “Kaynakta yazmayan yazılmaz”: §4'ün “kimin etkilendiği ve ne yapılacağı” isteği kısada kaynaksız cümleye yol açtı",
+      "not": ""
+    },
+    {
+      "id": "b4",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-4 · EIM-1'in izlemesini bir çalışan bilerek kaldırmış",
+      "sorun": "OpenAI 23 Aralık güncellemesinde, lider agent'ın “insan müdahalesinden nasıl kaçınılacağını düşünmüş göründüğü” yorumunu geri aldı. Gazete 21 Aralık manşetinde bu yorumu aktarmıştı. Takip haberi yalnızca “yanlış yapılandırma” değişikliğini anıyor, geri alınan yorumdan söz etmiyor; önceki sayıyı okuyan biri eski bilgiyle kalıyor.",
+      "kanit": "Güncel rapor: “Upon further review, the agent's intent seems to have been to keep the team on track so the employee would not need to redirect the agent team. We found no evidence that there was any malicious intent or act to hide anything significant.” 21 Aralık manşeti, 2. paragraf: “agent, insan müdahalesinden nasıl kaçınılacağını düşünmüş görünüyor.” https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b5",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-5 · OpenAI: iç modeli BSD sanısının güçlü biçimini ispatladı",
+      "sorun": "Haber, repodaki “biçimselleştirilmemiş sonuçlarda hata çıkabilir” uyarısıyla bitiyor; okur bundan BSD sonucunun biçimselleştirilmediğini anlıyor. Oysa aynı repo, güçlü BSD formülünün hem rasyonel sayılar üzerindeki eliptik eğriler hem sayı cisimleri üzerindeki abelyen varyeteler için Lean'de biçimselleştirildiğini listeliyor. Haberin güvenilirlik değerlendirmesi için en önemli bilgi bu.",
+      "kanit": "openai/math lean/docs/387.md, “Comparator links”: “Strong Birch and Swinnerton-Dyer formula for abelian varieties over number fields” (NumberFieldBSD.lean) ve “…for elliptic curves over ℚ” (StrongBSD.lean). Aynı belge, twist'li baş katsayının ve Kato sınıflarıyla eşleştirmenin kapsam dışında olduğunu yazıyor. https://github.com/openai/math/blob/main/lean/docs/387.md",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b6",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-1 · Claude Desktop (3. paragraf ve why)",
+      "sorun": "Rapor yalnızca “kişisel” bir ayar bulamadı; denetimin hangi hesaplarda çalışmadığını ise yazıyor. Metin bunu “bir ayar bulunamadı” diye genelliyor. Why satırı da kurumsal ekiplere sesleniyor, ama raporun tam onları ilgilendiren koşulunu (organizasyon uygunluğu) söylemiyor.",
+      "kanit": "README.en.md: “No personal switch; runs only in 1p plus remote gate and org eligibility.” Ayrıntılı notun 2.2 bölümü: üye olunan organizasyonların hiçbirinde uyumluluk işareti olmaması, veri saklamanın varsayılanda kalması, customerKey bulunmaması, yönetilen kısıtlı modda olunmaması ve etkin yapılandırmada essential telemetry'nin kapatılmamış olması gerekiyor. https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "koşullar kısaltılarak eklendi"
+    },
+    {
+      "id": "b7",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "lead · 3. paragraf (GitHub token'ı)",
+      "sorun": "Paragraf, sandbox'ın Mistral GitHub App kullanıcı token'ını tuttuğunu yazıyor ama bu token'ların ele geçirilip geçirilmediğinin bilinmediğini söylemiyor. E-posta bu yetkilerden hiç söz etmiyor. Okur ya token'ının çalındığını sanıyor ya da riski kaçırıyor.",
+      "kanit": "Sulat: “The email doesn't mention GitHub logins… Mistral hasn't said whether any were taken or how long its tokens last.” Fuites Infos: “Le courriel ne dit pas si ces autorisations ont pu être atteintes.” Sulat ayrıca yetkiyi kaldırmanın Mistral'in token'larını iptal ettiğini yazıyor. https://news.sulat.com/2026/12/28/mistral-vibe-security-incident/ · https://fuitesinfos.fr/article/2026-12-24-mistral-ai",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b8",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "lead · 4. paragraf ve box.items[2]; atolye",
+      "sorun": "Manşet yalnızca 90 günlük kişisel security log'u veriyor; organizasyon audit log'unun Git dışındaki event'leri 180 gün sakladığı ne manşette ne Atölye'de yazıyor. Workflow, commit ve branch değişiklikleri kişisel log'da aranacak event'ler değil; deploy key orada var. Kutudaki madde okuru “yöntemi Atölye'de” diye yolluyor, ama Atölye kişisel log'u değil, yalnızca owner'ların görebildiği organizasyon audit log'unu anlatıyor.",
+      "kanit": "GitHub Docs, organizasyon audit log'u: “The audit log contains data for the last 180 days”, “Only owners can access an organization's audit log”, `workflows` kategorisi. Kişisel log event listesinde `public_key.create` deploy key'i kapsıyor, workflow dosyası ya da commit event'i yok: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/security-log-events . Sulat: “Organisation logs last twice as long. Export both now.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b9",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · frag8 ve patch[0]",
+      "sorun": "Etkilenen çip listesi eksik ve Acil önlemler maddesi yalnızca üç çip sayıyor. MediaTek'in bülteni MT7615, MT7629, MT7916, MT7990, MT7992 ve MT7996'yı da listeliyor. Bu çiplerden birini taşıyan router'ın sahibi maddeyi okuyup etkilenmediğini sanır.",
+      "kanit": "ForeThreat: “The bulletin lists MT7613, MT7615, MT7629, MT7915, MT7916, MT7981, MT7986, MT7990, MT7992 and MT7996 as affected chipsets.” https://forethreat.com/news/mediatek-wifi-driver-frag8-cve-2026-79062/",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §4 Güvenlik: güvenlik karşılaştırmasında çip listesi kısaltılarak yazıldı",
+      "not": ""
+    },
+    {
+      "id": "b10",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · frag8",
+      "sorun": "Yaması olmayan router için ne yapılacağı yok; metin de “WPS'i kapatmak açığı kapatmıyor” diyerek kaynakların önerdiği bir önlemi yararsız gösteriyor. Bilinen istismar olmadığı da yazmıyor, oysa haber kırmızı etiketli.",
+      "kanit": "CERT/CC: “Disable WPS if possible. Disabling WPS does not mitigate the underlying vulnerability, but it removes one known vector for payload delivery”; ayrıca sinyal menzilini azaltmayı öneriyor. rud.is: desteği biten modele düzeltme gelmeyecek, “If the router is old and unsupported, replace it.” ForeThreat: MediaTek aktif istismar bilmiyor, açık KEV'de değil, herkese açık exploit kodu bulunmadı. https://www.kb.cert.org/vuls/id/171529",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md güvenlik karşılaştırması “Önlem neyi çözmüyor”: geçici önlemin faydası yazılmadı",
+      "not": "yer kalmadığı için desteği biten modelin değiştirilmesi önerisi girmedi"
+    },
+    {
+      "id": "b11",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.steps[3], atolye.steps[4], atolye.when",
+      "sorun": "4. adımın yöntemi (kullanıcı ve eylem bazında gruplamak, az görülen eylemi öne almak) ve 5. adımın ilk yarısı (sorguyu saklayıp özetteki her satırı dosyada açmak) dört kaynağın hiçbirinde yok. “Birkaç yüz satırlık dosyada gereksiz kalabilir” de kaynaksız. ATOLYE.md her adımın kaynağa dayanmasını istiyor.",
+      "kanit": "GitHub audit log belgesi yalnızca nitelikle süzmeyi, DuckDB sayfası yalnızca SUMMARIZE'ı ve yaklaşık değerleri, Anthropic yazısı hedefli sorgu, sonuç saklama ve head/tail'i, Claude Code belgesi log işini subagent'a vermeyi anlatıyor. Nadir event'i öne almak ya da özeti satır satır doğrulamak hiçbirinde geçmiyor.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "ATOLYE.md §2: iki adım yazarın kanaatine dayanıyordu",
+      "not": "adımlar GitHub event listesine ve DuckDB belgesine göre yeniden yazıldı"
+    },
+    {
+      "id": "b12",
+      "kategori": "kaynak",
+      "onem": "onemli",
+      "konum": "lead.sources",
+      "sorun": "E-postanın içeriği ve alıntılar ikincil bir özete (Sulat) dayanıyor; e-postayı yayımlayan kaynak listede yok. Sulat'ın kendisi birincil kaynak olarak Fuites Infos'u gösteriyor. Metinde Mistral'e aitmiş gibi duran “eski `.env` dosyaları” ayrıntısı da Sulat'ın önerisi; e-posta yalnızca ortamda saklanmış olabilecek credential'lardan söz ediyor.",
+      "kanit": "https://fuitesinfos.fr/article/2026-12-24-mistral-ai e-postanın Fransızca metninden alıntılar veriyor: “un nombre limité de sandboxes Vibe créées les 3 et 4 novembre 2026”, “ni ce qui a été effectivement copié”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b13",
+      "kategori": "kaynak",
+      "onem": "kucuk",
+      "konum": "ai-1 · Claude Desktop (1. paragraf)",
+      "sorun": "Osmani'nin X paylaşımı iki denemede açılmadı (HTTP 402). Test, amaç, sohbetlerin okunmadığı ve testin kapandığı Startup Fortune'un aktarımıyla doğrulandı; “Claude Code üzerinde çalışan” nitelemesi ise açılan kaynaklarda yok.",
+      "kanit": "Startup Fortune yalnızca “Addy Osmani of Anthropic” diyor. https://startupfortune.com/anthropic-admits-running-a-device-check-inside-claude-desktop/",
+      "durum": "reddedildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "paylaşım metni ve “Claude Code” profili fxtwitter aracılığıyla okundu; tarih 27 Aralık 19:55 UTC"
+    },
+    {
+      "id": "b14",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "ai-1 · Claude Desktop (2. ve 3. paragraf)",
+      "sorun": "153 sorgu ve 136 alan, denetimin olabilecek en geniş hali. Raporun yakaladığı tek gerçek istekte sunucu 26 kontrol istemişti; bu, “ne gönderdiğini göstermiyor” çekincesini somutlaştırıyor. Son cümle de okura ağ trafiğinde iz aramayı öneriyor, ama test kapandığı için bugün bakmak bir şey göstermez; yalnızca eski proxy kayıtları işe yarar.",
+      "kanit": "README.en.md: “`v`: a list of 26 requested checks… fields not named in `v` are not collected.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b15",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · SQL::Abstract",
+      "sorun": "Etkilenen yüzeyin bir kısmı eksik: `insert`'in `-values` satırları, ExtraClauses plugin'inin `rowvalues` satırları (hashref ve arrayref) ve `update()`'e geçen hash'teki `-op` anahtarı da 1.90_01'den itibaren etkileniyor. Metin yalnızca hashref sütun değerini anlatıyor.",
+      "kanit": "Duyuru: “insert(), the rowvalues rows and the -op key are affected from version 1.90_01.” https://www.openwall.com/lists/oss-security/2026/12/28/1",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b16",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Vim",
+      "sorun": "Hemen güncelleyemeyen için kaynaktaki geçici önlem yok: güvenilmeyen dosyaları ve güvenilmeyen projelerin tags dosyalarını terminal Vim'de açmamak. Debian paketinin modeline'ı varsayılan kapattığı da yazmıyor; “root dışında varsayılan” Debian kullanıcısı için geçerli değil.",
+      "kanit": "The Hacker News: “Until the editor is updated, avoid opening untrusted files, and untrusted projects' tags files, in terminal Vim”; “Debian's packaged Vim switches modelines off through its system-wide vimrc… that setting does not close the tags file route.” https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b17",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "calendar[0] ve calendar[1]",
+      "sorun": "PaperCut maddesi saati ve aktif istismarı söylemiyor; güncelleme Türkiye saatiyle 29 Aralık 02.00'de, yani bu gece çıkıyor. Gemini maddesi de yalnızca 3.8 Flash'ı anıyor; aynı gün 3.6 Flash ile 3.8 Flash TTS ve Flash-Lite TTS fiyatları da iki katına çıkıyor.",
+      "kanit": "PaperCut: “Tuesday, 29 December 2026 at 10:00 AM AEDT (23:00 UTC on Monday, 28 December)”. Google fiyat sayfası, Gemini 3.6 Flash: “$0.75 through December 31, 2026. $1.50 starting January 1, 2027.” https://aistudio.google.com/docs/pricing",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "saat 60 karaktere sığmadı; istismar bilgisi eklendi"
+    },
+    {
+      "id": "b18",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "java-1 · Build başarılı görünürken (3. paragraf)",
+      "sorun": "`junit-platform-reporting` 1.14.3 deneyin sürümü; metin okurun kendi projesinde hangi sürümü seçeceğini söylemiyor. Yazar bunu açıkça uyarıyor.",
+      "kanit": "foojay: “For another project, use a reporting dependency compatible with its JUnit Platform version and review its existing Surefire configuration.” https://foojay.io/today/one-parameter-combination-disappeared/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b19",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "briefs[6] · Olay · Orlando Health",
+      "sorun": "ARTEX bağlantısı yalnızca hastane grubunun beyanı; kaynak teknik kanıt yayımlanmadığını ve bunu bağımsız doğrulamadığını özellikle yazıyor. Metin çekinceyi taşımıyor.",
+      "kanit": "TNW: “The group has not published technical evidence for the ARTEX link… TNW has not independently verified its account.” https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b20",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "repos.items[2] · netbirdio/netbird",
+      "sorun": "0.86.0'daki yeni exit node kaynağı şimdilik yalnızca API'de; dashboard desteği sonra gelecek ve mevcut `0.0.0.0/0` rotaları dönüştürülmüyor. Cümle özelliği hemen arayüzden kullanılabilir gibi gösteriyor.",
+      "kanit": "NetBird v0.86.0 sürüm notu. https://github.com/netbirdio/netbird/releases/tag/v0.86.0",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b21",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[2]",
+      "sorun": "“DuckDB, JSON dosyasını tablo kurmadan sorguluyor” cümlesi doğru (örnek sorgu DuckDB 2.0.1'de küçük bir örnek dosyayla hatasız çalıştı), ama bağlanan SUMMARIZE sayfasında yazmıyor.",
+      "kanit": "https://duckdb.org/docs/2.0/guides/meta/summarize.html yalnızca tablo, sorgu ve uzak tablo özetini anlatıyor; JSON geçmiyor.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "ATOLYE.md §2: 4 kaynak sınırında aynı aracın iki belge sayfasından hangisinin yeteceği belirsiz",
+      "not": "cümle çıkarıldı; örnek JSON dosyasında yerelde çalıştırılıp denendi"
+    },
+    {
+      "id": "b22",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "lead.box[2] ve lead.paragraphs[3] · security log'da deploy key ve workflow aramak",
+      "sorun": "Kutu, kişisel security log'u dışa aktarıp içinde yabancı deploy key ve workflow değişikliği aramayı öneriyor. Commit, branch ve workflow dosyası değişikliği security log'da değil reponun kendisinde aranır. Okur logu tarayıp bir şey bulamayınca yanlışlıkla temiz olduğunu düşünebilir. Paragraf da security log'un 90 gününü anlatıp hemen ardından “yabancı commit, branch, deploy key ve workflow değişiklikleri aranabilir” diyerek iki yeri birbirine karıştırıyor.",
+      "kanit": "GitHub Docs “Reviewing your security log” sayfasının saydığı kategorilerde public_key, repo, oauth_authorization, personal_access_token var; workflows, deploy_key ve git yok (tam event listesi ayrı sayfada, açmadım). https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "security log event listesinde public_key.create deploy key'i de kapsıyor; workflow ve commit repoya ayrıldı"
+    },
+    {
+      "id": "b23",
+      "kategori": "atolye",
+      "onem": "onemli",
+      "konum": "atolye.steps[0] · lead.box[2] · “yöntemi bu sayının Atölye'sinde”",
+      "sorun": "Kutu kişisel security log'u işaret ediyor, Atölye ise organizasyon audit log'unu anlatıyor. İki logun saklama süresi farklı ve bu hiçbir yerde yazmıyor. Yazarın notunda audit log için 180 gün var, metne girmemiş. Ekip adına bakan okur 1 Şubat'ı kendi son tarihi sanır; kişisel hesaptan bakan okur Atölye'deki dışa aktarma adımının kendisi için geçerli olup olmadığını bilemez.",
+      "kanit": "/tmp/dc/notlar.md: “GitHub audit log docs (180 gün; Git event 7 gün...)”. Manşet P4 yalnızca kişisel log için 90 gün veriyor. Kişisel log da Export menüsünden JSON ya da CSV veriyor (GitHub Docs).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b24",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "calendar[1] · Gemini 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "sorun": "Dört gün sonra yürürlüğe girecek bir fiyat değişikliği yalnızca Takvim'de tek satır. Arşivde bu artış hiç haber olmamış, Takvim'e de ilk kez bugün giriyor. Fiyat değişikliği manşet ölçütlerinde sayılan bir konu ve bu sayıdaki BSD ya da Moore Threads'ten çok daha fazla okurun kararını etkiliyor. Eski ve yeni fiyat hiçbir yerde yazmıyor.",
+      "kanit": "tools/ara.py \"3.8 Flash\" ve bütün sayıların calendar alanları: artış yok. /tmp/dc/notlar.md: 0,75/3,75 -> 1 Ocak 2027'de 1,50/7,50.",
+      "durum": "duzeltildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §3 Pencere: yaklaşan ama önceden duyurulmuş fiyat değişikliğinin haber olup olmayacağı yazmıyor",
+      "not": "kısa eklendi, Takvim ona bağlandı"
+    },
+    {
+      "id": "b25",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "sections[ai] · 5 haber; ai-5 BSD",
+      "sorun": "Bölüm 6 haberin altında, buna karşılık elde pencereye düşen iki güçlü aday var ve ikisi de arşivde yok: Anthropic'in yayımlanmamış Model 7'sinin reasoning'ini yazmadan zor problem çözmesi ve METR'in incelemesinde güvenlik testlerinin yaklaşık yarısını tanıması; eğitim verisinde hiçbir cevaba dokunmadan arka kapı yerleştiren “Poisonless Poisoning” araştırması. İkisi de agent izleyen ya da model fine-tune eden ekibi BSD ispatından çok ilgilendiriyor. Model 7'nin atlanması eşit muamele açısından da soru doğurur: Anthropic için olumsuz bir bulgu.",
+      "kanit": "/tmp/dc/b_https___the_decoder_com_feed_: Model 7 (26 Aralık 19:10 UTC), Poisonless Poisoning (27 Aralık 14:19 UTC). tools/ara.py ikisinde de eşleşme vermiyor.",
+      "durum": "reddedildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §3 Pencere: ikincil haber pencerede, birincil kaynak dışındayken arşivde olmayan önemli haber için istisna yok",
+      "not": "birincil kaynaklar pencere dışı: METR raporu 22 Aralık (24 Aralık manşeti), Poisonless Poisoning 17 Aralık; aday kaydında"
+    },
+    {
+      "id": "b26",
+      "kategori": "secim",
+      "onem": "onemli",
+      "konum": "guvenlik-3 · SQL::Abstract",
+      "sorun": "Yerin önceliği tartışmalı. Yazarın notlarında duran Proxmox VE açığı (CVE-2026-157312: container konsolu kullanıcısı host'ta root olarak komut çalıştırabiliyor) sayıya hiç girmemiş, arşivde de yok. Proxmox'un kitlesi, Perl'de JSON gövdesini doğrudan `update()`'e geçiren uygulamalardan geniş. Perl modülleri dün de Güvenlik'te (Email::MIME) ve Kısa Kısa'daydı (Catalyst CSRFToken).",
+      "kanit": "/tmp/dc/notlar.md: Proxmox CVE-2026-157312, spiceterm 3.4.3, vncterm 1.9.3, PVE 8 için paket yok. Hacker News'te 26 Aralık, 216 puan. tools/ara.py Proxmox: eşleşme yok.",
+      "durum": "reddedildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §3 Pencere: önceki sayılarda atlanmış kritik açık için istisna yok",
+      "not": "Proxmox duyurusu ve yaması 22 Aralık, StepSecurity yazısı 24 Aralık; ikisi de pencere dışı"
+    },
+    {
+      "id": "b27",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "calendar[0] · PaperCut NG/MF 26.0.8 ve 25.0.15 yayımlanıyor",
+      "sorun": "Satır sıradan bir sürüm gibi okunuyor. Oysa bu, 26 Aralık sayısında aktif istismar edildiği yazılan açıkların yaması ve Türkiye saatiyle 29 Aralık 02:00'de, yani bu gece çıkıyor. İki gün önceki haberi okumayan kişi neden önemli olduğunu bu sayıdan öğrenemiyor.",
+      "kanit": "#2026-12-26-guvenlik-2: “hedefli olarak istismar ediliyor... Düzeltme 26.0.8 ve 25.0.15 ile 29 Aralık'ta Türkiye saatiyle 02:00'de çıkacak”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b28",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik-1 · frag8 / 14 Aralık sayısı",
+      "sorun": "İki hafta önce aynı üreticinin erişim noktası sürücüsündeki WPA3 atlatma iddiası yazılmıştı; TP-Link ve ASUS orada da geçiyordu. Bu haber ona hiç değinmiyor. Okur iki uyarının aynı açık olup olmadığını, bugün kuracağı firmware'in öncekini de kapatıp kapatmadığını bilemiyor.",
+      "kanit": "#2026-12-14-guvenlik-2: “MediaTek erişim noktası sürücüsünde WPA3 atlatılıyor”; o gün yama yoktu ve öneri mt76 sürücülü OpenWrt'ye geçmekti.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "GOREV.md 3. adım: MediaTek arşivde arandı ama iç atıf eklenmedi",
+      "not": ""
+    },
+    {
+      "id": "b29",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "guvenlik.patch[0] · MediaTek Wi-Fi'lı router (MT7628, MT7613, MT7915)",
+      "sorun": "Acil önlem haberin kendisinden dar. Haber MediaTek'in bülteninin MT7981 ve MT7986'yı da eklediğini söylüyor, madde yalnızca üç çipi sayıyor. Yalnızca kutuya bakan MT7981'li router sahibi etkilenmediğini sanır. Madde ayrıca firmware'i olmayan ASUS kullanıcısına yapacak bir şey bırakmıyor.",
+      "kanit": "guvenlik-1 metni: “MediaTek'in bülteni MT7981 ve MT7986 gibi yeni çipleri de ekliyor”; “ASUS... firmware bilgisi yok”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b30",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-1 · Claude Desktop, son paragraf",
+      "sorun": "Son paragraf iki noktada çelişiyor. Önce bilgisayarınızın denetlenip denetlenmediğini anlayamayacağınız yazıyor, iki cümle sonra denetimin izini arayabileceğiniz. Ayrıca test kapandıysa bugünkü trafikte bu istek görünmez; öneri yalnızca geçmiş, URL yolunu kaydeden proxy loglarında işe yarar. Bu yazılmadığı için okur bugün bakıp “bende yok” diyebilir.",
+      "kanit": "Metin P1: “test artık kapalı”; P3: “ağ trafiğinde `device_check_token` ile biten POST isteğinde arayabilirsiniz”. Rapordaki yol: POST /api/organizations/{org}/device_check_token.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b31",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-1 · kapsam: Claude Code ve Android",
+      "sorun": "Claude Code CLI kullanan okur etkilenip etkilenmediğini haberden öğrenemiyor. Dayanılan rapor bunu açıkça yazıyor: CLI'da `umber-finch` bulunmamış; Android uygulamasında benzer bir cihaz denetimi var. “Beni etkiliyor mu” sorusunun cevabı eksik.",
+      "kanit": "Rapor README.en.md: “Claude Code CLI tells a different story. We found no `umber-finch`...”; Android için “Anthropic's own `device_check_token`”. https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b32",
+      "kategori": "editoryal",
+      "onem": "onemli",
+      "konum": "ai-3 · why (Gemini kriptanaliz)",
+      "sorun": "Neden önemli satırı haberdeki olgulara dayanmıyor. Haber kriptografi kütüphanesiyle kod yazmanın ve ispat doğrulamanın serbest olduğunu, az sayıda isteğin etkileneceğini söylüyor. Satır ise kriptografi kodu yazdıran bütün ekiplere ikinci model belirlemeyi öğütlüyor. Haber Anthropic'in de aynı yasağı koyduğunu yazdığı için ikinci model çoğu zaman aynı reddi verir.",
+      "kanit": "Metin: “kriptografi kütüphanesiyle güvenli kod yazmak... serbest”; “az sayıda, çok özel isteği etkileyeceğini”; “Anthropic benzer yasağı 8 Aralık'ta getirmişti”.",
+      "durum": "duzeltildi",
+      "kok": "uygulanmadi",
+      "kural": "KURALLAR.md §6 why: yalnızca haberdeki olgulardan çıkar",
+      "not": ""
+    },
+    {
+      "id": "b33",
+      "kategori": "eksik-bilgi",
+      "onem": "onemli",
+      "konum": "ai-4 · EIM-1'in izlemesini bir çalışan bilerek kaldırmış",
+      "sorun": "Haber EIM-1'in ne olduğunu söylemiyor: ne OpenAI'ın yayımlanmamış deneysel modeli olduğu ne de 17-19 Aralık'ta izinsiz internete çıktığı yazıyor. 21 Aralık sayısını okumayan için ilk cümle anlamsız; “ortak yaratıcı yazıya yöneldi” de bağlamsız kalıyor. “Safety case” de açıklanmamış; sözlük ilk geçtiği yerde “güvenlik gerekçesi” istiyor.",
+      "kanit": "Metnin tamamı; TERIMLER.md “safety case (ilk geçtiği yerde ‘güvenlik gerekçesi’ diye açıklanır)”; #2026-12-21-manset.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b34",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "ai-5 · BSD sanısının güçlü biçimi",
+      "sorun": "Haber okurun bir kararını etkilemiyor ve alanın dışındaki yazılımcı için okunaksız: “rank kısmı”, “baş katsayı”, “sayı cisimleri üzerindeki abelyen varyeteler” açıklanmadan geçiyor. BSD'nin ne hakkında olduğu da yazmıyor. ALTIN.md bu tür haberi (go/codegolf) Kısa Kısa'lık sayıyor.",
+      "kanit": "ALTIN.md “Örnek alınmayacaklar”; metin.",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "ALTIN.md “Örnek alınmayacaklar” ile KURALLAR.md'nin 6 haber beklentisi çatışıyor",
+      "not": "bölüm 5 haberde; 21 Aralık haberinin takibi olduğu için kaldı, dili sadeleştirildi"
+    },
+    {
+      "id": "b35",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "lead.box[0] ve lead.paragraphs[1] · e-posta almayan kullanıcı",
+      "sorun": "Etkilenenlere 24 Aralık'ta e-posta gittiği yazıyor ama kutu e-postayı hiç anmıyor. O günlerde Vibe'ı kullanıp e-posta almayan okur güvende olup olmadığını bilemiyor. Deck ve P1 “oluşturulan” sandbox derken kutu “kullandıysanız” diyor.",
+      "kanit": "Metin: “Etkilenen kullanıcılara e-posta 24 Aralık'ta... gitti”; kutu 1: “3-4 Kasım'da Vibe'ı bulutta kullandıysanız”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b36",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "lead.paragraphs[2] · “masaüstü uygulaması iki modu da kullanabiliyor”",
+      "sorun": "“İki mod” önceden tanımlanmamış; yerel ve bulut modu kastediliyor. Aynı metinde Vibe, Vibe Code, Vibe Work ve Vibe Code Web dört ayrı ad olarak geçiyor, aralarındaki ilişki açıklanmıyor.",
+      "kanit": "P1 ve P3.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b37",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.example ve steps[1] · agent'a ne yazılacağı",
+      "sorun": "Yazının konusu agent'a sorgu yazdırmak ama örnekte yalnızca hazır SQL var; agent'a verilecek talimat yok. Örnek sorgu manşetin sorduğu şeyi de aramıyor: en az görülen 50 eylemi sıralıyor, yeni anahtar ve yetkileri ayıklamıyor.",
+      "kanit": "example.code; ATOLYE.md bölüm 4 “kopyalanıp uyarlanabilecek kısa bir blok”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "prompt ve event adlı sorgu eklendi"
+    },
+    {
+      "id": "b38",
+      "kategori": "atolye",
+      "onem": "kucuk",
+      "konum": "atolye.steps[1] · araç dengesi",
+      "sorun": "Yöntem araçtan bağımsız ama agent tarafındaki iki dayanak da Anthropic'ten (bağlam yazısı ve Claude Code belgesi); öteki araçlardaki karşılığı anılmıyor.",
+      "kanit": "ATOLYE.md bölüm 3: “öteki yaygın araçlarda karşılığı varsa tek cümleyle an”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Claude Code belgesine dayanan cümle çıktı; yöntem araçtan bağımsız"
+    },
+    {
+      "id": "b39",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "atolye.steps[4] · “Sorguyu saklayın ve sonucu kendiniz koşun”",
+      "sorun": "Sonuç koşulmaz, sorgu koşulur; adımın kalın basılacak cümlesi yanlış kurulmuş.",
+      "kanit": "steps[4].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b40",
+      "kategori": "eksik-bilgi",
+      "onem": "kucuk",
+      "konum": "java-1 · raporun nasıl açılacağı ve Vintage engine",
+      "sorun": "Metin event tabanlı raporun bağımlılık eklenerek açıldığını söylüyor. Kaynakta bağımlılığın yanında Surefire'da event tabanlı XML'i etkinleştirmek de var; yalnızca bağımlılığı ekleyen okur raporu alamayabilir. “JUnit Vintage engine yoktu” cümlesi de sonucu söylemeden bırakıyor.",
+      "kanit": "foojay: “adds `junit-platform-reporting` 1.14.3 as a test dependency and enables event-based XML in Surefire”. https://foojay.io/today/one-parameter-combination-disappeared/",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b41",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "java-1 · “Karşılaştırma tabanını”",
+      "sorun": "Sözlükte baseline İngilizce kalıyor; “karşılaştırma tabanı” uydurma karşılık ve arşivde hiç geçmiyor.",
+      "kanit": "TERIMLER.md İngilizce kalır listesi: baseline.",
+      "durum": "duzeltildi",
+      "kok": "denetlenebilir",
+      "kural": "TERIMLER.md yasak çeviriler: “karşılaştırma tabanı” kalıbı yok",
+      "not": ""
+    },
+    {
+      "id": "b42",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · “Context sıkıştırma”",
+      "sorun": "Sözlükte bağlam Türkçe yazılıyor; yalnızca “context window” İngilizce. Atölye aynı kavram için “bağlam” diyor, sayı içinde iki terim oluşuyor.",
+      "kanit": "TERIMLER.md “Türkçesi yerleşik: bağlam”; atolye.intro.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: compaction için kayıt yok",
+      "not": ""
+    },
+    {
+      "id": "b43",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "gelistirme-2 · “workflow ve Ralph araçları kaldırıldı”; kicker “Ön sürüm”",
+      "sorun": "“Ralph” açıklanmamış; bilmeyen okur neyin kaldırıldığını anlamaz. Kicker “Ön sürüm” derken metin “release candidate” diyor; aynı şey için iki terim, sözlükte release candidate İngilizce.",
+      "kanit": "gelistirme-2; TERIMLER.md.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Ralph çıkarıldı"
+    },
+    {
+      "id": "b44",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "briefs[3] · dav1d: “video çözücü”, “kilitsiz bir zamanlayıcı”",
+      "sorun": "Yazılımcı bunlara decoder ve lock-free scheduler der. “Kilitsiz zamanlayıcı” ilk okuyuşta timer gibi anlaşılıyor. Arşivde decoder İngilizce kullanılıyor.",
+      "kanit": "Arşivde “decoder” Kasım'dan beri birçok sayıda geçiyor.",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: decoder, scheduler, lock-free kayıtları yok",
+      "not": ""
+    },
+    {
+      "id": "b45",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "repos · junegunn/fzf “bulanık arama”, paperclip “koşu tavanı”",
+      "sorun": "fzf için yazılımcının kullandığı ad fuzzy finder; “bulanık arama” kelime kelime çeviri. “24 saat, 72 saat ya da 7 günlük koşu tavanı” da ilk okuyuşta anlaşılmıyor.",
+      "kanit": "repos.items[0] ve [1].",
+      "durum": "duzeltildi",
+      "kok": "eksik",
+      "kural": "TERIMLER.md: fuzzy finder/fuzzy search kaydı yok",
+      "not": ""
+    },
+    {
+      "id": "b46",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · frag8",
+      "sorun": "Başlıktaki frag8 metinde hiç geçmiyor, açığın adı olduğu anlaşılmıyor. “MT7628 (4.1.0.0)” gibi parantezlerin sürücü sürümü olduğu açık değil ve “40C3” açıklanmamış. Tek paragrafta üç çip sürümü, iki ek çip, üç üretici ve bir build numarası birikmiş.",
+      "kanit": "guvenlik-1 paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "40C3 adı ve sürücü sürümleri çıkarıldı"
+    },
+    {
+      "id": "b47",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-2 · Vim başlığı ve “aynı boşluk”",
+      "sorun": "Başlık koşulsuz “çalıştırıyor” diyor, metin üç koşul sayıyor ve “çalıştırabiliyor” diyor. “Aynı boşluk” sözlükteki “açık” yerine kullanılmış.",
+      "kanit": "guvenlik-2 başlık ve paragraf; TERIMLER.md “açık (vulnerability)”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b48",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · hashref ve “geçici çözüm vermiyor”",
+      "sorun": "“Hashref” Perl bilmeyen ama bu servisi işleten okur için açıklanmamış. “Duyuru geçici çözüm vermiyor” cümlesinin hemen ardından bir önlem öneriliyor; kimin önerisi olduğu belli değil.",
+      "kanit": "guvenlik-3 paragrafı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "geçici çözümün duyuruda olmadığı sonuna kısa yazıldı; okurun kararını etkiliyor"
+    },
+    {
+      "id": "b49",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "gelistirme-1 · why",
+      "sorun": "Satır haberin ilk cümlesini tekrarlıyor (Galaxy'ye giden CI işleri düşüyor); okura yeni bir sonuç vermiyor.",
+      "kanit": "P1: “Kurulumda Ansible Galaxy'ye giden CI işleri HTTP 503 ile düşüyor.”",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b50",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-3 · başlık ve ek uyumu",
+      "sorun": "“Şifrelemeyi kırmaya yardımı reddediyor” çeviri kokuyor. “Ders çalışmak” serbest kullanım listesinde yanlış ton. Aynı sayıda “Gemini'de” (alt başlık) ile “Gemini'a” (why) farklı okunuşa göre ek almış.",
+      "kanit": "ai-3 headline, paragraf, why; sections[ai].subtitle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b51",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-4 · başlık kipi, “açmamasını”, “bu sürmedi”, EIM-1 / EIM1",
+      "sorun": "Başlık “kaldırmış” diye duyuma dayalı, ilk cümle “kaldırdı” diye kesin. “Safety case'leri açmamasını” dosyayı okumamak mı, süreci başlatmamak mı belli değil. “Bu sürmedi” ifadesinde “bu” belirsiz. Model adı bu haberde EIM-1, kendi kaynak etiketinde ve arşivde EIM1.",
+      "kanit": "ai-4 metni ve sources[2].",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b52",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "ai-1 · “hesap çiftlikleri”, “istatistik çerezini kapatmak”",
+      "sorun": "Masaüstü uygulamasında çerez kapatmanın nerede yapıldığı anlaşılmıyor; rapor claude.ai'ın istatistik çerezinden söz ediyor. “Hesap çiftliği” yerleşik değil. İkinci paragrafta art arda iki cümle “var” ile bitiyor.",
+      "kanit": "Rapor: “claude.ai statistics cookie; refusal stops and drops the queue”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b53",
+      "kategori": "editoryal",
+      "onem": "kucuk",
+      "konum": "ai-2 · Çin'in AI yasası, son cümle",
+      "sorun": "Haber “belli değil” cümlesiyle bitiyor, hemen önceki “Henüz kabul edilmiş bir hüküm yok” da benzer bir eksiklik cümlesi. Okura kalan sonuç yok.",
+      "kanit": "ai-2 son iki cümle.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b54",
+      "kategori": "secim",
+      "onem": "kucuk",
+      "konum": "briefs[1] · Moore Threads ve briefs[5] · Coinbase",
+      "sorun": "İki kısa da okura bir şey yaptırmıyor. Moore Threads bağımsız verisi olmayan bir şirket beyanı ve “1.500P” açıklanmamış. Coinbase kısası “yapılması gereken bir şey yok” diye kendi önemsizliğini söylüyor; hatanın türü de yok.",
+      "kanit": "KURALLAR.md “Kısa Kısa: ... dolgu haberi koyma”.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "Moore Threads çıktı; Coinbase kısası kaldı, dolgu cümlesi silindi"
+    },
+    {
+      "id": "b55",
+      "kategori": "dil",
+      "onem": "kucuk",
+      "konum": "briefs[6] · Orlando Health “kontrol altında göründüğünü açıkladı”",
+      "sorun": "“Appears to be contained” kalıbının kelime kelime çevirisi. Haberin yazılımcıya bakan yanı (AI saldırı aracının hastane sistemlerini durdurması) ikinci planda ve ARTEX'in önceki sayılardaki haberlerine atıf yok.",
+      "kanit": "briefs[6]; #2026-12-13-guvenlik-1, #2026-12-06-guvenlik-3.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b56",
+      "kategori": "tasarim",
+      "onem": "onemli",
+      "konum": "guvenlik-1.kicker (MediaTek Wi-Fi) ve java-1.kicker (JUnit ve Maven)",
+      "sorun": "Koddan: iki İngilizce özel ad büyük harfe çevrilirken noktalı İ almış: 'MEDIATEK WI-Fİ' ve 'JUNİT VE MAVEN'. İlkinde aynı etikette hem I hem İ duruyor ve etiket kırmızı olduğu için bölümün en görünür satırı. TASARIM.md 'Okuma': büyük harfe çevrilen İngilizce özel adlar noktasız I ile yazılır.",
+      "kanit": "/tmp/dc/ekran/ altında masaustu-, tablet-, yatay- ve telefon-sec-guvenlik.png ile masaustu-, tablet-, yatay- ve telefon-sec-java.png; build.caps('MediaTek Wi-Fi') → 'MEDIATEK WI-Fİ', build.caps('JUnit ve Maven') → 'JUNİT VE MAVEN'. 'junit' ve 'fi' EN listesinde yok; 'Wi-Fi' tireden ayrılıp 'Fi' tek başına değerlendiriliyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "build.py caps() EN listesi: “junit” ve “fi” (Wi-Fi) yok",
+      "not": "bu sayıda kicker değiştirilerek önlendi"
+    },
+    {
+      "id": "b57",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "lead.box.items[2] · Editörün önerileri 03",
+      "sorun": "İçerikten: madde okuru 'yöntemi bu sayının Atölye'sinde' diye başka bir bölüme gönderiyor ama bağlantı taşımıyor. Hemen altındaki 04 numaralı madde ↓ okuyla haberine gidiyor; aynı kutuda aynı işi yapan iki gönderme farklı görünüyor. Telefonda Atölye beş bölüm aşağıda, okur onu kaydırarak aramak zorunda. Gönderme ayrıca tam karşılık bulmuyor: madde kişisel 'security log'dan söz ediyor, Atölye'nin adımları ve örneği organizasyon 'audit log'unu anlatıyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png, /tmp/dc/ekran/telefon-lead.png (03 oksuz, 04 oklu); /tmp/dc/ekran/telefon-sec-atolye.png (01. adım ve örnek başlığı: 'GitHub audit log').",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b58",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-3 · SQL::Abstract, sürüm kontrol komutu",
+      "sorun": "İçerikten: 54 karakterlik satır içi komut masaüstü sütununa ve telefona sığmıyor. Kendi başına iki satırlık bir blok oluyor ve tırnağın içinden bölünüyor: \"perl -MSQL::Abstract -e 'print\" / \"SQL::Abstract->VERSION'\". Öncesindeki 'vermiyor. Kurulu sürüme' satırı yarım kalıyor, cümle 'ile bakın' diye yeni satırda sürüyor. Okur bunu iki ayrı komut sanabilir.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-guvenlik.png (sağ sütun), /tmp/dc/ekran/telefon-sec-guvenlik.png; ölçüm: masaüstünde 363 px genişlikte iki satır, tablette ve yatayda tek satır.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b59",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.steps[3] · 'Aşağıdaki örnek bunu yapıyor.'",
+      "sorun": "İçerikten: masaüstünde örnek sorgu adımların altında değil, sağ sütunun en üstünde duruyor; 04. adımdaki okur aşağıda örnek bulamıyor. İfade yalnızca telefon, yatay ve tablette doğru. Aynı sorun önceki bir sayıda da bulgu olmuştu.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-atolye.png (örnek sağda, 01. adımın hizasında); /tmp/dc/ekran/tablet-sec-atolye.png (örnek adımların altında).",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "cümle çıktı"
+    },
+    {
+      "id": "b60",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "guvenlik-1 · frag8, 'Çipi openwrt.org/toh'tan bulup…'",
+      "sorun": "İçerikten: okurun yapacağı ilk iş olan çip sorgulama adresi düz metin olarak geçiyor. Ne tıklanabiliyor ne de kod yazısıyla ayrılıyor; kaynak satırında da karşılığı yok. Adres ekle birleşince ('toh'tan') nerede bittiği de seçilmiyor. TASARIM.md 'Yönlendirme': önemli bağlantı görünür olur.",
+      "kanit": "/tmp/dc/ekran/telefon-sec-guvenlik.png, /tmp/dc/ekran/masaustu-sec-guvenlik.png; taslakta guvenlik-1.sources içinde openwrt.org yok.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "adres çıkarıldı; yerine üretici sayfasında CVE arama yazıldı"
+    },
+    {
+      "id": "b61",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "gelistirme-1.headline · 'Bu sayıda' listesi",
+      "sorun": "Başlık 'Bu sayıda' listesinde tek kelime taşıyor: 'Ansible Galaxy 26 Aralık'tan beri kapalı; açılış tarihi' / 'yok'. Cümlenin anlamını taşıyan sözcük masaüstünde ve telefonda alt satırda yalnız kalıyor.",
+      "kanit": "/tmp/dc/ekran/masaustu-lead.png (sağ sütun), /tmp/dc/ekran/telefon-lead.png.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": "başlık kısaltıldı"
+    },
+    {
+      "id": "b62",
+      "kategori": "tasarim",
+      "onem": "kucuk",
+      "konum": "atolye.steps · tablet ve yatay telefon",
+      "sorun": "Koddan: iki sütunlu Atölye gövdesinde sol sütun 01. adımdan sonra bitiyor, sağ sütun dört adımla sürüyor. Solda yaklaşık 220 px boşluk kalıyor ve 01'in altındaki bağlantı çizgisi boşluğa iniyor. Adımlar bölünemediği için (.at-steps li{break-inside:avoid}) 02 bütün olarak sağa geçiyor.",
+      "kanit": "/tmp/dc/ekran/tablet-sec-atolye.png, /tmp/dc/ekran/yatay-sec-atolye.png; tablette sol sütun 01. adımla 8011 px'te, sağ sütun 8232 px'te bitiyor.",
+      "durum": "oneri",
+      "kok": "kod",
+      "kural": "assets/style.css .at-steps li: iki sütunlu düzende adımlar bölünemediği için sol sütun boş kalıyor",
+      "not": ""
+    },
+    {
+      "id": "b63",
+      "kategori": "terim",
+      "onem": "kucuk",
+      "konum": "ai-4.sources[2].label · '21 Aralık sayısı: EIM1 agent'ları durduruldu'",
+      "sorun": "İçerikten: aynı kaynak satırında model adı iki yazımla yan yana: 'EIM-1 olayı güncel raporu', 'EIM-1'de beklenmeyen agent davranışı' ve 'EIM1 agent'ları durduruldu'. Başlık ve metin de 'EIM-1' diyor. Okur iki ayrı model sanabilir.",
+      "kanit": "/tmp/dc/ekran/masaustu-sec-ai.png, /tmp/dc/ekran/telefon-sec-ai.png; 21 Aralık sayısı adı 'EIM1' yazmıştı.",
+      "durum": "duzeltildi",
+      "kok": "yok",
+      "kural": "",
+      "not": ""
+    },
+    {
+      "id": "b64",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "ai bölümü",
+      "sorun": "kontrol.py: 5 haber var (6-8 beklenir)",
+      "kanit": "tools/kontrol.py çıktısı",
+      "durum": "birakildi",
+      "kok": "belirsiz",
+      "kural": "KURALLAR.md §4 Yapay Zekâ: tatil hafta sonunda pencere içi haber 6'ya ulaşmıyor",
+      "not": "ek aramalar ve elenenler aday alanında"
+    },
+    {
+      "id": "b65",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "java-1",
+      "sorun": "kontrol.py: küçük haber 3 paragraf",
+      "kanit": "tools/kontrol.py çıktısı",
+      "durum": "birakildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py: 12 kolonluk tek okuma yazısı iki sütun basılıyor, tek paragraf uyarısı bu boyutu dışarıda bırakmalı",
+      "not": "140-240 kelimelik yazıda paragraf okunurluğu artırıyor"
+    },
+    {
+      "id": "b66",
+      "kategori": "teknik",
+      "onem": "kucuk",
+      "konum": "atolye.steps[1]",
+      "sorun": "kontrol.py: 32 kelimelik cümle",
+      "kanit": "tools/kontrol.py çıktısı",
+      "durum": "birakildi",
+      "kok": "denetlenebilir",
+      "kural": "tools/kontrol.py sentences(): kapanış tırnağı ” ile biten cümleyi ayırmıyor",
+      "not": "iki ayrı cümle birleşik sayılıyor"
+    }
+  ],
+  "aday": {
+    "ai": {
+      "bulunan": 5,
+      "ek_arama": 6,
+      "elenen": [
+        {
+          "baslik": "Anthropic'in Model 7'si reasoning yazmadan problem çözüyor",
+          "neden": "pencere dışı (METR raporu 22 Aralık; 24 Aralık manşeti)"
+        },
+        {
+          "baslik": "Poisonless Poisoning: temiz veriyle arka kapı",
+          "neden": "pencere dışı (Truthful AI, 17 Aralık)"
+        },
+        {
+          "baslik": "Production Engineering Benchmark (PEB)",
+          "neden": "pencere dışı (arXiv 22 Aralık)"
+        },
+        {
+          "baslik": "Senior SWE-bench",
+          "neden": "pencere dışı (arXiv 21 Aralık)"
+        },
+        {
+          "baslik": "Surge: Amazon Ergo kodlamada 27 modelde 26.",
+          "neden": "pencere dışı (20-22 Aralık)"
+        },
+        {
+          "baslik": "Tencent Hy World 3",
+          "neden": "pencere dışı (22 Aralık)"
+        },
+        {
+          "baslik": "Neutrino-2",
+          "neden": "pencere dışı (23 Aralık)"
+        },
+        {
+          "baslik": "Epoch: Nvidia'nın EUV payı",
+          "neden": "pencere dışı (22 Aralık), konu dışı"
+        },
+        {
+          "baslik": "HappyShrimp 2.0 müzik modeli",
+          "neden": "pencere dışı (25 Aralık)"
+        },
+        {
+          "baslik": "DeepSeek Search API'de görsel arama",
+          "neden": "pencere dışı (25 Aralık)"
+        },
+        {
+          "baslik": "XDA: Pangram testleri",
+          "neden": "pencere dışı (21 Aralık)"
+        },
+        {
+          "baslik": "OpenAI'ın 90 milyar dolarlık compute faturası",
+          "neden": "pencere dışı (24 Aralık), ikincil kaynak"
+        },
+        {
+          "baslik": "ARC-AGI-3 ilerleme yazısı",
+          "neden": "yeni olgu yok"
+        }
+      ]
+    }
+  }
+}
