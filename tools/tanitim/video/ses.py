@@ -129,7 +129,6 @@ for i in range(4):
 D=7.95; koy(dusus(.5/H+.02),Fz(D),.10,-.15)
 for t,g,f in((D+.5,.30,165),(D+1,.19,185),(D+1.32,.14,205),(D+1.5,.07,220)): koy(tok(f,.085,.55),Fz(t),g,-.12)
 koy(tok(235,.06,.4),Fz(9.74),.20,-.15)
-koy(prrt(),Fz(9.95)-.28,.158,-.2)                        # patisini yumağa koyarken, zilden hemen önce biter
 # kapı zili: tok ding-dong. Temel ses ve bir alt oktav gövdeyi, kısa süren 2,76 kat metalik tınıyı verir; tiz hızla söner.
 # Kedi gazeteyi bırakınca, müziğin ilk vuruşunda çalar. sol-mi (la minör üstünde): açık kalan bir aralık; mi-do ve kapanış akoru müziği bitmiş gösterdi.
 def zil(f,d):
