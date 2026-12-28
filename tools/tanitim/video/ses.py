@@ -48,7 +48,7 @@ koy(tok(330,.05,.3),.72,.10,-.1)                       # gözler
 koy(tok(240,.07),.3+.95,.30,-.2)                        # pati
 for i,z in enumerate((0,.16,.3,.42,.51)): koy(tok(200+14*i,.04,.15),1.27+z,.07,-.25-.05*i)
 koy(dusus(.55),1.8,.10,-.45)
-koy(tok(170,.09),2.68,.16,-.45)
+koy(tok(170,.09),2.37,.12,-.45)                         # ipin ucunda durur
 # kamera ve ip
 for a in AY:
     for i,z in enumerate((-.1,.1,.27,.41,.52)): koy(tok(205-9*i,.045,.12),a+z,.085-.008*i,.2-.4*z)   # yumağın yumuşak yuvarlanışı
