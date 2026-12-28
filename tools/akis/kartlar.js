@@ -67,7 +67,7 @@ export const cards={
   box(90,880,560,28,{fill:'p2',w:5});L(130,910,118,1188,{w:7});L(610,910,622,1188,{w:7});box(410,912,170,86,{w:4,fill:'white'});E(495,955,9,9,{w:4});
   // daktilo
   let dk;G(350,880,0,1,()=>{F([[-190,0],[-160,-120],[160,-120],[190,0]],{fill:'white',w:6});box(-175,-172,350,48,{fill:'p2',w:6});E(-190,-148,16,24,{fill:'ink',w:4});E(190,-148,16,24,{fill:'ink',w:4});
-    dk=daktilo(m.tuval().ownerSVGElement);L(-150,-170,150,-170,{w:6});dk.tuslar()});{const svg=m.tuval();svg._tus=svg._ops.length} // _tus: tuşlar bitti, tanıtım filminde yazma buradan başlar
+    dk=daktilo(m.tuval().ownerSVGElement,logo);L(-150,-170,150,-170,{w:6});dk.tuslar()});{const svg=m.tuval();svg._tus=svg._ops.length} // _tus: tuşlar bitti, tanıtım filminde yazma buradan başlar
   
   // sandalye ve kedi
   L(760,1010,745,1188,{w:7});L(930,1010,945,1188,{w:7});box(735,985,220,28,{fill:'p2',w:5});L(945,985,960,700,{w:8});F([[925,690],[975,690],[978,800],[930,800]],{fill:'p2',w:5});
