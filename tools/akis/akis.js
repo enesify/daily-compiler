@@ -48,17 +48,23 @@ function zipla(z,son){if(!zipHak)return;
     // sonraki çizimin başı ya da (telefonda önce gelen) başlık görünecek kadar; ekranın en çok %30'u
     pay=Math.max(innerHeight*.13,Math.min(innerHeight*.3,Math.min(alt+90,bas+24)-innerHeight));if(ikinci._ops&&alt>innerHeight*.6)ciz(ikinci,.45)}
   kayma=z*pay;B.style.transform=kayma?`translateY(${-kayma.toFixed(2)}px)`:'';if(son&&pay){zipHak=false;kayma=0;B.style.transform='';yeniden()}}
-if(ilk&&ipler[0]){ilk._ip=ipler[0];ilk._iner=(p,z,son)=>{inen=p;zip=z;indi=son||sakin;if(!sakin)zipla(z,son);ipCek()}}
-function ipKur(){const m=ilk?.getScreenCTM();ipler.forEach((s,i)=>{const w=s.clientWidth,h=s.clientHeight,genis=innerWidth>=820,bas=!i&&m;let a=genis?(i%2?.27:.73):.5;const b=genis?1-a:.5,k=genis?0:46*(i%2?-1:1);
+if(ilk&&ipler[0]){ilk._ip=ipler[0];ilk._iner=(p,z,son)=>{ilk._bitti=son;inen=p;zip=z;indi=son||sakin;if(!sakin)zipla(z,son);ipCek()}}
+const genisMi=matchMedia('(min-width:820px)');
+function ipKur(){const m=ilk?.getScreenCTM();ipler.forEach((s,i)=>{const w=s.clientWidth,h=s.clientHeight,genis=genisMi.matches,bas=!i&&m;let a=genis?(i%2?.27:.73):.5;const b=genis?1-a:.5,k=genis?0:46*(i%2?-1:1);
   if(bas)a=(m.a*IPX+m.e-s.getBoundingClientRect().left)/w;
   // Kaynak sahnesinde ip, sahnedeki yumağın altından başlar; gezici yumak biraz sonra belirir
   const on=s.previousElementSibling?.querySelector('svg[data-kart="10"]');s._gec=!!on;if(on){const n=on.getScreenCTM();a=(n.a*815+n.e-s.getBoundingClientRect().left)/w}const x=a*w,y=bas?x-(genis?w*.08:0):b*w;
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);const p=s.firstElementChild;s._top=s._top||yumak(s);s._r=m?YCAP*m.a:16;
   p.setAttribute('d',bas?`M${x} 0C${x} ${h*.62} ${y-(genis?0:12)} ${h*.5} ${y} ${h}`:genis?`M${x} 0C${x} ${h*.75} ${x+(y-x)*.3} ${h*.45} ${x+(y-x)*.45} ${h*.5}S${y+(x-y)*.12} ${h*.2} ${y} ${h}`:`M${x} 0C${x+k} ${h*.3} ${x+k} ${h*.45} ${x} ${h*.5}S${x-k} ${h*.72} ${x} ${h}`);
-  const L=p.getTotalLength();p.style.strokeDasharray=L;s._L=L});ipCek()}
+  const L=p.getTotalLength();p.style.strokeDasharray=L;s._L=L});
+  // açılış filmi bittiyse son karesi yeni yerleşime göre bir kez daha çizilir; yoksa kedinin ipi alttaki iple birleşmez
+  if(ilk?._film&&ilk._bitti)ilk._film.kare(1e9);ipCek()}
 function ipCek(){ipler.forEach((s,i)=>{if(!s._L)return;const r=s.getBoundingClientRect();let p=sakin?1:Math.max(0,Math.min(1,(innerHeight*.86-r.top)/(innerHeight*.34+r.height*.4)));
   const bekliyor=!i&&ilk&&!sakin;if(bekliyor){const g=indi||r.top<innerHeight*.45?p:0;p=Math.min(1,Math.max(g,inen*(indi?.6:Math.max(.6,p))+zip*.2))}
   s.firstElementChild.style.strokeDashoffset=s._L*(1-p);const q=s.firstElementChild.getPointAtLength(s._L*p),c=s._r*(1-.45*p);
   s._top(q.x,q.y,c,(q.x-q.y)/s._r*57.3,sakin||bekliyor&&p<=0?0:Math.min(1,(1-p)/.08,s._gec?Math.max(0,p-.12)/.1:1))})}
 let bekle=0;addEventListener('scroll',()=>{if(!bekle){bekle=1;requestAnimationFrame(()=>{bekle=0;ipCek()})}},{passive:true});
-let gw=0;new ResizeObserver(()=>{if(innerWidth!==gw){gw=innerWidth;ipKur()}}).observe(document.documentElement);ipKur();
+// Ölçü pencereden değil çizimlerin kendisinden izlenir: telefon dönerken innerWidth geç güncellenir, masaüstünde pencerenin
+// yalnızca boyu değişince de çizim küçülür; ikisinde de ip eski ölçüde kalıp ikinci bir ip gibi görünüyordu.
+let kurBekle=0;const olcu=new ResizeObserver(()=>{if(!kurBekle)kurBekle=requestAnimationFrame(()=>{kurBekle=0;ipKur()})});
+[ilk,document.querySelector('svg[data-kart="10"]'),...ipler].forEach(s=>s&&olcu.observe(s));ipKur();

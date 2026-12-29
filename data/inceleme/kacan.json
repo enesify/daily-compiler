@@ -486,6 +486,15 @@
       "sorun": "build.py ad ile sürümü bağlayan kural tarihi de sürüm sanıyordu: “AI Forumu 25 Aralık’taki Personal AI Agenda 2026’da” tek bölünmez öbek oldu, 27 Aralık Kısa Kısa'da ilk satır her ekranda yarı boş kaldı (Japonya maddesi). ekran.py de “Forumu 25 Aral”ı bölünmemesi gereken sürümlü ad sayıyordu.",
       "neden": "olcum-yok",
       "cozum": "keep_ids ve ekran.py: sürümden sonra ay adı geliyorsa (“Forumu 25 Aralık”, “Esser 24 Aralık”) bağlama yapılmaz, bölünme uyarısı verilmez. ekran.py yarı boş satırı hâlâ ölçmüyor (rapor, öneri)."
+    },
+    {
+      "tarih": "2026-12-29",
+      "sayi": 57,
+      "bulan": "kullanici",
+      "kategori": "kod",
+      "sorun": "Hakkında sayfasında ilk ip bazen kopuk, ince ve yana kaymış ikinci bir ip gibi görünüyordu (telefon ve masaüstü).",
+      "neden": "olcum-yok",
+      "cozum": "İpin ölçüsü innerWidth yerine çizimlerin kendi boyutundan izleniyor (tools/akis/akis.js); telefon dönünce ya da pencerenin yalnızca boyu değişince de yeniden hesaplanıyor, açılış filminin son karesi yeni yerleşime göre çiziliyor."
     }
   ]
 }
