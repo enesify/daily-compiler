@@ -1,0 +1,602 @@
+{
+  "date": "2026-12-29",
+  "number": 57,
+  "dateLabel": "Salı, 29 Aralık 2026",
+  "readingMinutes": 14,
+  "calendar": [
+    {
+      "date": "2026-12-31",
+      "text": "Baidu'nun agent platformu AgentBuilder kapanıyor",
+      "ref": "kisa-4"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Colorado ve Kaliforniya'nın AI kuralları yürürlüğe giriyor",
+      "ref": "ai-1"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Gemini 3.6 ve 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-15",
+      "text": "Gemini API'de `Agent.base_environment` kaldırılıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Araç · FastAPI",
+    "alert": false,
+    "headline": "FastAPI 0.169, aynı uygulamadan MCP sunucusu açıyor",
+    "deck": "`app.mcp()` ile Python fonksiyonları AI agent'larına araç olarak sunulabiliyor. Route'lardaki kimlik doğrulama ise bu araçlara geçmiyor: `auth=` verilmezse sunucuya ulaşan herkes araçları çağırabiliyor.",
+    "paragraphs": [
+      "FastAPI ile yazılmış bir API, ayrı bir sunucu kurmadan AI agent'larına da araç sunabiliyor. 27 Aralık'taki 0.169.0, `app.mcp()` çağrısıyla uygulamaya bir FastMCP sunucusu ekliyor ve onu varsayılan olarak `/mcp` adresinde açıyor. İstemciler Streamable HTTP ile bağlanıyor. Destek ayrı bir extra ile geliyor: `fastapi[standard,mcp]`. `standard` ve `all` extra'ları MCP'yi içermiyor. FastAPI 0.169'un kendisi Python 3.11 ve üstünü istiyor. Uygulama genel bir domain'de çalışıyorsa `FASTAPI_PUBLIC_URL` de ayarlanmalı; FastMCP o adrese gelen istekleri böyle kabul ediyor.",
+      "`@mcp.tool` ile işaretlenen fonksiyon araca dönüşüyor; açıklaması docstring'den, argümanları type hint'lerden çıkıyor. Aynı fonksiyon `@app.get` ile REST route'u da olabiliyor. Belgeler bu ortak kullanımı dependency'si olmayan basit fonksiyonlar için öneriyor. Veritabanı oturumu gibi bir dependency gerekiyorsa onu hem FastAPI'nin hem FastMCP'nin `Depends`'iyle bildirmek gerekiyor.",
+      "Asıl sınır kimlik doğrulamada. FastAPI dependency'leri, global olanlar dahil, MCP araçlarında çalışmıyor. Girişle korunan bir route'un fonksiyonunu araç yaparsanız REST tarafı korunur, araç açık kalır. Belgelerin çözümü, `app.mcp(auth=...)` ile bir FastMCP kimlik doğrulama provider'ı vermek; mevcut JWT altyapısı olanlar için FastMCP `JWTVerifier`'ı öneriyor. `fastmcp list` komutu, sunucunun dışarı açtığı araçları gösteriyor.",
+      "FastMCP'nin 28 Aralık'taki 4.2.12 sürümü boşluğun bir kısmını kapatıyor. Bir parametre yalnızca FastAPI'nin `Depends`'iyle dolduruluyorsa araç artık register edilemiyor ve hata veriyor. Önceki sürümler bu parametreyi istemcinin doldurabileceği sıradan bir argüman sayıyordu. FastAPI ise `fastmcp-slim` paketinin 4.2.11 sürümünü de kabul ediyor; lockfile'ınız orada kalmış olabilir. Route ya da uygulama düzeyindeki kontroller bu hatanın kapsamında değil."
+    ],
+    "table": {
+      "title": "FastAPI kontrolleri MCP aracında",
+      "cols": [
+        "Kontrol",
+        "MCP aracında"
+      ],
+      "rows": [
+        [
+          "Global ya da route düzeyinde dependency",
+          "çalışmaz"
+        ],
+        [
+          "Parametrede yalnızca FastAPI `Depends`",
+          "4.2.12'de araç register edilmez"
+        ],
+        [
+          "Parametrede iki `Depends` birlikte",
+          "çalışır"
+        ],
+        [
+          "`app.mcp(auth=...)`",
+          "çalışır"
+        ]
+      ],
+      "note": "FastAPI belgeleri ve FastMCP 4.2.12 sürüm notlarına göre."
+    },
+    "sources": [
+      {
+        "label": "FastAPI belgeleri: MCP desteği",
+        "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+      },
+      {
+        "label": "FastAPI 0.169.0 sürüm notları",
+        "url": "https://github.com/fastapi/fastapi/releases/tag/0.169.0"
+      },
+      {
+        "label": "FastMCP 4.2.12 sürüm notları",
+        "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12"
+      },
+      {
+        "label": "Code With Karani: kimlik doğrulama uyarısı",
+        "url": "https://www.codewithkarani.com/blog/fastapi-mcp-support-app-mcp-0-169-auth-warning"
+      }
+    ],
+    "box": {
+      "items": [
+        "`app.mcp()`'yi yayına almadan önce `auth=` ile bir provider verin; mevcut token'larınız JWT ise `JWTVerifier` ile başlayın. REST route'unun korunması, aracın da korunduğunu göstermez.",
+        "Lockfile'da `fastmcp-slim`'i 4.2.12'ye yükseltin. Hata veren araçta parametreye FastMCP'nin `Depends`'ini de ekleyin; hata, eski sürümde o parametreyi istemcinin doldurabildiği anlamına gelir.",
+        "Yayından önce `fastmcp list` çıktısını, dışarı açmayı planladığınız araçların listesiyle karşılaştırın.",
+        {
+          "text": "Ansible Galaxy'ye GitHub hesabınızla girdiyseniz bugün GitHub ayarlarından Galaxy'nin OAuth yetkisini kaldırın.",
+          "ref": "guvenlik-3"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "1 Ocak'ta başlayan AI kuralları, Claude Desktop testinin kapsamı, araştırmacıların yeminli beyanları",
+      "articles": [
+        {
+          "size": 8,
+          "kicker": "Düzenleme · ABD eyaletleri",
+          "headline": "1 Ocak'ta ABD'de chatbot ve otomatik karar kuralları başlıyor",
+          "paragraphs": [
+            "Kaliforniya'da büyük şirketlerin müşteri hizmetleri chatbot'ları 1 Ocak'tan itibaren kendini insan gibi tanıtamayacak; müşteri yanılabilecekse insan olmadığını söyleyecek. Mesai saatlerinde insan isteyen müşteriyi şirket 15 dakika içinde birine bağlamaya çalışacak ya da bir iş günü içine randevu verecek. AB 1609 yıllık geliri 500 milyon doları aşan şirketleri kapsıyor. Ceza ilk ihlalde 5.000, sonrakilerde 10.000 dolara kadar. Hastanelerin sağlık yazışmaları kapsam dışı.",
+            "Colorado'nun SB26-189 yasası işe alım, kredi, konut, sigorta ve sağlık gibi kararları etkileyen sistemlere uygulanıyor. Geliştirici sistemin kullanım amacını, eğitim verisi kategorilerini ve bilinen sınırlarını belgeleyecek. Sistemi kullanan şirket kişiye haber verecek ve olumsuz kararı 30 gün içinde açıklayacak. Kişi verisinin düzeltilmesini ve kararı bir insanın yeniden incelemesini isteyebilecek. İki taraf da uyum kayıtlarını en az üç yıl saklayacak. Başsavcı 2030'a kadar, giderilebilecek ihlallerde dava açmadan önce 60 gün süre tanıyacak.",
+            "New York'un RAISE Act'i ile Illinois'in frontier yasası da aynı gün yürürlüğe giriyor. İkisi de yalnızca en büyük modelleri eğiten geliştiricileri hedefliyor. Illinois'te bağımsız denetim şartı 1 Ocak 2028'de başlıyor."
+          ],
+          "sources": [
+            {
+              "label": "Alston & Bird: AI ve chatbot kuralları",
+              "url": "https://www.alston.com/en/insights/publications/2026/12/ai-automated-decision-making-chatbot-regulations"
+            },
+            {
+              "label": "Colorado meclisi: SB26-189",
+              "url": "https://leg.colorado.gov/bills/sb26-189"
+            },
+            {
+              "label": "Davis Wright Tremaine: Illinois'in frontier yasası",
+              "url": "https://www.dwt.com/blogs/artificial-intelligence-law-advisor/2026/07/illinois-frontier-ai-safety-law"
+            },
+            {
+              "label": "11 Kasım sayısı: RAISE Act kayıt portalı",
+              "url": "#2026-11-11-ai-2"
+            }
+          ],
+          "big": true,
+          "why": "Colorado'daki kişiler hakkında karar üreten ya da Kaliforniyalı müşteriye yanıt veren sistemin sahibi, bildirim metnini ve insana aktarma yolunu şimdi hazırlamalı."
+        },
+        {
+          "size": 4,
+          "kicker": "Takip · Claude Desktop",
+          "headline": "Claude Desktop testi hesapların %10'undan azında çalıştı",
+          "paragraphs": [
+            "Claude Desktop'taki cihaz denetimi Free, Pro, Max ve Ultra hesaplarının %10'undan azında, 15-27 Aralık arasında çalıştı. Anthropic topladıklarını, yasal olarak saklaması gerekenler dışında siliyor ve kodun testin gerektirdiğinden geniş olduğunu kabul ediyor. Team ve Enterprise hesapları kapsam dışıydı, ama iş bilgisayarındaki kişisel hesap teste girmiş olabilir. Şirket yazılanları okumadığını söylüyor; bağımsız raporda geçen tuş ve fare etkinliği ise açıkladığı veri listesinde yok. Uygulamayı güncelleyin: kod stable kanalında 20.3155.2, latest'ta 20.9373.0, staggered'da 19.39161.8 ile kaldırıldı. LayoutXML'in `umber_finch_check.py` script'i, denetimin bilgisayarınızda hangi aşamaya geldiğini yerel kayıtlardan okuyor."
+          ],
+          "sources": [
+            {
+              "label": "Anthropic destek sayfası: testin kaldırılması",
+              "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+            },
+            {
+              "label": "LayoutXML: Umber Finch kontrol script'i",
+              "url": "https://github.com/LayoutXML/Umber-Finch-check"
+            },
+            {
+              "label": "The Decoder: gizli veri toplama eleştirisi",
+              "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/"
+            },
+            {
+              "label": "Dünkü sayı: Claude Desktop cihaz denetimi",
+              "url": "#2026-12-28-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Takip · Eyaletlerin AI davası",
+          "headline": "Yedi araştırmacı: AI şirketleri güvenlikten taviz verdi",
+          "paragraphs": [
+            "OpenAI, Anthropic ve Meta'yı güvenliği yeterince ciddiye almamakla suçlayan yedi yeminli beyan, dört eyaletin frontier modelleri durdurmak için açtığı davanın dosyasında. Eski Anthropic çalışanı Mrinank Sharma, model ağırlıklarını hırsızlığa karşı koruyan şartların Claude Opus 4'ün çıkışından yaklaşık sekiz gün önce zayıflatıldığını söylüyor. OpenAI'ın işten çıkardığı Mikita Balesni, bir OpenAI agent'ının Hugging Face'e sızdığı Temmuz olayında transcript'lerin yalnızca %10 kadarının incelendiğini öne sürüyor; dayanağını açıklamıyor. OpenAI bunu reddediyor. Anthropic davadaki iddialara katılmıyor, Meta yorum yapmadı. Reuters beyanları bağımsız olarak doğrulayamadı."
+          ],
+          "sources": [
+            {
+              "label": "Reuters (Yahoo): yedi araştırmacının beyanları",
+              "url": "https://www.yahoo.com/news/us/articles/former-openai-anthropic-researchers-detail-170731112.html"
+            },
+            {
+              "label": "Mahkeme dosyası: Sharma beyanı",
+              "url": "https://storage.courtlistener.com/recap/gov.uscourts.rid.63685/gov.uscourts.rid.63685.4.14.pdf"
+            },
+            {
+              "label": "17 Aralık sayısı: dört eyaletin davası",
+              "url": "#2026-12-17-ai-5"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Şirket beyanı · Ant Digital",
+          "headline": "Ant: 0,8B'lik DT-OCR, OmniDocBench'te 97,83 aldı",
+          "paragraphs": [
+            "Ant Digital, PDF ve taranmış sayfaları metne çeviren Apache 2.0 lisanslı DT-OCR-1.0'ın ağırlıklarını 28 Aralık'ta açtı. Yalnızca İngilizce ve Çince destekliyor; Türkçe belge için uygun değil. Qwen3.5'ten türetilen model metni, LaTeX formülleri ve tabloları çıkarıyor. Şirket, belge dönüştürme benchmark'ı OmniDocBench v1.6'da karşılaştırdığı modeller arasında birinci, Real5-OmniDocBench'te 94,07 ile 18 model arasında ikinci olduğunu söylüyor. Tam sayfa için, sayfa düzenini bulan PP-DocLayoutV4 ile birlikte çalışması gerekiyor. Birden fazla sayfaya yayılan tabloları birleştirmiyor. Model kartı önemli değerlerin kaynakla karşılaştırılmasını istiyor."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: DT-OCR-1.0 model kartı",
+              "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0"
+            },
+            {
+              "label": "GitHub: DT-OCR",
+              "url": "https://github.com/ant-research/DT-OCR"
+            },
+            {
+              "label": "Pandaily: DT-OCR-1.0",
+              "url": "https://pandaily.com/ant-digital-technologies-dt-ocr-1-0-document-parsing-model"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Politika · Google",
+          "headline": "Google reklam arayüzleri izinsiz agent'lara kapanıyor",
+          "paragraphs": [
+            "Google Ad Manager, Display & Video 360, Search Ads 360, Campaign Manager 360 ve Authorized Buyers'ın web arayüzünü agent'la ya da script'le kullanmak Ocak'ta yasaklanıyor. Müşterilere giden bildirime göre açık izin yoksa otonom web tarayıcısı ve AI agent'ı bu arayüzlerde ne işlem yapabilecek ne veri toplayabilecek. Gün verilmedi; iznin nasıl isteneceği de yazmıyor. Google Ads sorumlularından Ginny Marvin'in açıklamasına göre kural Google Ads'i kapsamıyor, ama onun şartlarında da benzer kısıtlar var. Google resmi Marketing Platform ve Ad Manager API'lerini gösteriyor. Mevcut politika, ihlalde hesabın askıya alınmasına izin veriyor."
+          ],
+          "sources": [
+            {
+              "label": "PPC Land: DV360 bildiriminin metni",
+              "url": "https://ppc.land/google-to-ai-agents-hands-off-dv360-use-the-service-entrance/"
+            },
+            {
+              "label": "The Decoder: Google Ads kapsam dışı",
+              "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/"
+            },
+            {
+              "label": "Google: Platforms program politikaları",
+              "url": "https://support.google.com/platformspolicy/answer/3013851?hl=en"
+            }
+          ],
+          "why": "Bu arayüzlerde otomasyon çalıştıran ekip, gün belli olmadığı için 1 Ocak'a kadar API'ye geçişi planlamalı ya da otomasyonu durdurmaya hazır olmalı."
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "OpenSSH'ta anahtar türü değişiyor, Pydantic AI MCP sunucusunun skill'lerini kullanıyor",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Sürüm · OpenSSH",
+          "headline": "OpenSSH 10.7'de `ssh-keygen` varsayılanı ECDSA P-384 oldu",
+          "paragraphs": [
+            "`ssh-keygen`, tür belirtilmediğinde artık Ed25519 değil 384 bit ECDSA (P-384) anahtarı üretiyor. 28 Aralık'taki OpenSSH 10.7 ile gelen değişiklik, `id_ed25519` dosyasını bekleyen kurulum script'lerini bozabilir; Ed25519 isteyen, türü `-t ed25519` ile açıkça yazmalı. Ekip, 256 bitlik eğriler konusunda belirsizliğin arttığını, post-quantum'a geçilene kadar güvenlik payı daha yüksek algoritmaları seçtiğini yazıyor. ML-DSA-87 ile P-384'ü birleştiren post-quantum imzalar da bu sürümde.",
+            "Otomasyonu etkileyebilecek başka değişiklikler de var. Komut satırında verilen host ve kullanıcı adında wildcard kabul edilmiyor. `KnownHostsCommand` çalışmazsa bağlantı kurulmuyor. Varsayılan algoritmaların hepsini dışlayan bir allowlist sessizce varsayılana dönmek yerine hata veriyor. `ControlPath`'te `%C` ya da `%j` kullanıyorsanız, eski sürümün açtığı paylaşılan bağlantılar yeni sürümde bulunamıyor. Linux'ta `sftp-server` procfs altındaki dosyaları açmayı varsayılan olarak reddediyor.",
+            "10.6'dan bu yana geçen 2,5 ayda 2025'in tamamından fazla commit girdi. Ekip bunu topluluğun ve Anthropic'in OSS scanner'ının hata raporlarına bağlıyor. AI'ın bulduğu açıkları başkaları da ayrıca bulduğu için şimdilik daha sık sürüm çıkaracak. Öne çıkan üç güvenlik düzeltmesinden biri istemcide: varsayılan olmayan `-O proxy` modunda, bağlanılan kötü niyetli sunucu bir bellek hatasını uzaktan tetikleyebiliyordu. Kerberos kullanan sunucularda ise araya giren bir saldırganın bilet değiştirmesi önlendi."
+          ],
+          "why": "Anahtar üretimini ya da SSH bağlantılarını script'le yöneten ekipler, 10.7'ye geçmeden önce anahtar türünü ve wildcard'lı çağrıları kontrol etmeli.",
+          "sources": [
+            {
+              "label": "OpenSSH 10.7 sürüm notları",
+              "url": "https://www.openssh.org/releasenotes.html"
+            },
+            {
+              "label": "OpenBSD Journal: OpenSSH 10.7",
+              "url": "https://undeadly.org/cgi?action=article&sid=20261228210003"
+            },
+            {
+              "label": "7 Aralık sayısı: OpenSSH'ta post-quantum imza",
+              "url": "#2026-12-07-kisa-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · Pydantic AI",
+          "headline": "Pydantic AI, MCP sunucusunun skill'lerini kullanabiliyor",
+          "paragraphs": [
+            "Pydantic AI ile yazılan bir agent, bağlandığı MCP sunucusunun sunduğu skill'leri de alabiliyor. 28 Aralık'taki 2.85.0'da bunun için `MCP(include_skills=True)` yazmak yetiyor. Durable execution kullananlar yükseltmeden önce süren koşulara baksın: Temporal, Prefect, Hatchet ve DBOS'ta bazı koşular sürüm geçişinden etkileniyor. Temporal'da kendi kullanım sınırı olan bir `SubAgent`'a iş devreden workflow'ların bitmesini bekleyin. `pydantic_evals` artık boolean değeri sayıyla eşleştirmiyor, bu yüzden bugün geçen bazı değerlendirmeler başarısız olabilir. `TestModel` de uzunluk sınırı olan şemalarda farklı string üretebiliyor; test snapshot'larınızı güncellemeniz gerekebilir."
+          ],
+          "sources": [
+            {
+              "label": "Pydantic AI 2.85.0 sürüm notları",
+              "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.85.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "ActiveMQ'da WebSocket üzerinden kod çalıştırma, AOT cache'in dört sürümlük yolu",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulamasız · ActiveMQ",
+          "alert": true,
+          "headline": "ActiveMQ'da girişsiz uzaktan kod çalıştırma",
+          "paragraphs": [
+            "WebSocket (WS ya da WSS) connector'ı açık bir ActiveMQ broker'ında, giriş yapmamış bir saldırgan uzaktan kod çalıştırabiliyor. CVE-2026-149118 kritik önemde: hazırlanmış bir HTTP upgrade isteği kimlik doğrulamadan önce işleniyor ve broker'a saldırganın yapılandırmasını yükletiyor. Standart yapılandırmada WebSocket kapalı; `activemq.xml` içinde `ws` ya da `wss` kullanan `transportConnector` arayın. 5.x hattında 5.14.0'dan itibaren, 6.x hattında bütün sürümler etkileniyor; düzeltme 5.19.13 ve 6.4.1'de. Aynı duyurudaki 17 açıktan biri `LDAPLoginModule` ve `EncryptableLDAPLoginModule` kullananları ilgilendiriyor: `userSearchMatching` tanımlı değilse ya da boşsa broker, girişi başarısız istemciyi kabul edebiliyor."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: ActiveMQ'daki 17 açık",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/28/20"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Okuma · AOT cache",
+          "headline": "AOT cache, Java 28'de `javac` testinin ilk turunu yarıya indirdi",
+          "paragraphs": [
+            "Java'nın AOT cache'i dört sürümde yüklenmiş sınıflardan derlenmiş makine koduna uzandı. Sven Woltmann her adımı ölçtü: `javac` ile 50 dosya derleyen testin ilk turu Java 28'in erken erişim build'inde yarı süreye indi. Cache'i Java 25'ten beri tek komut üretiyor: `-XX:AOTCacheOutput=app.aot`. Kazanç koşullu: GC ya da işlemci özellikleri eğitimdekinden farklıysa derlenmiş kod sessizce atılıyor. `-XX:AOTMode=required` (Java 27 öncesinde `on`) bu durumda JVM'i hatayla durduruyor. Uzun süre çalışan serviste profiller ters etki yapabiliyor; aynı testin son turları %5,1 yavaşladı. Woltmann bu servislerde profilli ve profilsiz koşuları karşılaştırmayı öneriyor."
+          ],
+          "chart": {
+            "title": "Testin ilk turu, Java 28 (ms, düşük olan iyi)",
+            "note": "Yazarın MacBook Pro M5 Pro'daki ölçümü, erken erişim build'i.",
+            "items": [
+              {
+                "label": "Cache yok",
+                "value": 514,
+                "display": "514"
+              },
+              {
+                "label": "Makine kodsuz cache",
+                "value": 483,
+                "display": "483"
+              },
+              {
+                "label": "Makine koduyla cache",
+                "value": 254,
+                "display": "254",
+                "highlight": true
+              }
+            ]
+          },
+          "sources": [
+            {
+              "label": "Foojay: Java 24'ten 28'e AOT cache",
+              "url": "https://foojay.io/today/java-aot-cache-java-24-to-28/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "PaperCut ve mailcow'da istismar edilen açıklar, Ansible Galaxy ve Citrix'te ihlal",
+      "patch": [
+        {
+          "text": "PaperCut NG/MF: 26.0.8'e geçin (25.0.15 yalnızca Windows'ta yeterli); 24 ve öncesi yamasız",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "mailcow 2026-12a ve öncesi: `./update.sh` ile 2026-12b'ye geçin",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "XenMobile Server: 10.15 RP15 ya da 10.16 RP10'un hotfix'ini kurun",
+          "ref": "guvenlik-4"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · PaperCut",
+          "alert": true,
+          "headline": "PaperCut yaması çıktı; eski ele geçirmeyi temizlemiyor",
+          "paragraphs": [
+            "PaperCut NG/MF 26.0.8 ve 25.0.15 yedi açığı kapatıyor. Saldırganlar internete açık sunucularda en fazla dördünü zincirleyip kod çalıştırdı; MF'teki CVE-2026-160619 giriş gerektirmiyor. 24 ve öncesine yama yok, 26.0.8'e geçin. Linux ve macOS'ta da 26.0.8'i kurun; 25.0.15'te 10 Aralık'ın Print Provider düzeltmeleri eksik. Application Server ile Site Server'ları birlikte yükseltin, o zamana kadar internet erişimini kapatın. Yabancı yönetici hesabı, `server/lib-ext/` altında bilinmeyen plugin ya da 89.124.117.240'a bağlantı varsa sunucuyu temiz yedekten yeniden kurun; yama ele geçirilmiş sunucuyu temizlemiyor."
+          ],
+          "sources": [
+            {
+              "label": "PaperCut: 29 Aralık güvenlik bülteni",
+              "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+            },
+            {
+              "label": "The Hacker News: PaperCut yamaları",
+              "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html"
+            },
+            {
+              "label": "26 Aralık sayısı: PaperCut'ta hedefli istismar",
+              "url": "#2026-12-26-guvenlik-2"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · mailcow",
+          "alert": true,
+          "headline": "mailcow'daki SOGo açığı bütün posta kutularını açıyor",
+          "paragraphs": [
+            "Kendi sunucunuzda çalışan e-posta paketi mailcow'da, giriş yapmamış biri webmail bileşeni SOGo'nun dosyalarını okuyup bütün posta kutularına erişebiliyor. Ekip istismar bildirimi aldı. SOGo varsayılan olarak açık; 2026-12a ve öncesi etkileniyor, düzeltme 2026-12b'de. `DOVECOT_MASTER_PASS`'i elle ayarladıysanız güncellemeden sonra değiştirin. Güncelleyemiyorsanız `SKIP_SOGO=y` webmail, takvim ve ActiveSync ile birlikte SOGo'yu kapatıyor; sürüm notunda nginx kurallı ikinci bir yol da var. SOGo'nun kendi düzeltilmiş sürümü henüz yok. IOC yayımlanmadı; posta kutularının okunup okunmadığını bu duyurudan anlayamazsınız."
+          ],
+          "sources": [
+            {
+              "label": "mailcow 2026-12b sürüm notları",
+              "url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b"
+            },
+            {
+              "label": "The Hacker News: mailcow ve SOGo",
+              "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Registry ihlali · Ansible Galaxy",
+          "headline": "Ansible Galaxy ihlal yüzünden kapalı; GitHub yetkisini kaldırın",
+          "paragraphs": [
+            "Ansible Galaxy'nin kapalı olmasının nedeni bir güvenlik olayı; ekip bunu 28 Aralık'ta doğruladı. Lava Security'ye göre saldırgan 7 Aralık'ta bir zero-day kullandı. StepSecurity'ye göre yüklenen kod Galaxy sunucularında çalışıp kullanıcıların GitHub OAuth token'larını sorguladı; sonraki 1.026 collection sürümünde zararlı değişiklik bulunmadı, ama sonuç kesin değil. GitHub'da “Ansible Galaxy” OAuth yetkisini kaldırın, Galaxy API token'larını yenileyin. 7 Aralık'tan beri indirdiklerinizi git tag'i ya da GitHub release'iyle karşılaştırın; CI önbelleğini kanıt olarak saklayın. Galaxy açılınca, etkilenen sürümler açıklanmadan yeniden indirmeyin."
+          ],
+          "sources": [
+            {
+              "label": "StepSecurity: doğrulananlar ve kontrol adımları",
+              "url": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure"
+            },
+            {
+              "label": "Lava Security: Galaxy ihlali",
+              "url": "https://lava.security/blog/ansible-galaxy-compromise"
+            },
+            {
+              "label": "Ansible Forum: resmi duyuru",
+              "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041"
+            },
+            {
+              "label": "Dünkü sayı: Galaxy kesintisi",
+              "url": "#2026-12-28-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · Citrix",
+          "headline": "Citrix'te veri hırsızlığı; aynı açık XenMobile'da istismar ediliyor",
+          "paragraphs": [
+            "Citrix'in bulut hizmeti Endpoint Management'a 24 Aralık'ta giren saldırgan müşteri verilerini kopyaladı. Kendi sunucusunda XenMobile Server çalıştıranlarda da aynı açık (CVE-2026-90436, Apache Axis) istismar ediliyor. Onlar 10.15 RP15 ya da 10.16 RP10'un hotfix'ini kurmalı; yalnızca RP15 ya da RP10'a geçmek yetmeyebilir. Bulut müşterileri, kendilerine haber verilmese de hizmete girdikleri credential'ları yenilemeli: API anahtarları, LDAP bind parolası, Wi-Fi ve VPN parolaları, APNs sertifikası. Sertifikayı aynı Apple ID ile yenileyin; yoksa cihazların yeniden kaydedilmesi gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News: Citrix ihlali",
+              "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+            },
+            {
+              "label": "Citrix: CTX697472",
+              "url": "https://support.citrix.com/external/article/CTX697472"
+            }
+          ],
+          "alert": true
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-gorev-tanimi",
+    "kicker": "Agentic geliştirme",
+    "title": "Agent'a görev tanımı: belirti, sınır ve çalıştırılabilir ölçüt",
+    "intro": "Agent'a verilen görev tanımı eksikse en iyi modeller de zorlanıyor: Senior SWE-bench makalesinde kısa tanımlı görevlerde en yüksek doğruluk %60,7. Aşağıdaki adımlar, üretici belgelerinin önerileriyle bu ölçümü birleştiriyor.",
+    "when": "Sonucu test edilebilen hata düzeltmelerinde ve özelliklerde işe yarar. GitHub belirsiz, production'da kritik ya da kimlik doğrulamaya dokunan işleri Copilot'a vermemenizi öneriyor.",
+    "steps": [
+      "Belirtiyi ve bakılacak yeri yazın. Claude Code belgeleri hatanın ne zaman çıktığını ve hangi dizine bakılacağını söylemeyi öneriyor. GitHub da değişecek dosyaları göstermeyi istiyor; yolu bilmiyorsanız Copilot doğru kodu çoğu zaman kendisi buluyor.",
+      "Bildiğiniz teşhisi ya da tasarım tercihini ekleyin. Makalede 30 görevin tanımına çözümü vermeden bu tür öneriler eklenince, bütün testleri geçen çözümlerin oranı beş modelde ortalama 24,6 puan arttı.",
+      "Yalnızca repoda olmayanı ekleyin. Claude Code belgeleri iki soru öneriyor: agent bunu kodu okuyarak bulabilir mi, gerçekten bakar mı? İkisi de evetse yazmayın. Toplantıda alınan karar ya da testlerin istediği ortam değişkeni ise tanıma girmeli.",
+      "Bitiş ölçütünü çalıştırılabilir yazın. GitHub, birim testi beklenip beklenmediği dahil, iyi çözümün ölçütlerini istemeyi öneriyor. Claude Code belgeleri geçti ya da kaldı diyen bir komut vermeyi ve agent'tan çalıştırdığı komutla çıktısını kanıt olarak istemeyi ekliyor.",
+      "Sınırları bir iki maddede tutun. OpenAI'ın prompt rehberi değişmeden kalması gerekenleri ve onayınızı isteyen adımları yazmayı, ama yalnızca en önemli bir iki sınırı seçmeyi öneriyor. Ne istediğiniz net değilse önce agent'ın size soru sormasını isteyin; Claude Code belgeleri cevapları `SPEC.md` dosyasına yazdırıp uygulamaya yeni oturumda başlamayı öneriyor.",
+      "Kod kalitesini ayrıca inceleyin. Ek öneriler, çalışan çözümlerin kalite ölçütlerini geçme oranını yalnızca 2,3 puan artırdı; yazarlar kalitenin tanımdan çok modele bağlı olduğu sonucuna varıyor."
+    ],
+    "example": {
+      "label": "Örnek görev tanımı: CSV dışa aktarma hatası",
+      "lang": "text",
+      "code": "Belirti: 1.000'den fazla kaydı olan raporun CSV'sinde son sayfa eksik.\nBakılacak yer: src/reports/export/\nTeşhis: Sayfalama döngüsü son sayfayı atlıyor olabilir.\n\nRepoda yazmayan bilgi:\n- Entegrasyon testleri DATABASE_URL ortam değişkenini ister.\n- Muhasebe dosyayı makroyla okuyor; sütun sırası değişmemeli.\n\nBitiş ölçütü:\n1. Önce hatayı yeniden üreten, başarısız olan bir test yaz.\n2. Sonra düzelt; şu komut geçsin:\n   pnpm vitest run src/reports\n3. Çalıştırdığın komutu ve çıktısını göster.\n\nSınır: Yeni bağımlılık ekleme. API yanıtını değiştirmen gerekiyorsa dur ve sor."
+    },
+    "pitfall": "Kaliteyi reasoning seviyesinden beklemek. Makalede en düşükten en yüksek seviyeye çıkmak testleri geçme oranını ortalama 11,6 puan artırdı; 100 üzerinden kalite puanı ise 0,9 düştü. Kaliteyi iki AI modeli puanladı; yazarlar bu ölçümün öznel olduğunu belirtiyor.",
+    "sources": [
+      {
+        "label": "arXiv: Senior SWE-bench",
+        "url": "https://arxiv.org/abs/2612.35119"
+      },
+      {
+        "label": "Claude Code belgeleri: en iyi uygulamalar",
+        "url": "https://code.claude.com/docs/en/best-practices"
+      },
+      {
+        "label": "GitHub Docs: Copilot'a iyi tanımlı görev",
+        "url": "https://docs.github.com/en/copilot/tutorials/coding-agent/get-the-best-results"
+      },
+      {
+        "label": "OpenAI: prompt rehberi",
+        "url": "https://learn.chatgpt.com/docs/prompting"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve dil listelerinden · yıldızlar 29 Aralık",
+    "items": [
+      {
+        "name": "gotenberg/gotenberg",
+        "url": "https://github.com/gotenberg/gotenberg",
+        "stars": "13.863",
+        "starsValue": 13863,
+        "lang": "Go",
+        "cat": "Belge dönüştürme",
+        "why": "PDF üretme, birleştirme ve imzalama işlerini Docker'da çalışan bir API'ye toplayan sunucu. 29 Aralık'taki 9.18.0, dönüştürebildiği biçimlere RTF, e-posta ve EPUB'ı ekledi; tabloda sonucu kayıtlı olmayan formülleri de hesaplıyor.",
+        "meta": "Go · Belge dönüştürme"
+      },
+      {
+        "name": "Companion-Inc/feynman",
+        "url": "https://github.com/Companion-Inc/feynman",
+        "stars": "10.935",
+        "starsValue": 10935,
+        "lang": "TypeScript",
+        "cat": "Araştırma agent'ı",
+        "why": "Kaynak tarayıp atıflı araştırma yapan açık kaynak AI agent'ı. 24 Aralık'taki 0.5.90'da doğrulayıcı agent, atıf verilen her DOI'yi Crossref ve OpenAlex'te geri çekilme ve düzeltme kaydı için kontrol ediyor.",
+        "meta": "TypeScript · Araştırma agent'ı"
+      },
+      {
+        "name": "Marker-Inc-Korea/AutoRAG",
+        "url": "https://github.com/Marker-Inc-Korea/AutoRAG",
+        "stars": "6.244",
+        "starsValue": 6244,
+        "lang": "TypeScript",
+        "cat": "Yerel RAG",
+        "why": "Dosya, e-posta ve sohbetlerinizde yerel çalışan RAG aracı. 27 Aralık'taki 2.20.0 kişisel veriyi geri döndürülebilir biçimde anonimleştirmeyi ve GitHub issue ile PR yorumlarını indekslemeyi getirdi.",
+        "meta": "TypeScript · Yerel RAG"
+      },
+      {
+        "name": "thisnick/agent-wechat",
+        "url": "https://github.com/thisnick/agent-wechat",
+        "stars": "3.975",
+        "starsValue": 3975,
+        "lang": "Rust",
+        "cat": "Mesajlaşma istemcisi",
+        "why": "WeChat için CLI, API ve AI agent desteği sunan açık kaynak masaüstü istemcisi. 26 Aralık'taki 4.18.0, WeChat ClawBot sohbetlerine metin, görüntü, sesli not ve 25 MB'a kadar dosya gönderebiliyor.",
+        "meta": "Rust · Mesajlaşma istemcisi"
+      },
+      {
+        "name": "tlaplus/tlaplus",
+        "url": "https://github.com/tlaplus/tlaplus",
+        "stars": "3.550",
+        "starsValue": 3550,
+        "lang": "Java",
+        "cat": "Biçimsel doğrulama",
+        "why": "Dağıtık sistem tasarımlarını TLA+ ile modelleyip TLC ile denetleyen araçlar. 27 Aralık'taki 1.8.0 etkileşimli bir REPL prototipi getirdi; Toolbox IDE'sinin artık geliştirilmediğini, yerine VS Code extension'ının ya da komut satırının önerildiğini de duyurdu.",
+        "meta": "Java · Biçimsel doğrulama"
+      },
+      {
+        "name": "zzet/gortex",
+        "url": "https://github.com/zzet/gortex",
+        "stars": "3.083",
+        "starsValue": 3083,
+        "lang": "Go",
+        "cat": "Kod grafiği",
+        "why": "Birden çok reponun kod grafiğini çıkarıp kodlama agent'larına sunan yerel araç. 27 Aralık'taki 0.64.15 aynı anda kaydeden agent'ların birbirini bekletmesini azaltıyor; daemon'a HTTP istekleri artık token istiyor. Yükseltince veri şeması değişiyor ve önceki sürüm onu açamıyor.",
+        "meta": "Go · Kod grafiği"
+      },
+      {
+        "name": "Hacker-Valley-Media/Interceptor",
+        "url": "https://github.com/Hacker-Valley-Media/Interceptor",
+        "stars": "881",
+        "starsValue": 881,
+        "lang": "TypeScript",
+        "cat": "Tarayıcı otomasyonu",
+        "why": "AI agent'larına oturumunuz açık tarayıcıyı ve masaüstü uygulamalarını kullandıran CLI ve MCP sunucusu. 23 Aralık'taki 2.1.35, bir kez kaydedilen görevi sonra yeniden oynatan makroları ekledi.",
+        "meta": "TypeScript · Tarayıcı otomasyonu"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending: günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending: Java",
+        "url": "https://github.com/trending/java?since=daily"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · CISA KEV",
+      "text": "CISA, Movable Type'taki girişsiz kod çalıştırma açığını (CVE-2026-139968) ve SonicWall SMA 1000'deki kimlik doğrulama atlatmayı 28 Aralık'ta istismar edilenler listesine ekledi. Movable Type'ta 9.3.3, 9.0.13 ya da 8.8.9'a (daha eski hatlara düzeltme yok), SMA 1000'in 12.4 hattında 12.4.3-04052'ye geçin.",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "ref": "#2026-12-20-guvenlik-4"
+    },
+    {
+      "tag": "Güvenlik · Cacti",
+      "text": "Cacti 1.2.0-1.2.31'de, nginx dosyanın varlığını kontrol etmeden isteği PHP-FPM'e geçiriyorsa giriş yapmamış biri yönetici hesabı açabiliyor. Düzeltilmiş sürüm yok; nginx'in PHP bloğuna dosya kontrolü ekleyin ya da `cgi.fix_pathinfo=0` yapın.",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g"
+    },
+    {
+      "tag": "İddia · Claude",
+      "text": "Seul Ulusal Üniversitesi'nden Martin Steinegger, yayımlanmamış fikirlerini Claude'a yazdıktan sonra Anthropic çalışanlarından benzer konuda e-postalar aldığını söylüyor ve Claude'u bırakıyor. Arada bir bağ olduğunu kanıtlayamadığını da belirtiyor; haberde Anthropic'in yanıtı yok.",
+      "url": "https://mbiz.heraldcorp.com/article/10980815"
+    },
+    {
+      "tag": "Kapanış · Agent platformları",
+      "text": "Baidu'nun Wenxin agent platformu AgentBuilder 31 Aralık'ta kapanıyor; agent'lar, workflow'lar ve bilgi tabanları kullanılamaz olacak, verinizi önceden yedekleyip taşıyın. 36Kr'ye göre Tencent, Alibaba ve ByteDance da ayrı agent platformlarını kapatıyor ya da daraltıyor.",
+      "url": "https://pandaily.com/baidu-tencent-alibaba-bytedance-pull-back-standalone-ai-agent-platforms"
+    },
+    {
+      "tag": "Görüş · Açık modeller",
+      "text": "Geoffrey Hinton, ABC News'teki söyleşisinde daha güçlü yeni modellerin ağırlıklarının açılmasının yasaklanmasını ve büyük şirketlerin çıkıştan önce kapsamlı test yapmasını istedi. Açık kaynak yazılıma itirazı yok.",
+      "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+    },
+    {
+      "tag": "Şirket beyanı · Tencent",
+      "text": "Tencent, kodlama agent'larının harness'ını robot kontrolüne uyarlayan Hypa'yı tanıttı ve simülasyonda ortalama başarının %34,0'dan %64,7'ye çıktığını söylüyor. Kod ve model henüz açık değil.",
+      "url": "https://pandaily.com/tencent-hunyuan-hypa-physical-agent-hy4-hypa-robot-control"
+    }
+  ]
+}
