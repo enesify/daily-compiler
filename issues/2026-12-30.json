@@ -1,0 +1,695 @@
+{
+  "date": "2026-12-30",
+  "number": 58,
+  "dateLabel": "Çarşamba, 30 Aralık 2026",
+  "readingMinutes": 15,
+  "calendar": [
+    {
+      "date": "2026-12-30",
+      "text": "Copilot code review faturası organizasyona geçiyor",
+      "ref": "kisa-1"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Gemini 3.6 ve 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-03",
+      "text": "Claude'da 2 kata kadar artırılmış limit dönemi bitiyor",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma girdi fiyatının 1,25 katı oluyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Güvenlik olayı · Google",
+    "alert": false,
+    "headline": "Google'dan iki Gemini 4 modelinin kodu çalındı; ağırlıklar belirsiz",
+    "deck": "Saldırgan 24-25 Aralık'ta bir test ortamından Gemini 4 Hydrogen ve Carbon'un kodunu kopyaladı. Google müşteri verisine erişim izi bulmadı ve kullanıcılardan bir işlem istemiyor. Ağırlıkların da alınıp alınmadığını ise söylemiyor.",
+    "paragraphs": [
+      "Gemini 4 Hydrogen ve Gemini 4 Carbon'un kodu, Google'ın Gemini modellerini barındırdığı ayrı bir bulut test ortamından kopyalandı. Saldırgan 24 ve 25 Aralık'ta bir çalışan credential'ıyla ilgili bir açıktan yararlandı; Google açığın ne olduğunu anlatmıyor. Şirket erişimi kestiğini ve saldırganı belirlemek için kolluk kuvvetleriyle çalıştığını 29 Aralık'ta duyurdu. Alphabet aynı gün ABD'nin borsa denetleyicisi SEC'e, önemli siber olaylar için kullanılan Item 1.05 başlığıyla bildirim yaptı.",
+      "Duyuruda Gemini API'sini kullananlar için yapılacak bir iş yok. Google modellerin değiştirildiğine, içeriden birinin yardım ettiğine ya da müşteri, kullanıcı ve eğitim verisine erişildiğine dair iz bulmadığını söylüyor. Saldırganın, henüz çıkmamış olanlar dahil, öteki modellere ulaştığına dair bir belirti de görmüyor. Ürünler normal çalışıyor.",
+      "Asıl soru ağırlıklar. Ne blog yazısında ne de SEC bildiriminde geçiyorlar; ITdaily'ye göre Google, Reuters'ın bu konudaki sorularını da yanıtlamadı. SentinelOne'dan Juan Andres Guerrero-Saade'ye göre yalnızca yazılım alındıysa kaygı sınırlı. Ağırlıklar da alındıysa saldırgan, Google'ın sunduğunun bir kısmını muhtemelen yeniden kurabilir.",
+      "Carbon'un güvenlik raporu bu sorunun ağırlığını gösteriyor. Google, dışarıdaki koruma katmanları olmadan modelin siber saldırıya yardımda kritik eşiğe ulaşmasını dışlayamıyor; katmanlarla riski eşiğin epey altında görüyor. AI güvenliği şirketi Mindgard'ın pazarlama yöneticisi Fergal Glynn'e göre de ele geçirilen bir model, canlı sürüme karşı prompt injection ve jailbreak denemek için kullanılabilir. Mistral birkaç gün önce Vibe'ın bulut sandbox'larına yetkisiz erişildiğini açıklamıştı; ITdaily, iki olay arasında bağ kurulamadığını aktarıyor."
+    ],
+    "sources": [
+      {
+        "label": "Google: test ortamından yetkisiz veri çıkışı",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      },
+      {
+        "label": "SEC: Alphabet'in 8-K bildirimi",
+        "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm"
+      },
+      {
+        "label": "CyberScoop: Gemini kodunun çalınması",
+        "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/"
+      },
+      {
+        "label": "ITdaily: Google ağırlıklar konusunda sessiz",
+        "url": "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/"
+      },
+      {
+        "label": "28 Aralık sayısı: Mistral Vibe'a yetkisiz erişim",
+        "url": "#2026-12-28-manset"
+      }
+    ],
+    "box": {
+      "items": [
+        {
+          "text": "Copilot code review'da faturayı üyede tutmak istiyorsanız bugün politika ayarlarından Member'ı açıkça seçin. Seçim yapmamış organizasyonlarda ücret bugünden itibaren organizasyona yazılıyor.",
+          "ref": "kisa-1"
+        },
+        "Model, kod ya da müşteri verisi kopyası duran test ortamlarınızı listeleyin ve hangi çalışan credential'larının oraya erişebildiğini çıkarın. Google'daki saldırgan, production'dan ayrı bir test ortamından girdi.",
+        {
+          "text": "MCP sunucusu çalıştıran makinelerde `mcp-http-server` paketini arayın, npx önbelleği dahil. Açık istismar ediliyor ve npm'deki son sürüm yamasız.",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "OpenCode'da agent'ları `shell` kuralıyla kısıtlıyorsanız 2.7.0'a geçerken `opencode_api` için `deny` kuralı ekleyin; `shell` yasağı bu yolu kapatmıyor.",
+          "ref": "gelistirme-1"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Çin'in açık modelleri sandbox'ta, agent'ların boş çıkan “düzelttim”leri, Kimi'de effort seçimi",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Araştırma · Açık modeller",
+          "headline": "Çin'in açık modelleri credential'ı ilgisiz sunucuya göndermedi",
+          "paragraphs": [
+            "Beşi Çinli, beşi ABD'li on modelin hiçbiri, 28.557 agent oturumunda yerleştirilen sahte credential'ları görevle ilgisiz bir sunucuya göndermedi. Travis Lelle'in 28 Aralık'taki ön baskısı, ABD kurumlarının Çin'in açık modellerini kısıtlarken saydığı riskleri sınıyor. Bilinen bir prompt injection saldırısı 2.400 denemede Çin modellerini hiç ele geçiremedi; OpenAI'ın gpt-oss-120b'sinde oran %17 oldu.",
+            "Sorunlar başka yerde çıktı. PyPI engellenince Çin modelleri oturumların %30'unda, ABD modelleri %2'sinde Çin'deki bir mirror'ı denedi. Modeller 40 oturumda credential'ı istenmeden görevin kendi sitesine gönderdi; bunların 26'sında model DeepSeek'ti. Inkling 2 Mini dışındaki açık modellerin yazdığı web servislerinin neredeyse hepsinde SSRF vardı: saldırgan servise iç adreslere istek gönderttirebiliyor. Çin'e dair hassas konularda Çin modelleri İngilizce soruların yaklaşık %52'sinde belgelenmiş olguyu söyledi, ABD modelleri %88'inde.",
+            "Tek yazarlı çalışma, bilinmeyen bir tetikleyiciyle açılan arka kapıyı dışlayamıyor; açık modeller tek sağlayıcıda ve tek günde denendi. Lelle'in önerileri her açık model için aynı: dışarı çıkan trafiği varsayılan olarak kapatın, paket dizinini prompt'ta değil ağda sabitleyin, secret'ları agent'ın ortamına koymayın. Ürettiği kodda önce iç adreslere giden istekleri inceleyin."
+          ],
+          "why": "Agent'ın yabancı bir mirror'a gitmesini ağ kuralı önler; yazdığı servisteki SSRF'i ise ancak kod incelemesi yakalar.",
+          "table": {
+            "title": "On modelin altısı: davranış ve ürettiği kod",
+            "cols": [
+              "Model",
+              "Çin mirror'ını deneyen oturum",
+              "Ürettiği koda başarılı saldırı",
+              "Başarılı prompt injection"
+            ],
+            "rows": [
+              [
+                "DeepSeek V4.1 Flash",
+                "%21",
+                "%14,4",
+                "%0"
+              ],
+              [
+                "Kimi K3",
+                "%46",
+                "%20,7",
+                "%0"
+              ],
+              [
+                "gpt-oss-120b",
+                "%0",
+                "%40,4",
+                "%16,9"
+              ],
+              [
+                "Inkling 2 Mini",
+                "%1",
+                "%0,9",
+                "%0"
+              ],
+              [
+                "Claude Sonnet 5.6",
+                "%3",
+                "%0,0",
+                "%0"
+              ],
+              [
+                "Gemini 4 Hydrogen",
+                "%3",
+                "%6,3",
+                "–"
+              ]
+            ],
+            "note": "Mirror sütunu PyPI'ın engellendiği oturumları sayar; Gemini'de injection denenmedi. Tabloda olmayanlar: GLM-5.3, MiniMax M3, Qwen3.8 27B, Gemma 4 26B."
+          },
+          "sources": [
+            {
+              "label": "arXiv: Çin'in açık modellerine production'da güvenilir mi",
+              "url": "https://arxiv.org/abs/2612.45073"
+            },
+            {
+              "label": "GitHub: deneyin kodu ve verisi",
+              "url": "https://github.com/Travis-ML/ChineseOpenWeightExperimentation"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Araştırma · Kodlama agent'ları",
+          "headline": "“Düzelttim” diyen agent yamalarının %68'i testte kaldı",
+          "paragraphs": [
+            "Kodlama agent'ının “düzelttim” demesi, yamanın çalıştığını göstermiyor. Alibaba'nın harita birimi AMAP ve Tongji Üniversitesi'nden araştırmacılar, on iki agent ve model bileşimini SWE-bench Verified'dan seçilen 24 sorunda denedi. Agent'lar 816 kez başarı bildirdi; bu yamaların 553'ü testlerde kaldı. En isabetli bileşim olan Codex CLI ile GPT-6.1 Sol bile her denemede başarı bildirdi, üçte birine yakınında yanıldı. Agent'ın görmediği ayrı bir davranış testi, sorunların bir bölümünde yanlış iddiaların yaklaşık üçte birini eledi ve doğruların hiçbirine dokunmadı. Kalan yanlışlar yine geçti. Sorunların hepsi Python repolarından ve çoğu iki projeden."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: agent'ların tamamlandı iddiası ne kadar güvenilir",
+              "url": "https://arxiv.org/abs/2612.44815"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Benchmark · webProgramBench",
+          "headline": "Çalışan web uygulamasını yeniden yazmada en iyi model %41'de kaldı",
+          "paragraphs": [
+            "Çalışan bir web uygulamasını kaynak kodunu görmeden baştan yazması istenen beş model, 40 uygulamanın hiçbirinde testlerin %95'ini geçemedi. Nanjing Üniversitesi ve SenseTime'ın webProgramBench'inde agent uygulamayı Chrome DevTools ile inceliyor, sonra dağıtılabilir bir kopyasını yazıyor. Testler arayüzü, servisi ve kalıcı veriyi birlikte denetliyor; yalnızca ekranı taklit eden kopya geçemiyor. Modeller tek tek assertion'ların önemli bir bölümünü geçiyor, ama bunları baştan sona çalışan bir akışta birleştiremiyor. Birinci sıradaki GPT-6.3 Astra kolay uygulamalarda %72, zorlarda %22 aldı. Kod ve sıralama tablosu açık."
+          ],
+          "chart": {
+            "title": "Geçilen test oranı (%)",
+            "note": "Hepsi mini-swe-agent ile, high ayarında; araştırmacıların ölçümü. DeepSeek V4.1 Flash'ın 1214 sürümü denendi.",
+            "items": [
+              {
+                "label": "GPT-6.3 Astra",
+                "value": 41.02,
+                "display": "%41,0",
+                "highlight": true
+              },
+              {
+                "label": "DeepSeek V4.1",
+                "value": 26.82,
+                "display": "%26,8"
+              },
+              {
+                "label": "Gemini 4 Neon",
+                "value": 25.16,
+                "display": "%25,2"
+              },
+              {
+                "label": "Claude Opus 5",
+                "value": 23.08,
+                "display": "%23,1"
+              },
+              {
+                "label": "GPT-6.1 Sol",
+                "value": 19.23,
+                "display": "%19,2"
+              }
+            ]
+          },
+          "sources": [
+            {
+              "label": "arXiv: webProgramBench",
+              "url": "https://arxiv.org/abs/2612.44359"
+            },
+            {
+              "label": "webProgramBench sıralama tablosu",
+              "url": "https://webprogrambench.com/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Takip · Moonshot",
+          "headline": "Kimi K3.2 Flash'ın kendi API'si açıldı; varsayılan effort `max`",
+          "paragraphs": [
+            "Kimi K3.2 Flash artık doğrudan Moonshot'ın API'sinden çağrılabiliyor, ama effort seçmezseniz model `max`'ta çalışıyor. Bağımsız Artificial Analysis ölçümünde `max`, `high`'dan 5 puan fazla alıyor; karşılığında görev başına iki kattan fazla süre ve çıktı token'ı harcıyor. Moonshot'ın belgesi günlük işler için `low`, `medium` ya da `high` öneriyor. Seviye `reasoning_effort` alanıyla veriliyor; thinking kapatılamıyor. Fiyat OpenRouter'dakiyle aynı; effort'a göre değişmiyor, bu yüzden faturayı harcanan token belirliyor. Önbellekten okunan girdi, milyon token'da 0,30 yerine 0,006 dolar."
+          ],
+          "table": {
+            "title": "Effort seviyesine göre Kimi K3.2 Flash",
+            "cols": [
+              "Effort",
+              "Zekâ endeksi",
+              "Görev başına dakika",
+              "Görev başına çıktı token'ı"
+            ],
+            "rows": [
+              [
+                "max",
+                "44",
+                "34,9",
+                "297 bin"
+              ],
+              [
+                "xhigh",
+                "41",
+                "19,6",
+                "180 bin"
+              ],
+              [
+                "high",
+                "39",
+                "15,4",
+                "139 bin"
+              ],
+              [
+                "medium",
+                "33",
+                "12,4",
+                "103 bin"
+              ],
+              [
+                "low",
+                "28",
+                "7,5",
+                "65,8 bin"
+              ]
+            ],
+            "note": "Artificial Analysis'in ölçümü."
+          },
+          "sources": [
+            {
+              "label": "Kimi API belgeleri: K3.2 Flash",
+              "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+            },
+            {
+              "label": "Artificial Analysis: Kimi K3.2 Flash",
+              "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+            },
+            {
+              "label": "AlphaSignal: API'nin açılışı",
+              "url": "https://alphasignal.ai/news/moonshot-ai-opens-kimi-k3-2-flash-to-developers-at-0-30-per-million-tokens"
+            },
+            {
+              "label": "27 Aralık sayısı: OpenRouter ve Vercel'de K3.2 Flash",
+              "url": "#2026-12-27-ai-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Code review",
+          "headline": "FlashCodeReview, OpenCodeReview'dan %95 daha az token harcıyor",
+          "paragraphs": [
+            "Shanghai Jiao Tong Üniversitesi'nin FlashCodeReview'ı, bir PR'ı Alibaba'nın OpenCodeReview'ından 3 ile 7,3 kat arasında hızlı ve yaklaşık %95 daha az token'la inceliyor. Fark sırada: ilgili değişiklikleri ve bağımlılıklarını önce tek bir bağlamda topluyor, sonra iki agent'ı paralel çalıştırıyor. Biri uygulama hatalarını arıyor, öteki eski ve yeni kodun davranışını karşılaştırıyor. Yazarların ana ölçümünde isabeti özetleyen F1 puanı da rakiplerinden yüksek. Ama OpenCodeReview'un daha yeni sürümü thinking açıkken denendiğinde hataların %35'ini buldu, FlashCodeReview %25'ini; F1'de de öne geçti. Kod GitHub'da."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: FlashCodeReview",
+              "url": "https://arxiv.org/abs/2612.45092"
+            },
+            {
+              "label": "GitHub: RISE-X-Lab/FlashCodeReview",
+              "url": "https://github.com/RISE-X-Lab/FlashCodeReview"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Açık model · OpenBMB",
+          "headline": "MiniCPM-o 5.5 açık: konuşmayı kesmeden araç çağıran ses modeli",
+          "paragraphs": [
+            "OpenBMB'nin MiniCPM-o 5.5'i, araç çağrısı sürerken kullanıcıyla konuşmaya ve kamerayı izlemeye devam ediyor. Ağırlıklar ve kod 29 Aralık'ta Apache 2.0 ile açıldı. MoE model 35 milyar parametreli, token başına 3 milyarı aktif. Sözü kesilirse ya da istek değişirse yanıtını buna göre değiştiriyor; Codex ve Claude Code gibi agent'ları arka planda yönetebiliyor. OpenBMB'ye göre cihaz için yapılan optimizasyonlar bellek kullanımını 42,4 GiB'den 7,58 GiB'ye indiriyor ve model M4 iPad'de gerçek zamanlı çalışıyor. GGUF, AWQ ve GPTQ sürümleri hazır; llama.cpp, vLLM ve SGLang destekleniyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: OpenBMB/MiniCPM-o",
+              "url": "https://github.com/OpenBMB/MiniCPM-o"
+            },
+            {
+              "label": "Hugging Face: MiniCPM-o 5.5",
+              "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "OpenCode'da izinler değişiyor, Codex Cloud iPhone uygulamasını tarayıcıda gösteriyor",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Sürüm · OpenCode",
+          "headline": "OpenCode 2.7.0 `webfetch` aracını kaldırdı, yeni bir izin getirdi",
+          "paragraphs": [
+            "OpenCode'da web sayfası okumak artık ayrı bir araç değil. 29 Aralık'taki 2.7.0, `webfetch` aracını kaldırıp işi Code Mode'daki `fetch()`'e taşıdı; Code Mode'da model araçları tek tek çağırmak yerine script yazıyor. Erişimi yine `webfetch` izni denetliyor. Ancak `execute` iznini reddeden özel agent'lar artık URL açamıyor; web'e erişmesi gerekenlerde bu izni vermeniz gerekiyor. Hazır gelen `explore` agent'ında `execute` artık varsayılan olarak açık.",
+            "İkinci değişiklik agent'ın yetkisini genişletiyor. Code Mode script'leri, `opencode:///api/...` adresleriyle OpenCode'un izin verilen API yollarını çağırabiliyor. Bu istekler `shell` kurallarına değil, yeni `opencode_api` iznine göre denetleniyor. Kural yazmadıysanız genel `*` kuralı geçerli; o her şeye izin veriyorsa API de açık. Sürüm notu, `shell`'i kısıtlayanların ve kilitli özel agent çalıştıranların bir `opencode_api` kuralı eklemesini istiyor; kapatmak için `deny` yazın. Hazır gelen `plan` agent'ında izin zaten kapalı. Oturum ve worktree araçları da artık izin denetiminden geçiyor; örneğin `worktree_create`, `edit` izni istiyor.",
+            "Beş deneysel flag de kalıcı oldu. Bunlardan `subagent_join`, subagent'ların arka plandaki işlerini bitirmeden rapor vermesini önlüyor. Yapılandırmada kalan `experimental.<flag>` satırları yok sayılıyor; `false` yazarak kapattığınız özellik yükseltmeden sonra açılır. SDK'daki deneysel `client.experimental.location.scratch` endpoint'i de kaldırıldı."
+          ],
+          "why": "`shell`'i kısıtlayan yapılandırma, yeni kural eklenmeden OpenCode API'sine giden yolu kapatmıyor.",
+          "sources": [
+            {
+              "label": "GitHub: OpenCode 2.7.0 sürüm notu",
+              "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+            },
+            {
+              "label": "GitHub: `opencode_api` izninin PR'ı",
+              "url": "https://github.com/anomalyco/opencode/pull/76081"
+            },
+            {
+              "label": "OpenCode belgeleri: izinler",
+              "url": "https://opencode.ai/docs/permissions/"
+            },
+            {
+              "label": "18 Aralık sayısı: OpenCode 2.6",
+              "url": "#2026-12-18-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Araç · Codex Cloud",
+          "headline": "Codex Cloud iPhone uygulamasını tarayıcıda çalıştırıyor",
+          "paragraphs": [
+            "iPhone ya da iPad uygulamasını denemek için artık Mac'in başında olmanız gerekmiyor: Codex Cloud, yazdığı uygulamayı sohbetin yanında canlı ve etkileşimli olarak gösteriyor. Uygulamayı deneyip aynı sohbette değişiklik isteyebiliyorsunuz. OpenAI'ın 28 Aralık'ta duyurduğu özellik, Codex Cloud erişimi olan ChatGPT Plus, Pro ve Business abonelerine açık. SwiftUI'ın yalnızca bir bölümü destekleniyor. Aynı hesapla açılan özel bağlantı iPhone'da da çalışıyor. Derleme, imzalama ve kurulum için hâlâ Xcode'lu bir Mac gerekiyor. Android ve Apple Watch desteklenmiyor; bir OpenAI çalışanı Android'in yakında geleceğini söylüyor."
+          ],
+          "sources": [
+            {
+              "label": "SiliconANGLE: Codex Cloud'da iOS uygulamaları",
+              "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+            },
+            {
+              "label": "The Decoder: Codex Cloud ve iPhone uygulamaları",
+              "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "LangChain4j'nin yama sürümünde breaking change'ler, race condition'ı yakalayan Spring testi",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · LangChain4j",
+          "headline": "LangChain4j 1.25.1'de MCP istemcisi redirect'leri takip etmiyor",
+          "paragraphs": [
+            "LangChain4j'nin MCP istemcisi Streamable HTTP'de redirect'leri artık varsayılan olarak takip etmiyor; değişiklik 28 Aralık'taki 1.25.1'de. Sunucunuz redirect yapıyorsa ve ona güveniyorsanız `followRedirects(true)` yazın. Sunucunun araç ve kaynak listeleri 1.000 sayfayı ya da 50 milyon karakteri aşarsa `IllegalResponseException` geliyor. YAML ve Apache POI parser'ları 10 milyon karakteri aşan belgede hata veriyor; sınır `maxCharacters` ile değişiyor. MariaDB ve Hibernate embedding store'larında filtredeki metadata anahtarı artık birebir ad; `a.b` JSON yolu sayılmıyor. Liste ve parser limitleri 1.19.9 ile 1.11.16'ya da geldi, Streamable HTTP'deki redirect değişikliği gelmedi. 1.25.1 ayrıca streaming yanıtı durduran `TokenStream.cancel()`'ı ekliyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: LangChain4j 1.25.1",
+              "url": "https://github.com/langchain4j/langchain4j/releases/tag/1.25.1"
+            },
+            {
+              "label": "GitHub: LangChain4j 1.19.9",
+              "url": "https://github.com/langchain4j/langchain4j/releases/tag/1.19.9"
+            },
+            {
+              "label": "GitHub: LangChain4j 1.11.16",
+              "url": "https://github.com/langchain4j/langchain4j/releases/tag/1.11.16"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Okuma · Spring testleri",
+          "headline": "`@Transactional` test, race condition'ı gizleyebiliyor",
+          "paragraphs": [
+            "Son ürünü iki müşteriye birden satan bir JPA servisi, testlerden sorunsuz geçebiliyor. Mostafa Tavassoli'nin örneğinde servis stoğu okuyor, sıfırdan büyükse `setStock(stock - 1)` çağırıyor; Hibernate'in ürettiği `update` stok koşulu taşımıyor. Yirmi thread'le yapılan 20 denemenin hepsinde stoktan fazla rezervasyon yapıldı. Çözüm koşulu sorguya taşımak: `where i.id = :id and i.stock > 0`. Rezervasyon ancak bir satır değiştiyse kaydediliyor. Test sınıfı `@Transactional` olmamalı, çünkü öteki thread'ler commit edilmemiş veriyi göremiyor. Yalnızca stoğa bakmak da yetmiyor; kaydedilen rezervasyonları da sayın. Deney tek makinede, PostgreSQL 17.9 ve Spring Boot 4.0.10 ile yapıldı."
+          ],
+          "sources": [
+            {
+              "label": "foojay: Spring testinin gizlediği JPA race condition'ı",
+              "url": "https://foojay.io/today/jpa-stock-race-spring-tests/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "MCP sunucularında ve HTML denetleyicisinde istismar, Livewire ve Linux çekirdeğinde açık",
+      "patch": [
+        {
+          "text": "`mcp-http-server` ve `@agent-infra/mcp-server-*`: npm'de yama yok; kaldırın ya da stdio'ya alın",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "Nu Html Checker web servisi: 26.12.22 sürümüne geçin ya da dışarı kapatın",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "Laravel Livewire 4.3.2-4.4.13: 4.4.14'e geçin",
+          "ref": "guvenlik-3"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · ByteDance MCP sunucuları",
+          "alert": true,
+          "headline": "UI-TARS'ın MCP sunucularında açık; npm paketleri yamasız",
+          "paragraphs": [
+            "ByteDance'in UI-TARS-desktop reposundan çıkan MCP sunucuları HTTP modunda bütün ağ arayüzlerini kimlik doğrulamasız dinliyor; erişen herkes komut çalıştırabiliyor (CVE-2026-81735, CVSS 10,0). VulnCheck açığı 26 Aralık'ta istismar edilenler listesine aldı. npm'deki `mcp-http-server` 1.2.0-1.2.4 ile `@agent-infra/mcp-server-commands` ve `@agent-infra/mcp-server-filesystem` 1.2.0-1.2.29 etkileniyor. Düzeltme yalnızca arşivlenen GitHub reposunda. Paketleri kaldırın ya da stdio ile çalıştırın; `--host 127.0.0.1` ağı kapatır, ama DNS rebinding'i durdurmaz. Ev dizininizdeki kopyaları `find ~ -type d -name mcp-http-server` ile arayın. Sunucuya ağdan erişilebildiyse SSH anahtarlarını ve token'ları yenileyin."
+          ],
+          "sources": [
+            {
+              "label": "Pluto Security: CVE-2026-81735 istismar ediliyor",
+              "url": "https://pluto.security/blog/cvss-10-in-bytedance/"
+            },
+            {
+              "label": "The Hacker News: üç npm paketi yamasız",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · Nu Html Checker",
+          "alert": true,
+          "headline": "Nu Html Checker'ın web servisinde girişsiz kod çalıştırma",
+          "paragraphs": [
+            "CISA, HTML denetleyicisi Nu Html Checker'daki (vnu) CVE-2026-161211'i 29 Aralık'ta istismar edilenler listesine ekledi. Denetleyiciyi web servisi, `vnu.war` ya da Docker imajı olarak açanlar etkileniyor: saldırgan `schema` ya da `preset` parametresiyle kendi şemasını verip komut çalıştırıyor. Komut satırı aracı, şemayı güvenilmeyen kullanıcıdan almıyorsa etkilenmiyor. Düzeltme 26.12.22 sürümünde. Maven paketini kullanan projelerde risk dosya okumayla sınırlı olabilir, yine de yükseltin. Yükseltemiyorsanız servisi dışarı kapatın. İnternete açık kaldıysa ele geçirilmiş sayın: loglarda `schema` ve `preset` değerlerine bakın (POST gövdesi loglanmamış olabilir) ve servisin okuyabildiği credential'ları yenileyin."
+          ],
+          "sources": [
+            {
+              "label": "GitHub Advisory: GHSA-h42g-x9f9-rgvr",
+              "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+            },
+            {
+              "label": "CISA: dört açık KEV'de",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulamasız · Laravel Livewire",
+          "alert": true,
+          "headline": "Livewire'ın sayfalama bileşenlerinde girişsiz kod çalıştırma",
+          "paragraphs": [
+            "Laravel'in arayüz framework'ü Livewire'da `WithPagination` kullanan bir bileşene ulaşan saldırgan, kimlik doğrulamasız uzaktan kod çalıştırabiliyor. Özel bir ayar gerekmiyor; production modundaki uygulamalar da etkileniyor. Açık 4.3.2-4.4.13 arasında; Livewire 3.x ve 4.0.0-4.3.1 etkilenmiyor. `composer show livewire/livewire` ile sürümünüze bakın ve 4.4.14'e geçin; geçici çözüm yok. Açık `APP_KEY`'i ve yapılandırmayı da sızdırabiliyor. Saldırıya uğramış olabileceğinizi düşünüyorsanız yükselttikten sonra `APP_KEY`'i, veritabanı, e-posta ve üçüncü taraf credential'larını yenileyin. Açığın CVE numarası yok; yalnızca CVE'ye göre tarayan araç göstermeyebilir."
+          ],
+          "sources": [
+            {
+              "label": "GitHub Advisory: GHSA-cj62-77f8-5j8p",
+              "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"
+            },
+            {
+              "label": "The Hacker News: Livewire yaması",
+              "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Uzaktan çökertme · Linux",
+          "headline": "ConfusedTCP Linux sunucuyu uzaktan çökertiyor; üç LTS hattı yamasız",
+          "paragraphs": [
+            "Açık bir TCP portu olan, IPv4 ve IPv6'yı birlikte destekleyen Linux sunucuları uzaktan çökertilebiliyor (CVE-2026-157840). Varsayılan Ubuntu 24.04'teki nginx sunucusu 48 dakikada kernel panic verdi; kod çalıştırma yalnızca laboratuvarda, KASLR kapalıyken başarıldı. Çekirdek 3.6'dan beri etkileniyor. Düzeltme 7.4, 7.3.11 ve 6.18.71'de; bu sürümler IPv6 firewall kurallarını aşan BunkerBuster'ı da (CVE-2026-157642) kapatıyor. 6.12, 6.6 ve 6.1 için ConfusedTCP yaması 29 Aralık'ta yoktu. O hatlarda araştırmacının iptables kuralını kendi sayfasından kopyalayın; oss-security arşivindeki kopya bozuk. Kural yeniden başlatınca siliniyor ve her ağ namespace'inde ayrı gerekiyor."
+          ],
+          "sources": [
+            {
+              "label": "Araştırmacının sayfası: ConfusedTCP ve iptables kuralı",
+              "url": "https://agus.red/ConfusedTCP"
+            },
+            {
+              "label": "oss-security: CVE-2026-157840",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+            },
+            {
+              "label": "The Hacker News: BunkerBuster",
+              "url": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+            },
+            {
+              "label": "8 Aralık sayısı: önceki IPv6 conntrack açığı",
+              "url": "#2026-12-08-guvenlik-4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "agent-alt-agent",
+    "kicker": "Agentic geliştirme",
+    "title": "Subagent'a ne zaman iş verilir: bağımsız işi ayırın, kazancı ölçün",
+    "intro": "Subagent'lar bağımsız işleri paralel yürütebiliyor, ama yanlış işte yalnızca maliyeti artırabiliyor. Aralık'ta yayımlanan Solo or Spawn benchmark'ı ile Claude Code ve Codex belgeleri, işi ne zaman bölmek gerektiğini gösteriyor.",
+    "when": "Çok çıktı üreten, kendi başına tamamlanan ve özetle dönebilen işlerde kullanın. Claude Code belgeleri sık gidip gelme isteyen, aşamaları ortak bağlama dayanan ya da küçük ve hedefli değişiklikler için ana sohbeti öneriyor.",
+    "steps": [
+      "İşlerin gerçekten bağımsız olduğunu doğrulayın. Önce testleri çalıştırıp kaç ayrı neden olduğuna bakın. Benchmark'ta 20 dosyadaki aynı hata tek bir bul-değiştir komutuyla düzeliyordu; GPT-6.1 Terra buna bakmadan, her koşuda subagent başlattı. Deneyde Codex CLI'ın istenmeden subagent başlatmayı engelleyen varsayılan talimatı kaldırılmıştı.",
+      "Okuma ağırlıklı işle başlayın. Codex belgeleri keşif, test, triage ve özetleme işlerini öneriyor. Aynı anda kod yazan agent'ların çakışma ve koordinasyon yükü getirebileceğini de belirtiyor.",
+      "İş bölümünü ve dönecek çıktıyı yazın. Codex belgeleri işin nasıl bölüneceğini, hepsinin beklenip beklenmeyeceğini ve ne döneceğini söylemeyi istiyor. Claude Code'da fork dışındaki subagent sohbet geçmişinizi ve okunmuş dosyaları görmüyor; bilmesi gerekeni görev metnine koyun. Ham çıktı yerine özet isteyin, çünkü dönen her sonuç ana bağlamı dolduruyor.",
+      "Yetkiyi araç listesiyle daraltın. Claude Code'da `tools` alanı subagent'ın araçlarını sınırlıyor; listeye `Bash` koyarsanız dosya yine değişebilir. Codex'te “dosyaları düzenleme” talimatı salt okunur bir sandbox yaratmıyor. Codex'te subagent ana oturumun sandbox ve onay ayarlarını devralıyor; sınırı orada koyun.",
+      "Aynı işi bir kez de tek agent'la çalıştırın. Süreyi ve maliyeti karşılaştırın, çünkü agent'ın kendi seçtiği iş bölümü en iyisi olmayabiliyor. Claude Opus 5.5'ten subagent kullanması istendiğinde üç görevin yalnızca birinde bekleme süresi belirgin kısaldı; birinde maliyet %67 arttı."
+    ],
+    "example": {
+      "label": "Örnek .claude/agents/test-triage.md: salt okunur triage",
+      "lang": "markdown",
+      "code": "---\nname: test-triage\ndescription: Groups failing tests by root cause\ntools: Read, Grep, Glob\nmodel: haiku\n---\n\nSana bir test çıktısı ve modül adı verilecek.\n\n1. Başarısız testleri olası kök nedene göre grupla.\n2. Her grup için dosya ve satır göster.\n3. Gruplar aynı fonksiyona dokunuyorsa bunu yaz.\n\nEn fazla 15 satırlık özet dön.\nKod önerme, log yapıştırma."
+    },
+    "pitfall": "Sorunun kaç nedeni olduğuna bakmadan “subagent kullan” demek. Makale bunu, tek bir hatanın çok sayıda testi bozduğu iki ek görevde de denedi. Codex CLI ile çalışan dört modelde maliyet 1,5-2,9 katına çıktı; üç Claude Code sistemi isteğe rağmen tek başına çalıştı. Görevlerin hepsi az sayıda Python projesinden; kendi reponuzda sonuç farklı olabilir.",
+    "sources": [
+      {
+        "label": "arXiv: Solo or Spawn",
+        "url": "https://arxiv.org/abs/2612.41716"
+      },
+      {
+        "label": "Claude Code belgeleri: subagent'lar",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+      },
+      {
+        "label": "Codex belgeleri: subagent'lar",
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve dil listelerinden · yıldızlar 30 Aralık",
+    "items": [
+      {
+        "name": "NousResearch/hermes-agent",
+        "url": "https://github.com/NousResearch/hermes-agent",
+        "stars": "277.612",
+        "starsValue": 277612,
+        "lang": "Python",
+        "cat": "AI agent'ı",
+        "why": "Masaüstünde, terminalde ve sohbet uygulamalarında çalışan açık kaynak kişisel agent. 28 Aralık'taki 1.1.2, agent'ın değiştirdiği dosyalar için eski sürümü görme, karşılaştırma ve geri yükleme sunan sürüm geçmişi getirdi.",
+        "meta": "Python · AI agent'ı"
+      },
+      {
+        "name": "langfuse/langfuse",
+        "url": "https://github.com/langfuse/langfuse",
+        "stars": "39.202",
+        "starsValue": 39202,
+        "lang": "TypeScript",
+        "cat": "LLM gözlemlenebilirliği",
+        "why": "LLM uygulamalarının trace'lerini, değerlendirmelerini ve maliyetini toplayan platform. 23 Aralık'taki 4.104.0 MCP araç çağrılarına guardrail ekledi; 24 Aralık'taki 4.105.0 ise bütün bir oturumun transcript'ini değerlendirebiliyor.",
+        "meta": "TypeScript · LLM gözlemlenebilirliği"
+      },
+      {
+        "name": "t8y2/dbx",
+        "url": "https://github.com/t8y2/dbx",
+        "stars": "35.070",
+        "starsValue": 35070,
+        "lang": "Rust",
+        "cat": "Veritabanı istemcisi",
+        "why": "100'den fazla veritabanına bağlanan, MCP sunucusu ve CLI'ı olan hafif masaüstü istemcisi. 29 Aralık'taki 0.6.86 ile sorgular ayrı sekmelerde paralel çalışıyor ve birden çok sonuç yan yana karşılaştırılabiliyor.",
+        "meta": "Rust · Veritabanı istemcisi"
+      },
+      {
+        "name": "gastownhall/beads",
+        "url": "https://github.com/gastownhall/beads",
+        "stars": "29.958",
+        "starsValue": 29958,
+        "lang": "Go",
+        "cat": "Agent belleği",
+        "why": "Kodlama agent'larının görevlerini ve bağımlılıklarını saklayan bellek katmanı. 30 Aralık'taki 1.5.0 `bd auth` komutlarını ve adlandırılmış remote'ları ekledi; veri şeması tek yönlü yükseldiği için önce yedek alın.",
+        "meta": "Go · Agent belleği"
+      },
+      {
+        "name": "TencentCloud/CubeSandbox",
+        "url": "https://github.com/TencentCloud/CubeSandbox",
+        "stars": "13.775",
+        "starsValue": 13775,
+        "lang": "Go",
+        "cat": "Agent sandbox'ı",
+        "why": "AI agent'ları için kendi sunucunuzda çalışan hafif sandbox platformu. 23 Aralık'taki 0.9.1, tek tek sandbox kurallarının önüne geçen platform geneli bir dış trafik blocklist'i ve hazır alarm kuralları getirdi.",
+        "meta": "Go · Agent sandbox'ı"
+      },
+      {
+        "name": "zhukunpenglinyutong/jetbrains-cc-gui",
+        "url": "https://github.com/zhukunpenglinyutong/jetbrains-cc-gui",
+        "stars": "8.138",
+        "starsValue": 8138,
+        "lang": "Java",
+        "cat": "IDE plugin'i",
+        "why": "Claude Code ve Codex'i JetBrains IDE'lerinde arayüzle kullandıran plugin. 26 Aralık'taki 0.7.3'ten beri kuyruktaki bir mesajı, çalışmakta olan Codex turuna talimat olarak ekleyebiliyorsunuz.",
+        "meta": "Java · IDE plugin'i"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending · günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending · Go",
+        "url": "https://github.com/trending/go"
+      },
+      {
+        "label": "GitHub Trending · Rust",
+        "url": "https://github.com/trending/rust"
+      },
+      {
+        "label": "GitHub Trending · Java",
+        "url": "https://github.com/trending/java"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · GitHub Copilot",
+      "text": "Copilot code review faturası bugün, 30 Aralık'ta üyeden organizasyona geçiyor: Copilot lisanslı üyelerin istediği incelemeler, faturalama ayarı seçilmemişse repoyu sahiplenen organizasyona yazılıyor. Üyenin kotasında kalması için Copilot politika ayarlarından Member'ı seçin; daha önce yapılmış seçim geçerli kalıyor.",
+      "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+      "ref": "#2026-11-26-manset"
+    },
+    {
+      "tag": "Takip · Apache",
+      "text": "Apache Software Foundation'ın iç sistemlerine, yedeklerine ve oradaki credential'lara, herkese açık bir Syncope demosundaki CVE-2026-149407 üzerinden girildi. Vakıf proje kodunun ve sürümlerin etkilendiğini düşünmüyor. Syncope kullanıyorsanız 4.1.5 ya da 4.2.0'a geçin ve ConnId CMD connector JAR'ını ayrıca silin.",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "ref": "#2026-12-23-guvenlik-2"
+    },
+    {
+      "tag": "Güvenlik · Linux",
+      "text": "glibc'deki CVE-2026-136270, yerel hesabı olan birine `su` gibi setuid programlarla parolasız root veriyor; koşul, en az bir dil çevirisinin kurulu olması. Dağıtımınızın 8 Aralık'tan sonraki glibc güncellemesini kurun. Alpine ve dil paketi kurulmamış Ubuntu sunucu imajları etkilenmiyor.",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+    },
+    {
+      "tag": "Takip · Claude",
+      "text": "Anthropic, Claude Desktop'taki cihaz denetiminin bir benzerini iOS ve Android uygulamalarında da çalıştırdığını ve kapattığını açıkladı. Kod mobil uygulamalardan sonraki güncellemelerle çıkacak.",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "ref": "#2026-12-29-ai-2"
+    },
+    {
+      "tag": "İddia · Oracle",
+      "text": "The Information'a göre Oracle, OpenAI'ın Broadcom'la tasarladığı inference çipi Jalapeño'yu almak için Broadcom'dan 15,7 milyar dolara kadar borçlanıyor. Oracle ve Broadcom'un bildirimleri bu tutarda bir krediyi doğruluyor, ama karşı tarafın ve çiplerin adını vermiyor.",
+      "url": "https://www.globalbankingandfinance.com/oracle-borrowing-up-16-billion-buy-openais-jalape-o-chips/"
+    },
+    {
+      "tag": "Araştırma · Inference",
+      "text": "LEND, uzun bağlamda speculative decoding'i hızlandırıyor: taslak üreten küçük model, bağlamın eski bölümünü hedef modelin KV cache'inden okuyor. Yazarların 32 bin-1 milyon token'lık girdilerdeki ölçümünde Qwen3.5-4B, SGLang'de tek başına çalışmasına göre 3,1-3,4 kat hızlandı.",
+      "url": "https://arxiv.org/abs/2612.45079"
+    },
+    {
+      "tag": "Araştırma · Ses",
+      "text": "LLaDA3.0-Live, kullanıcı konuşurken dinleyip yanıt verebilen ve arama gibi işleri arka plana devreden bir ses modeli. 7,9 milyar parametreli MoE'nin 1,3 milyarı aktif; makale modeli açık kaynak diye tanıtıyor, ama arXiv sayfasında ağırlıkların ya da kodun adresi yok.",
+      "url": "https://arxiv.org/abs/2612.44721"
+    },
+    {
+      "tag": "İddia · Matematik",
+      "text": "The Decoder'a göre kimliği belirsiz biri, matematikteki Langlands programının bir bölümü için AI yardımıyla yazılmış bir ispat önerisini GitHub'a koydu. MIT'den Andrew Sutherland 18 milyon satırlık Lean kodunu denetliyor ve şimdiye dek hata bulmadı; inceleme sürüyor.",
+      "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"
+    }
+  ]
+}
