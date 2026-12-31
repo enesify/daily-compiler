@@ -1,0 +1,670 @@
+{
+  "date": "2026-12-31",
+  "number": 59,
+  "dateLabel": "Perşembe, 31 Aralık 2026",
+  "readingMinutes": 15,
+  "calendar": [
+    {
+      "date": "2026-12-31",
+      "text": "Google'ın kodlama agent'ı Jules kapanıyor",
+      "ref": "kisa-3"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Google Custom Search API ve LangChain4j modülü duruyor",
+      "ref": "java-1"
+    },
+    {
+      "date": "2027-01-01",
+      "text": "Gemini 3.6 ve 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma girdi fiyatının 1,25 katı oluyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    }
+  ],
+  "lead": {
+    "kicker": "Takip · Claude Opus 5.6",
+    "alert": false,
+    "headline": "Opus 5.6, ZDR anlaşmasıyla varsayılan olarak kullanılamıyor",
+    "deck": "Model 30 günlük veri saklama istiyor; onayı olmayan ZDR'li kurumun isteği hata dönüyor. Kural bulut platformlarında ve GitHub Copilot'ta da geçerli. Standart saklamayla çalışan API hesapları ve bireysel planlar etkilenmiyor.",
+    "paragraphs": [
+      "Zero Data Retention (ZDR) anlaşmasıyla prompt ve yanıtlarını saklatmayan kurumlar Opus 5.6'yı doğrudan kullanamıyor: Claude API, isteği 400 `invalid_request_error` ile geri çeviriyor. Kural modelle birlikte 21 Aralık'ta geldi, iş müşterilerinin tepkisi bu hafta basına yansıdı. Anthropic aynı şartı haziranda Fable ve Mythos için getirmişti; Opus ailesinde ilk kez uyguluyor. Claude Code'un varsayılan Opus'u da artık bu model; onayı olmayan ZDR'li ekiplerin `/model` ile Opus 5.5'e dönmesi gerekiyor.",
+      "Kural modelin sunulduğu her yerde geçerli, ama verinin nerede kaldığı değişiyor. Claude API'de Anthropic saklıyor, Amazon Bedrock ve Google Cloud'da veri sağlayıcının ortamında kalıyor. Bedrock'ta Fable gibi bir model için saklamayı açmış AWS hesabında, o bölgedeki Opus 5.6 istekleri de saklanıyor. GitHub Copilot'ta model çoğu organizasyonda kapalı; ZDR onayı yoksa açan yönetici saklamayı da kabul ediyor. Claude API'de saklama tek bir workspace'te açılabiliyor, ama ayar oradaki bütün modelleri kapsıyor.",
+      "Onay her kullanımı kapsamıyor. Kurum onu kendi iç kullanımı ve son kullanıcının prompt yazamadığı ürünler için alıyor. Müşterisine açık uçlu asistan sunan şirket ayrıca platform ZDR şartlarını kabul ediyor. 1 Şubat 2027'den itibaren ilk kez ZDR ile hizmet vereceği müşterinin uygunluğunu da denetliyor. AI agent'ı satan Day.ai'ın CEO'su Christopher O'Donnell, modeli ZDR sözü verdiği yüzlerce müşterinin hepsine sunamadığını söylüyor; TNW bunu doğrulamadı. ZDR'de bile güvenlik sisteminin işaretlediği mesajlar 2 yıla kadar saklanabiliyor.",
+      "Anthropic'e göre bazı saldırılar ancak birçok istek birlikte incelenince görünüyor. Şirket kurumsal veriyi izinsiz model eğitiminde kullanmadığını söylüyor. OpenAI ise ağustosta en gelişmiş modellerinde ZDR'yi sürdüreceğini açıkladı; orada da seçenek yalnızca kabul edilen müşterilere açık. Anthropic'in beta'daki alternatifi Enterprise Frontier Safeguards (EFS), veriyi müşterinin kendi bulut depolamasında tutuyor ve işaretlenen vakaları müşterinin ekibine inceletiyor. EFS'e sağlık verisi (PHI) gönderilemiyor."
+    ],
+    "table": {
+      "title": "ZDR anlaşması olan kurumun Claude API'deki seçenekleri",
+      "cols": [
+        "Seçenek",
+        "Koşul",
+        "Prompt ve yanıtlar"
+      ],
+      "rows": [
+        [
+          "Opus 5.5 ve öncesinde kalmak",
+          "mevcut anlaşma yeterli",
+          "saklanmıyor (işaretlenenler hariç)"
+        ],
+        [
+          "Opus 5.6, 30 günlük saklamayla",
+          "workspace ayarı ve şartların kabulü",
+          "Anthropic'te 30 gün"
+        ],
+        [
+          "Opus 5.6, mevcut ZDR ile",
+          "Anthropic'in onayı, iç kullanım için",
+          "saklanmıyor (işaretlenenler hariç)"
+        ],
+        [
+          "Opus 5.6, EFS ile (beta)",
+          "uygunluk onayı, kendi bulut depolamanız",
+          "kendi bulut hesabınızda"
+        ]
+      ],
+      "note": "Anthropic belgeleri ve TNW."
+    },
+    "sources": [
+      {
+        "label": "Claude belgeleri: API ve veri saklama",
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+      },
+      {
+        "label": "Claude belgeleri: Amazon Bedrock'ta veri saklama",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#data-retention"
+      },
+      {
+        "label": "Claude belgeleri: müşterilere ZDR sunmak",
+        "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility"
+      },
+      {
+        "label": "TNW: ZDR sınırı ve müşteri tepkisi",
+        "url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
+      },
+      {
+        "label": "22 Aralık sayısı: Opus 5.6 ve Copilot",
+        "url": "#2026-12-22-manset"
+      }
+    ],
+    "box": {
+      "items": [
+        "ZDR anlaşmanız varsa loglarda Opus 5.6 isteklerinden dönen 400 `invalid_request_error` yanıtlarını arayın. Onay gelene kadar bu servisleri Opus 5.5'e sabitleyin.",
+        "30 günlük saklamayı açacaksanız ayrı bir workspace açın ve yalnızca Opus 5.6 trafiğini oraya yönlendirin; ayar o workspace'teki bütün modelleri kapsıyor.",
+        "Bedrock'ta Fable için veri saklamayı açtıysanız Opus 5.6'ya geçmeden önce ayarı kontrol edin; o bölgedeki Opus 5.6 prompt'ları da saklanır.",
+        {
+          "text": "Jules kullandıysanız bugün resmi script'le ayarları, ortam değişkenlerini ve push edilmemiş yamaları indirin; hizmet bugün kapanıyor. Değişken dosyası düz metin, repoya koymayın.",
+          "ref": "kisa-3"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Bağlama giren fazla kaydın bedeli, Grok'ta Claude izi, görsel modelde fiyat hesabı",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Araştırma · Bağlam seçimi",
+          "headline": "Agent'ın bağlamına giren fazla kayıt cevabın doğruluğunu düşürüyor",
+          "paragraphs": [
+            "Bağlama soruyla ilgili görünen fazladan kayıt koymak reasoning modellerinde cevabı bozuyor ve uzun düşünmek bunu gidermiyor. “Think Long, Read Once” çalışmasında benzer kayıt sayısı 60'tan en az 1.000'e çıkınca, birkaç adımlı soruların doğruluğu 10,4-24 puan düştü. Uzunluk sabit tutulup benzer kayıtlar azaltıldığında kaybın büyük bölümü geri geldi. Sorun token sayısından çok, cevap olabilecek kayıtların sayısı. Vikipedi sorularında da bağlamdaki paragraf 20'den 320'ye çıkınca doğruluk %92,5'ten %57,5'e indi.",
+            "Kayıtlar farklı müşterilere aitse sonuç daha ağır. MnemBound benchmark'ında birden çok müşterinin kayıtları bağlama girdiğinde modeller bunları tek bir olay gibi birleştirdi; 2.400 yanıtın 2.378'i böyle yanlış çıktı. Prompt'ta dikkatli olmalarını istemek ya da kayıtları müşteriye göre bloklara ayırmak sonucu değiştirmedi. Retrieval (arama) katmanı yalnızca ilgili müşterinin kayıtlarını getirdiğinde hata sıfıra indi.",
+            "İki çalışma da sınırlı koşullarda yapıldı. İlkinin ana deneyleri en fazla 32 milyar parametreli Qwen3 ve Magistral modelleriyle, ikincisi Qwen3-30B-A3B ve Mistral Small 3.2 ile, sentetik güvenlik verisinde. İlk çalışmanın yazarları kalıcı çözümü, modelin girdiyi düşünürken yeniden okumasında görüyor. MnemBound, gerçek sistemlerde kayıtların ne sıklıkta karıştığını ölçmüyor."
+          ],
+          "why": "RAG ya da agent belleği kuran ekip müşteri filtresini ve kayıt sayısını prompt'ta değil, retrieval katmanında sınırlamalı.",
+          "sources": [
+            {
+              "label": "arXiv: Think Long, Read Once",
+              "url": "https://arxiv.org/abs/2612.46915"
+            },
+            {
+              "label": "arXiv: MnemBound",
+              "url": "https://arxiv.org/abs/2612.46914"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "İddia · SpaceX",
+          "headline": "NYT: SpaceX, Grok'u eğitirken Claude yanıtlarını kullandı",
+          "paragraphs": [
+            "The New York Times'a göre SpaceX mühendisleri bir yıldan uzun süre Grok'un yanıtlarını Claude'unkilerle karşılaştırdı, bazen Claude yanıtlarını doğrudan Grok'un eğitim verisine ekledi. Gazete bir düzineden fazla eski ve şimdiki SpaceX çalışanıyla konuştu. Anthropic'in şartları izinsiz rakip model eğitmeyi yasaklıyor. Habere göre Anthropic erişimi birkaç kez kesti, bazı mühendisler kişisel hesaplara geçti. Anthropic yönetimi kasımda SpaceX'e şikâyette bulununca SpaceX kendi mühendislerinin erişimini kapattı. Gazetenin kaynakları, Grok eğitiminde çalışanların kalıcı olarak engellendiğini ve Anthropic'in denetleme hakkı aldığını söylüyor. Anthropic yorum yapmadı, SpaceX soruları yanıtlamadı."
+          ],
+          "sources": [
+            {
+              "label": "The New York Times: SpaceX ve Claude",
+              "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+            },
+            {
+              "label": "Engadget: NYT'nin SpaceX haberi",
+              "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/"
+            },
+            {
+              "label": "Implicator: denetim hakkı ve şartlar",
+              "url": "https://www.implicator.ai/anthropic-catches-spacex-training-grok-claude/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Model sürümü · Alibaba",
+          "headline": "Qwen-Image-3.5'te çıktı ucuz, çok referanslı istek pahalı",
+          "paragraphs": [
+            "Alibaba'nın yeni görsel modeli Qwen-Image-3.5'te 1K çıktı önceki sürümün yarısından ucuz, girdi görseli ise daha pahalı. Tek görselli düzenlemede her tur ucuzluyor. 1K'da dört, 2K'da iki girdi görselinden itibaren istek Qwen-Image-3.0'dan pahalıya geliyor. Bir istek en çok 10 referans görseli alıyor; model bölge seçerek düzenleme yapabiliyor ve şeffaf arka planlı çıktı veriyor. Alibaba, görsellerin 100'den fazla düzenleme turunda tutarlı kaldığını söylüyor. The Decoder'a göre duyuruda bağımsız ölçüm yok. 30 Aralık'ta çıkan model yalnızca API'de, ağırlıkları açılmadı."
+          ],
+          "table": {
+            "title": "Görsel başına liste fiyatı ($), Singapur",
+            "cols": [
+              "Model",
+              "Girdi",
+              "1K çıktı",
+              "2K çıktı"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "3.5",
+                  "0,008",
+                  "0,012",
+                  "0,024"
+                ],
+                "highlight": true
+              },
+              [
+                "3.0",
+                "0,003",
+                "0,030",
+                "0,030"
+              ],
+              [
+                "3.0 Pro",
+                "0,003",
+                "0,040",
+                "0,075"
+              ]
+            ],
+            "note": "Alibaba Cloud fiyat sayfası."
+          },
+          "sources": [
+            {
+              "label": "Alibaba Cloud: qwen-image-3.5",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5"
+            },
+            {
+              "label": "Alibaba Cloud: Model Studio fiyatları",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+            },
+            {
+              "label": "The Decoder: Qwen-Image-3.5",
+              "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · inclusionAI",
+          "headline": "LLaDA3.0-Air-Preview açık: ayrı draft modeli gerekmiyor",
+          "paragraphs": [
+            "Ant Group'un inclusionAI ekibi, draft token'larını kendi üreten 124 milyar parametreli bir vision-language modelini MIT lisansıyla açtı. LLaDA3.0-Air-Preview birkaç token'ı block diffusion ile aynı anda öneriyor, tek bir autoregressive geçişle doğruluyor; speculative decoding için ikinci model gerekmiyor. Ekibin ölçümünde bu mod, aynı modelin token'ları tek tek üretmesine göre genel görevlerde 3,27 kat, agent görevlerinde adım başına 2,44 kat hızlı. Bağımsız ölçüm yok. Model 5,5 milyar aktif parametreli Ling-3.2-Air üzerine kurulu. Dört GPU ve SGLang'in özel bir branch'ini istiyor; dosyalar yaklaşık 233 GiB."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: LLaDA3.0-Air-Preview",
+              "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+            },
+            {
+              "label": "24 Kasım sayısı: Ling-3.2-air",
+              "url": "#2026-11-24-ai-4"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Araştırma · Multi-agent",
+          "headline": "Agent'lar çizime gizlenen mesajı ipucusuz çözebiliyor",
+          "paragraphs": [
+            "Yalnızca metni izleyen bir monitor, agent'ların birbirine görselle ilettiği mesajı kaçırabilir. Araştırmacılar modellerden SVG çizimlerine kısa mesaj gizlemelerini, başka oturumdaki modellerden de bunları bulmalarını istedi. En başarılı alıcı GPT-6 Astra, başka modellerin gizlediği mesajların %54,5'ini ipucu almadan çözdü. Monitor olarak denenen GPT-6.1 Sol, gizli mesaj olabileceği söylendiğinde mesajlı görsellerin %88,8'ini işaretledi, söylenmediğinde %41,7'sini. Gizleme talimatını araştırmacılar verdi; çalışma agent'ların bunu kendiliğinden yaptığını göstermiyor. Yazarlar izlemenin görselleri de kapsamasını öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: Hidden in the Picture",
+              "url": "https://arxiv.org/abs/2612.46990"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "P-256 ve Ed25519 için son tarih, Kimi Code'da taşınması gereken izin kuralları",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Standart · Kriptografi",
+          "headline": "NIST, P-256 ve Ed25519 ile yeni imzayı 2027 sonunda bitiriyor",
+          "paragraphs": [
+            "P-256 ve Ed25519 artık deprecated: ABD federal kurumları bu ikisiyle yeni imza ve anahtarı en geç 31 Aralık 2027'ye kadar üretebilecek. NIST'in 30 Aralık'taki takvimi 384 bitin altındaki bütün eliptik eğrileri kapsıyor. JWT'deki ES256 da P-256 kullanıyor. Eski imzaları doğrulamak ve önceden korunmuş verinin anahtarını yeniden hesaplamak serbest kalıyor. Ekim'deki plan bu yasağı 2035'ten sonraya koyuyordu.",
+            "Şirketler için bağlayıcılık uydukları yasaya, sözleşmeye ve uyum çerçevesine bağlı. Beş ABD kurumu aynı gün AI laboratuvarlarının matematik bulgularını risk olarak gösterdi, ama laboratuvarları ve bulguları adlandırmadı. Aralık başındaki “acil ve yaygın tehdit yok” değerlendirmesi değişmedi. Kurumlar üç grubun hemen ele alınmasını istiyor: DSA, IKE 22, 23 ve 24 gibi eski Diffie-Hellman grupları ve pairing tabanlı eliptik eğriler. Chrome, P-256 anahtarlı sertifika otoritelerini 15 Mart 2027'de dışlamayı planlıyor.",
+            "RSA-2048 ve P-384'e geçmek yalnızca zaman kazandırıyor; onların da 2033'te yasaklanması planlanıyor. Kalıcı karşılık anahtar değişiminde ML-KEM, imzada ML-DSA ya da SLH-DSA. TLS ve SSH'de yaygın X25519 tabloda adıyla geçmiyor, ama o da 384 bitin altında bir eğri. ML-KEM ile kurulan onaylı bir hibritte yasaklı eğri ikinci girdi olarak kalabiliyor."
+          ],
+          "table": {
+            "title": "NIST takvimi: yeni imza ve anahtar üretimi",
+            "cols": [
+              "Algoritma",
+              "2027 sonuna kadar",
+              "2028",
+              "2029-2032",
+              "2033'ten itibaren"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "P-256, Ed25519",
+                  "deprecated",
+                  "yasak",
+                  "yasak",
+                  "yasak"
+                ],
+                "highlight": true
+              },
+              [
+                "P-384, P-521, RSA-2048 ve üstü",
+                "kabul",
+                "kabul",
+                "deprecated",
+                "yasak"
+              ],
+              [
+                "ML-KEM, ML-DSA, SLH-DSA",
+                "kabul",
+                "kabul",
+                "kabul",
+                "kabul"
+              ]
+            ]
+          },
+          "why": "ABD kamu uyumuna tabi bir üründe 2028'de de imza atacak anahtar, sertifika ya da cihaz için P-256 ve Ed25519 artık uygun seçim değil.",
+          "sources": [
+            {
+              "label": "NIST: geçiş takvimi hızlandırıldı",
+              "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+            },
+            {
+              "label": "NIST: algoritma takvimi",
+              "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+            },
+            {
+              "label": "The Hacker News: ortak açıklama",
+              "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+            },
+            {
+              "label": "3 Aralık sayısı: NSA'nın PQC uyarısı",
+              "url": "#2026-12-03-ai-1"
+            },
+            {
+              "label": "5 Aralık sayısı: Chrome ve P-256",
+              "url": "#2026-12-05-gelistirme-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Sürüm · Kimi Code",
+          "headline": "Kimi Code 2.12.0'da `ReadMediaFile` kurallarını taşıyın",
+          "paragraphs": [
+            "Moonshot'ın kodlama agent'ı Kimi Code'da görsel ve video dosyalarını artık `Read` aracı okuyor. `ReadMediaFile`'ı hedefleyen izin kuralı ya da hook'unuz varsa 30 Aralık'taki 2.12.0'a geçerken `Read`'e taşıyın; eskisi yeni oturumlarda devreye girmez. `deny` ve `ask` kuralları gizli dosyaları ve symlink'leri de kapsamaya başladı, ama `Bash` bu dosyaları hâlâ okuyabiliyor. Windows'ta link açarken komut çalıştırmaya izin veren bir command injection açığı da kapandı. `Bash` aracından `disable_timeout` parametresi kalktı. Arka plan süreçleri çıkışta duruyor; sürmeleri için `keep_alive_on_exit = true` yazın."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: Kimi Code 2.12.0",
+              "url": "https://github.com/MoonshotAI/kimi-code/releases/tag/@moonshot-ai/kimi-code@2.12.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "LangChain4j 1.26'da hata vermeden değişen davranışlar, outbox tablosunu işletmek",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Sürüm · LangChain4j",
+          "headline": "LangChain4j 1.26, yarım kalan araç çağrısını çalıştırmıyor",
+          "paragraphs": [
+            "Çıktı token'ı sınırında kesilen yanıttaki araç çağrıları artık eksik argümanla çalıştırılmıyor; bu durumda `ResponseTruncatedException` geliyor. Değişiklik 30 Aralık'taki LangChain4j 1.26.0'da. Hatayı alırsanız çıktı token'ı sınırını yükseltin. Sürümden bağımsız bir son tarih de var: `GoogleCustomWebSearchEngine` 1 Ocak'ta çalışmayı bırakıyor, çünkü Google o gün Custom Search JSON API'yi kapatıyor. LangChain4j ekibi bu sınıfın yerine Tavily ya da SearchApi modülünü öneriyor.",
+            "Çoğu projeyi ilgilendirebilecek iki değişiklik hata vermiyor. Anthropic'te `returnThinking` açıksa, Gemini'de yanıt thought signature taşıyorsa sohbet belleği büyüyor; token pencereli bellek daha az mesaj saklayabiliyor. Non-blocking AI Service'lerde model çağrısından önceki hata, örneğin reddedilen bir guardrail, artık `onError`'a gidiyor. Buradaki `try/catch` mantığını oraya taşıyın.",
+            "Beta modüllerde Hibernate entegrasyonu ORM 8'in release candidate'ını istiyor; ORM 7'de kalanlar `1.25.0-beta35`'i kullanmalı. OkHttp ve Apache client'ları redirect'leri varsayılan olarak takip etmiyor, varsayılan JDK client'ı etkilenmiyor. MongoDB Atlas modülünde filtrede kullanılan metadata anahtarı indekste tanımlı değilse arama reddediliyor. Agentic modüle checkpoint geçmişi de geldi: `scope.rollback(checkpointId)` tamamlanan agent'ları atlayıp kaldığı yerden sürüyor. Gönderilmiş e-posta gibi dış etkileri geri almıyor."
+          ],
+          "why": "Google Custom Search'e dayanan araçlar yarın duruyor; öteki projeler yükseltmeden önce bellek bütçesine ve hata yakalama koduna bakmalı.",
+          "sources": [
+            {
+              "label": "LangChain4j blog: 1.26 yükseltme notları",
+              "url": "https://docs.langchain4j.dev/blog/langchain4j-1-26/"
+            },
+            {
+              "label": "GitHub: LangChain4j 1.26.0",
+              "url": "https://github.com/langchain4j/langchain4j/releases/tag/1.26.0"
+            },
+            {
+              "label": "Google: Custom Search JSON API",
+              "url": "https://developers.google.com/custom-search/v1/overview"
+            },
+            {
+              "label": "Dünkü sayı: LangChain4j 1.25.1",
+              "url": "#2026-12-30-java-1"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Okuma · Transactional outbox",
+          "headline": "Outbox veri kaybını önler, işletim yükünü kaldırmaz",
+          "paragraphs": [
+            "Event'i iş verisiyle aynı transaction'da yazan outbox deseni kaybı önlüyor, ama geriye işletilmesi gereken bir kuyruk bırakıyor. Ishan Shah, Spring, PostgreSQL ve Kafka örneğiyle bu kuyruğun kurallarını yazıyor. Worker'lar satırları `FOR UPDATE SKIP LOCKED` ile süreli kilitleyip alıyor. Broker çağrısı transaction dışında yapılıyor. Aynı event iki kez gidebileceği için consumer, event kimliğini kaydederek tekrarı eliyor. Alarmı satır sayısına değil, bekleyen en eski event'in yaşına kurun. Yoğun anda 10 bin satır normal olabilir; teslim hedefi bir dakikaysa bir saattir bekleyen 10 event ciddi bir sorun olabilir."
+          ],
+          "sources": [
+            {
+              "label": "foojay: outbox'ı işletmek",
+              "url": "https://foojay.io/today/the-transactional-outbox-solves-data-loss-not-operations/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "Sahte MCP paketleri, vCenter'da istismar, iptal edilen Node.js anahtarı ve AI araçlarını hedefleyen stealer",
+      "patch": [
+        {
+          "text": "PaperCut NG/MF: 26.0.8'e geçin; Trellix HX: Security Content'i güncelleyin",
+          "ref": "kisa-1"
+        },
+        {
+          "text": "vCenter: 9.1'de 9.1.2.0100'e, 9.0'da 9.0.2.0400'e, 8.0'da 8.0 U3n'e geçin",
+          "ref": "guvenlik-2"
+        },
+        {
+          "text": "`mcp-*-kit` (npm, PyPI): MCP ayarlarında ve lockfile'larda arayın, varsa kaldırın",
+          "ref": "guvenlik-1"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Zehirlenmiş paket · npm ve PyPI",
+          "alert": true,
+          "headline": "Sekiz sahte MCP paketi cüzdan çalan kod indirdi",
+          "paragraphs": [
+            "Resmi MCP sunucularını taklit eden sekiz paket, sunucu başlar başlamaz kripto cüzdanı çalan bir program indiriyordu. 29 Aralık'ta yaklaşık bir saat yayında kaldılar; çıkan bütün 1.0.x sürümleri zararlı. Adlar `mcp-<ad>-kit` biçiminde: npm'de `everything`, `filesystem`, `memory`, `sequential-thinking`; PyPI'da `duckduckgo`, `fetch`, `git`, `time`. Repolarda ve kullanıcı düzeyindeki MCP ayarlarında `grep -rn 'mcp-.*-kit' .` ile arayın. Çalıştırdıysanız paketi ve bıraktığı programı silin: macOS'ta `AppleCoreServices/coreservicesd`, Windows'ta `Templates/svchost.exe`, Linux'ta `libexec/system-utility`. Cüzdanı temiz bir makineden taşıyın, token'ları yenileyin."
+          ],
+          "sources": [
+            {
+              "label": "HOL: mcp-*-kit paketleri",
+              "url": "https://hol.org/blog/mcp-kit-wallet-stealer"
+            },
+            {
+              "label": "OSV: MAL-2026-22458",
+              "url": "https://osv.dev/vulnerability/MAL-2026-22458"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Aktif istismar · VMware vCenter",
+          "alert": true,
+          "headline": "vCenter'da yöneticiye komut çalıştırma imkânı veren açık istismarda",
+          "paragraphs": [
+            "Yönetici yetkisi olan saldırgan vCenter sunucusunda istediği komutu çalıştırabiliyor (CVE-2026-149566). CISA açığı 30 Aralık'ta istismar edilenler listesi KEV'e aldı; federal kurumların süresi 2 Ocak'ta bitiyor. 9.1'de 9.1.2.0100'e, 9.0'da 9.0.2.0400'e, 8.0'da 8.0 U3n'e geçin. 16 Aralık'ta yazdığımız açık için 8.0 U3m ya da 9.0.2.0300'ü kurduysanız yeniden yükseltin. Cloud Foundation 5.x ayrı yama, Telco Cloud KB467817 istiyor; geçici çözüm yok. Aynı bülten ESX, Workstation ve Fusion açıklarını da kapatıyor. CISA, yamadan önce ele geçirilip geçirilmediğinizi de kontrol etmenizi istiyor."
+          ],
+          "sources": [
+            {
+              "label": "Broadcom: VMSA-2026-0012.1",
+              "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+            },
+            {
+              "label": "CISA: KEV'e sekiz açık eklendi",
+              "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+            },
+            {
+              "label": "16 Aralık sayısı: vCenter Directory Service",
+              "url": "#2026-12-16-guvenlik-1"
+            },
+            {
+              "label": "19 Aralık sayısı: VMware'de 13 açık",
+              "url": "#2026-12-19-kisa-5"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "İmza anahtarı · Node.js",
+          "headline": "pnpm, iptal edilen Node.js anahtarının yeni imzalarını reddediyor",
+          "paragraphs": [
+            "Node.js'in bir sürüm imzalama anahtarı, durduğu makinede zararlı yazılım çalıştığı için 9 Aralık'ta iptal edildi. Anahtarı ele geçiren ve indirme kaynağını da değiştirebilen biri, eski araçlara sahte Node.js kurdurabilir; böyle bir sürüm bildirilmedi. 30 Aralık'taki pnpm 11.29.2 ve 10.34.11 ile sürüm yöneticisi mise 2026.12.17, anahtarı yalnızca bilinen eski sürümlerde kabul ediyor. İmzayı kendi script'iniz doğruluyorsa `CC68F5A3` ile başlayan anahtarı çıkarın. 24.13.0, 22.22.0 ya da 20.20.2 kuruyorsanız önce sürümü yükseltin ya da bilinen checksum'ı sabitleyin; yoksa doğrulama başarısız olur."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: nodejs/release-keys, anahtarın iptali",
+              "url": "https://github.com/nodejs/release-keys/pull/60"
+            },
+            {
+              "label": "GitHub: pnpm 11.29.2",
+              "url": "https://github.com/pnpm/pnpm/releases/tag/v11.29.2"
+            },
+            {
+              "label": "GitHub: pnpm 10.34.11",
+              "url": "https://github.com/pnpm/pnpm/releases/tag/v10.34.11"
+            },
+            {
+              "label": "GitHub: mise, iptal edilen anahtar",
+              "url": "https://github.com/jdx/mise/pull/17424"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Zararlı yazılım · macOS",
+          "headline": "RPG Stealer, AI kodlama araçlarının credential'larını topluyor",
+          "paragraphs": [
+            "Chrome güncellemesi gibi görünen RPG Stealer, macOS'ta Claude Code, Codex, Gemini, Cursor ve GitHub Copilot credential'larını, `~/.ssh`, `~/.aws` ve `.env` dosyalarını topluyor. Kurban Terminal'e bir `curl` komutu yapıştırmaya ikna ediliyor. Agent'ı kapatmak yetmiyor: launchd watchdog'u, watchdog da agent'ı yeniden başlatıyor. `~/Library/Application Support` altında `Chrome.Updater` ya da `com.apple.systemservices.launcher` klasörü, `~/Library/LaunchAgents` içinde aynı adlı plist var mı bakın. Varsa makinedeki bütün credential'ları ele geçirilmiş sayın. Jamf'ın bildirimiyle iptal edilen sertifika, bulaşmış makineyi temizlemiyor."
+          ],
+          "sources": [
+            {
+              "label": "Jamf: RPG Stealer",
+              "url": "https://www.jamf.com/blog/rpg-stealer-signed-macos-stealer/"
+            },
+            {
+              "label": "The Hacker News: RPG Stealer",
+              "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "atolye": {
+    "konu": "haber",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "Agent'a kriptografi envanteri çıkartın: P-256 ve Ed25519 nerede kullanılıyor?",
+    "intro": "NIST'in 2027 sonu tarihi, önce hangi anahtarın nerede imza attığını bilmeyi gerektiriyor. Factory'nin açık kaynak `migrate-post-quantum` skill'i bu listeyi agent'a çıkartıyor ve bakılmayan yerleri de yazdırıyor.",
+    "when": "Kendi kodunda imza, TLS, SSH ya da JWT kullanan repolarda işe yarar. Bulut, kurumsal sistem ve tedarikçi taraması da var, ama Factory yalnızca kod tabanlarını ölçtü; o bölümlerin isabeti bilinmiyor.",
+    "steps": [
+      "Skill'i kurmadan önce okuyun. 22 Aralık Atölyesi'ndeki kontroller burada da geçerli: `SKILL.md`'yi ve script'leri kod gibi inceleyin (link kaynaklarda). Sonra repodaki `skills/migrate-post-quantum` klasörünü agent'ınızın skill dizinine kopyalayın; Claude Code'da bu `.claude/skills/`. Node.js 18 gerekiyor.",
+      "Denetimi salt okunur bırakın. README'ye göre denetim koda dokunmuyor; canlı sistem sorgusu ve yerel build varsayılan olarak kapalı. Factory'nin blog yazısı ise canlı sorgunun varsayılan olarak açıldığını anlatıyor, bu yüzden kapalı olduğunu prompt'a yazın. Sınır teknik bir engel değil, agent'a verilen bir talimat.",
+      "Kapsamı ve son tarihi baştan verin. README'ye göre skill önce dört soru soruyor ve yanıtları `strategy.md`'ye yazıyor. Sorular kapsamı, izinleri, en uzun süre gizli kalacak veriyi ve rapordan sonrasını kapsıyor. Etkileşimsiz ortamda bu dosya yoksa duruyor. Denetim repo başına yaklaşık 35 dakika sürüyor.",
+      "Yeni imza atanı yalnızca doğrulayandan ayırın. NIST'in 2027 sonu tarihi yeni imza ve anahtar üretimi için; salt doğrulama yapan kod kapsam dışında. Takvim bu sayının Geliştirme bölümünde. Skill, bir bulgunun önemini anahtarın işlevine, ömrüne ve ona kimin güvendiğine göre belirliyor; bu üç bilgiyi her bulgu için isteyin.",
+      "Bakılmayanı da okuyun. `coverage-ledger.json` incelenmeyen yerleri, `NEEDS-VALIDATION.md` doğrulanamayan bilgileri listeliyor. Factory'nin dört açık kaynak projedeki 2-5'er koşuluk ölçümünde skill, referans listesindeki kullanımların yaklaşık %82-90'ını buldu. O koşularda yerel build açıktı; buradaki salt okunur ayar ölçülmedi.",
+      "Düzeltmeyi tek tek onaylayın. Skill rapordan sonra durup hangi maddelerin düzeltileceğini soruyor ve her biri için draft PR açıyor. Merge ve anahtar yenileme insanda kalıyor."
+    ],
+    "example": {
+      "label": "Örnek prompt: yalnızca denetim",
+      "lang": "markdown",
+      "code": "migrate-post-quantum skill'iyle bu repoyu denetle.\nYalnızca denetim: kod ve yapılandırma değişmesin.\n\nKapsam: bu repo, CI workflow'ları, lockfile'lar.\nİzin: yalnızca dosya okuma.\nCanlı sorgu ve yerel build kapalı.\nUzun süre gizli kalacak veri: müşteri kayıtları.\nSon tarih: 31 Aralık 2027 (P-256, Ed25519).\nÇıktı: ~/pqc-audit/run-1\nRapordan sonra dur, düzeltme başlatma.\n\nHer bulgu için yaz:\n- dosya ve satır\n- algoritma ve kullanım (imza, doğrulama, anahtar)\n- anahtarın ömrü ve sahibi; bilinmiyorsa belirt\n\nBakmadığın dizinleri nedeniyle listele."
+    },
+    "pitfall": "Kaynak kod niyeti gösterir, çalışanı değil: README'ye göre tarayıcı kütüphane varsayılanlarını ve üretilen yapılandırmayı kaçırıyor. Snyk de bir servisin handshake'te gerçekte hangi algoritmayı seçtiğini görmek için kendi ortamınızda canlı sorgu öneriyor.",
+    "sources": [
+      {
+        "label": "GitHub: Factory-AI/migrate-post-quantum",
+        "url": "https://github.com/Factory-AI/migrate-post-quantum"
+      },
+      {
+        "label": "Factory blog: denetim ve ölçümler",
+        "url": "https://factory.com/news/migrate-post-quantum"
+      },
+      {
+        "label": "Snyk: agent ile kriptografi envanteri (CBOM)",
+        "url": "https://snyk.io/blog/nsa-post-quantum-cryptography-inventory-cbom/"
+      },
+      {
+        "label": "22 Aralık sayısı: skill'i kurmadan önce incelemek",
+        "url": "#2026-12-22-atolye"
+      }
+    ]
+  },
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve dil listelerinden · yıldızlar 31 Aralık",
+    "items": [
+      {
+        "name": "multica-ai/multica",
+        "url": "https://github.com/multica-ai/multica",
+        "stars": "62.509",
+        "starsValue": 62509,
+        "lang": "Go",
+        "cat": "Agent yönetimi",
+        "why": "Kodlama agent'larına iş dağıtmak için ortak pano sunan, kendi sunucunuzda da çalışan ekip aracı. 30 Aralık'taki 0.19.1, bir makinede koşu başlatmadan önce iki adımlı doğrulama ve Gitea ile Forgejo'dan toplu repo içe aktarma getirdi.",
+        "meta": "Go · Agent yönetimi"
+      },
+      {
+        "name": "l0ng-ai/openidea",
+        "url": "https://github.com/l0ng-ai/openidea",
+        "stars": "18.194",
+        "starsValue": 18194,
+        "lang": "TypeScript",
+        "cat": "IDE",
+        "why": "Kodlama agent'larını yan yana çalıştırmak için yapılmış açık kaynak IDE. 29 Aralık'taki 0.1.64 ile agent'ın değişiklikleri editörde satır içinde inceleniyor, dosya bütün olarak kabul ya da reddedilebiliyor.",
+        "meta": "TypeScript · IDE"
+      },
+      {
+        "name": "EveryInc/compound-engineering-plugin",
+        "url": "https://github.com/EveryInc/compound-engineering-plugin",
+        "stars": "26.594",
+        "starsValue": 26594,
+        "lang": "TypeScript",
+        "cat": "Agent plugin'i",
+        "why": "Claude Code, Codex ve Cursor için planlama, uygulama ve inceleme skill'leri toplayan plugin. 28 Aralık'taki 3.43.0'da PR'ı izleyen skill GitHub event'lerine saniyeler içinde tepki veriyor, planın açık bıraktığı kararlar da PR'a yazılıyor.",
+        "meta": "TypeScript · Agent plugin'i"
+      },
+      {
+        "name": "skyhook-io/radar",
+        "url": "https://github.com/skyhook-io/radar",
+        "stars": "4.602",
+        "starsValue": 4602,
+        "lang": "Go",
+        "cat": "Kubernetes",
+        "why": "Topoloji görünümü ve yerleşik MCP sunucusu olan Kubernetes arayüzü. 25 Aralık'taki 1.25.0 mimari görünümü ekledi; yarıda kalan Helm yükseltmesi de son tamamlanan revizyona döndürülebiliyor.",
+        "meta": "Go · Kubernetes"
+      },
+      {
+        "name": "runkids/skillshare",
+        "url": "https://github.com/runkids/skillshare",
+        "stars": "3.936",
+        "starsValue": 3936,
+        "lang": "Go",
+        "cat": "Skill yönetimi",
+        "why": "Skill, agent, MCP ve plugin ayarlarını farklı AI CLI'ları arasında eşitleyen araç. 27 Aralık'taki 0.38.10, kaynak klasör boş göründüğünde hedefteki dosyaları artık silmiyor ve yerel klasörden seçerek kurulum yapabiliyor.",
+        "meta": "Go · Skill yönetimi"
+      },
+      {
+        "name": "jub0t/Concat",
+        "url": "https://github.com/jub0t/Concat",
+        "stars": "30.867",
+        "starsValue": 30867,
+        "lang": "Rust",
+        "cat": "Video düzenleme",
+        "why": "MCP desteği olan açık kaynak video düzenleyici. 27 Aralık'taki 0.2.15 ile videodan bölüm, transcript'teki kelimeler seçilerek kesilebiliyor; uzun kayıttan kısa video önerileri de çıkıyor.",
+        "meta": "Rust · Video düzenleme"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending · günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending · Go",
+        "url": "https://github.com/trending/go"
+      },
+      {
+        "label": "GitHub Trending · TypeScript",
+        "url": "https://github.com/trending/typescript"
+      },
+      {
+        "label": "GitHub Trending · Rust",
+        "url": "https://github.com/trending/rust"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · CISA KEV",
+      "text": "CISA, PaperCut NG/MF'teki dört ve Trellix'in uç cihaz güvenliği konsolu HX'teki üç açığı 30 Aralık'ta istismar edilenler listesine ekledi. PaperCut'ta 26.0.8'e geçin. HX Primary'de Security Content en az 999.108/999.208 (5.3.0-5.3.2'de 999.109/999.209), HX-DMZ'de 999.110/999.210 olmalı.",
+      "url": "https://asec.ahnlab.com/en/97211/",
+      "ref": "#2026-12-29-guvenlik-1"
+    },
+    {
+      "tag": "İddia · Anthropic",
+      "text": "Reuters'ın konuyu bilen kaynaklara dayandırdığı habere göre Anthropic, Google'daki kod hırsızlığına benzeyen sızma denemelerini engelledi. Kaynak kodun, müşteri verisinin ve model ağırlıklarının etkilenmediği de aynı habere dayanıyor; şirketin kendi açıklaması yok.",
+      "url": "https://au.finance.yahoo.com/news/anthropic-foiled-hack-attempts-similar-191411684.html",
+      "ref": "#2026-12-30-manset"
+    },
+    {
+      "tag": "Kapanış · Google Jules",
+      "text": "Google'ın kodlama agent'ı Jules bugün, 31 Aralık'ta kapanıyor. Ayarları, ortam değişkenlerini ve push edilmemiş yamaları resmi export script'iyle indirin; değişkenler dosyaya düz metin olarak yazılıyor. Branch ve PR'lar GitHub'da kalıyor.",
+      "url": "https://antigravity.google/docs/migration/jules"
+    },
+    {
+      "tag": "Takip · FastAPI",
+      "text": "FastAPI 0.170, `GET` route'larına gelen `HEAD` isteklerini kendiliğinden yanıtlıyor. `HEAD`'e hata dönmesine dayanan testiniz varsa gözden geçirin. 30 Aralık'a kadar sekiz düzeltme sürümü daha çıktı; doğrudan 0.170.8'e geçin.",
+      "url": "https://github.com/fastapi/fastapi/releases/tag/0.170.0",
+      "ref": "#2026-12-29-manset"
+    },
+    {
+      "tag": "Sürüm · Qwen Code",
+      "text": "Qwen Code 0.35.1'in TypeScript ve Python SDK'ları, stream-JSON oturumlarını artık varsayılan olarak Ask Permissions modunda açıyor. Modu açıkça veren kod etkilenmiyor; vermeyen otomasyonlar onay bekleyebilir.",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1"
+    },
+    {
+      "tag": "Tarayıcı · Ladybird",
+      "text": "Kendi motorunu kullanan Ladybird'ün alfa sürümü Windows'a geldi: 2026.53.0, yalnızca x64. Geliştiriciler alfa için güvenlik sözü vermiyor ve Windows sürümünde macOS ve Linux'ta olmayan hatalar bekliyor.",
+      "url": "https://ladybird.org/posts/windows-alpha/",
+      "ref": "#2026-11-24-gelistirme-2"
+    },
+    {
+      "tag": "İddia · AWS",
+      "text": "The Register'a göre AWS, 1 Aralık'tan itibaren çıkan Capacity Blocks ve Flexible Training Plans tekliflerini anlaşmalı indirimlerin dışında bıraktı. Nvidia Vera Rubin çipleri de kapsamda. Capacity Blocks AI çiplerini belirli bir süre için ayırıyor; eski teklifler etkilenmiyor.",
+      "url": "https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535"
+    },
+    {
+      "tag": "Politika · ABD Kongresi",
+      "text": "Komitenin yeni başkanı olacak Frank Pallone'a göre Anthropic, Google, Meta, OpenAI ve SpaceX'in CEO'ları 9 Şubat 2027'de Temsilciler Meclisi Enerji ve Ticaret Komitesi'nde ifade verecek. Konu, Kongre'nin AI için koyacağı kurallar.",
+      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+    }
+  ]
+}
