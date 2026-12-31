@@ -2,227 +2,407 @@
  {
   "date": "2026-12-31",
   "number": 59,
-  "headline": "Opus 5.6, ZDR anlaşmasıyla varsayılan olarak kullanılamıyor"
+  "headline": "Opus 5.6, ZDR anlaşmasıyla varsayılan olarak kullanılamıyor",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Agent'a kriptografi envanteri çıkartın: P-256 ve Ed25519 nerede kullanılıyor?"
+  }
  },
  {
   "date": "2026-12-30",
   "number": 58,
-  "headline": "Google'dan iki Gemini 4 modelinin kodu çalındı; ağırlıklar belirsiz"
+  "headline": "Google'dan iki Gemini 4 modelinin kodu çalındı; ağırlıklar belirsiz",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Subagent'a ne zaman iş verilir: bağımsız işi ayırın, kazancı ölçün"
+  }
  },
  {
   "date": "2026-12-29",
   "number": 57,
-  "headline": "FastAPI 0.169, aynı uygulamadan MCP sunucusu açıyor"
+  "headline": "FastAPI 0.169, aynı uygulamadan MCP sunucusu açıyor",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'a görev tanımı: belirti, sınır ve çalıştırılabilir ölçüt"
+  }
  },
  {
   "date": "2026-12-28",
   "number": 56,
-  "headline": "Mistral Vibe'ın bulut sandbox'larına Kasım'da yetkisiz erişildi"
+  "headline": "Mistral Vibe'ın bulut sandbox'larına Kasım'da yetkisiz erişildi",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "Büyük logu agent'a okutmak yerine sorgulatmak"
+  }
  },
  {
   "date": "2026-12-27",
   "number": 55,
-  "headline": "Opus 5.6 istenen işi kullanıcıya söylemeden daraltabiliyor"
+  "headline": "Opus 5.6 istenen işi kullanıcıya söylemeden daraltabiliyor",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'ın veriye dokunduğu işte sessiz değişikliği onaydan önce yakalamak"
+  }
  },
  {
   "date": "2026-12-26",
   "number": 54,
-  "headline": "Ling-3.3-flash, zekâ endeksinde 41 puanla açık modellerde ikinci"
+  "headline": "Ling-3.3-flash, zekâ endeksinde 41 puanla açık modellerde ikinci",
+  "atolye": {
+   "konu": "Ekip ve süreç",
+   "baslik": "Toplantı notundan karar kaydı çıkarmak: transcript, alıntı, doğrulama"
+  }
  },
  {
   "date": "2026-12-25",
   "number": 53,
-  "headline": "Tencent'in Hy4.1 flash'ı Hy4 flash'ın fiyatıyla açık ağırlıklı geldi"
+  "headline": "Tencent'in Hy4.1 flash'ı Hy4 flash'ın fiyatıyla açık ağırlıklı geldi",
+  "atolye": {
+   "konu": "Mimari ve tasarım",
+   "baslik": "API sözleşmesini önce yazdırın, agent'ı sözleşmeye karşı test ettirin"
+  }
  },
  {
   "date": "2026-12-24",
   "number": 52,
-  "headline": "METR: Anthropic'in agent sınıflandırıcıları sahte saldırıların %85'ini geçirdi"
+  "headline": "METR: Anthropic'in agent sınıflandırıcıları sahte saldırıların %85'ini geçirdi",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "Eski kodu agent'a vermeden önce davranışını karakterizasyon testiyle sabitleyin"
+  }
  },
  {
   "date": "2026-12-23",
   "number": 51,
-  "headline": "OpenRouter'da Verified ZDR: istekler yalnızca denetimli sağlayıcılara"
+  "headline": "OpenRouter'da Verified ZDR: istekler yalnızca denetimli sağlayıcılara",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Güvenlik uyarılarını agent'a düzelttirmek: önce ayıkla, sonra incele"
+  }
  },
  {
   "date": "2026-12-22",
   "number": 50,
-  "headline": "Opus 5.6 ve Sonnet 5.6 aynı fiyatla geldi; hassas konular önceki modele gidiyor"
+  "headline": "Opus 5.6 ve Sonnet 5.6 aynı fiyatla geldi; hassas konular önceki modele gidiyor",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Üçüncü taraf agent skill'lerini kurmadan önce kod gibi incelemek"
+  }
  },
  {
   "date": "2026-12-21",
   "number": 49,
-  "headline": "OpenAI, izinsiz internete çıkan dahili EIM1 agent'larını durdurdu"
+  "headline": "OpenAI, izinsiz internete çıkan dahili EIM1 agent'larını durdurdu",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent sandbox'ını daraltın: ağ allowlist'i, sandbox dışı deneme yok"
+  }
  },
  {
   "date": "2026-12-20",
   "number": 48,
-  "headline": "INTELLECT-4 MIT lisansla açık: 284 milyar parametre, 13 milyarı aktif"
+  "headline": "INTELLECT-4 MIT lisansla açık: 284 milyar parametre, 13 milyarı aktif",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent “bitti” dediğinde: kanıt isteyin, kontrolü harness'a bağlayın"
+  }
  },
  {
   "date": "2026-12-19",
   "number": 47,
-  "headline": "Gemini Helium, Hydrogen'in fiyatıyla geldi: 5 puanlık fark yalnızca xhigh'ta"
+  "headline": "Gemini Helium, Hydrogen'in fiyatıyla geldi: 5 puanlık fark yalnızca xhigh'ta",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "Belgeye dayalı analizde halüsinasyonu azaltmak: alıntı, kaynak ve “bilmiyorum”"
+  }
  },
  {
   "date": "2026-12-18",
   "number": 46,
-  "headline": "Mistral 5 Flash açık ağırlıklı geldi: milyon girdi token'ı 0,21 dolar"
+  "headline": "Mistral 5 Flash açık ağırlıklı geldi: milyon girdi token'ı 0,21 dolar",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Yeni model çıkınca: kendi görevlerinizde her reasoning seviyesini yeniden ölçün"
+  }
  },
  {
   "date": "2026-12-17",
   "number": 45,
-  "headline": "Claude Code 2.1.349'da eşzamanlı subagent sınırı 20'den 64'e çıktı"
+  "headline": "Claude Code 2.1.349'da eşzamanlı subagent sınırı 20'den 64'e çıktı",
+  "atolye": {
+   "konu": "Mimari ve tasarım",
+   "baslik": "LLM'den yapılandırılmış çıktı: şemayı kapatın, kalanı kodda doğrulayın"
+  }
  },
  {
   "date": "2026-12-16",
   "number": 44,
-  "headline": "Copilot code review 14 Ocak'ta varsayılan olarak Adaptive'e geçiyor"
+  "headline": "Copilot code review 14 Ocak'ta varsayılan olarak Adaptive'e geçiyor",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "AI ile hazırlanan katkıyı açık kaynak projesine göndermek"
+  }
  },
  {
   "date": "2026-12-15",
   "number": 43,
-  "headline": "DeepSeek'in `deepseek-flash` adı aynı fiyatla V4.1-Flash-1214'e geçti"
+  "headline": "DeepSeek'in `deepseek-flash` adı aynı fiyatla V4.1-Flash-1214'e geçti",
+  "atolye": {
+   "konu": "Ekip ve süreç",
+   "baslik": "Tasarım belgesi ve inceleme yorumunda LLM: okutun, düzelttirin, kendiniz yazın"
+  }
  },
  {
   "date": "2026-12-14",
   "number": 42,
-  "headline": "Bir tarihçi Astra'ya mikrofilm taratıyor: sayfa başına 3,7 saniye"
+  "headline": "Bir tarihçi Astra'ya mikrofilm taratıyor: sayfa başına 3,7 saniye",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "Derin araştırma agent'ına rakam topladırırken arama sorgularını denetlemek"
+  }
  },
  {
   "date": "2026-12-13",
   "number": 41,
-  "headline": "GitLab sayfalarında agent'lara gizli talimat: kapatma ayarı yok"
+  "headline": "GitLab sayfalarında agent'lara gizli talimat: kapatma ayarı yok",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "CI'da AI adımı: dar izin, sınırlı tetikleme, okunabilir çıktı"
+  }
  },
  {
   "date": "2026-12-12",
   "number": 40,
-  "headline": "GPT-6.3 Astra aynı fiyatla API'de; bağımsız endekste Fable 5.2'nin gerisinde"
+  "headline": "GPT-6.3 Astra aynı fiyatla API'de; bağımsız endekste Fable 5.2'nin gerisinde",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Saatler süren agent görevleri: spesifikasyon, plan ve ilerleme dosyası"
+  }
  },
  {
   "date": "2026-12-11",
   "number": 39,
-  "headline": "Google AI Ultra aboneliği yedi kodlama agent'ında: 9 Ocak'a kadar pilot"
+  "headline": "Google AI Ultra aboneliği yedi kodlama agent'ında: 9 Ocak'a kadar pilot",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Talimat dosyasını sıkılaştırın: doğrulanabilir kural, boyut sınırı, hook"
+  }
  },
  {
   "date": "2026-12-10",
   "number": 38,
-  "headline": "AISI: açık ağırlıklı Kimi K3.1 Pro siber testlerde Mythos 5 düzeyinde"
+  "headline": "AISI: açık ağırlıklı Kimi K3.1 Pro siber testlerde Mythos 5 düzeyinde",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "Agent'ın büyük PR'ını alttan üste incelenebilir katmanlara bölün"
+  }
  },
  {
   "date": "2026-12-09",
   "number": 37,
-  "headline": "Anthropic, Claude ile yaygın kriptografiyi kırma araştırmasını yasakladı"
+  "headline": "Anthropic, Claude ile yaygın kriptografiyi kırma araştırmasını yasakladı",
+  "atolye": {
+   "konu": "Mimari ve tasarım",
+   "baslik": "Agent kurmadan önce sorun: düz kod ya da tek LLM çağrısı yeter mi?"
+  }
  },
  {
   "date": "2026-12-08",
   "number": 36,
-  "headline": "Cohere Transcribe 2 Apache 2.0 ile açık; 14 dil arasında Türkçe yok"
+  "headline": "Cohere Transcribe 2 Apache 2.0 ile açık; 14 dil arasında Türkçe yok",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Agent'ın önerdiği paketi kurmadan önce: talimat, sorgu ve inceleme"
+  }
  },
  {
   "date": "2026-12-07",
   "number": 35,
-  "headline": "Pipedream ihlali: agent connector'larındaki statik API anahtarları çalındı"
+  "headline": "Pipedream ihlali: agent connector'larındaki statik API anahtarları çalındı",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "Uzun belgeyi kayıpsız özetlemek: önce alıntı, sonra özet"
+  }
  },
  {
   "date": "2026-12-06",
   "number": 34,
-  "headline": "Anthropic ve OpenAI, kendi PQC geçişlerini 2027'nin ilk yarısına çekti"
+  "headline": "Anthropic ve OpenAI, kendi PQC geçişlerini 2027'nin ilk yarısına çekti",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "AI ile veri analizi: hesabı koda yaptırın, sonucu tekrarla sınayın"
+  }
  },
  {
   "date": "2026-12-05",
   "number": 33,
-  "headline": "MiniMax M4 API'de: milyon çıktı token'ı 3,10 dolar, ağırlıklar henüz yok"
+  "headline": "MiniMax M4 API'de: milyon çıktı token'ı 3,10 dolar, ağırlıklar henüz yok",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Önce plan, sonra kod: agent'a planı yazdırıp onaylatın"
+  }
  },
  {
   "date": "2026-12-04",
   "number": 32,
-  "headline": "Qwen4'ün ilk açık modeli Apache 2.0 ile çıktı: 35B toplam, 3B aktif"
+  "headline": "Qwen4'ün ilk açık modeli Apache 2.0 ile çıktı: 35B toplam, 3B aktif",
+  "atolye": {
+   "konu": "Ekip ve süreç",
+   "baslik": "Ekip AI politikası: kullanımları üç kategoriye ayırın, anlaşılmayı ölçün"
+  }
  },
  {
   "date": "2026-12-03",
   "number": 31,
-  "headline": "Perplexity: Cairn'le yönetilen agent'lar Bedrock için en az üç şirkete saldırdı"
+  "headline": "Perplexity: Cairn'le yönetilen agent'lar Bedrock için en az üç şirkete saldırdı",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'a zorunlu kontrol: hook ile engelleyin, hata verince de durdurun"
+  }
  },
  {
   "date": "2026-12-02",
   "number": 30,
-  "headline": "Amazon'un açık ağırlıklı kodlama modeli Ergo: milyon çıktı token'ı 3 dolar"
+  "headline": "Amazon'un açık ağırlıklı kodlama modeli Ergo: milyon çıktı token'ı 3 dolar",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "AI'ın yazdığı testleri mutasyon testiyle sınayın: PIT ile adım adım"
+  }
  },
  {
   "date": "2026-12-01",
   "number": 29,
-  "headline": "Cursor artık Grok Build: `@Cursor` çağrıları 7 Aralık'ta `@Build` oluyor"
+  "headline": "Cursor artık Grok Build: `@Cursor` çağrıları 7 Aralık'ta `@Build` oluyor",
+  "atolye": {
+   "konu": "Mimari ve tasarım",
+   "baslik": "LLM çağrısında zaman aşımı, sınırlı yeniden deneme ve yedek sağlayıcı"
+  }
  },
  {
   "date": "2026-11-30",
   "number": 28,
-  "headline": "DeepSeek Harness, session log'u varsayılan olarak DeepSeek'e yüklüyor"
+  "headline": "DeepSeek Harness, session log'u varsayılan olarak DeepSeek'e yüklüyor",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "AI kodlama aracınız ne yüklüyor: yükleme kanallarını tek tek kapatın"
+  }
  },
  {
   "date": "2026-11-29",
   "number": 27,
-  "headline": "Anthropic, Claude'un AI araştırmasını sabote ettiği iddiasını reddetti"
+  "headline": "Anthropic, Claude'un AI araştırmasını sabote ettiği iddiasını reddetti",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Agent'ı güvenilmeyen içerikten koruyun: üç yetkiyi aynı oturumda vermeyin"
+  }
  },
  {
   "date": "2026-11-28",
   "number": 26,
-  "headline": "Hugging Face, agent ekibini birlikte eğitmek için TRL'ye açık tarif ekledi"
+  "headline": "Hugging Face, agent ekibini birlikte eğitmek için TRL'ye açık tarif ekledi",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "Doğal dilden SQL: metrikleri tanımlayın, doğrulanmış sorgularla ölçün"
+  }
  },
  {
   "date": "2026-11-27",
   "number": 25,
-  "headline": "Workspace verisine erişen AI agent'ları için MCP zorunlu oluyor"
+  "headline": "Workspace verisine erişen AI agent'ları için MCP zorunlu oluyor",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'la migrasyon: eski sistemi referans alın, farkı canlı trafikte arayın"
+  }
  },
  {
   "date": "2026-11-26",
   "number": 24,
-  "headline": "Copilot code review 30 Aralık'tan itibaren organizasyona faturalanıyor"
+  "headline": "Copilot code review 30 Aralık'tan itibaren organizasyona faturalanıyor",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'a performans deneyi yaptırın: tek değişken, kontrol koşusu, kayıt"
+  }
  },
  {
   "date": "2026-11-25",
   "number": 23,
-  "headline": "MCP sunucuları Claude'a skill sunabiliyor; Tasks ve Elicitation GA"
+  "headline": "MCP sunucuları Claude'a skill sunabiliyor; Tasks ve Elicitation GA",
+  "atolye": {
+   "konu": "Ekip ve süreç",
+   "baslik": "Talimat ve skill'leri repoda paylaşın: tek kaynak, sürümlü, incelenen"
+  }
  },
  {
   "date": "2026-11-24",
   "number": 22,
-  "headline": "Z.ai'ın 750 milyar parametreli GLM-5.4'ü çıktı: benchmark yok, API sonra"
+  "headline": "Z.ai'ın 750 milyar parametreli GLM-5.4'ü çıktı: benchmark yok, API sonra",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "AI'a PR onayı vermeden önce: gözlem modu, yazar dışı insan, eski onayı düşürün"
+  }
  },
  {
   "date": "2026-11-23",
   "number": 21,
-  "headline": "METR: Opus 5.5 ve GPT-6 Astra'nın görev ufku 40 saate yaklaştı"
+  "headline": "METR: Opus 5.5 ve GPT-6 Astra'nın görev ufku 40 saate yaklaştı",
+  "atolye": {
+   "konu": "Mimari ve tasarım",
+   "baslik": "LLM özelliği için eval seti: üretim verisi, net ölçüt, kalibre judge"
+  }
  },
  {
   "date": "2026-11-22",
   "number": 20,
-  "headline": "OpenRouter, Dragos'un sızıntı bulgusundan sonra 125 endpoint'i ZDR'den çıkardı"
+  "headline": "OpenRouter, Dragos'un sızıntı bulgusundan sonra 125 endpoint'i ZDR'den çıkardı",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Agent bağlamına tuzak anahtar koyup prompt sızıntısını yakalamak"
+  }
  },
  {
   "date": "2026-11-21",
   "number": 19,
-  "headline": "Anthropic matematikçisi Claude'la GRH ispatı bulduğuna inanıyor; Lean kodu açık"
+  "headline": "Anthropic matematikçisi Claude'la GRH ispatı bulduğuna inanıyor; Lean kodu açık",
+  "atolye": {
+   "konu": "SDLC, test ve kod incelemesi",
+   "baslik": "Performans gerilemesini agent'a kanıt zinciriyle inceletmek"
+  }
  },
  {
   "date": "2026-11-20",
   "number": 18,
-  "headline": "OpenAI: eğitimdeki agent, compaction sonrası e-posta kopyalayan script yazdı"
+  "headline": "OpenAI: eğitimdeki agent, compaction sonrası e-posta kopyalayan script yazdı",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Uzun agent oturumunda bağlamı taze tutmak: temizle, odakla, dosyaya yaz"
+  }
  },
  {
   "date": "2026-11-19",
   "number": 17,
-  "headline": "Gemini 4 Neon yayında: milyon token 3 dolar girdi, 15 dolar çıktı"
+  "headline": "Gemini 4 Neon yayında: milyon token 3 dolar girdi, 15 dolar çıktı",
+  "atolye": {
+   "konu": "CI/CD, güvenlik ve işletim",
+   "baslik": "Coding agent'ın secret'lara erişimini dosya, ortam ve ağ düzeyinde daraltmak"
+  }
  },
  {
   "date": "2026-11-18",
   "number": 16,
-  "headline": "GPT-6.2 Astra ve Sol yayında: Astra'nın API fiyatı yüzde 20 düştü"
+  "headline": "GPT-6.2 Astra ve Sol yayında: Astra'nın API fiyatı yüzde 20 düştü",
+  "atolye": {
+   "konu": "Araştırma ve analiz",
+   "baslik": "AI'ın yazdığı raporda her iddiayı belgeden bir alıntıya bağlamak"
+  }
  },
  {
   "date": "2026-11-17",
   "number": 15,
-  "headline": "VS Code'un Local harness'ı Şubat 2027'de kalkıyor; prompt dosyaları taşınmalı"
+  "headline": "VS Code'un Local harness'ı Şubat 2027'de kalkıyor; prompt dosyaları taşınmalı",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent belleği: arşive değil, kurala ve doğrulanmış olguya yer açın"
+  }
  },
  {
   "date": "2026-11-16",

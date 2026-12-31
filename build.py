@@ -266,6 +266,10 @@ def caps_rich(text):
 
 
 # ---------------------------------------------------------------- veri
+# İlk sayılarda başka adla geçen Atölye konuları
+ATOLYE_KONU = {"Test ve kod incelemesi": "SDLC, test ve kod incelemesi", "CI/CD ve güvenlik": "CI/CD, güvenlik ve işletim"}
+
+
 def load_issues():
     out = []
     for f in glob.glob(os.path.join(ROOT, "issues", "*.json")):
@@ -1423,9 +1427,12 @@ def main():
         write("feed.xml", render_feed(issues, base))
     write("assets/favicon.svg", FAVICON)
     # sayı listesi (otomasyon ve iç atıf kontrolü için)
-    write("issues/index.json", json.dumps(
-        [{"date": i["date"], "number": i.get("number"), "headline": (i.get("lead") or {}).get("headline")} for i in issues],
-        ensure_ascii=False, indent=1))
+    def dizin(i):
+        A, satir = i.get("atolye"), {"date": i["date"], "number": i.get("number"), "headline": (i.get("lead") or {}).get("headline")}
+        if A:   # iOS uygulamasının Atölye sekmesi konuları buradan okur
+            satir["atolye"] = {"konu": ATOLYE_KONU.get(A["kicker"], A["kicker"]), "baslik": A["title"]}
+        return satir
+    write("issues/index.json", json.dumps([dizin(i) for i in issues], ensure_ascii=False, indent=1))
     print(f"{len(issues)} sayı üretildi · son sayı {latest['date']}")
 
 
