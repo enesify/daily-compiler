@@ -38,7 +38,7 @@ Yayıncının en sık geri çevirdiği kusur yoğunluktur: "çok sayıda yazı �
 - **Nefes:** Görünen alanın en az %45'i boştur. Komşu iki başlık arası, başlığın kendi satır aralığından belirgin biçimde büyüktür; başlıklar yan yana iki dar sütuna sıkışmaz.
 - **Az boy:** Bir ekranda en çok üç yazı boyu, iki yazı ailesi.
 - **Hareket:** Yazı yazının üstünden geçmez, başka yazının arkasından görünmez. Her hareketin okura söylediği bir şey vardır ve parmakla durdurulur.
-- **Ruh:** Yazı olmayan bir ses de olmalı. Bu markanın sesi Hakkında sayfasındaki mürekkep çizimleridir (`tools/akis/`, `kurallar/TASARIM.md` "Hakkında akışı"). Süs olarak değil, günün haberini anlatan bir nesne olarak düşünülür.
+- **Ruh, ciddiyetle:** Ana ekran ve haber ağırbaşlıdır. Ruhu espri ya da çizim değil ustalık taşır: tipografinin ölçeği ve ritmi, oran, boşluk, malzeme hissi, hareketin ağırlığı, parmağa verilen karşılık. Hakkında sayfasının eğlenceli el çizimi dili orada kalır; ana akışa ve habere taşınmaz.
 - **Arkadaş sınavı:** Yayıncı telefonu uzatıp "şuna bak" diyebiliyor mu? Otuzuncu sabah aynı şey hâlâ hoş mu?
 
 # Uygulama bağlamı
