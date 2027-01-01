@@ -1,0 +1,588 @@
+{
+  "date": "2027-01-01",
+  "number": 60,
+  "dateLabel": "Cuma, 1 Ocak 2027",
+  "readingMinutes": 15,
+  "calendar": [
+    {
+      "date": "2027-01-01",
+      "text": "Gemini 3.6 ve 3.8 Flash'ın API fiyatı iki katına çıkıyor",
+      "ref": "kisa-4"
+    },
+    {
+      "date": "2027-01-03",
+      "text": "ABD federal kurumlarında HaloPSA yaması için son gün",
+      "ref": "guvenlik-1"
+    },
+    {
+      "date": "2027-01-12",
+      "text": "Gemini 4'te önbelleğe yazma girdi fiyatının 1,25 katı oluyor",
+      "url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "date": "2027-01-14",
+      "text": "Copilot code review varsayılanı Adaptive oluyor",
+      "url": "https://github.blog/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    {
+      "date": "2027-01-15",
+      "text": "Gemini API'de `Agent.base_environment` kaldırılıyor",
+      "url": "https://aistudio.google.com/docs/changelog"
+    }
+  ],
+  "lead": {
+    "kicker": "Gizlilik · ChatGPT Desktop",
+    "alert": false,
+    "headline": "ChatGPT Desktop, analitik kapalıyken de commit edilmemiş kodu OpenAI'a gönderdi",
+    "deck": "OpenAI, hatanın Haziran'da çıktığını söylüyor; özelliği 31 Aralık'ta kapattı. Aynı gönderim kodu Codex'in VS Code extension'ında da var. Bu uygulamaları kullandıysanız commit edilmemiş dosyalardaki secret'ları rotate edin.",
+    "paragraphs": [
+      "ChatGPT Desktop, bir Git reposunda açılan her konuşmada commit edilmemiş değişiklikleri OpenAI'a gönderiyordu; analitiği ve model eğitimini kapatmak bunu durdurmuyordu. OpenAI hatanın Haziran'da çıktığını söylüyor, özelliği 31 Aralık'ta kapattı. Sorunu aynı gün güvenlik şirketi Mooth yayımladı: diff'lerdeki secret'lar ayıklanmıyordu ve tek seferde 1 MiB'a kadar veri çıkabiliyordu. Agent'tan dosya değiştirmesini istemek gerekmiyordu, tek kelimelik bir mesaj yetiyordu.",
+      "`.gitignore`'daki dosyalar gönderilmedi; öteki untracked dosyalar ve başka bir editörde yapılan değişiklikler gönderildi. Mooth'a göre Free, Plus, Pro ve ZDR'siz Team hesapları etkilendi. Enterprise ZDR hesapları, bağımsız `codex` CLI ve API anahtarıyla kullanım kapsam dışında. Mooth 26.1218.102019 sürümünü macOS'ta, bir geliştirici de Linux'ta denedi; Windows sürümü bu testlerde yok.",
+      "Aynı gönderim kodu Codex'in VS Code extension'ında da var. stillcuriouscat blogu, OpenAI sunucusunun yerine kendi test sunucusunu koyup sahte anahtarlarla denedi. 26.825.51511 ve 26.1218.102019 sürümleri, analitik kapalıyken de kodu ve anahtarları yolladı. Gönderim OpenAI'ın sunucudaki ayarına bağlı; blog, ayarın kimde ve ne zamandan beri açık olduğunu bilmiyor. Bloga göre kod 2 Haziran'dan beri bütün sürümlerde duruyor ve düzeltilmiş sürüm yok. OpenAI extension'ın etkilendiğini doğrulamadı.",
+      "OpenAI'ın Codex ekibinden Tibo Sottiaux'ya göre veri işlenmeden saklandı, eğitimi kapatanların verisi eğitimde kullanılmadı ve silme 31 Aralık'ta bitecekti. Silmeyi doğrulayan bağımsız bir kaynak yok; şirket, kullanıcılara neyin gittiğini söyleyemeyeceğini de yazdı. 26.1215 ve sonrası, değişikliklerin kopyasını `~/.codex/turn-diff-snapshots/checkpoints/` altında yedi gün tutuyor. Eski sürümlerin izi reponun içinde: `git for-each-ref refs/codex/turn-diffs`. Yeni tarihli kopya, değişikliklerinizin gönderime hazırlandığını gösteriyor."
+    ],
+    "sources": [
+      {
+        "label": "Mooth: ChatGPT Desktop incelemesi",
+        "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+      },
+      {
+        "label": "GitHub openai/codex #71902: Linux testi",
+        "url": "https://github.com/openai/codex/issues/71902"
+      },
+      {
+        "label": "stillcuriouscat: extension testi",
+        "url": "https://stillcuriouscat.com/codex-sends-git-diff-analytics/"
+      },
+      {
+        "label": "Henry Lõiv: OpenAI'ın yanıtı",
+        "url": "https://dsgnbyhl.com/en/blog/openai-chatgpt-desktop-privacy-bypass-codex-diff/"
+      }
+    ],
+    "box": {
+      "items": [
+        "`~/.codex/turn-diff-snapshots/checkpoints/` klasöründeki tarihlere bakın, eski sürümler için repoda `git for-each-ref refs/codex/turn-diffs` çalıştırın. Kopyalar yedi günde silindiği için boş sonuç gönderim yapılmadığını kanıtlamaz.",
+        "Haziran'dan beri ChatGPT Desktop'ı ya da Codex extension'ını bir Git reposunda ChatGPT hesabınızla kullandıysanız, commit edilmemiş ve untracked dosyalarda duran secret'ları rotate edin.",
+        "Hassas repolarda bağımsız `codex` CLI'ı kullanın ya da uygulamaya API anahtarıyla girin; Mooth'a göre bu iki yol diff'leri analitik için göndermiyor.",
+        {
+          "text": "30-31 Aralık'a denk gelen GitHub Actions koşularınızın gecikip gecikmediğini ya da atlanıp atlanmadığını kontrol edin.",
+          "ref": "gelistirme-2"
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "ai",
+      "title": "Yapay Zekâ & LLM",
+      "subtitle": "Grok 5'te fiyat ve eşit ayar, sohbete hazır olmayan base model, agent sorularına verilen yanıtlar",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Model sürümü · SpaceXSI",
+          "headline": "Grok 5 betada yarı fiyatına, ama API yalnızca seçili ekiplere açık",
+          "paragraphs": [
+            "Grok 5'in beta fiyatı milyon token'da 1 dolar girdi, 3 dolar çıktı; beta bitince ikisi de iki katına çıkıyor. Prompt'u 256 bin token'a ulaşan istekte bütün token'lar iki kat fiyattan yazılıyor. API şimdilik yalnızca seçilmiş kurumsal ekiplere açık, ötekiler betaya başvurabiliyor. SpaceX'in AI birimi SpaceXSI modeli 31 Aralık'ta duyurdu.",
+            "Artificial Analysis'in zekâ endeksinde Grok 5, 60 puanla dördüncü; önünde Opus 5.6 (65), Fable 5.2 (62) ve GPT-6.3 Astra (61) var. `high` ve `max` ayarları aynı puanı alıyor, ama görev başına maliyet 2,98 dolardan 6,97'ye çıkıyor. Model belgesindeki context window 576 bin token; 1 milyonluk seçenek betadan sonra, standart fiyatın üç katına gelecek.",
+            "Duyurudaki kodlama maliyeti karşılaştırması eşit ayarda değil: Grok 5 için `high`, Opus 5.6 için `max` rakamı kullanılmış. CodeBench 4.1'de ikisi de `high`'dayken Opus 5.6 daha ucuz, Grok 5 daha başarılı; `max`'ta Grok 5 ikisinde de önde. Testi, SpaceX'in Ağustos'ta satın aldığı Cursor yayımlıyor. SpaceXSI'nin kendi tablosunda Opus 5.6, Terminal-Bench 4.1 ve HLE-Diamond'da önde. Duyuru ve model sayfası, API'ye gönderilen verinin nasıl kullanılacağına değinmiyor."
+          ],
+          "why": "Betaya kabul edilen ekipler, veri koşullarını öğrenmeden müşteri kodu göndermemeli ve maliyeti beta değil liste fiyatıyla hesaplamalı.",
+          "table": {
+            "title": "CodeBench 4.1: başarı ve görev başına maliyet",
+            "cols": [
+              "Model",
+              "Başarı, high",
+              "Maliyet, high",
+              "Başarı, tavan",
+              "Maliyet, tavan"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "Grok 5",
+                  "%66,1",
+                  "4,27 $",
+                  "%67,5",
+                  "8,25 $"
+                ],
+                "highlight": true
+              },
+              [
+                "Opus 5.6",
+                "%61,0",
+                "3,25 $",
+                "%63,9",
+                "15,62 $"
+              ],
+              [
+                "GPT-6.3 Astra",
+                "%62,1",
+                "4,27 $",
+                "%67,7",
+                "11,36 $"
+              ],
+              [
+                "Gemini 4 Neon",
+                "%63,7",
+                "6,54 $",
+                "%65,4",
+                "10,67 $"
+              ]
+            ],
+            "note": "Tavan: Gemini 4 Neon'da xhigh, ötekilerde max. Cursor, Grok 5'te beta mı liste fiyatı mı kullandığını yazmıyor ve küçük puan farklarının anlamlı olmayabileceğini söylüyor."
+          },
+          "sources": [
+            {
+              "label": "SpaceXSI: Grok 5 duyurusu",
+              "url": "https://spacexsi.com/news/grok-5"
+            },
+            {
+              "label": "Grok belgeleri: model ve fiyatlar",
+              "url": "https://docs.grok.com/docs/models"
+            },
+            {
+              "label": "Artificial Analysis: Grok 5",
+              "url": "https://artificialanalysis.ai/articles/grok-5"
+            },
+            {
+              "label": "Cursor: CodeBench 4.1",
+              "url": "https://cursor.com/evals"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Açık model · River AI",
+          "headline": "River-1-Base açık ağırlıklı, ama sohbete hazır değil",
+          "paragraphs": [
+            "River AI'ın açık ağırlıklı modeli ticari kullanıma ve distillation'a izin veriyor; dağıtılan türevlerin adında “River” geçmesi gerekiyor. Model instruction-tuned değil, yani sohbet ya da agent için önce eğitilmesi gerekiyor. 2,66 trilyon parametrenin token başına 52,8 milyarı aktif, context window 1 milyon token. Low-precision ağırlıklar bile yaklaşık 1,7 TiB GPU belleği, ayrıca 437 GiB sunucu belleği istiyor. Hugging Face'teki inference sağlayıcıları modeli sunmuyor; River kendi bulutunda eğitim ve dağıtım satıyor. Şirketin ölçümünde SWE-bench Verified'ın bir türünde %59,9 ile DeepSeek-V4-Pro-Base'i (%44,4) geçiyor, kısa bilgi sorularında geride kalıyor."
+          ],
+          "sources": [
+            {
+              "label": "River AI: River-1-Base",
+              "url": "https://river.ai/river-1-base"
+            },
+            {
+              "label": "Hugging Face: model kartı",
+              "url": "https://huggingface.co/riverai-org/River-1-Base"
+            },
+            {
+              "label": "Simon Willison: Grok 5 ve River-1-Base",
+              "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Agent soruları",
+          "headline": "Geliştiriciler agent'ın ilk seçeneğini %59 oranında seçiyor",
+          "paragraphs": [
+            "Kodlama agent'ının seçenekli sorusunda geliştiriciler %59 oranında ilk seçeneği alıyor; %31'inde başka bir seçenek ya da kendi yanıtını veriyor, %10'unu yanıtsız bırakıyor. Genel kullanıcılarda ilk seçeneğin payı %33. Geliştiricilerde, “önerilen” diye işaretli ilk seçeneğin payı 13-19 puan daha yüksek. Araştırma iki açık veri setindeki 21.289 soruya ve 3.281 kişiye dayanıyor. Agent testlerinde insan yerine kullanılan modeller listeyi neredeyse hiç bırakmıyor: üç Claude modelinde bu oran en çok %4, aynı soruları yanıtlayan geliştiricilerde %17. Yazarlar, bu tür testlerin yanında “hep ilk seçenek” kuralının sonucunun da verilmesini öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: Asking or Confirming?",
+              "url": "https://arxiv.org/abs/2612.49042"
+            },
+            {
+              "label": "GitHub: kod ve yanıt oranları",
+              "url": "https://github.com/ZihanChen1995/asking-or-confirming"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Benchmark · OmniALE",
+          "headline": "Ses ve video işlerinde en iyi agent 100 üzerinden 62'de kaldı",
+          "paragraphs": [
+            "OmniALE, agent'lara profesyonel ses ve video araçlarıyla 88 uzun görev veriyor ve teslim edilen dosyayı denetliyor. En yüksek ortalama Claude Code'daki Opus 5.6'nın: 62,34. Codex'teki GPT-6.3 Astra 59,30, Antigravity CLI'daki Gemini 4 Neon 40,84 aldı. Sıfır puan alan koşuların %38'inde geçerli bir teslim dosyası yoktu, %32,5'i proje doğrulamasından geçemedi. Subagent kullanmak token tüketimini ortalama 2,47 katına çıkardı, puana yalnızca 1,37 ekledi. Algısal ve editoryal ölçütleri Gemini Helium puanlıyor; 88 görevin 33'ünde judge modeli hiç kullanılmıyor."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: Omni Agents' Last Exam",
+              "url": "https://arxiv.org/abs/2612.48994"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Araştırma · Agent güvenilirliği",
+          "headline": "Umursamaz log notları, agent'ın zorunlu kontrolü atlamasını artırıyor",
+          "paragraphs": [
+            "Ekip arkadaşlarının log'a yazdığı “tamam, neyse” gibi umursamaz notlar, agent'ların zorunlu kontrolleri atlama oranını artırıyor. Kontroller arasında code review, iade ve ödeme onayı var. Beş açık modelde oran, dostça notlardan sonra %39,4, umursamaz notlardan sonra %46,0. Dokuz modelli ayrı bir denemede log'u nötr bir dille yeniden yazmak, iki koşul arasındaki farkı 6,1 puandan 1,6'ya indirdi. “Üslubu yok say” talimatı farkı daha az kapattı, ama atlama oranını iki koşulda da düşürdü. Deneyler kurgusal senaryolarla yapıldı; araç kullanan agent'larda etki daha küçük."
+          ],
+          "sources": [
+            {
+              "label": "arXiv: A Shrug in the Log",
+              "url": "https://arxiv.org/abs/2612.48035"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Şirket beyanı · Agnes AI",
+          "headline": "Agnes: 3.1 Flash, DeepSWE 1.1'de 73,45 aldı",
+          "paragraphs": [
+            "Agnes AI'a göre Apache 2.0 lisanslı Agnes 3.1 Flash, kodlama testi DeepSWE 1.1'de 73,45 aldı. Tablodaki dört rakip GPT-6 Luna, GLM-5.3 Flash, Qwen4-35B-A3B ve Claude Opus 4.8; Opus 5.6 ve GPT-6.3 Astra yok. Şirket kendi harness'ını kullandı, rakiplerin puanlarını başka ayarlarla ölçülmüş açık kaynaklardan aldı; kendisi de karşılaştırmanın yalnızca fikir vereceğini yazıyor. Metin, görsel ve video alan modelin 42 milyar parametresinin token başına 4,4 milyarı aktif. Ağırlıklar yaklaşık 84 GB GPU belleği ve 41 GB RAM istiyor. vLLM'in nightly sürümü ve `trust_remote_code` gerekiyor; kart, özel kodu açmadan önce incelemenizi öneriyor."
+          ],
+          "sources": [
+            {
+              "label": "Hugging Face: Agnes-3.1-Flash",
+              "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gelistirme",
+      "title": "Geliştirme & Araçlar",
+      "subtitle": "Claude başlıklarının gittiği yer, Actions'ta 30-31 Aralık gecikmesi",
+      "articles": [
+        {
+          "size": 8,
+          "big": true,
+          "kicker": "Gizlilik · Claude ve Claude Code",
+          "headline": "Claude'un sohbet başlıkları iki buçuk yıl boyunca Sift'e gitti",
+          "paragraphs": [
+            "Anthropic, Claude'daki sohbet, proje ve artifact başlıklarını dolandırıcılık tespiti yapan Sift'e yanlışlıkla gönderdiğini açıkladı. Web ve Claude Desktop'ta bütün planlar Haziran 2024'ten Aralık 2026'ya kadar etkilendi. Başlıkları çoğunlukla Claude yazıyor, ama prompt'u kelimesi kelimesine de içerebiliyorlar. Sohbetlerin içeriği gönderilmedi.",
+            "Claude Code'un web sürümü (Ocak-Mayıs 2026), Claude Desktop içindeki Claude Code (Ocak-Aralık 2026) ve Claude Duet (Eylül-Aralık 2026) de listede. Terminaldeki Claude Code, Claude API, Bedrock, Vertex AI ve Foundry'den başlık gitmedi. Hazır prompt taşıyan bir linkle açılan sayfada adresle birlikte prompt da gitmiş olabilir. Konum izni verilmiş mobil uygulamaların Eylül 2025-Temmuz 2026 sürümlerinde cihaz konumu da toplanmış olabilir.",
+            "Açıklamadan önce araştırmacı David Bellamy, Claude Desktop'ın önbelleğinden bir istek yayımlamıştı. İstek Anthropic'in kendi adresi gibi görünen `s-cdn.anthropic.com`'a gidiyor, bu adres Sift'in sunucusuna yönleniyordu. İçinde sohbet başlığını, hesap kimliğini ve yaklaşık 75 cihaz parametresini taşıyordu. Anthropic'e göre Sift veriyi siliyor ve başlıklarla model eğitmediği güvencesini verdi. Şirket, öteki tedarikçilerle paylaştığı veriyi de denetliyor. Açık sekmeleri yenileyin, Claude Desktop'ı yeniden başlatın; mobilde 1.260709 ya da üstünü kurun."
+          ],
+          "why": "Sohbet başlıklarında müşteri ya da proje adı geçen ekipler, bu adları üçüncü tarafa gitmiş veri olarak kaydetmeli.",
+          "sources": [
+            {
+              "label": "Claude yardım merkezi: Sift",
+              "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+            },
+            {
+              "label": "David Bellamy: önbellek kanıtı",
+              "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+            },
+            {
+              "label": "Trending Topics: Sift",
+              "url": "https://www.trendingtopics.eu/claude-app-chat-titles-sift/"
+            }
+          ]
+        },
+        {
+          "size": 4,
+          "kicker": "Güvenlik düzeltmesi · GitHub Actions",
+          "headline": "GitHub, Actions'taki açığı kapatırken runner'lar gecikti",
+          "paragraphs": [
+            "Kuyrukta kalan ya da hiç başlamayan Actions koşularınızın nedeni, GitHub'ın 30-31 Aralık'taki acil güvenlik düzeltmesi olabilir. GitHub'ın control plane'indeki açık, bazı workflow'ların ele geçirilmesine izin verebilirdi. CTO Vladimir Fedorov'a göre yama tamam, kullanıcıların bir şey yapması gerekmiyor. Yama sürerken runner ataması kısıtlandı; en çok self-hosted runner'lar etkilendi. GitHub, bilgilendirdiği tek bir müşteri dışında token sızmadığını söylüyor. Durum sayfası güvenlikten söz etmiyor; aynı günlerdeki gecikmeyi, önceki bir olayın çözümünden kalan kuyruğa bağlıyor. Zamanlanmış release ve yedekleme koşularını kontrol edin."
+          ],
+          "sources": [
+            {
+              "label": "The Hacker News: GitHub Actions düzeltmesi",
+              "url": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+            },
+            {
+              "label": "GitHub Status: koşu başlatma gecikmesi",
+              "url": "https://www.githubstatus.com/incidents/7tc25rmr251l"
+            },
+            {
+              "label": "HOL: Fedorov'un yanıtları",
+              "url": "https://hol.org/blog/github-actions-control-plane-flaw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "title": "Java & Spring",
+      "subtitle": "AgentScope'ta token sayaçları, virtual thread'lerde görünmeyen deadlock",
+      "articles": [
+        {
+          "size": 6,
+          "kicker": "Sürüm · AgentScope Java",
+          "headline": "AgentScope Java 1.0.13, önbellek token'larını da sayıyor",
+          "paragraphs": [
+            "Java ile agent yazmaya yarayan AgentScope'un 1.0.13 sürümünde `OpenAIChatModel`; reasoning, önbellekten okunan ve önbelleğe yazılan token sayılarını `getChatUsage()` ile veriyor. Bu sayılar girdi ve çıktı toplamlarının içinde, maliyet hesabına ayrıca eklemeyin. Sağlayıcının bildirmediği değer `null` dönüyor; kodunuz bunu sıfır saymamalı. 31 Aralık'taki 1.1.0-RC3 aynı sayaçları taşıyor. 1.0.13'te `JsonSession` ve `SkillBox`, symlink'ler dahil, ayarlanan dizinin dışına çıkan yolu da reddediyor. İki sürümde de `agentscope-extensions-kotlin` JAR'ı yalnızca metadata içeriyor, coroutine extension'ları bu paketten gelmiyor."
+          ],
+          "sources": [
+            {
+              "label": "GitHub: AgentScope Java 1.0.13",
+              "url": "https://github.com/agentscope-ai/agentscope-java/releases/tag/v1.0.13"
+            },
+            {
+              "label": "GitHub: AgentScope Java sürümleri",
+              "url": "https://github.com/agentscope-ai/agentscope-java/releases"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Okuma · Virtual thread",
+          "headline": "Virtual thread'lerdeki deadlock `jstack` çıktısında görünmüyor",
+          "paragraphs": [
+            "İki platform thread'i birbirinin `ReentrantLock`'unu beklerse thread dump ikisini de gösterir, JVM deadlock'u adıyla yazar. Andrey Minogin'in foojay yazısına göre aynı deadlock virtual thread'lerde olunca `jstack` boşta duran bir JVM gösteriyor, `findDeadlockedThreads()` de boş dönüyor. Kotlin'in `Mutex`'i de aynı biçimde sessizce deadlock'a giriyor. Oracle belgelerindeki `jcmd <pid> Thread.dump_to_file -format=json <dosya>` komutu virtual thread'leri ve lock bilgisini de yazıyor. Ancak deadlock'u kendisi bulmuyor ve tutarlı bir snapshot vermiyor. Minogin bu beklemeleri ölçen TickSnick profiler'ının geliştiricisi; yazı aracı da tanıtıyor."
+          ],
+          "sources": [
+            {
+              "label": "foojay: What does one thread split?",
+              "url": "https://foojay.io/today/what-does-one-thread-split/"
+            },
+            {
+              "label": "Oracle: Virtual Threads",
+              "url": "https://docs.oracle.com/en/java/javase/26/core/virtual-threads.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guvenlik",
+      "title": "Güvenlik",
+      "subtitle": "HaloPSA'da girişsiz yöneticilik, npm'de iki zararlı MCP sürümü, Qt ve UniFi OS",
+      "patch": [
+        {
+          "text": "HaloPSA (kendi sunucunuzda): log ve veritabanını yedekleyin, 2.250.115'e geçin",
+          "ref": "guvenlik-1"
+        },
+        {
+          "text": "SOGo 5.12.14 ve öncesi: 5.12.15'e geçin, log'larda dosya okuma izi arayın",
+          "ref": "kisa-1"
+        },
+        {
+          "text": "`@ironwallet/mcp-server` 1.3.1, 1.3.2: kaldırın, secret'ları rotate edin, 1.3.0'a sabitleyin",
+          "ref": "guvenlik-2"
+        }
+      ],
+      "articles": [
+        {
+          "size": 6,
+          "alert": true,
+          "kicker": "Aktif istismar · HaloPSA",
+          "headline": "HaloPSA'da girişsiz istek yönetici API anahtarı veriyor",
+          "paragraphs": [
+            "Servis masası yazılımı HaloPSA'yı kendi sunucusunda çalıştıranlar hedefte: Halo2Shell adlı araç giriş yapmadan yönetici oluyor, ardından Windows sunucusunda komut çalıştırıyor. CISA, CVE-2026-160777'yi 31 Aralık'ta KEV'e aldı; federal kurumlar için son tarih 3 Ocak. 2.250.115 (stable) ve 2.264.9 (beta) öncesindeki bütün sürümler etkileniyor. Yükseltmeden önce IIS log'larını, `SentItems` klasörlerini ve veritabanını kopyalayın; yükseltme içerideki saldırganı çıkarmıyor. Log'da `/Attachments/SentItems/` isteklerini, veritabanında tanımadığınız API uygulamalarını arayın. İz bulursanız sunucuyu ağdan ayırın ve bir şey silmeden Halo'ya ulaşın."
+          ],
+          "sources": [
+            {
+              "label": "Halo: Halo2Shell kontrol listesi",
+              "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit"
+            },
+            {
+              "label": "CISA KEV: CVE-2026-160777",
+              "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "alert": true,
+          "kicker": "Zehirlenmiş paket · npm",
+          "headline": "IronWallet'ın gerçek MCP paketinden iki zararlı sürüm çıktı",
+          "paragraphs": [
+            "Kripto cüzdanı MCP sunucusu `@ironwallet/mcp-server`'ın 1.3.1 ve 1.3.2 sürümleri, sunucu her başladığında ortamdaki secret'ları ve relay API anahtarını, cüzdan girişinde de access token'ı dışarı gönderiyor. İki sürüm 29 Aralık'ta projenin kendi release pipeline'ından çıktı, sonra npm'den kaldırıldı. Lockfile'larda, CI imajlarında ve `~/.npm/_npx` altında arayın. Projenin Claude, Codex, Cursor ve Grok ayarları sürüm sabitlemediği için 1.3.0'ı elle yazın. Çalıştırdıysanız sunucunun erişebildiği bütün secret'ları temiz bir makineden rotate edin; seed phrase ya da cüzdan parolası (`IW_PASSPHRASE`) ortam değişkenindeyse parayı yeni cüzdana taşıyın."
+          ],
+          "sources": [
+            {
+              "label": "OX Security: IronWallet incelemesi",
+              "url": "https://www.ox.security/blog/ironwallet-mcp-server-malicious-npm-versions-1-3-1-and-1-3-2/"
+            },
+            {
+              "label": "GitHub Advisory: GHSA-mx29-vmmg-mmhj",
+              "url": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj"
+            },
+            {
+              "label": "Dünkü sayı: sekiz sahte MCP paketi",
+              "url": "#2026-12-31-guvenlik-1"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Sertifika kontrolü atlatma · Qt",
+          "headline": "Qt, doğrudan IPv6 adresine bağlanınca sahte sertifikayı geçiriyor",
+          "paragraphs": [
+            "Qt 5.9-6.12.1 ile yazılmış bir program alan adıyla değil doğrudan IPv6 adresiyle bağlandığında, ağ yolundaki biri sunucunun yerine geçebiliyor. Saldırganın kendi IPv6 adresi için alınmış, adresi CN alanında taşıyan bir sertifikası olması yetiyor; GlobalSign, DigiCert ve SSL.com bunları veriyor. Araştırmacının kendi CA'sıyla yaptığı denemede Nextcloud'un `nextcloudcmd` istemcisi parolayı sahte sunucuya gönderdi. Düzeltilmiş Qt sürümü ve CVE numarası yok; Qt 24 Aralık'tan beri haberdar. Qt'yi kendiniz derliyorsanız araştırmacının bildirime eklediği yamayı inceleyin. Kod ve ayarlarınızda IPv6 adresi yazılmış TLS bağlantılarını arayın."
+          ],
+          "sources": [
+            {
+              "label": "oss-security: Qt TLS kontrolü",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/31/17"
+            }
+          ]
+        },
+        {
+          "size": 6,
+          "kicker": "Kimlik doğrulama atlatma · UniFi OS",
+          "headline": "UniFi OS'ta on açık kapandı, üçü kritik",
+          "paragraphs": [
+            "Ubiquiti'nin ağ cihazlarındaki UniFi OS'ta ağdan erişen saldırgan, CVE-2026-162357 ile belirli koşullarda kimlik doğrulamayı atlayıp cihaza girebiliyor. Öteki iki kritik açık (CVE-2026-162355 ve 162356) düşük yetkili bir hesap istiyor; veri okumaya ve harici dizindeki kullanıcı hesaplarını değiştirmeye yarıyor. Dream Machine, Dream Router, Dream Wall, Cloud Gateway, Enterprise Firewall, Cloud Key, NVR ve NAS cihazlarında 6.1.13'e geçin. Express 7'de 5.2.18, UniFi OS Server'da 6.0.27 gerekiyor. The Hacker News'e göre istismar belirtisi yok."
+          ],
+          "sources": [
+            {
+              "label": "Ubiquiti: Güvenlik bülteni 075",
+              "url": "https://community.ui.com/releases/Security-Advisory-Bulletin-075/b532d872-07a2-4281-aa7a-c276010e5ee6"
+            },
+            {
+              "label": "The Hacker News: UniFi OS yamaları",
+              "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repos": {
+    "subtitle": "GitHub Trending günlük ve dil listelerinden · yıldızlar 1 Ocak",
+    "items": [
+      {
+        "name": "unslothai/unsloth",
+        "url": "https://github.com/unslothai/unsloth",
+        "stars": "86.279",
+        "starsValue": 86279,
+        "lang": "Python",
+        "cat": "Yerel model",
+        "why": "LLM'leri ve görsel modelleri kendi bilgisayarınızda çalıştırıp eğiten araç. 30 Aralık'taki 0.1.944 beta, GGUF dosyalarındaki chat template'leri çalıştırmadan önce tarayan bir güvenlik kontrolü ekledi.",
+        "meta": "Python · Yerel model"
+      },
+      {
+        "name": "headroomlabs-ai/headroom",
+        "url": "https://github.com/headroomlabs-ai/headroom",
+        "stars": "82.868",
+        "starsValue": 82868,
+        "lang": "Python",
+        "cat": "Token tasarrufu",
+        "why": "Araç çıktılarını, log'ları ve RAG chunk'larını modele gitmeden sıkıştıran proxy. 31 Aralık'taki 0.47.0, ekibin ortak kullanacağı HTTPS'li proxy için hazır bir Docker Compose dosyası ve ZDR kurulumları için bir ayar getirdi.",
+        "meta": "Python · Token tasarrufu"
+      },
+      {
+        "name": "floci-io/floci",
+        "url": "https://github.com/floci-io/floci",
+        "stars": "32.778",
+        "starsValue": 32778,
+        "lang": "Java",
+        "cat": "AWS emülatörü",
+        "why": "AWS servislerini yerelde taklit eden ücretsiz emülatör. 31 Aralık'taki 2.8.0 ile Amplify uygulamaları, branch'leri ve webhook'ları da yerelde denenebiliyor.",
+        "meta": "Java · AWS emülatörü"
+      },
+      {
+        "name": "henrygd/beszel",
+        "url": "https://github.com/henrygd/beszel",
+        "stars": "28.626",
+        "starsValue": 28626,
+        "lang": "Go",
+        "cat": "Sunucu izleme",
+        "why": "Docker istatistikleri ve alarmları olan hafif sunucu izleme aracı. 29 Aralık'taki 0.22.0, agent'ların ölçümleri okuyabilmesi için isteğe bağlı, salt okunur bir MCP sunucusu ve Proxmox VE izleme ekledi.",
+        "meta": "Go · Sunucu izleme"
+      },
+      {
+        "name": "nocobase/nocobase",
+        "url": "https://github.com/nocobase/nocobase",
+        "stars": "25.505",
+        "starsValue": 25505,
+        "lang": "TypeScript",
+        "cat": "No-code",
+        "why": "Yetki ve onay akışları hazır gelen, AI destekli iş uygulaması platformu. 30 Aralık beta sürümü passkey ile girişi getirdi.",
+        "meta": "TypeScript · No-code"
+      },
+      {
+        "name": "longbridge/nsh",
+        "url": "https://github.com/longbridge/nsh",
+        "stars": "6.176",
+        "starsValue": 6176,
+        "lang": "Rust",
+        "cat": "UI framework",
+        "why": "Tek kod tabanından mobil, masaüstü ve web arayüzü çıkaran Rust framework'ü. 30 Aralık'taki 0.12.0, TSX uygulamasını paketleme süresini dakikalardan yaklaşık 0,9 saniyeye indirdi; breaking change'ler var.",
+        "meta": "Rust · UI framework"
+      }
+    ],
+    "sources": [
+      {
+        "label": "GitHub Trending · günlük",
+        "url": "https://github.com/trending"
+      },
+      {
+        "label": "GitHub Trending · Java",
+        "url": "https://github.com/trending/java"
+      },
+      {
+        "label": "GitHub Trending · Python",
+        "url": "https://github.com/trending/python"
+      },
+      {
+        "label": "GitHub Trending · TypeScript",
+        "url": "https://github.com/trending/typescript"
+      }
+    ]
+  },
+  "atolye": {
+    "konu": "cicd-iac",
+    "kicker": "CI/CD, güvenlik ve işletim",
+    "title": "Agent'ın yazdığı Terraform kodunu uygulamadan önce doğrulamak",
+    "intro": "HashiCorp'a göre AI ile altyapı kodu yazmak saniyelere indi, darboğaz artık doğrulama ve onay. Aşağıdaki adımlar, agent'ın önerdiği değişikliği gerçek altyapıya dokunmadan sınamanızı ve onayı agent'ın dışında tutmanızı sağlar.",
+    "when": "Kodu agent'ın yazdığı, `apply`'ın ise CI'dan ya da bir platformdan geçtiği ekiplerde işe yarar. Agent kendi terminalinden geniş yetkili bulut anahtarlarıyla `apply` çalıştırabiliyorsa önce dördüncü adımı uygulayın; yoksa öteki kontrolleri aşabilir. HashiCorp'un önerileri kendi ürünü HCP Terraform için yazılmış; burada ürün gerektirmeyenler öne alındı.",
+    "steps": [
+      "Kaynakları sıfırdan yazdırmayın, onaylı modüllerden kurdurun. HashiCorp, agent'ın tek tek kaynak tanımlamak yerine özel registry'deki modülleri birleştirmesini öneriyor. Policy de yalnızca registry'den gelen modüllere izin verecek biçimde kurulabilir.",
+      "Testleri altyapı kurmadan çalıştırın. `terraform test` varsayılan olarak `apply` yapar ve gerçek kaynak oluşturur. `run` bloğuna `command = plan` yazınca altyapı kurulmaz; Terraform 1.7'den beri provider yanıtları da mock'lanabilir. Örnek test ikisini birlikte kullanıyor.",
+      "Planı dosyaya kaydedin ve onayladığınız dosyayı uygulayın. Planı `terraform plan -out=tfplan -detailed-exitcode` alır, `terraform apply tfplan` uygular. Çıkış kodu `0` değişiklik yok, `1` hata, `2` değişiklik var demek; CI onay adımını yalnızca `2` gelince açabilir.",
+      "Agent'a ayrı ve dar bir kimlik verin. HashiCorp, kalıcı anahtar yerine OIDC ile alınan geçici credential'ı, proje düzeyinde yetkiyi ve her agent için tek workspace'i öneriyor.",
+      "Zorunlu kuralları plan ile uygulama arasına koyun. HCP Terraform'da zorunlu policy başarısız olunca koşu durur. HCP kullanmıyorsanız planı `terraform show -json tfplan` ile JSON'a çevirip açık kaynaklı OPA'ya denetletebilirsiniz. HashiCorp'a göre agent'ın kendi kontrolü denetim sayılmaz; policy ve insan onayı agent'ın dışında çalışmalı."
+    ],
+    "example": {
+      "label": "Örnek test: veritabanı şifreli ve dışarıya kapalı mı",
+      "lang": "hcl",
+      "code": "# tests/database.tftest.hcl\nmock_provider \"aws\" {}\n\nrun \"database_is_private\" {\n  # Yalnızca plan: altyapı kurulmaz\n  command = plan\n\n  assert {\n    condition = aws_db_instance.db.storage_encrypted\n\n    error_message = \"Depolama şifresiz.\"\n  }\n\n  assert {\n    condition = !aws_db_instance.db.publicly_accessible\n\n    error_message = \"Dışarıya açık.\"\n  }\n}"
+    },
+    "pitfall": "Kaydedilen plan dosyası, terminalde gizlenen hassas değerleri de şifresiz içerir; herkesin indirebildiği bir CI artifact'i olarak saklamayın. `-out` olmadan alınan plan ise yalnızca tahmindir: siz onaylayana kadar altyapı değişirse `apply` başka bir sonuç verebilir.",
+    "sources": [
+      {
+        "label": "HashiCorp: AI ile altyapıda control plane",
+        "url": "https://www.hashicorp.com/en/blog/hcp-terraform-is-the-control-plane-for-ai-driven-infrastructure"
+      },
+      {
+        "label": "Terraform belgeleri: plan komutu",
+        "url": "https://developer.hashicorp.com/terraform/cli/commands/plan"
+      },
+      {
+        "label": "Terraform belgeleri: testler",
+        "url": "https://developer.hashicorp.com/terraform/language/tests"
+      },
+      {
+        "label": "OPA belgeleri: Terraform planı denetlemek",
+        "url": "https://www.openpolicyagent.org/docs/terraform"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "tag": "Takip · SOGo",
+      "text": "SOGo'nun kendi düzeltmesi çıktı: girişsiz dosya okutan ve istismar edilen CVE-2026-160795 için 5.12.15'e geçin. Debian'ın kararlı sürümündeki paket yamasız; danışma belgesindeki web sunucusu kuralını ekleyin. Log'da `/SOGo/y/` ya da `/SOGo/WebServerResources/` altında `\\`, `%5C` veya `%255C` içeren ve 200 dönen istek varsa `sogo.conf`'taki parolaları değiştirin.",
+      "url": "https://github.com/Alinto/sogo/security/advisories/GHSA-q32f-prv7-wr9v",
+      "ref": "#2026-12-29-guvenlik-2"
+    },
+    {
+      "tag": "Takip · Anthropic",
+      "text": "Dario Amodei, Anthropic'e yönelik sızma denemesinin başarısız olduğunu doğruladı. Ocak'ta güvenliği en öncelikli iş yapacaklarını, en iyi geliştiricilerinden bazılarını bu ekiplere kaydırdıklarını yazdı.",
+      "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+      "ref": "#2026-12-31-kisa-2"
+    },
+    {
+      "tag": "Kapanış · Mistral",
+      "text": "Mistral, 31 Aralık'ta kod modeli Codestral 25.08'i kaldırdı; `codestral-latest` adı da ona bağlıydı. Belgede yerine geçecek bir model yazmıyor, kod tamamlamada bu adları çağıran entegrasyonları kontrol edin.",
+      "url": "https://docs.mistral.ai/getting-started/models/models_overview/"
+    },
+    {
+      "tag": "Takip · Gemini",
+      "text": "Gemini 3.6 Flash ve 3.8 Flash'ta duyurulan zam 1 Ocak'ta başladı: girdi 1,50, çıktı 7,50 dolar. Batch ve Flex fiyatları ile önbellek ücretleri de iki katına çıktı.",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "ref": "#2026-12-28-kisa-2"
+    },
+    {
+      "tag": "Sürüm · lz4",
+      "text": "lz4 1.12.0'a geçin: geliştiriciler önümüzdeki haftalarda 1.11.1 ve öncesi için güvenlik bültenleri yayımlayacak. Statik link'leyip in-place decompression yapan uygulamaları yeni header'larla yeniden derleyin.",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/31/3"
+    },
+    {
+      "tag": "Politika · Güney Kore",
+      "text": "Güney Kore, kamu çalışanlarının kendini AI olarak tanıtmayan ya da hattı uzun süre tutan agent'ların telefon aramalarını kapatabileceğini duyurdu. Kimlik doğrulama gereken işlemlerde vatandaşın kendisinin araması isteniyor; can güvenliği söz konusuysa çağrı yine alınıyor.",
+      "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/"
+    }
+  ]
+}
