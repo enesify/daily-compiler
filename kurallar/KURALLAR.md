@@ -64,6 +64,23 @@ Pencere içinde haber yoksa dolgu koyma: son 7 günde yayımlanmış, önceki sa
 - Düşük önemdeki açığı yalnızca yaygın kullanılan runtime, build ve CI araçlarını ya da AI tooling'i etkiliyorsa ve okuyucunun yapacağı bir şey varsa yaz.
 - **Kırmızı** (`alert: true`): yalnızca aktif istismar edildiği bildirilen açık, zehirlenmiş paket ya da kimlik doğrulamasız RCE haberinde; bu ölçüt bölüm ne olursa olsun geçerli. Okurdan eylem beklemeyen olay, takip ve kimlik doğrulama gerektiren açık petrol kalır. Kırmızı haberin kicker'ı tehlikeyi sözcükle de söyler (“Aktif istismar · Ürün”, “Zehirlenmiş paket · Ekosistem”, “Kimlik doğrulamasız · Ürün”); renk tek başına ayırmaz. Bu sözcükler (aktif istismar, zehirlenmiş, kimlik doğrulamasız) kırmızı olmayan haberin kicker'ında kullanılmaz; kırmızı olmayan açığın kicker'ı açığın türünü söyler (“Yetki yükseltme · Ürün”, “Firewall atlatma · Ürün”, “Bilgi sızıntısı · Ürün”); kimlik doğrulama gerekip gerekmediği metinde yazılır. “Kimlik doğrulama” sözcüğü kicker'da yalnızca kimlik doğrulamayı atlatan açıkta kullanılır (“Kimlik doğrulama atlatma · Ürün”).
 - **Acil önlemler** (`patch`, isteğe bağlı): bölümün başında 1-3 madde; sayının (her bölümün) uyarı taşıyan bütün açıklarından seçilir: pencere içinde aktif istismar edildiği bildirilen açıklar (CISA KEV ya da üretici), zehirlenmiş paketler ve yaygın kullanılan yazılımda kimlik doğrulama gerektirmeyen uzaktan kod çalıştırma (yaması ya da geçici çözümü çıkmış). Sıra ciddiyet ve etkilenen kitlenin genişliğine göredir (en acili 01); CISA son tarihi sıralama ölçütü değil, ek bilgidir. Her madde tek satır: ürün ve etkilenen sürüm, ne yapılacağı. Açık bu sayıda haber olarak da yazıldıysa madde `ref` ile o habere bağlanır; değilse `url` birincil duyuruya (CISA KEV, üretici, paket kayıt defteri). Ölçüt tutmuyorsa alanı yazma.
+- **Uyarı satırı** (kökte `uyari`, çoğu gün yoktur): iOS uygulamasında manşetin altında duran tek kırmızı satır; sitede basılmaz. Ayda birkaç kez çıkması beklenir, her gün çıkarsa anlamını yitirir. Bu sayıda haberi olan bir açık beş koşulun **hepsini** karşılıyorsa yazılır; emin olamadığın koşul “hayır” sayılır:
+  1. Saldırı gerçek: üretici, CISA KEV ya da adı verilen bir güvenlik şirketi istismarı bildirmiş. PoC ve yüksek CVSS yetmez.
+  2. Saldırgan uzaktan ve hesapsız giriyor; kod çalıştırıyor, yönetici oluyor ya da secret alıyor. Belirli kişileri hedefleyen saldırı girmez.
+  3. Ürün aşağıdaki listede.
+  4. Aynı CVE ya da paket için daha önce satır çıkmamış. KEV'e giriş ya da takip haberi satırı geri getirmez.
+  5. Bugün yapılacak iş var: yama, geçici çözüm ya da kaldırılacak sürüm son 30 günde açıklanmış.
+
+  Pakette 1-3 yerine: bilinen bir projenin resmi paketinden çıkan, kurulunca ya da import edilince secret çalan ya da kod çalıştıran sürüm; paket haftada en az 1 milyon indiriliyor (sayı bulunamazsa satır yok). Taklit adlı paketler girmez.
+
+  Birden çok aday varsa Acil önlemler'de üstte olan seçilir; günde tek satır. `text` en fazla 40 karakter, durumu söyler, emir vermez: “TeamCity açığı istismar ediliyor”, “axios paketinde zararlı sürüm”. `ref` o habere gider. Ağ cihazları, sanallaştırma (vCenter, Cisco, F5) ve üreticinin kendi tarafında düzelttiği bulut hizmetleri listede yoktur; haberleri Güvenlik'te ve Acil önlemler'de kalır.
+
+  Uyarı satırı ürünleri (yalnızca yayıncı onayıyla değişir; `tools/kontrol.py` bu satırları okur):
+  - Sistem: Windows, Windows Server, macOS, Linux, Debian, Ubuntu, RHEL, Alpine, OpenSSH, OpenSSL
+  - Dil ve framework: Java, OpenJDK, .NET, Node.js, Python, PHP, Go, Ruby, Spring, ASP.NET, React, Next.js, Angular, Vue, Vite, Django, FastAPI, Laravel, WordPress
+  - Sunucu ve veri: Nginx, Apache HTTP Server, IIS, Tomcat, PostgreSQL, MySQL, MariaDB, SQL Server, MongoDB, Redis, Elasticsearch, Kafka, RabbitMQ
+  - Build ve kod: Git, GitHub, GitLab, Jenkins, TeamCity, Azure DevOps, Docker, Kubernetes, Argo CD, Nexus, Artifactory, SonarQube
+  - Araç: VS Code, JetBrains, Claude Code, Codex, Cursor, Copilot, npm, pip, Maven, Gradle
 
 **Öne Çıkan GitHub Repoları.** GitHub trending, trendshift.io gibi trending listelerinin sıralamasından; “Featured” ya da sponsorlu alanlardan değil.
 
@@ -122,6 +139,7 @@ Türkçe yaz; yerleşik karşılığı olmayan teknik terimler İngilizce kalır
 | Grafik | sayıda en fazla 3; 2-5 çubuk |
 | Takvim | 2-5 öğe; 0-30 gün ileride; `text` en fazla 60 karakter |
 | Acil önlemler | 1-3 madde, her biri en fazla 110 karakter |
+| Uyarı satırı | en fazla 40 karakter; çoğu gün yok |
 | Atölye | 250-550 kelime (örnek blok hariç); 3-6 adım; örnek en fazla 25 satır; 1-4 kaynak |
 | Repolar | 6-8 |
 | Kısa Kısa | 6-10 |
@@ -139,7 +157,7 @@ Alan adları ve biçim `kurallar/ornek.json` dosyasındadır; oradaki metinler v
 - `repos`: `{subtitle, items[{name, url, stars, starsValue, lang?, cat, why, meta}], sources[]}`.
 - `atolye`: `{konu, kicker, title, intro, when, steps[], example{label, lang, code}, pitfall, sources[]}`; `konu` konu bankasındaki kimlik ya da `"haber"`.
 - `briefs[]`: `{tag, text, url, ref?}`.
-- İsteğe bağlı: `calendar[{date, text, ref?, url?}]`, `corrections[{date, ref, text}]`. `figures` artık yazılmaz.
+- İsteğe bağlı: `calendar[{date, text, ref?, url?}]`, `corrections[{date, ref, text}]`, `uyari{text, ref}` (ölçütü “Uyarı satırı”). `figures` artık yazılmaz.
 - `stat`: `{"n": "%65-80", "l": "rakamın neyi ölçtüğü"}`. `chart`: `{"title": "Ölçü ve birim", "note"?: "...", "items": [{"label", "value": sayı >= 0, "display": "%48,5", "highlight"?: true}]}`. `table`: `{"title": "Ne karşılaştırılıyor", "cols": ["Model", "SWE-bench", "Fiyat ($/M)"], "rows": [["GPT-6.2", "%71,2", "2,50"], {"cells": ["…"], "highlight": true}], "note"?: "..."}`.
 
 **Çapalar.** Manşet `manset`; bölüm haberleri `<bölüm id>-<sıra>` (sıra `articles` dizisinde 1'den başlar: `java` bölümünün ilk haberi `java-1`). Haberin kendi `id` alanı varsa o kullanılır.

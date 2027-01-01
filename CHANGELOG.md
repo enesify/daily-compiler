@@ -6,6 +6,11 @@ Etiketler yalnızca sitenin kodu, tasarımı ve sabah görevinin kuralları değ
 - **Ara sürüm (v1.1):** yeni özellik ya da tasarım değişikliği
 - **Düzeltme (v1.0.1):** hata düzeltmeleri
 
+## v1.4.2 · 1 Ocak 2027
+
+- **Uyarı satırı:** iOS uygulamasının manşet altındaki kırmızı satırı için beş koşullu ölçüt ve kapalı ürün listesi (`uyari` alanı); sabah görevi, doğruluk editörü ve `tools/kontrol.py` birlikte denetler. Sitede basılmaz.
+- **Sayı dizini:** `issues/index.json` her sayının Atölye konusunu ve başlığını da taşır (iOS uygulaması okur).
+
 ## v1.4.1 · 27 Aralık 2026
 
 - **Acil önlemler:** tablette tam genişlik; tek madde varsa tek satır. Telefonda Atölye örneğinin sarılan satırları gerçek devam satırlarıyla aynı hizada.

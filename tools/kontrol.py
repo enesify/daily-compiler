@@ -20,6 +20,24 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def uyari_urunleri():
+    """KURALLAR.md'deki kapalı ürün listesi."""
+    with open(os.path.join(ROOT, "kurallar", "KURALLAR.md"), encoding="utf-8") as f:
+        blok = f.read().split("Uyarı satırı ürünleri", 1)[1].split("\n\n", 1)[0]
+    return [u.strip() for satir in re.findall(r"^  - [^:]+: (.+)$", blok, re.M) for u in satir.split(",")]
+
+
+def uyari_haberi(d, ref):
+    """ref'in gösterdiği bölüm haberi ya da manşet; yoksa None."""
+    if ref == "manset":
+        return d.get("lead")
+    for s in d.get("sections") or []:
+        for i, a in enumerate(s.get("articles") or []):
+            if ref == str(a.get("id") or f"{s.get('id')}-{i + 1}"):
+                return a
+    return None
+
+
 def atolye_bank():
     """kurallar/ATOLYE.md konu bankası: {kimlik: (kategori, başlık)}."""
     bank, cat = {}, None
@@ -584,6 +602,28 @@ def main():
         n = len(a.get("sources") or [])
         if n > 4:
             W(f"{where}: {n} kaynak linki (en fazla 4; birincil ve en güçlü bağımsız kaynakları seç)")
+
+    # Uyarı satırı (iOS uygulaması): biçim, ürün listesi ve aynı açığın ikinci kez çıkmaması
+    u = d.get("uyari")
+    if u is not None:
+        metin, ref = str((u or {}).get("text") or ""), str((u or {}).get("ref") or "")
+        if not metin or not ref or set(u) - {"text", "ref"}:
+            E("uyari: {text, ref} olmalı")
+        if len(metin) > 40:
+            E(f"uyari.text {len(metin)} karakter (en fazla 40)")
+        haber = uyari_haberi(d, ref)
+        if haber is None:
+            E(f"uyari.ref {ref!r} bu sayıda haber değil")
+        else:
+            if not re.search(r"(?<!\w)(" + "|".join(map(re.escape, uyari_urunleri())) + r")(?!\w)", metin) and "paket" not in metin:
+                E("uyari: ürün kurallar/KURALLAR.md “Uyarı satırı ürünleri” listesinde yok")
+            if not haber.get("alert"):
+                E(f"uyari: {ref} kırmızı (alert) haber değil")
+            cves = set(re.findall(r"CVE-\d{4}-\d+", json.dumps(haber, ensure_ascii=False)))
+            for gun, o in prev.items():
+                eski = uyari_haberi(o, str((o.get("uyari") or {}).get("ref") or "")) if str(gun) < str(d.get("date")) else None
+                if eski and cves & set(re.findall(r"CVE-\d{4}-\d+", json.dumps(eski, ensure_ascii=False))):
+                    E(f"uyari: aynı açık için {gun} sayısında satır çıkmış")
 
     # Acil önlemler: zehirlenmiş paket ya da aktif istismar haberi varken liste boş mu
     for s in secs:

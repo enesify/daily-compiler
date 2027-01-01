@@ -34,6 +34,8 @@ Bunlar sonucu değiştirmez, yalnızca süreyi ve token kullanımını azaltır:
    - **Etkilenen ne yapacak?** Kontrol adımı (log, dosya, lockfile'da aranacak iz) ve temizlik: silinecek kalıcılık dosyaları, kapatılacak oturumlar, yeniden üretilecek cache ve imajlar, durdurulacak otomatik güncelleme.
 
    Metinde karşılığı olmayan satır habere eklenir; yer yetmiyorsa okurun yanlış karar vermesine yol açacak olan kalır, daha az önemli bir ayrıntı çıkar. `tools/kontrol.py` rakamlı sürüm geçmeyen güvenlik haberinde uyarır.
+
+   **Uyarı satırı.** Aynı dosyada, istismar edildiği bildirilen her açık ve zehirlenmiş her paket için `kurallar/KURALLAR.md` “Uyarı satırı” koşullarını tek tek evet ya da hayır diye yanıtla. Hepsi evet olan varsa sayının köküne `uyari` yaz; yoksa alanı hiç ekleme.
 4. **Yayından önce inceleme (tek tur, üç editör paralel).**
    1. `python3 build.py`, ardından `python3 tools/ekran.py <bugün> --out /tmp/dc/ekran` çalıştır. Sayfa yalnızca yerelde üretilir; henüz commit ve push yok. Betiğin “hata yok” dışındaki her satırı bulgudur (taşma, JavaScript hatası, kırık bağlantı, UZUN SATIR, BÖLÜNEN, SEKME, KADRAN, KATLAMA); “bilgi” satırı bulgu değildir. `python3 tools/inceleme.py --acik > /tmp/dc/acik-kod.txt` ile henüz düzeltilmemiş kod bulgularını da yaz. Betik “ARAÇ YOK” derse tasarım editörünü başlatma ve bunu bildirimde belirt; Playwright ya da tarayıcı kurmaya ayrıca çalışma.
    2. Agent aracıyla (subagent_type "general-purpose") üç editörü **aynı anda** başlat: doğruluk, okur, tasarım. Her birine yalnızca şunları ver:
