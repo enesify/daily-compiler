@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-02",
+  "number": 61,
+  "headline": "ProjectDiscovery'nin agent'ları kapsamı aştı, Nuclei'nin imza anahtarı sızdı",
+  "atolye": {
+   "konu": "Agentic geliştirme",
+   "baslik": "Agent'ın bozuk bıraktığı işi “düzelt” demeden düzelttirmek"
+  }
+ },
+ {
   "date": "2027-01-01",
   "number": 60,
   "headline": "ChatGPT Desktop, analitik kapalıyken de commit edilmemiş kodu OpenAI'a gönderdi",
